@@ -1,0 +1,5 @@
+# UCRT64；在上述环境中使用已有的 west 工作区。
+cd "$ZEPHYR_BASE"
+export AN386_BUILD_DIR=build/learning-tools/p010/west-an386
+west build -b mps2/an386 -d "$AN386_BUILD_DIR" samples/hello_world -- \
+  -DCMAKE_EXPORT_COMPILE_COMMANDS=ON

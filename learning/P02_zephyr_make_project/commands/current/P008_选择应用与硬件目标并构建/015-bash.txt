@@ -1,0 +1,9 @@
+# UCRT64；已完成 8.5 的环境准备，west 工作区内已有两个 CMSIS 项目。
+(
+set -e
+cd "$ZEPHYR_BASE"
+build_dir=build/learning-tools/sysbuild-ucrt-west
+west build --sysbuild -b mps2/an386 -d "$build_dir" samples/hello_world
+cat "$build_dir/domains.yaml"
+test -s "$build_dir/hello_world/zephyr/zephyr.elf"
+)

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="778" height="713" viewBox="0 0 778 713" role="img" aria-labelledby="title desc">
+  <title id="title">west build：完整命令、默认输入与构建产物</title>
+  <desc id="desc">上方是可按行复制的完整命令。左支解释应用、板、模块和 SDK，右支解释输出目录、生成器、编译数据库与链接。生成文件均相对命令指定的构建目录。</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#687e8b"/></marker></defs>
+  <style>
+    text {font: 16px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#203749}
+    .cap {fill:#b7deec;font-weight:700}
+    .shell,.mono,.codebold {font-family:Consolas,"Liberation Mono",monospace}
+    .shell {font-size:17px; fill:#f1f6fa; white-space:pre}
+    .bold,.codebold,.gtitle,.btitle {font-weight:700}
+    .gtitle {fill:#2b6549} .btitle {fill:#315f8b}
+  </style>
+  <rect width="778" height="713" fill="#fbfcfa"/>
+  <g>
+    <rect x="14" y="14" width="750" height="193" rx="8" fill="#152f43" stroke="none"/>
+    <text x="32" y="43" class="cap">Windows · UCRT64 Bash</text>
+    <text x="32" y="72" class="shell">cd /g/zephyr_practice/zephyr-main</text>
+    <text x="32" y="95" class="shell">source .venv/Scripts/activate</text>
+    <text x="32" y="118" class="shell">export ZEPHYR_BASE='G:/zephyr_practice/zephyr-main'</text>
+    <text x="32" y="141" class="shell">west build -b mps2/an386 samples/hello_world \</text>
+    <text x="32" y="164" class="shell">  -d build/learning-tools/zephyr-vscode/hello_world \</text>
+    <text x="32" y="187" class="shell">  -- -DCMAKE_EXPORT_COMPILE_COMMANDS=ON</text>
+    <path d="M389 207 V225 H20 V628" fill="none" stroke="#687e8b" stroke-width="1.7"/>
+    <path d="M389 225 H399 V628" fill="none" stroke="#687e8b" stroke-width="1.7"/>
+    <text x="36" y="267" class="gtitle">选入哪些工程材料</text>
+    <text x="414" y="267" class="btitle">生成哪些文件，何时执行</text>
+    <path d="M20 313 H34" fill="none" stroke="#687e8b" stroke-width="1.7" marker-end="url(#arr)"/>
+    <rect x="37" y="287" width="357" height="89" rx="8" fill="#eaf5ee" stroke="#9bb9a7"/>
+    <text x="48" y="312" class="bold">samples/hello_world</text>
+    <text x="48" y="338" class="body">应用目录中的 CMakeLists.txt</text>
+    <text x="48" y="362" class="mono">target_sources(app PRIVATE src/main.c)</text>
+    <path d="M20 418 H34" fill="none" stroke="#687e8b" stroke-width="1.7" marker-end="url(#arr)"/>
+    <rect x="37" y="392" width="343" height="89" rx="8" fill="#eaf5ee" stroke="#9bb9a7"/>
+    <text x="48" y="417" class="bold">-b mps2/an386</text>
+    <text x="48" y="443" class="mono">boards/arm/mps2/mps2_an386.dts</text>
+    <text x="48" y="467" class="body">最终硬件描述写入 zephyr/zephyr.dts</text>
+    <path d="M20 523 H34" fill="none" stroke="#687e8b" stroke-width="1.7" marker-end="url(#arr)"/>
+    <rect x="37" y="497" width="343" height="89" rx="8" fill="#eaf5ee" stroke="#9bb9a7"/>
+    <text x="48" y="522" class="bold">工作区自动发现模块</text>
+    <text x="48" y="548" class="body">west.yml 选定外部项目 cmsis_6</text>
+    <text x="48" y="572" class="body">zephyr_modules.txt 核对实际发现的路径</text>
+    <path d="M20 628 H34" fill="none" stroke="#687e8b" stroke-width="1.7" marker-end="url(#arr)"/>
+    <rect x="37" y="602" width="343" height="89" rx="8" fill="#eaf5ee" stroke="#9bb9a7"/>
+    <text x="48" y="627" class="bold">CMake 自动查找 SDK</text>
+    <text x="48" y="653" class="mono">cmake/modules/FindZephyr-sdk.cmake</text>
+    <text x="48" y="677" class="body">缓存记录选中的 SDK 根目录</text>
+    <path d="M399 313 H413" fill="none" stroke="#687e8b" stroke-width="1.7" marker-end="url(#arr)"/>
+    <rect x="416" y="287" width="343" height="89" rx="8" fill="#edf3fa" stroke="#9ab1c9"/>
+    <text x="427" y="312" class="bold">-d 指定构建目录</text>
+    <text x="427" y="338" class="body">此目录保存 CMakeCache.txt</text>
+    <text x="427" y="362" class="body">查 BOARD 和 APPLICATION_SOURCE_DIR</text>
+    <path d="M399 418 H413" fill="none" stroke="#687e8b" stroke-width="1.7" marker-end="url(#arr)"/>
+    <rect x="416" y="392" width="343" height="89" rx="8" fill="#edf3fa" stroke="#9ab1c9"/>
+    <text x="427" y="417" class="bold">west build 调用 CMake 配置</text>
+    <text x="427" y="443" class="body">CMake 生成 build.ninja</text>
+    <text x="427" y="467" class="body">Ninja 按该文件执行构建任务</text>
+    <path d="M399 523 H413" fill="none" stroke="#687e8b" stroke-width="1.7" marker-end="url(#arr)"/>
+    <rect x="416" y="497" width="343" height="89" rx="8" fill="#edf3fa" stroke="#9ab1c9"/>
+    <text x="427" y="522" class="bold">-- 后的 -D 传给 CMake</text>
+    <text x="427" y="548" class="mono">CMAKE_EXPORT_COMPILE_COMMANDS=ON</text>
+    <text x="427" y="572" class="body">compile_commands.json 可查 main.c</text>
+    <path d="M399 628 H413" fill="none" stroke="#687e8b" stroke-width="1.7" marker-end="url(#arr)"/>
+    <rect x="416" y="602" width="343" height="89" rx="8" fill="#edf3fa" stroke="#9ab1c9"/>
+    <text x="427" y="627" class="bold">west build 继续编译、链接</text>
+    <text x="427" y="653" class="body">成功时终端结束本轮构建</text>
+    <text x="427" y="677" class="body">在该目录得到 zephyr/zephyr.elf</text>
+  </g>
+</svg>

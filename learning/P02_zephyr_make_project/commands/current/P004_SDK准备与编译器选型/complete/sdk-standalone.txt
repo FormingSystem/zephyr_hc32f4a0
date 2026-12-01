@@ -1,0 +1,14 @@
+# UCRT64；已按 P008 激活环境，应用及两个 CMSIS 模块均已就绪。
+(
+set -e
+cd "$ZEPHYR_BASE"
+unset ZEPHYR_SDK_INSTALL_DIR
+toolchain="$PWD/../arm-zephyr-eabi"
+hal_dir="$(cygpath -am ../modules/hal)"
+cmake -S samples/hello_world -B build/learning-tools/p003/arm-standalone -G Ninja \
+  -DBOARD=mps2/an386 "-DZEPHYR_MODULES=$hal_dir/cmsis;$hal_dir/cmsis_6" \
+  -DZEPHYR_TOOLCHAIN_VARIANT=cross-compile \
+  "-DCROSS_COMPILE=$toolchain/bin/arm-zephyr-eabi-" \
+  "-DCROSS_COMPILE_TOOLCHAIN_PATH=$toolchain" \
+  -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+)

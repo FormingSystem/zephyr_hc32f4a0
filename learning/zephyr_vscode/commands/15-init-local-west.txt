@@ -1,0 +1,8 @@
+# Windows UCRT64 Bash；仅在 west topdir 已确认没有工作区时运行。
+cd /g/zephyr_practice
+source zephyr-main/.venv/Scripts/activate
+west init -l zephyr-main
+# 成功后回到源码根，复查根目录和清单仓库。
+cd /g/zephyr_practice/zephyr-main
+west topdir
+west config manifest.path

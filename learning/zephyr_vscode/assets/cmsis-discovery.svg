@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="253" viewBox="0 0 760 253" role="img" aria-labelledby="title desc">
+  <title id="title">从清单取得 CMSIS 并追到编译参数</title>
+  <desc id="desc">按编号读。west 获取源码，Zephyr 的模块规则将这份源码接入应用。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526879"/></marker></defs>
+  <rect width="760" height="253" rx="12" fill="#fafbf9"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">
+    <rect x="20" y="17" width="342" height="89" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="34" y="44" font-weight="700" fill="#456a99">① west.yml 中的 cmsis_6</text>
+    <text x="34" y="69" fill="#1b3247">revision 选版本</text>
+    <text x="34" y="92" fill="#1b3247">path 指向 modules/hal/cmsis_6</text>
+    <rect x="397" y="17" width="343" height="89" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="411" y="44" font-weight="700" fill="#36765c">② 工作区中的外部 CMSIS 源码</text>
+    <text x="411" y="69" fill="#1b3247">zephyr/module.yml 声明模块</text>
+    <text x="411" y="92" fill="#1b3247">CMSIS/Core/Include 含 core_cm4.h</text>
+    <path d="M363 63 H393" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="397" y="150" width="343" height="86" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="411" y="177" font-weight="700" fill="#36765c">③ Zephyr 主仓中的接入规则</text>
+    <text x="411" y="202" fill="#1b3247">modules/cmsis_6/CMakeLists.txt</text>
+    <text x="411" y="225" fill="#1b3247">将外部 Core 目录交给编译器</text>
+    <path d="M568 107 V146" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="20" y="150" width="342" height="86" rx="9" fill="#f1f3f5" stroke="#607181" stroke-width="1.5"/>
+    <text x="34" y="177" font-weight="700" fill="#607181">④ 到构建目录核对</text>
+    <text x="34" y="202" fill="#1b3247">zephyr_modules.txt 记录来源</text>
+    <text x="34" y="225" fill="#1b3247">compile_commands.json 记录包含路径</text>
+    <path d="M396 193 H366" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+  </g>
+</svg>

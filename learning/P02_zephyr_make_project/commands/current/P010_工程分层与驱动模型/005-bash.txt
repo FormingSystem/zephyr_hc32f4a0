@@ -1,0 +1,8 @@
+# UCRT64；在源码根读取 10.3.3 选定的 AN386 输出目录。
+cd "$ZEPHYR_BASE"
+: "${AN386_BUILD_DIR:?请先设置本次 AN386 的输出目录}"
+grep -E '^CONFIG_(BOARD_MPS2|SOC_AN386|ARM|CPU_CORTEX_M4|HAS_CMSIS_CORE|UART_CMSDK_APB|GPIO_CMSDK_AHB|GPIO_MMIO32|PINCTRL_ARM_MPS2|CORTEX_M_SYSTICK)=' \
+  "$AN386_BUILD_DIR/zephyr/.config"
+grep -F 'uart_cmsdk_apb.c' "$AN386_BUILD_DIR/compile_commands.json"
+grep -F 'CMSIS/Core/Include' "$AN386_BUILD_DIR/compile_commands.json" | head -n 2
+grep -E 'zephyr,console|arm,cmsdk-uart' "$AN386_BUILD_DIR/zephyr/zephyr.dts"

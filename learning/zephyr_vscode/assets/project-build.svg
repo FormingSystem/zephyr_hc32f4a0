@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="337" viewBox="0 0 760 337" role="img" aria-labelledby="title desc">
+  <title id="title">添加 Project、添加 Build、指定输出的三个状态</title>
+  <desc id="desc">左边是动作，右边是动作完成后可以核对的状态。末行输出路径按目录分两行显示。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526879"/></marker></defs>
+  <rect width="760" height="337" rx="12" fill="#fafbf9"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">
+    <rect x="18" y="20" width="344" height="68" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="32" y="47" font-weight="700" fill="#456a99">① Add Project</text>
+    <text x="32" y="72" fill="#1b3247">选择 samples/hello_world</text>
+    <rect x="398" y="20" width="344" height="68" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="412" y="47" font-weight="700" fill="#36765c">Projects → hello_world</text>
+    <text x="412" y="72" fill="#1b3247">记录应用相对路径 relPath</text>
+    <path d="M363 55 H394" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <path d="M568 89 V108 H195 V123" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="18" y="127" width="344" height="87" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="32" y="154" font-weight="700" fill="#456a99">② Add Build Configuration</text>
+    <text x="32" y="179" fill="#1b3247">板目标选 mps2/an386</text>
+    <text x="32" y="202" fill="#1b3247">配置名填 ide-mps2</text>
+    <rect x="398" y="127" width="344" height="87" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="412" y="154" font-weight="700" fill="#36765c">hello_world → ide-mps2</text>
+    <text x="412" y="179" fill="#1b3247">写入 buildConfigs 中的同名项</text>
+    <text x="412" y="202" fill="#1b3247">board 与构建参数保存在这里</text>
+    <path d="M363 170 H394" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <path d="M568 215 V234 H195 V249" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="18" y="253" width="344" height="66" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="32" y="280" font-weight="700" fill="#456a99">③ 编辑 Build 的 relPath</text>
+    <text x="32" y="305" fill="#1b3247">写入项目配置并选中 ide-mps2</text>
+    <rect x="398" y="253" width="344" height="81" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="412" y="280" font-weight="700" fill="#36765c">下次 Build 使用的输出目录</text>
+    <text x="412" y="305" fill="#1b3247">build/learning-tools/zephyr-vscode/</text>
+    <text x="412" y="327" fill="#1b3247">hello_world</text>
+    <path d="M363 286 H394" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="313" viewBox="0 0 760 313" role="img" aria-labelledby="title desc">
+  <title id="title">从构建阶段找到对应证据</title>
+  <desc id="desc">由上到下是本轮构建进度；向右找到该阶段可以查看的文件。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526879"/></marker></defs>
+  <rect width="760" height="313" rx="12" fill="#fafbf9"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">
+    <text x="22" y="33" font-weight="700" fill="#1b3247">这一轮 Build 的进度</text>
+    <text x="345" y="33" font-weight="700" fill="#1b3247">同一输出目录中的证据</text>
+    <rect x="15" y="49" width="257" height="60" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="29" y="76" font-weight="700" fill="#456a99">① 配置应用与板</text>
+    <path d="M273 78 H319" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="325" y="49" width="420" height="68" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="339" y="76" font-weight="700" fill="#36765c">CMakeCache.txt · zephyr_modules.txt</text>
+    <text x="339" y="101" fill="#1b3247">应用、板、SDK 和模块来源</text>
+    <path d="M143 110 v25" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="15" y="139" width="257" height="60" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="29" y="166" font-weight="700" fill="#456a99">② 合并配置并生成任务</text>
+    <path d="M273 168 H319" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="325" y="139" width="420" height="68" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="339" y="166" font-weight="700" fill="#36765c">zephyr/.config · zephyr/zephyr.dts</text>
+    <text x="339" y="191" fill="#1b3247">compile_commands.json 记录各文件的编译参数</text>
+    <path d="M143 200 v25" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="15" y="229" width="257" height="60" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="29" y="256" font-weight="700" fill="#456a99">③ 编译并链接</text>
+    <path d="M273 258 H319" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="325" y="229" width="420" height="68" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="339" y="256" font-weight="700" fill="#36765c">zephyr/zephyr.elf</text>
+    <text x="339" y="281" fill="#1b3247">结合本轮终端的成功退出和链接记录核对</text>
+  </g>
+</svg>

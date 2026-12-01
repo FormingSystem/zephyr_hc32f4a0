@@ -1,0 +1,18 @@
+Subject: usb: udc: load the HC32F4A0 DWC2 platform hooks
+
+Base: zephyrproject-rtos/zephyr f19d03c78ba70a670e3dadc2121523d33984a5c7
+
+Load the downstream platform hooks when an enabled HC32F4A0 FSOTG
+controller is present. The downstream module provides the private header.
+
+diff --git a/drivers/usb/udc/udc_dwc2.h b/drivers/usb/udc/udc_dwc2.h
+index dc1c7c5c8d49ea9bc5d737f151cc98c744ff0e6e..7083ab4c26462e8bb9b7feb0b6477a6825c095c7 100644
+--- a/drivers/usb/udc/udc_dwc2.h
++++ b/drivers/usb/udc/udc_dwc2.h
+@@ -175,3 +175,6 @@ static inline struct usb_dwc2_reg *dwc2_get_base(const struct device *dev)
+ #if DT_HAS_COMPAT_STATUS_OKAY(syna_sr100_usb)
+ #include "udc_dwc2_syna_sr100_usb.h"
++#endif
++#if DT_HAS_COMPAT_STATUS_OKAY(xhsc_hc32f4a0_fsotg)
++#include "udc_dwc2_hc32f4a0.h"
+ #endif

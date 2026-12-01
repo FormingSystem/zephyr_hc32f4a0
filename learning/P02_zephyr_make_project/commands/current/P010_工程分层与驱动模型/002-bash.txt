@@ -1,0 +1,7 @@
+# UCRT64；进入源码根，激活项目环境，检查两条路线共用的材料。
+cd /g/zephyr_practice/zephyr-main
+source .venv/Scripts/activate
+export ZEPHYR_BASE="$PWD"
+export ZEPHYR_SDK_INSTALL_DIR="$PWD/../zephyr-sdk-1.0.1"
+ls samples/hello_world/src/main.c boards/arm/mps2/board.yml
+ls ../modules/hal/cmsis/zephyr/module.yml ../modules/hal/cmsis_6/CMSIS/Core/Include/core_cm4.h

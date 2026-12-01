@@ -1,0 +1,13 @@
+# UCRT64；已完成 8.5 的环境准备，使用本地 CMSIS 模块。
+(
+set -e
+cd "$ZEPHYR_BASE"
+build_dir=build/learning-tools/sysbuild-ucrt-local
+hal_dir="$(cygpath -am ../modules/hal)"
+cmake -S share/sysbuild -B "$build_dir" -G Ninja \
+  "-DAPP_DIR=$PWD/samples/hello_world" -DBOARD=mps2/an386 \
+  "-DZEPHYR_MODULES=$hal_dir/cmsis;$hal_dir/cmsis_6"
+cmake --build "$build_dir" --parallel 4
+cat "$build_dir/domains.yaml"
+test -s "$build_dir/hello_world/zephyr/zephyr.elf"
+)

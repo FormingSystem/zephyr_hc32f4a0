@@ -1,0 +1,5 @@
+# UCRT64；已完成 P008 的环境准备，当前工作区已有清单指定的 CMSIS。
+cd "$ZEPHYR_BASE"
+west -v build --no-sysbuild --cmake-only -b mps2/an386 \
+  -d build/learning-tools/west-demo samples/hello_world -- \
+  -DCMAKE_EXPORT_COMPILE_COMMANDS=ON

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="236" viewBox="0 0 760 236" role="img" aria-labelledby="title desc">
+  <title id="title">从登记已有工作区到核对扫描结果</title>
+  <desc id="desc">按编号操作。登记选择工作区父目录，扫描使用已有 Python 环境识别 Zephyr。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526879"/></marker></defs>
+  <rect width="760" height="236" rx="12" fill="#fafbf9"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">
+    <rect x="20" y="28" width="342" height="70" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="34" y="55" font-weight="700" fill="#456a99">① 登记含 .west 的目录</text>
+    <text x="34" y="73" fill="#1b3247">Setup Workspace from</text>
+    <text x="34" y="93" fill="#1b3247">External Directory</text>
+    <rect x="398" y="28" width="342" height="70" rx="9" fill="#fff3dc" stroke="#916a32" stroke-width="1.5"/>
+    <text x="412" y="55" font-weight="700" fill="#916a32">② 选用已经准备好的环境</text>
+    <text x="412" y="80" fill="#1b3247">Mark workspace as already set up</text>
+    <path d="M363 62 H393" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <path d="M569 99 V120 H191 V139" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="20" y="143" width="342" height="70" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="34" y="170" font-weight="700" fill="#456a99">③ 扫描已有源码与版本</text>
+    <text x="34" y="195" fill="#1b3247">Configure Existing Environment</text>
+    <rect x="398" y="143" width="342" height="70" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="412" y="170" font-weight="700" fill="#36765c">④ 在输出或工作区信息中核对</text>
+    <text x="412" y="195" fill="#1b3247">根目录、Zephyr 源码位置、版本</text>
+    <path d="M363 177 H393" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="329" viewBox="0 0 760 329" role="img" aria-labelledby="title desc">
+  <title id="title">HC32 Build 从三个模块取得不同硬件输入</title>
+  <desc id="desc">蓝色为 west 发现的已有模块，黄色为 EXTRA_ZEPHYR_MODULES 追加的两个目录。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526879"/></marker></defs>
+  <rect width="760" height="329" rx="12" fill="#fafbf9"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">
+    <rect x="13" y="18" width="232" height="89" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="27" y="45" font-weight="700" fill="#456a99">west 工作区</text>
+    <text x="27" y="70" fill="#1b3247">cmsis_6</text>
+    <text x="27" y="93" fill="#1b3247">Arm Cortex-M4 内核头</text>
+    <rect x="264" y="18" width="233" height="89" rx="9" fill="#fff3dc" stroke="#916a32" stroke-width="1.5"/>
+    <text x="278" y="45" font-weight="700" fill="#916a32">追加模块 hal_xhsc</text>
+    <text x="278" y="70" fill="#1b3247">芯片设备头</text>
+    <text x="278" y="93" fill="#1b3247">system 与厂商 DDL 源码</text>
+    <rect x="516" y="18" width="231" height="89" rx="9" fill="#fff3dc" stroke="#916a32" stroke-width="1.5"/>
+    <text x="530" y="45" font-weight="700" fill="#916a32">追加模块 hc32_port</text>
+    <text x="530" y="70" fill="#1b3247">boards / soc / dts</text>
+    <text x="530" y="93" fill="#1b3247">驱动接入与 SoC 选源</text>
+    <path d="M129 108 V130 H290 V148" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <path d="M380 108 V148" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <path d="M631 108 V130 H470 V148" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="151" y="152" width="458" height="68" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="165" y="179" font-weight="700" fill="#36765c">ide-hc32 为同一个 hello_world 配置硬件</text>
+    <text x="165" y="204" fill="#1b3247">board = uyup_rpi_a/hc32f4a0pitb</text>
+    <path d="M380 221 V241" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="151" y="245" width="458" height="66" rx="9" fill="#f1f3f5" stroke="#607181" stroke-width="1.5"/>
+    <text x="165" y="272" font-weight="700" fill="#607181">hello_world-hc32/ 中检查本次配置</text>
+    <text x="165" y="297" fill="#1b3247">zephyr_modules.txt → 三个模块的实际位置</text>
+  </g>
+</svg>

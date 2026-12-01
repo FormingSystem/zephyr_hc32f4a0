@@ -1,0 +1,10 @@
+# UCRT64；已按 P008 激活环境，应用及两个 CMSIS 模块均已就绪。
+(
+set -e
+cd "$ZEPHYR_BASE"
+hal_dir="$(cygpath -am ../modules/hal)"
+cmake -S samples/hello_world -B build/learning-tools/p003/sdk-explicit -G Ninja \
+  -DBOARD=mps2/an386 "-DZEPHYR_MODULES=$hal_dir/cmsis;$hal_dir/cmsis_6" \
+  "-DZEPHYR_SDK_INSTALL_DIR=$PWD/../zephyr-sdk-1.0.1" \
+  -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+)

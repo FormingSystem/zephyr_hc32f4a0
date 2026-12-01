@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+name: hc32_port
+build:
+  cmake: zephyr
+  kconfig: zephyr/Kconfig
+  settings:
+    board_root: hardware
+    soc_root: hardware
+    dts_root: hardware

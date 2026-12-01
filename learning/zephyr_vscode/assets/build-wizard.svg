@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="395" viewBox="0 0 760 395" role="img" aria-labelledby="title desc">
+  <title id="title">逐屏填写 ide-mps2 构建向导</title>
+  <desc id="desc">按左侧序号依次阅读。右侧是本例填入的值，第三项只在板有修订时显示。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526879"/></marker></defs>
+  <rect width="760" height="395" rx="12" fill="#fafbf9"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">
+    <text x="20" y="32" font-weight="700" fill="#1b3247">Add Build Configuration</text>
+    <path d="M40 66 V362" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="40" cy="67" r="14" fill="#456a99"/>
+    <text x="40" y="73" text-anchor="middle" font-weight="700" fill="#ffffff">1</text>
+    <text x="68" y="73" fill="#1b3247">Pick Additional Board Directory</text>
+    <rect x="374" y="49" width="372" height="36" rx="6" fill="#e6f4ed"/>
+    <text x="384" y="73" fill="#1b3247">Zephyr Directory Only</text>
+    <circle cx="40" cy="116" r="14" fill="#456a99"/>
+    <text x="40" y="122" text-anchor="middle" font-weight="700" fill="#ffffff">2</text>
+    <text x="68" y="122" fill="#1b3247">Pick Board</text>
+    <rect x="374" y="98" width="372" height="36" rx="6" fill="#e6f4ed"/>
+    <text x="384" y="122" fill="#1b3247">mps2/an386</text>
+    <circle cx="40" cy="165" r="14" fill="#916a32"/>
+    <text x="40" y="171" text-anchor="middle" font-weight="700" fill="#ffffff">3</text>
+    <text x="68" y="171" fill="#1b3247">Pick Revision（仅板定义修订时出现）</text>
+    <rect x="374" y="147" width="372" height="36" rx="6" fill="#fff3dc"/>
+    <text x="384" y="171" fill="#1b3247">按列表选修订</text>
+    <circle cx="40" cy="214" r="14" fill="#456a99"/>
+    <text x="40" y="220" text-anchor="middle" font-weight="700" fill="#ffffff">4</text>
+    <text x="68" y="220" fill="#1b3247">Enter build configuration name</text>
+    <rect x="374" y="196" width="372" height="36" rx="6" fill="#e6f4ed"/>
+    <text x="384" y="220" fill="#1b3247">ide-mps2</text>
+    <circle cx="40" cy="263" r="14" fill="#456a99"/>
+    <text x="40" y="269" text-anchor="middle" font-weight="700" fill="#ffffff">5</text>
+    <text x="68" y="269" fill="#1b3247">Select Build Optimization</text>
+    <rect x="374" y="245" width="372" height="36" rx="6" fill="#e6f4ed"/>
+    <text x="384" y="269" fill="#1b3247">Not set (configured in KConfig)</text>
+    <circle cx="40" cy="312" r="14" fill="#456a99"/>
+    <text x="40" y="318" text-anchor="middle" font-weight="700" fill="#ffffff">6</text>
+    <text x="68" y="318" fill="#1b3247">Additional Build Arguments</text>
+    <rect x="374" y="294" width="372" height="36" rx="6" fill="#e6f4ed"/>
+    <text x="384" y="318" fill="#1b3247">留空并回车</text>
+    <circle cx="40" cy="361" r="14" fill="#456a99"/>
+    <text x="40" y="367" text-anchor="middle" font-weight="700" fill="#ffffff">7</text>
+    <text x="68" y="367" fill="#1b3247">Modify CMake Arguments</text>
+    <rect x="330" y="343" width="416" height="36" rx="6" fill="#e6f4ed"/>
+    <text x="340" y="367" font-family="Consolas, monospace" fill="#1b3247">-DCMAKE_EXPORT_COMPILE_COMMANDS=ON</text>
+  </g>
+</svg>

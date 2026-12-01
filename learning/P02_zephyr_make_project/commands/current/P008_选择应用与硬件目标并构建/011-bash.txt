@@ -1,0 +1,5 @@
+# UCRT64；已完成本节环境准备，route 应与配置时一致。
+cd "$ZEPHYR_BASE"
+route=zip
+build_dir="build/learning-tools/first-ucrt-$route"
+cmake --build "$build_dir" && test -s "$build_dir/zephyr/zephyr.elf"

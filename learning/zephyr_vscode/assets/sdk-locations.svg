@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="313" viewBox="0 0 760 313" role="img" aria-labelledby="title desc">
+  <title id="title">搜索父目录、SDK 根和编译器目录</title>
+  <desc id="desc">每一级只交给右侧对应的操作。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526879"/></marker></defs>
+  <rect width="760" height="313" rx="12" fill="#fafbf9"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">
+    <text x="24" y="34" font-weight="700" fill="#1b3247">SDK 的磁盘位置</text>
+    <text x="410" y="34" font-weight="700" fill="#1b3247">使用这个位置的动作</text>
+    <rect x="17" y="50" width="328" height="66" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="31" y="77" font-weight="700" fill="#456a99">G:/zephyr_practice/</text>
+    <text x="31" y="102" fill="#1b3247">搜索父目录</text>
+    <rect x="394" y="50" width="350" height="66" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="408" y="77" font-weight="700" fill="#36765c">插件 → Toolchain Directory</text>
+    <text x="408" y="102" fill="#1b3247">发现此目录下的 SDK</text>
+    <path d="M346 83 H389" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <path d="M29 117 v13 h22 v7" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="39" y="140" width="306" height="66" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="53" y="167" font-weight="700" fill="#456a99">zephyr-sdk-1.0.1/</text>
+    <text x="53" y="192" fill="#1b3247">SDK 根目录</text>
+    <rect x="394" y="140" width="350" height="66" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="408" y="167" font-weight="700" fill="#36765c">Build → CMake Args</text>
+    <text x="408" y="192" fill="#1b3247">ZEPHYR_SDK_INSTALL_DIR 指向这里</text>
+    <path d="M346 173 H389" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <path d="M51 207 v13 h22 v7" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="61" y="230" width="284" height="66" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="75" y="257" font-weight="700" fill="#456a99">gnu/arm-zephyr-eabi/bin/</text>
+    <text x="75" y="282" fill="#1b3247">目标工具链的程序目录</text>
+    <rect x="394" y="230" width="350" height="66" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="408" y="257" font-weight="700" fill="#36765c">终端 → 检查编译器</text>
+    <text x="408" y="282" fill="#1b3247">运行 arm-zephyr-eabi-gcc.exe --version</text>
+    <path d="M346 263 H389" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+  </g>
+</svg>
