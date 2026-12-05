@@ -1,0 +1,4 @@
+# UCRT64；使用 west 工作区时，从 Zephyr 源码根查询清单。
+cd "$ZEPHYR_BASE"
+west list -f '{name}: {path} @ {revision}'
+west list cmsis_6 -f '{name} {revision} {path} {url}'
