@@ -13,7 +13,7 @@ SPDX-License-Identifier: Apache-2.0
 程序怎样运行、源码怎样成为固件，以及芯片移植需要补齐哪些部分。阅读只要求能看懂简单的 C 函数，
 不预设你已经熟悉 Zephyr；Zephyr 是本工程采用的嵌入式操作系统项目名称。
 
-下游仓库的 `project-docs/` 维护工程介绍、开发说明、移植记录和学习资料。阅读本目录各篇时，`doc/`、`include/zephyr/`、`kernel/` 等上游路径均从 **Zephyr 源码根** 起算。在标准 west 工作区中，官方文档源码位于 `<工作区>/zephyr/doc/`，本文档位于同级下游仓库的 `<工作区>/hc32-downstream/project-docs/`。
+在标准 west 工作区里有两个同名的文档目录。**`hc32-downstream/doc/`** 是当前下游项目的使用、硬件和移植说明；**`zephyr/doc/`** 是锁定版本的上游官方文档源码。各篇引用的上游 `include/zephyr/`、`kernel/` 等路径从 Zephyr 源码根起算。
 项目环境所需的通用工具教学与独立实验统一放在根目录 [learning/](../learning/README.md)，
 面向已有嵌入式经验、尚未接触这些工具的读者；这里保留项目采用方式和工程事实。
 当前入口为 [Python venv 的项目用法](python/venv/README.md)与 [west 的项目边界](west/README.md)。

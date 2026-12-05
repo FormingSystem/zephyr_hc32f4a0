@@ -37,7 +37,7 @@ flowchart LR
 
 **`usb_stdio_init()` 是本例定义的函数，声明在 `src/usb_stdio.h`，实现在 `src/usb_stdio.c`，不是 Zephyr 原生 API。** 它调用 `console_init()`，再使用 Picolibc 的 `FDEV_SETUP_STREAM` 初始化现有 `stdin` 的读取回调。接入代码限定使用 Picolibc；更换 Newlib 等 C 库时必须按对应接口调整。无需改动 USB 驱动、板级 DTS、系统安装的库或定义不存在的 `CONFIG_STDIN_CONSOLE`。
 
-源码依据为工作区 Zephyr 依赖中的 `lib/libc/picolibc/stdio.c`、`drivers/console/uart_console.c`、`subsys/console/getchar.c` 和当前 SDK 的 `stdio.h`。在线文档会随上游变化，本工程行为可对照锁定修订与生成配置。[源码基线](../../project-docs/source-baseline.md) · [Zephyr Picolibc 文档](https://docs.zephyrproject.org/latest/develop/languages/c/picolibc.html) · [Zephyr 字符控制台示例](https://docs.zephyrproject.org/latest/samples/subsys/console/getchar/README.html)
+源码依据为工作区 Zephyr 依赖中的 `lib/libc/picolibc/stdio.c`、`drivers/console/uart_console.c`、`subsys/console/getchar.c` 和当前 SDK 的 `stdio.h`。在线文档会随上游变化，本工程行为可对照锁定修订与生成配置。[源码基线](../../doc/source-baseline.md) · [Zephyr Picolibc 文档](https://docs.zephyrproject.org/latest/develop/languages/c/picolibc.html) · [Zephyr 字符控制台示例](https://docs.zephyrproject.org/latest/samples/subsys/console/getchar/README.html)
 
 ## 1.2\_构建、下载和打开终端
 
@@ -107,4 +107,4 @@ if (scanf("%9d", &value) == 1) {
 
 本例关闭异步日志，避免提示符被日志穿插。它展示标准输入输出，不提供 shell 的历史记录、方向键及退格编辑。使用终端本地回显时，在按回车前输入的字符已陆续发送到板端；要编辑复杂命令可改用整行发送工具或另做 shell 实验。接收缓冲为 128 字节，不用于无限量高速粘贴。
 
-复现时分别记录固件构建结果、下载回读结果，以及打开 USB1 串口后观察到的输入和输出。[USB1 的板级连接与串口设置](../../project-docs/hardware.md)
+复现时分别记录固件构建结果、下载回读结果，以及打开 USB1 串口后观察到的输入和输出。[USB1 的板级连接与串口设置](../../doc/hardware.md)

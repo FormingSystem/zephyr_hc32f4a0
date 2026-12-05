@@ -28,4 +28,4 @@ pyOCD runner 显式加载仓库根目录的 `debug/pyocd.yaml`，同时指定项
 
 从下游仓库根执行 `python scripts/project.py build`，构建入口从工作区取得锁定的 Zephyr 和 HAL。
 构建通过不等于实板运行通过；SWD、下载、串口和 LED 验收另行记录。
-板级事实统一见 [板级硬件记录](../../project-docs/hardware.md)。
+板级事实统一见 [板级硬件记录](../../doc/hardware.md)。

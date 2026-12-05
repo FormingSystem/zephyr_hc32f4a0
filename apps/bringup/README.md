@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 # HC32F4A0 板级启动示例
 
-本示例使用[下游清单锁定的 Zephyr 源码](../../project-docs/source-baseline.md)，默认目标为
+本示例使用[下游清单锁定的 Zephyr 源码](../../doc/source-baseline.md)，默认目标为
 `uyup_rpi_a/hc32f4a0pitb`。程序打印实际 `CONFIG_BOARD_TARGET`，每秒输出心跳，
 并在 GPIO 和 `led0` 可用时翻转 LED。GPIO 初始化或操作失败会输出错误，
 随后继续提供控制台心跳；没有 LED 的平台也可以运行。

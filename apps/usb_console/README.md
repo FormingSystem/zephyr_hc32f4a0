@@ -23,7 +23,7 @@ flowchart LR
     D --> E[每秒日志与收发回显]
 ```
 
-先按[开发板模式切换说明](../../project-docs/hardware.md#板载-dap-模式切换与下载故障提示)确认 DAP 模式。普通重启不按 SW2；切换模式才使用 SW1 关电、按住 SW2、SW1 开电、松开 SW2的顺序，每轮后检查 USB 枚举。
+先按[开发板模式切换说明](../../doc/hardware.md#板载-dap-模式切换与下载故障提示)确认 DAP 模式。普通重启不按 SW2；切换模式才使用 SW1 关电、按住 SW2、SW1 开电、松开 SW2的顺序，每轮后检查 USB 枚举。
 
 原理图 `UYUP-RPI-A-2.5.pdf` 的默认 USB1 跳线 R68/R69 将 D+/D− 接到主芯片物理脚 71/70，即 HC32 PA12/PA11。PA9 已接 USART1 TX，未作为 USB VBUS 输入；设备树显式禁用 VBUS 感知，因此本例不提供物理拔线的 VBUS 事件检测。
 
