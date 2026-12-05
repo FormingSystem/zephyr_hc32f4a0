@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="355" viewBox="0 0 760 355" role="img" aria-labelledby="title desc">
+  <title id="title">根据 west topdir 的结果决定是否初始化</title>
+  <desc id="desc">绿色为已有工作区，黄色为仅有源码。两条路线都要回到正确的清单。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526879"/></marker></defs>
+  <rect width="760" height="355" rx="12" fill="#fafbf9"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">
+    <rect x="235" y="16" width="290" height="65" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="249" y="43" font-weight="700" fill="#456a99">在源码根运行 west topdir</text>
+    <text x="249" y="68" fill="#1b3247">先激活 .venv，再从这里检查</text>
+    <path d="M380 82 V101 H190 V124" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <path d="M380 101 H568 V124" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="18" y="128" width="344" height="90" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="32" y="155" font-weight="700" fill="#36765c">返回预期的工作区根</text>
+    <text x="32" y="180" fill="#1b3247">只读核对 .west/config</text>
+    <text x="32" y="203" fill="#1b3247">manifest.path 应指向 zephyr-main</text>
+    <rect x="396" y="128" width="345" height="90" rx="9" fill="#fff3dc" stroke="#916a32" stroke-width="1.5"/>
+    <text x="410" y="155" font-weight="700" fill="#916a32">提示未找到工作区</text>
+    <text x="410" y="180" fill="#1b3247">确认已有 zephyr-main/west.yml</text>
+    <text x="410" y="203" fill="#1b3247">从其父目录运行 west init -l zephyr-main</text>
+    <path d="M190 219 V251 H317 V270" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <path d="M568 219 V251 H445 V270" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="167" y="273" width="426" height="65" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="181" y="300" font-weight="700" fill="#456a99">复查工作区和清单，再登记、扫描</text>
+    <text x="181" y="325" fill="#1b3247">根指向别处时，先核对当前目录和上层 .west</text>
+  </g>
+</svg>

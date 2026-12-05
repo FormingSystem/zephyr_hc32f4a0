@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310" role="img" aria-labelledby="title desc">
+  <title id="title">为 AN386 选择串口实现和程序输出问候是两个阶段</title>
+  <desc id="desc">上面沿设备树与构建条件定位驱动，下面表示程序运行时的输出路径。</desc>
+  <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526879"/></marker></defs>
+  <rect width="760" height="310" rx="12" fill="#fafbf9"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">
+    <text x="18" y="32" font-weight="700" fill="#1b3247">配置时，哪个驱动会被编译？</text>
+    <rect x="18" y="50" width="224" height="97" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="32" y="77" font-weight="700" fill="#456a99">板的设备树</text>
+    <text x="32" y="102" fill="#1b3247">zephyr,console → uart0</text>
+    <text x="32" y="125" fill="#1b3247">arm,cmsdk-uart</text>
+    <path d="M243 97 H261" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="266" y="50" width="221" height="97" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="280" y="77" font-weight="700" fill="#456a99">Kconfig 选择驱动</text>
+    <text x="280" y="102" font-family="Consolas, monospace" fill="#1b3247">CONFIG_UART_CMSDK_APB</text>
+    <text x="280" y="125" fill="#1b3247">= y</text>
+    <path d="M488 97 H506" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="511" y="50" width="231" height="97" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="525" y="77" font-weight="700" fill="#36765c">串口驱动的 CMake</text>
+    <text x="525" y="102" fill="#1b3247">加入编译任务</text>
+    <text x="525" y="125" fill="#1b3247">uart_cmsdk_apb.c</text>
+    <text x="18" y="188" font-weight="700" fill="#1b3247">运行时，问候文本从哪里送出？</text>
+    <rect x="18" y="204" width="224" height="90" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="32" y="231" font-weight="700" fill="#456a99">应用 main()</text>
+    <text x="32" y="256" fill="#1b3247">printf() 输出板目标名</text>
+    <text x="32" y="279" fill="#1b3247">目的地为标准输出</text>
+    <path d="M243 248 H261" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="266" y="204" width="221" height="90" rx="9" fill="#edf4fc" stroke="#456a99" stroke-width="1.5"/>
+    <text x="280" y="231" font-weight="700" fill="#456a99">Zephyr 控制台</text>
+    <text x="280" y="256" fill="#1b3247">由板的 chosen 节点</text>
+    <text x="280" y="279" fill="#1b3247">选中 uart0</text>
+    <path d="M488 248 H506" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+    <rect x="511" y="204" width="231" height="90" rx="9" fill="#e6f4ed" stroke="#36765c" stroke-width="1.5"/>
+    <text x="525" y="231" font-weight="700" fill="#36765c">CMSDK APB UART</text>
+    <text x="525" y="256" fill="#1b3247">由已选中的串口驱动</text>
+    <text x="525" y="279" fill="#1b3247">访问外设寄存器</text>
+  </g>
+</svg>
