@@ -227,7 +227,7 @@ git ls-files -- '*core_cm4.h'
 | `core_cm4.h` | Cortex-M4 的 CMSIS-Core 接口头 | 厂商 HC32F4A0 设备头实际包含它 |
 | CMSIS 6 / `cmsis_6` | 软件发行系列 / 本版模块标识 | 由 4.1.2 的 Zephyr 接入条件确定 |
 
-资料依据：[小华 HC32F4A0 产品页](https://www.xhsc.com.cn/product/1220.html)、[Arm Cortex-M4 规格](https://support.arm.com/compute-ip/cortex-m4)。项目已核对的原件为 `DS_HC32F4A0系列数据手册_Rev1.60.pdf`；资料版本与板级事实记录在[硬件说明](../../../project-docs/hardware.md)。小华页面使用较宽泛的 ARMv7-M 家族表述，Arm 规格进一步明确为 Armv7E-M。
+资料依据：[小华 HC32F4A0 产品页](https://www.xhsc.com.cn/product/1220.html)、[Arm Cortex-M4 规格](https://support.arm.com/compute-ip/cortex-m4)。项目已核对的原件为 `DS_HC32F4A0系列数据手册_Rev1.60.pdf`；资料版本与板级事实记录在[硬件说明](../../../doc/hardware.md)。小华页面使用较宽泛的 ARMv7-M 家族表述，Arm 规格进一步明确为 Armv7E-M。
 
 **外部设备头还能给出交叉证据，但本节不要求先下载 DDL。** P006 会取得的厂商源码中，`hc32_ddl/hc32f4a0/soc/hc32f4a0.h` 标明 Cortex-M4，并在声明中断号和内核能力之后直接包含：
 

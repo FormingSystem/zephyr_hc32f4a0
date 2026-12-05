@@ -37,10 +37,10 @@ OFFLINE_FOLDERS = {"zephyr_docs", "zephyr_official_intro"}
 
 
 def files():
-    for relative in ("README.md", "project-docs/README.md", "project-docs/development.md",
-                     "project-docs/environment.md", "project-docs/distribution.md", "project-docs/zephyr-view.md",
-                     "project-docs/python/venv/README.md", "project-docs/west/README.md",
-                     "project-docs/learning/environment/P01_可复现的开发环境.md"):
+    for relative in ("README.md", "doc/README.md", "doc/development.md",
+                     "doc/environment.md", "doc/distribution.md", "doc/zephyr-view.md",
+                     "doc/python/venv/README.md", "doc/west/README.md",
+                     "doc/learning/environment/P01_可复现的开发环境.md"):
         yield ROOT / relative
     for directory, names, filenames in os.walk(ROOT / "learning"):
         names[:] = [name for name in names if name not in SKIP and not name.endswith(".egg-info")]

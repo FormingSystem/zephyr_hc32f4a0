@@ -7,10 +7,10 @@
 `git@github.com:FormingSystem/zephyr_hc32f4a0.git`。
 执行任何 Git 写操作前，核对 `git rev-parse --show-toplevel` 和远程地址，确认操作的是当前项目克隆。
 本机开发目录与官方源码参考目录的确切位置见下方私人环境配置；官方参考目录不是本项目的构建依赖。
-本仓库维护 HC32 的下游模块、教材与工具。Zephyr、CMSIS_6 与华大 HAL 由根 west.yml 导入 hc32/west.yml 锁定在工作区的 zephyr/、modules/hal/cmsis_6/ 和 modules/hal/xhsc/，自有模块位于 hc32/，应用位于 apps/；离线入口见 project-docs/source-baseline.md。
+本仓库维护 HC32 的下游模块、教材与工具。Zephyr、CMSIS_6 与华大 HAL 由根 west.yml 导入 hc32/west.yml 锁定在工作区的 zephyr/、modules/hal/cmsis_6/ 和 modules/hal/xhsc/，自有模块位于 hc32/，应用位于 apps/；离线入口见 doc/source-baseline.md。
 
-先读 `README.md`、`project-docs/architecture.md`、`project-docs/hardware.md` 和
-`governance/conventions/git_guide.md`。硬件事实以 `project-docs/hardware.md` 为唯一项目记录。
+先读 `README.md`、`doc/architecture.md`、`doc/hardware.md` 和
+`governance/conventions/git_guide.md`。硬件事实以 `doc/hardware.md` 为唯一项目记录。
 
 ## 私人环境配置（仅本机，不纳入 Git）
 
@@ -33,28 +33,28 @@
 - 本仓库维护和推送文档、PPT、环境资料及移植记录。锁定的上游源码与下游 HC32F4A0 移植用于故障对照和文件差异分析。
 - 用户指定本次文档仓库为 `F:\git_storage\zephyr_hc32f4a0`；从零复现实验在 `G:\zephyr_practice\zephyr-main`。不要把应用保存的同名旧目录当成当前文档仓库。
 - `learning/` 的正文、目录、PPT、备注与材料说明面向 G 盘实验。不得要求读者切回文档仓库，或默认已拥有 HC32 支持。G 盘工程须随实验逐步形成与 F 盘一致的结构；构建和环境脚本在对应章节创建、解释并验证之后可以使用，不得提前引用尚不存在的入口。法律署名保持原样。
-- 仓库用途、参照实现及其专用环境放在根说明和 `project-docs/`；设计与验证记录可保留历史执行位置，但不得将旧位置的成功结果记作 G 盘从零复现通过。
+- 仓库用途、参照实现及其专用环境放在根说明和 `doc/`；设计与验证记录可保留历史执行位置，但不得将旧位置的成功结果记作 G 盘从零复现通过。
 - 以下完整源码工程规则适用于维护参照实现，不构成 `learning/` 的实验前提。
-- 两个目录的详细定义见 `project-docs/workspace-roles.md`。上游依赖通过下游清单升级，教学实验按其标注修订分别验证。此前讨论的浅克隆和重放提交均非最终方案。
+- 两个目录的详细定义见 `doc/workspace-roles.md`。上游依赖通过下游清单升级，教学实验按其标注修订分别验证。此前讨论的浅克隆和重放提交均非最终方案。
 
 ## 工程边界
 
 - 硬件模型使用 v2。下游拥有板、SoC、设备树、驱动、示例、脚本和教学内容，上游依赖放在工作区的独立项目中。
-- [源码基线](project-docs/source-baseline.md)给出在线和离线获取入口。HC32 驱动在下游接入锁定修订的上游源码。向 Zephyr 投稿时，在独立贡献分支中整理最小功能改动，保留 SPDX 和第三方许可。
+- [源码基线](doc/source-baseline.md)给出在线和离线获取入口。HC32 驱动在下游接入锁定修订的上游源码。向 Zephyr 投稿时，在独立贡献分支中整理最小功能改动，保留 SPDX 和第三方许可。
 - 环境入口使用本仓的 .venv、scripts/setup_environment.py 与 scripts/project_env.py。west 使用根 west.yml 和导入的 hc32/west.yml；清单的 Zephyr 项目提供 west 命令扩展。
 - 构建产物仅进入被忽略的 `build/`，本机配置进入 `.local/`，外部参考资料进入 `.cache/`。不得提交绝对路径、
   虚拟环境、缓存、固件产物、凭据或未经确认许可的资料。
 - 厂商 HAL 的集成修正在树内 SoC/驱动中处理；不修改已安装的 Python 包。
 - 不能创建虚假的可用 HC32 board/SoC，也不能把 QEMU 成功称作 HC32 实板验证。
-- 工程介绍、移植记录和 Zephyr 学习资料维护在 `project-docs/`，目录入口为 `project-docs/README.md`。
+- 工程介绍、移植记录和 Zephyr 学习资料维护在 `doc/`，目录入口为 `doc/README.md`。
 - 个人学习笔记、配套演示资料与独立工具实验维护在根目录 `learning/`，面向已有嵌入式经验、初次接触相应专题的读者。
-  `project-docs/` 保留项目事实与实际用法；新增通用教程不在两处重复维护。主线采用 UCRT64 Bash，
+  `doc/` 保留项目事实与实际用法；新增通用教程不在两处重复维护。主线采用 UCRT64 Bash，
   示例明确以实验源码根解析相对路径；实验生成数据进入该源码根的 `build/learning-tools/`，不提交环境或临时 Git 历史。
 - `learning/` 的 Markdown、PPT 正文、讲解备注及生成源码统一称受众为“读者”，不称“学生”“学员”或“同学”，
   不预设作者与读者之间的师生关系。资料定位为个人学习笔记和演示资料；涉及讲解时使用“本期”“本章”“讲解”“自查”，
   避免“本课”“课堂”“授课”等课堂身份表述。保留必要的教学方法说明、技术语义与逐步实验，不改写历史原话或第三方引用。
-- 系统学习与实验按 [专题蓝图](project-docs/learning/专题蓝图.md) 分批建设，执行
-  [实验约定](project-docs/learning/实验规范.md)。阅读入口只登记真实文章；文档、构建、模拟运行和实板验证分别记录状态。
+- 系统学习与实验按 [专题蓝图](doc/learning/专题蓝图.md) 分批建设，执行
+  [实验约定](doc/learning/实验规范.md)。阅读入口只登记真实文章；文档、构建、模拟运行和实板验证分别记录状态。
 - 每次交付在 Git 提交正文中说明完成范围、验证方法与尚未执行的硬件步骤；详细过程与原始输出只放入被忽略的 `.cache/`。
 - 自有 Markdown 遵循从 linux-note 继承的 [文档格式规范](governance/conventions/markdown_guide.md)，采用分级阅读序号、标题下划线转义和稳定元数据。仅在本次授权的自有文档范围内整理，禁止为统一格式修改 Zephyr 原生 Markdown 或其他第三方文档。
 

@@ -376,7 +376,7 @@ flowchart LR
 
 同一构建目录已经改回合法输入并恢复成功。把这几次结果放在一起看：蓝绿实验验证 alias 能否改变合并结果，越界实验验证 binding 是否拒绝不合法的值；两者都还没有检验 PCB 上的电信号。
 
-原理图与封装决定可用连接；设备树表达连接；binding 检查属性；驱动决定如何配置寄存器；实板电平、收发与时序才检验真实硬件。语法合法、驱动支持、电气正确是三个不同判断。当前 UART 的进一步限制可对照 `dts/bindings/serial/xhsc,hc32-uart.yaml`和 `drivers/serial/uart_hc32.c`中的引脚配置检查；板卡事实以[硬件记录](../../project-docs/hardware.md)为准。
+原理图与封装决定可用连接；设备树表达连接；binding 检查属性；驱动决定如何配置寄存器；实板电平、收发与时序才检验真实硬件。语法合法、驱动支持、电气正确是三个不同判断。当前 UART 的进一步限制可对照 `dts/bindings/serial/xhsc,hc32-uart.yaml`和 `drivers/serial/uart_hc32.c`中的引脚配置检查；板卡事实以[硬件记录](../../doc/hardware.md)为准。
 
 增加新 UART 映射时，先查芯片复用表、封装和 PCB，再修改驱动的配置处理，必要时扩展 binding 或实现 pinctrl，最后做构建与实板测试。GPIO 例子编译成功不代表时钟、Flash 等待周期和供电也全部正确。
 

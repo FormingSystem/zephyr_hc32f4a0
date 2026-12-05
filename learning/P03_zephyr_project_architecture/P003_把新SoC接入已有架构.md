@@ -98,7 +98,7 @@ hc32_port/
 
 ## 3.4\_芯片设备树与板上连线
 
-先对照数据手册的型号表、存储映射和封装引脚表，再用参考手册确认外设寄存器、中断及复位要求。以此例为准，HC32F4A0PITB 的主 SRAM 从 `0x1ffe0000` 开始，连续 512 KiB。这些数值适用于使用同一型号的板，于是写在 [型号设备树](../board/labs/hc32_port/dts/arm/xhsc/hc32f4a0pitb.dtsi) 中。板 DTS 用 `zephyr,sram = &sram0` 选它作为系统 RAM。链接时才会在这个范围内安排数据段和栈。[芯片与板卡参数依据](../../project-docs/hardware.md)
+先对照数据手册的型号表、存储映射和封装引脚表，再用参考手册确认外设寄存器、中断及复位要求。以此例为准，HC32F4A0PITB 的主 SRAM 从 `0x1ffe0000` 开始，连续 512 KiB。这些数值适用于使用同一型号的板，于是写在 [型号设备树](../board/labs/hc32_port/dts/arm/xhsc/hc32f4a0pitb.dtsi) 中。板 DTS 用 `zephyr,sram = &sram0` 选它作为系统 RAM。链接时才会在这个范围内安排数据段和栈。[芯片与板卡参数依据](../../doc/hardware.md)
 
 USART1 同时涉及芯片、板与软件。沿下表自上而下，可把“这个型号有 UART”与“应用能打印”之间的条件逐项落实。
 

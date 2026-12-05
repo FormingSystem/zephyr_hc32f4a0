@@ -57,8 +57,8 @@ Thumbs.db
 /learning/zephyr_docs/
 /learning/zephyr_official_intro/
 /learning/zephyr_vscode/VALIDATION.md
-/project-docs/learning/第一组验收记录.md
-/project-docs/porting-status.md
+/doc/learning/第一组验收记录.md
+/doc/porting-status.md
 /learning/P02_zephyr_make_project/REVIEW_2026-10-21.md
 /learning/P02_zephyr_make_project/VALIDATION.md
 
