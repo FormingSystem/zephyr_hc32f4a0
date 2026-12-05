@@ -1,0 +1,21 @@
+# UCRT64；已完成本节环境准备。以源码根为起点，配置 samples/hello_world。
+(
+set -e
+cd "$ZEPHYR_BASE"
+route=zip                  # 已用 west 取得清单项目时改为 west
+module_args=()
+case "$route" in
+  zip)
+    test -f ../modules/hal/cmsis/zephyr/module.yml
+    test -f ../modules/hal/cmsis_6/CMSIS/Core/Include/core_cm4.h
+    hal_dir="$(cygpath -am ../modules/hal)"
+    module_args=("-DZEPHYR_MODULES=$hal_dir/cmsis;$hal_dir/cmsis_6")
+    ;;
+  west)
+    west list cmsis cmsis_6 -f '{name} {abspath}'
+    ;;
+  *) echo 'route 应为 zip 或 west' >&2; exit 1 ;;
+esac
+cmake -S samples/hello_world -B "build/learning-tools/first-ucrt-$route" -G Ninja \
+  -DBOARD=mps2/an386 "${module_args[@]}" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+)

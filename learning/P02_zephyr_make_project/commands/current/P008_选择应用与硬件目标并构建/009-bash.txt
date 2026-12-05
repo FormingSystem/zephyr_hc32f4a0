@@ -1,0 +1,9 @@
+# UCRT64；从任意目录进入示例源码根，准备本次终端的工具环境。
+cd /g/zephyr_practice/zephyr-main
+source .venv/Scripts/activate
+export ZEPHYR_BASE="$PWD"
+export ZEPHYR_SDK_INSTALL_DIR="$PWD/../zephyr-sdk-1.0.1"
+type -a cmake ninja python
+cmake --version
+ninja --version
+dtc --version

@@ -1,0 +1,8 @@
+# Linux Bash；上方配置成功；route 与上方保持相同。
+cd ~/zephyrproject/zephyr
+route=zip
+build_dir="build/learning-tools/first-linux-$route"
+cmake --build "$build_dir" &&
+test -s "$build_dir/zephyr/zephyr.elf" &&
+grep -E '^CONFIG_(SOC_AN386|CPU_CORTEX_M4|UART_CMSDK_APB)=y$' "$build_dir/zephyr/.config" &&
+grep -F 'zephyr,console =' "$build_dir/zephyr/zephyr.dts"
