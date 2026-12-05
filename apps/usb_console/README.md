@@ -73,7 +73,7 @@ USB 序列号来自 HC32 的 96 位 EFM 唯一 ID。固件首次从无序列号�
 - 时钟：晶振仍是 12 MHz；PLLH 输入 12 MHz，倍频 64 得到 768 MHz VCO，P/Q/R 分频 16 得到 48 MHz。SYSCLK/HCLK 为 48 MHz，USB 使用 PLLQ 48 MHz；切换前设置 Flash/SRAM 等待周期。范围依据 DS Rev1.60 的 PLLH 参数，USB时钟和 TRDT=5 依据 RM Rev1.50 USBFS 章节。
 - 驱动：复用 Zephyr `snps,dwc2`，HC32 quirk 负责时钟检查、固定 PHY 引脚、INTC 源 399 → NVIC 30、VBUS override 与周转时间。ISR/vector 由 Zephyr 管理，不接入厂商中断分发表。
 - HWINFO：实现原生设备 ID 接口，以厂商 `EFM_GetUID` 读出 96 位编号供 USB 序列号使用；没有声称支持尚未实现的复位原因 API。
-- 此示例的实板观察包括下载与固件字节回读匹配、Windows COM 枚举、日志连续性、双向回显、关闭后重新打开串口，以及调试器连接期间的日志和 GPIO 翻转。[板卡说明](../../hc32/hardware/boards/uyup/uyup_rpi_a/doc/index.rst)
+- 此示例的实板观察包括下载与固件字节回读匹配、Windows COM 枚举、日志连续性、双向回显、关闭后重新打开串口，以及调试器连接期间的日志和 GPIO 翻转。[板卡说明](../../hc32/boards/uyup/uyup_rpi_a/doc/index.rst)
 - 当前实现为 USBFS Device CDC ACM；Host、USBHS、DMA、远程唤醒、低功耗和长时间压力测试不在本次验收范围。
 
 此实验属于后续 USB 适配阶段，`learning/board/labs/hc32_port` 仍是 12 MHz 直驱的 GPIO/UART 入门快照，不把该快照误记为已包含 USB。

@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 # HC32 板级组件
 
-下游模块把 `hardware` 登记为板卡根。UYUP 板级实现位于
+模块声明在 `board_root` 中填写 `.`，Zephyr 从模块根 `hc32/` 下的 `boards/` 查找开发板。UYUP 板级实现位于
 [`uyup/uyup_rpi_a/`](uyup/uyup_rpi_a/)，使用 hardware model v2，
 提供 `board.yml`、Kconfig、DTS、defconfig、平台元数据和 pyOCD runner。
 目标名称为 **`uyup_rpi_a/hc32f4a0pitb`**。
@@ -28,4 +28,4 @@ pyOCD runner 显式加载仓库根目录的 `debug/pyocd.yaml`，同时指定项
 
 从下游仓库根执行 `python scripts/project.py build`，构建入口从工作区取得锁定的 Zephyr 和 HAL。
 构建通过不等于实板运行通过；SWD、下载、串口和 LED 验收另行记录。
-板级事实统一见 [板级硬件记录](../../../project-docs/hardware.md)。
+板级事实统一见 [板级硬件记录](../../project-docs/hardware.md)。

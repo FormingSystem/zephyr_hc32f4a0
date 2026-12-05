@@ -3,7 +3,7 @@
 
 # Pass both options through tool-opt so they apply to flash and GDB server.
 # The user script in this project config is relative to the project root.
-get_filename_component(hc32_project_root "${CMAKE_CURRENT_LIST_DIR}/../../../../.." ABSOLUTE)
+get_filename_component(hc32_project_root "${CMAKE_CURRENT_LIST_DIR}/../../../.." ABSOLUTE)
 board_runner_args(pyocd
   "--target=hc32f4a0xi"
   "--frequency=10000000"

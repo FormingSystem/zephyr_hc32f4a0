@@ -15,7 +15,7 @@ SPDX-License-Identifier: Apache-2.0
 | [`bindings/usb/xhsc,hc32f4a0-fsotg.yaml`](bindings/usb/xhsc,hc32f4a0-fsotg.yaml) | USB FSOTG 控制器、时钟与中断路由 |
 | [`bindings/serial/xhsc,hc32-uart.yaml`](bindings/serial/xhsc,hc32-uart.yaml) | UART 端口、TX/RX 引脚和串口格式 |
 
-板级文件位于 `hc32/hardware/boards/uyup/uyup_rpi_a/`，对应目标
+板级文件位于 `hc32/boards/uyup/uyup_rpi_a/`，对应目标
 **`uyup_rpi_a/hc32f4a0pitb`**。它声明板载 12 MHz 晶振；正式配置经 PLLH 提供 48 MHz 系统与 USB 时钟，
 启用 USART1 PA9/PA10、低有效 PD10/PE15 LED 和 PA3/PE2 按键。
 

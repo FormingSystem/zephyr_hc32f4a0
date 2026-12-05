@@ -80,7 +80,7 @@ def doctor():
         base / "include/zephyr/kernel.h",
         base / "kernel/init.c",
         ROOT / "hc32/hardware/soc/xhsc/hc32f4a0/soc.yml",
-        ROOT / "hc32/hardware/boards/uyup/uyup_rpi_a/board.yml",
+        ROOT / "hc32/boards/uyup/uyup_rpi_a/board.yml",
         modules["cmsis_6"] / "CMSIS/Core/Include/core_cm4.h",
         modules["hal_xhsc"] / "hc32_ddl/hc32f4a0/soc/hc32f4a0.h",
     )
