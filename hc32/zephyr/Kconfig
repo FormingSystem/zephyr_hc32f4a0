@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+
+if GPIO
+rsource "../drivers/gpio/Kconfig.hc32"
+endif
+if SERIAL
+rsource "../drivers/serial/Kconfig.hc32"
+endif
+if HWINFO
+rsource "../drivers/hwinfo/Kconfig.hc32"
+endif
