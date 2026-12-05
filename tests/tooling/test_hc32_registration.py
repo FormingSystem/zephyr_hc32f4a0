@@ -36,7 +36,7 @@ class HardwareRegistrationTests(unittest.TestCase):
         ):
             schema = read_yaml(BASE / "scripts/schemas" / schema_name)
             with self.subTest(file=str(relative)):
-                integrated = read_yaml((PORT if relative.parts[0] == "boards" else PORT / "hardware") / relative)
+                integrated = read_yaml(PORT / relative)
                 standalone = read_yaml(MODULE / relative)
                 jsonschema.validate(integrated, schema)
                 jsonschema.validate(standalone, schema)
@@ -53,7 +53,7 @@ class HardwareRegistrationTests(unittest.TestCase):
             jsonschema.validate(meta, read_yaml(BASE / "scripts/schemas/module-schema.yaml"))
             settings = meta["build"]["settings"]
             for key in ("board_root", "soc_root", "dts_root"):
-                self.assertEqual(settings[key], "hardware" if root == PORT and key == "soc_root" else ".")
+                self.assertEqual(settings[key], ".")
 
     def test_standalone_vendor_registration(self):
         # Do not let vendor entries in the integrated tree mask a module omission.
@@ -71,11 +71,11 @@ class HardwareRegistrationTests(unittest.TestCase):
                 self.assertIn(compatible.split(",", 1)[0], prefixes)
 
     def test_native_board_discovery_in_each_root(self):
-        for root, soc_root in ((PORT, PORT / "hardware"), (MODULE, MODULE)):
+        for root in (PORT, MODULE):
             with self.subTest(root=str(root)):
                 result = subprocess.run(
                     [sys.executable, str(BASE / "scripts/list_boards.py"),
-                     "--board-root", str(root), "--soc-root", str(soc_root),
+                     "--board-root", str(root), "--soc-root", str(root),
                      "--arch-root", str(BASE), "--board", "uyup_rpi_a",
                      "--cmakeformat", "{NAME}|{VENDOR}|{QUALIFIERS}|{DIR}"],
                     cwd=ROOT, capture_output=True, text=True, encoding="utf-8",

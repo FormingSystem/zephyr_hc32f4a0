@@ -5,5 +5,5 @@ build:
   kconfig: zephyr/Kconfig
   settings:
     board_root: .
-    soc_root: hardware
+    soc_root: .
     dts_root: .

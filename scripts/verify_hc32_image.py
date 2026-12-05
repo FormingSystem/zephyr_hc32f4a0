@@ -125,8 +125,8 @@ def audit_sources(build_dir):
             index += 1
 
     required_sources = (
-        ROOT / "hc32/hardware/soc/xhsc/hc32f4a0/soc.c",
-        ROOT / "hc32/hardware/soc/xhsc/hc32f4a0/reset_hook.S",
+        ROOT / "hc32/soc/xhsc/hc32f4a0/soc.c",
+        ROOT / "hc32/soc/xhsc/hc32f4a0/reset_hook.S",
         ROOT / "hc32/drivers/serial/uart_hc32.c",
         ROOT / "hc32/drivers/gpio/gpio_hc32.c",
         modules["hal_xhsc"] / "hc32_ddl/hc32f4a0/soc/system_hc32f4a0.c",
