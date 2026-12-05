@@ -1,16 +1,16 @@
 # P004_SDK准备与编译器选型：当前命令索引
 
-安装命令取自[当前正文](../../../P004_SDK准备与编译器选型.md)；标为“构建后参考”的命令取自对应参考页。先读正文前提，只执行所选环境与路线，不批量执行本目录。下载、解压、交互 setup 与查看注册记录的鼠标步骤在正文就地讲解；命令替代同一步时二选一，不重复执行。
+从[SDK 选型正文](../../../P004_SDK准备与编译器选型.md)确定路线后，使用对应的 [UCRT64 安装步骤](../../../reference/用UCRT64安装Windows版Zephyr_SDK.md)或 [PowerShell 安装步骤](../../../reference/用PowerShell安装Windows版Zephyr_SDK.md)。“构建后参考”用于已经生成构建目录的工程。先读正文前提，只执行所选环境与路线，不批量执行本目录。下载、解压、交互 setup 与查看注册记录的鼠标步骤在正文就地讲解；命令替代同一步时二选一，不重复执行。
 
 | 操作 | 终端 | 所属讲解 | 内容 |
 | --- | --- | --- | --- |
 | 001 | bash | [4.2.1_从当前源码确定版本，再选主机与目标](../../../P004_SDK准备与编译器选型.md#section-4-2-1) | [完整命令](001-bash.txt) |
-| 002 | bash | [4.2.2_校验后用 7-Zip 解压所选 SDK 包](../../../P004_SDK准备与编译器选型.md#section-4-2-2) | [完整命令](002-bash.txt) |
-| 003 | bash | [4.2.2_校验后用 7-Zip 解压所选 SDK 包](../../../P004_SDK准备与编译器选型.md#section-4-2-2) | [完整命令](003-bash.txt) |
-| 004 | powershell | [4.2.3_Minimal 补 ARM：在线或已有归档二选一](../../../P004_SDK准备与编译器选型.md#install-arm) | [完整命令](004-powershell.txt) |
-| 005 | bash | [4.2.3_Minimal 补 ARM：在线或已有归档二选一](../../../P004_SDK准备与编译器选型.md#install-arm) | [完整命令](005-bash.txt) |
-| 006 | bash | [4.2.4_核验安装结果](../../../P004_SDK准备与编译器选型.md#section-4-2-4) | [完整命令](006-bash.txt) |
-| 007 | powershell | [4.2.5_PowerShell 原生路线安装完整 GNU 包](../../../P004_SDK准备与编译器选型.md#sdk-native-powershell) | [完整命令](007-powershell.txt) |
+| 002 | bash | [4.2.2_校验后用 7-Zip 解压所选 SDK 包](../../../reference/用UCRT64安装Windows版Zephyr_SDK.md#section-4-2-2) | [完整命令](002-bash.txt) |
+| 003 | bash | [4.2.2_校验后用 7-Zip 解压所选 SDK 包](../../../reference/用UCRT64安装Windows版Zephyr_SDK.md#section-4-2-2) | [完整命令](003-bash.txt) |
+| 004 | powershell | [4.2.3_Minimal 补 ARM：在线或已有归档二选一](../../../reference/用UCRT64安装Windows版Zephyr_SDK.md#install-arm) | [完整命令](004-powershell.txt) |
+| 005 | bash | [4.2.3_Minimal 补 ARM：在线或已有归档二选一](../../../reference/用UCRT64安装Windows版Zephyr_SDK.md#install-arm) | [完整命令](005-bash.txt) |
+| 006 | bash | [4.2.4_核验安装结果](../../../reference/用UCRT64安装Windows版Zephyr_SDK.md#section-4-2-4) | [完整命令](006-bash.txt) |
+| 007 | powershell | [4.2.5_PowerShell 原生路线安装完整 GNU 包](../../../reference/用PowerShell安装Windows版Zephyr_SDK.md#sdk-native-powershell) | [完整命令](007-powershell.txt) |
 | 008 | powershell | [4.3.2_可选注册：当前 Windows 用户的自动发现](../../../P004_SDK准备与编译器选型.md#sdk-registry) | [完整命令](008-powershell.txt) |
 | 009 | bash | [4.3.3_不注册：环境变量传给当前终端启动的 CMake](../../../P004_SDK准备与编译器选型.md#sdk-environment) | [完整命令](009-bash.txt) |
 | 010 | bash | [4.3.3_不注册：环境变量传给当前终端启动的 CMake](../../../P004_SDK准备与编译器选型.md#sdk-environment) | [完整命令](010-bash.txt) |
@@ -19,8 +19,8 @@
 | 013 | bash | [构建后参考：独立 ARM 工具链](../../../reference/SDK选择与构建证据.md#standalone-toolchain) | [完整命令](013-bash.txt) |
 | 014 | bash | [构建后参考：确认所选工具](../../../reference/SDK选择与构建证据.md#sdk-evidence) | [完整命令](014-bash.txt) |
 | 015 | bash | [4.5.1_转入 west 下载前的 Git 检查](../../../P004_SDK准备与编译器选型.md#west-git-handoff) | [完整命令](015-bash.txt) |
-| 016 | bash | [4.2.2_鼠标解压前校验 SDK 包](../../../P004_SDK准备与编译器选型.md#section-4-2-2) | [完整命令](016-bash.txt) |
-| 017 | bash | [4.2.3_鼠标补装前校验 ARM 组件](../../../P004_SDK准备与编译器选型.md#install-arm) | [完整命令](017-bash.txt) |
+| 016 | bash | [4.2.2_鼠标解压前校验 SDK 包](../../../reference/用UCRT64安装Windows版Zephyr_SDK.md#section-4-2-2) | [完整命令](016-bash.txt) |
+| 017 | bash | [4.2.3_鼠标补装前校验 ARM 组件](../../../reference/用UCRT64安装Windows版Zephyr_SDK.md#install-arm) | [完整命令](017-bash.txt) |
 | 018 | bash | [4.4.2_核验独立 ARM 工具链](../../../P004_SDK准备与编译器选型.md#standalone-toolchain) | [完整命令](018-bash.txt) |
 
 ## 配套完整操作
