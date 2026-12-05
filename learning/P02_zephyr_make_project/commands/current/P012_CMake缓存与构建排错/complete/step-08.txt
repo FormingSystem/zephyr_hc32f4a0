@@ -1,0 +1,17 @@
+# UCRT64，在已按 P010 设置 ZEPHYR_BASE 的终端执行。
+cd "$ZEPHYR_BASE"
+build_dir="${AN386_BUILD_DIR:-build/learning-tools/p010/cmake-an386}"
+.venv/Scripts/python.exe -X utf8 - "$build_dir/compile_commands.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+entries = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+for entry in entries:
+    source = Path(entry["directory"]) / entry["file"]
+    if source.resolve() == Path("samples/hello_world/src/main.c").resolve():
+        print(entry.get("command") or entry["arguments"])
+        break
+else:
+    raise SystemExit("这份编译清单没有 hello_world 的 main.c，请核对应用目录。")
+PY

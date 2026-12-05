@@ -1,0 +1,5 @@
+# UCRT64，在已按 P010 设置 ZEPHYR_BASE 的终端执行。
+cd "$ZEPHYR_BASE"
+build_dir="${AN386_BUILD_DIR:-build/learning-tools/p010/cmake-an386}"
+grep -E '^(CMAKE_HOME_DIRECTORY|BOARD|ZEPHYR_SDK_INSTALL_DIR|Zephyr-sdk_DIR|CMAKE_C_COMPILER):' "$build_dir/CMakeCache.txt"
+grep '"cmsis_6"' "$build_dir/zephyr_modules.txt"
