@@ -10,6 +10,7 @@
 /.venv/
 /.west/
 /.cache/
+/.obsidian/
 /.local/
 __pycache__/
 *.py[cod]
