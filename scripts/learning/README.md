@@ -4,8 +4,8 @@
 # 学习应用构建与测试工具
 
 [run.py](run.py) 为仓库内的学习应用提供构建、模拟运行和证据记录。
-它复用[项目环境](../Enter-Environment.ps1)和[工作区的固定依赖](../../project-docs/source-baseline.md)，应用可放在 `samples/learning/` 或 `tests/learning/` 下。
-运行前在项目根目录加载开发环境；主机工具安装步骤见[开发说明](../../project-docs/development.md)。
+它复用[项目环境](../Enter-Environment.ps1)和[工作区的固定依赖](../../doc/source-baseline.md)，应用可放在 `samples/learning/` 或 `tests/learning/` 下。
+运行前在项目根目录加载开发环境；主机工具安装步骤见[开发说明](../../doc/development.md)。
 
 ```powershell
 . ./scripts/Enter-Environment.ps1
