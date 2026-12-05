@@ -97,7 +97,7 @@ west build -b uyup_rpi_a/hc32f4a0pitb apps/bringup -d build/bringup
 west build -b uyup_rpi_a/hc32f4a0pitb apps/usb_stdio -d build/usb_stdio
 ```
 
-两个目录应各自产生 `zephyr/zephyr.elf`。`apps/*/CMakeLists.txt` 在加载 Zephyr 前添加硬件搜索根和 `hc32` 模块，模块声明把设备树根、Kconfig 配置和驱动加入同一份构建。USB 平台钩子由模块编入上游 DWC2 的翻译单元。[USB 驱动接入](../patches/README.md)
+两个目录应各自产生 `zephyr/zephyr.elf`。`apps/*/CMakeLists.txt` 在加载 Zephyr 前添加硬件搜索根和 `hc32` 模块，模块声明把设备树根、Kconfig 配置和驱动加入同一份构建。USB 平台钩子由模块编入上游 DWC2 的翻译单元。[USB 驱动接入](../hc32/drivers/README.md#usb-dwc2)
 
 离线解压时，工程入口显式将官方 Zephyr 包、HC32 模块和两个 HAL 交给 CMake。仍在下游 Git 根执行。
 

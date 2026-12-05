@@ -92,7 +92,6 @@ west 读取[根清单](west.yml)并导入[锁定清单](hc32/west.yml)，详细�
 | [`project-docs/`](project-docs/README.md) | 工程介绍、移植记录和 Zephyr 学习资料 |
 | [`learning/`](learning/README.md) | 环境工具知识、构建调试与板级配置的可运行实验 |
 | `governance/` | Git 协作框架 |
-| `patches/zephyr/` | 旧版 DWC2 补丁供维护时对照，当前应用可直接使用清单锁定的官方源码 |
 
 本机 SDK、虚拟环境、`.local/` 和 `build/` 不提交。各依赖的许可证随其源码提供。自研实现采用
 Apache-2.0，治理框架的来源和许可见 [框架来源](governance/architecture/framework_provenance.md)。
