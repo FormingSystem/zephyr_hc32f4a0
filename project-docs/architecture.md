@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 # HC32 下游工程结构
 
-工作区的 `zephyr/` 提供内核、架构和构建系统，`modules/hal/` 提供 CMSIS_6 与厂商 HAL。本仓在同一工作区独立维护 `hc32/hardware/boards/uyup/`、`hc32/hardware/soc/xhsc/`、`hc32/hardware/dts/`、`hc32/drivers/`、应用、学习资料和工程工具。[模块声明](../hc32/zephyr/module.yml)连接这些本地实现与 Zephyr 的构建系统。
+工作区的 `zephyr/` 提供内核、架构和构建系统，`modules/hal/` 提供 CMSIS_6 与厂商 HAL。本仓在同一工作区独立维护 `hc32/boards/uyup/`、`hc32/soc/xhsc/`、`hc32/dts/`、`hc32/drivers/`、应用、学习资料和工程工具。[模块声明](../hc32/zephyr/module.yml)连接这些本地实现与 Zephyr 的构建系统。
 
 ## 构建路径
 
@@ -13,7 +13,7 @@ SPDX-License-Identifier: Apache-2.0
 
 ## SoC 启动
 
-`hc32/hardware/soc/xhsc/hc32f4a0` 使用 Zephyr 的 Cortex-M4F 启动路径，声明 144 个外设中断、4 位 NVIC
+`hc32/soc/xhsc/hc32f4a0` 使用 Zephyr 的 Cortex-M4F 启动路径，声明 144 个外设中断、4 位 NVIC
 优先级和 FPU。硬件具有 MPU，但首版未提供区域配置，`CONFIG_ARM_MPU` 保持关闭。
 
 本地 `soc_reset_hook` 在 C 运行时初始化前清除 SRAM 奇偶校验/ECC 状态，并正常返回。

@@ -76,22 +76,22 @@ west 读取[根清单](west.yml)并导入[锁定清单](hc32/west.yml)，详细�
 要判断新文件该交给哪一个工具、如何独立维护应用或向 Zephyr 提交树内样例，可读 [P03 工程架构](learning/P03_zephyr_project_architecture/大纲.md)。
 完整日常命令、调试与板卡操作见 [开发文档](project-docs/development.md)。
 
-## 目录
+## 工程文件放在哪里
 
-| 位置 | 内容 |
-| --- | --- |
-| 工作区的 `zephyr/`、`modules/hal/` | 三个独立的上游项目，由清单管理 |
-| `hc32/hardware/soc/xhsc/hc32f4a0/` | HC32 启动、12 MHz 晶振时钟、ICG 布局与 DDL 集成 |
-| `hc32/hardware/boards/uyup/`、`hc32/hardware/dts/` | UYUP 板卡、HC32 SoC 及存储/引脚描述 |
-| `hc32/drivers/` | 本工程的 GPIO、USART、HWINFO 和 USB 控制器适配 |
-| `apps/bringup/` | 控制台与 GPIO 心跳示例 |
-| `samples/learning/`、`tests/learning/` | 编译观察、对象边界与断言等课程实验 |
-| [`scripts/learning/`](scripts/learning/README.md) | 学习应用构建、模拟运行与证据记录入口 |
-| `debug/` | 10 MHz SWD 配置、SRAM 地址修正及离线检查 |
-| `scripts/`、`tests/tooling/` | 环境入口、工程命令和工具回归 |
-| [`project-docs/`](project-docs/README.md) | 工程介绍、移植记录和 Zephyr 学习资料 |
-| [`learning/`](learning/README.md) | 环境工具知识、构建调试与板级配置的可运行实验 |
-| `governance/` | Git 协作框架 |
+下表从下游 Git 仓库根读起。根 `west.yml` 管理工作区依赖。`hc32/` 是本仓的 Zephyr 模块根。`hc32/zephyr/module.yml` 中三个搜索根都填 `.`，所以构建系统分别从 `hc32/boards/`、`hc32/soc/` 和 `hc32/dts/` 读取硬件文件。这就是官方模块指南中三个根都指向模块自身的布局。[Zephyr 模块目录与搜索根](https://docs.zephyrproject.org/latest/develop/modules.html#build-settings)
+
+| 目录 | 谁使用它 | 放什么 |
+| --- | --- | --- |
+| `apps/<名称>/` | west build、CMake、Kconfig、编译器 | 每个应用都有自己的 `CMakeLists.txt`、`prj.conf` 和 `src/`；分别构建心跳、USB 日志、USB 标准输入输出 |
+| `hc32/boards/uyup/uyup_rpi_a/` | 板枚举、Kconfig、设备树工具、烧录与调试 runner | PCB 接线、板目标、板级默认值和调试入口 |
+| `hc32/soc/xhsc/hc32f4a0/` | SoC 枚举、Kconfig、CMake、链接器 | 型号、启动、时钟与 ICG 布局 |
+| `hc32/dts/`、`hc32/drivers/` | 设备树工具、CMake、编译器 | 公用芯片描述、绑定，以及 GPIO、USART、HWINFO、USB 控制器实现 |
+| `tests/`、`samples/learning/` | Twister、Python 工具测试与编译观察实验 | 共享回归、断言与配套 C 源文件 |
+| `scripts/`、`debug/` | 项目维护者、pyOCD | 环境与构建命令、镜像核验、SWD 配置 |
+| [工程文档](project-docs/README.md)、[原创教材](learning/README.md) | 开发者与读者 | 当前移植的使用说明，以及 P01 至 P03 专题和实验 |
+| `governance/` | 维护者 | 仓库协作与文档编写约定 |
+
+官方 example-application 用 `app/` 放一个应用。本仓用 `apps/` 收纳三个应用，同时供 Zephyr View 列出候选。传给 `west build` 的仍是某个含有 `CMakeLists.txt` 的应用目录，例如 `apps/bringup`。[官方树外应用示例](https://github.com/zephyrproject-rtos/example-application) · [Zephyr 应用结构](https://docs.zephyrproject.org/latest/develop/application/index.html#overview)
 
 本机 SDK、虚拟环境、`.local/` 和 `build/` 不提交。各依赖的许可证随其源码提供。自研实现采用
 Apache-2.0，治理框架的来源和许可见 [框架来源](governance/architecture/framework_provenance.md)。

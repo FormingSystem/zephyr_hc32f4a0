@@ -11,7 +11,7 @@ domains: [embedded, tools]
 
 本章是 HC32 移植完成后的配置练习，操作位置仍为 `G:\zephyr_practice\zephyr-main`。进入前，该源码树必须已有经过核对的 `boards/uyup/uyup_rpi_a`、`soc/xhsc/hc32f4a0`、对应设备树/驱动、厂商 HAL 与 `samples/bringup`，并已在这里完成默认构建。原生 ZIP 不包含这些内容；尚未完成移植时可阅读配置原理，先按 SDK 章完成原生 `mps2/an386` 实验，不执行下文 HC32 命令。
 
-这里使用已完成移植的树内教学布局。使用本仓库的独立下游工程时，应用路径为 `apps/bringup`，板和 SoC 注册在 `hc32/hardware/`。树外与树内的建立方法见 [P03 工程架构](../P03_zephyr_project_architecture/大纲.md)。
+这里使用已完成移植的树内教学布局。使用本仓库的独立下游工程时，应用路径为 `apps/bringup`，板和 SoC 分别注册在 `hc32/boards/` 和 `hc32/soc/`。树外与树内的建立方法见 [P03 工程架构](../P03_zephyr_project_architecture/大纲.md)。
 
 上一章选好了板与软件能力，应用却还需要知道“这块板的灯接在哪里”。GPIO 驱动能工作，不等于它知道你的 PCB。设备树把这类连接描述交给构建系统，再生成驱动可使用的数据。
 

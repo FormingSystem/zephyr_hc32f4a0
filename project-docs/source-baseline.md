@@ -28,7 +28,9 @@ hc32-workspace/                 west topdir
 │   ├── hc32/
 │   │   ├── west.yml            锁定三个上游依赖
 │   │   ├── zephyr/module.yml   指定模块 CMake、Kconfig 和硬件搜索根
-│   │   ├── hardware/           boards、soc、dts
+│   │   ├── boards/             板目标、PCB 接线和 runner
+│   │   ├── soc/                芯片型号、启动与链接
+│   │   ├── dts/                芯片设备树与绑定
 │   │   └── drivers/            下游驱动
 │   └── learning/               中文教材
 ├── zephyr/                     上游内核、工具和构建系统
