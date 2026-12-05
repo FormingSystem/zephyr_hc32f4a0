@@ -1,0 +1,5 @@
+# 可选：Windows UCRT64 Bash；前提：code 命令已在 PATH。
+# 也可从桌面打开 VS Code，选择 文件 → 打开文件夹，效果相同。
+cd /g/zephyr_practice/zephyr-main
+code .
+# 插件环境由正文「填写环境路径，登记并扫描工作区」设置；桌面启动也可使用已保存的环境。
