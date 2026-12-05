@@ -57,7 +57,9 @@ flowchart TB
 
 先沿上方的板声明找到板目录，再沿左右两路读。同一个目标给软件配置和硬件描述各选一份入口，所以要查“编译成哪种 CPU”和“串口接到什么地址”时，会看到不同的文件。
 
-**第一份是 `board.yml`，供板查询工具读取。** 在上图的板目录新建该文件。`name` 决定能选择什么板名，`socs` 列出允许与之组合的 SoC。这里的 `an386` 必须能从 SoC 搜索根查到，官方源码已在 `soc/arm/soc.yml` 登记它。如果新硬件的 SoC 还不存在，应先准备下一章的芯片声明与支持。[Arm 的 SoC 登记表](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/soc/arm/soc.yml)
+### 2.2.1\_板查询工具读取 board.yml
+
+在上图的板目录新建该文件。`name` 决定能选择什么板名，`socs` 列出允许与之组合的 SoC。这里的 `an386` 必须能从 SoC 搜索根查到，官方源码已在 `soc/arm/soc.yml` 登记它。如果新硬件的 SoC 还不存在，应先准备下一章的芯片声明与支持。[Arm 的 SoC 登记表](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/soc/arm/soc.yml)
 
 ```yaml
 board:
@@ -68,7 +70,9 @@ board:
     - name: an386
 ```
 
-**第二份是 `Kconfig.practice_mps2`，供 Kconfig 求值。** 配置系统根据选中的目标构造 `BOARD_PRACTICE_MPS2` 等板符号。新文件在该符号上补一个选择关系，写成下面两行。这个板只列了一个 SoC，选板后即可选择 `SOC_AN386`。在官方 MPS2 的多目标文件中，对应规则还带有 `if BOARD_MPS2_AN386`，使得选另一限定符时走另一条规则。[MPS2 的选择条件](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/boards/arm/mps2/Kconfig.mps2)
+### 2.2.2\_Kconfig.practice_mps2 选择芯片
+
+配置系统根据选中的目标构造 `BOARD_PRACTICE_MPS2` 等板符号。新文件在该符号上补一个选择关系，写成下面两行。这个板只列了一个 SoC，选板后即可选择 `SOC_AN386`。在官方 MPS2 的多目标文件中，对应规则还带有 `if BOARD_MPS2_AN386`，使得选另一限定符时走另一条规则。[MPS2 的选择条件](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/boards/arm/mps2/Kconfig.mps2)
 
 ```kconfig
 config BOARD_PRACTICE_MPS2
@@ -77,7 +81,9 @@ config BOARD_PRACTICE_MPS2
 
 `soc/arm/mps2/Kconfig.soc` 提供 `SOC_AN386` 这个符号，同目录的 `Kconfig` 为它选择 Cortex-M4 等芯片能力。因此<span style="color:var(--typora-code-color-175cd3, #175cd3)">改板名后仍能选中同一套 SoC 与架构代码</span>。`Kconfig.<板名>` 可被 Zephyr 和 sysbuild 的配置树共用，只应选择板、SoC 配置树内的设置。串口控制台这样的普通软件功能放到目标默认配置中。[AN386 的芯片能力](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/soc/arm/mps2/Kconfig) · [官方指南 · Write Kconfig files](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/hardware/porting/board_porting.rst#L500-L605)
 
-**第三份是 `practice_mps2_an386.dts`，供设备树构建步骤读取。** Zephyr 的 `dts.cmake` 找到匹配目标的 DTS，安排 C 预处理器展开 `#include`，随后调用 Python 设备树工具结合绑定描述解析节点与属性。本例把官方 `mps2_an386.dts` 复制后改为目标文件名。它引入 `mps2_base.dtsi`，后者又引入 `mps2-pinctrl.dtsi`，所以练习目录中保留这两份同名文件。其他板需要哪些 `.dtsi` 由自身的包含关系决定。[AN386 的 DTS 入口](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/boards/arm/mps2/mps2_an386.dts) · [Zephyr 的设备树配置脚本](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/dts.cmake)
+### 2.2.3\_设备树工具读取 practice_mps2_an386.dts
+
+Zephyr 的 `dts.cmake` 找到匹配目标的 DTS，安排 C 预处理器展开 `#include`，随后调用 Python 设备树工具结合绑定描述解析节点与属性。本例把官方 `mps2_an386.dts` 复制后改为目标文件名。它引入 `mps2_base.dtsi`，后者又引入 `mps2-pinctrl.dtsi`，所以练习目录中保留这两份同名文件。其他板需要哪些 `.dtsi` 由自身的包含关系决定。[AN386 的 DTS 入口](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/boards/arm/mps2/mps2_an386.dts) · [Zephyr 的设备树配置脚本](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/dts.cmake)
 
 沿着 `mps2_base.dtsi` 的 `chosen` 可以读到 `zephyr,console = &uart0;`。同一文件中，`uart0` 是地址 `0x40004000` 的 UART，`uart1` 是地址 `0x40005000` 的 UART。若另一个 PCB 把默认控制台接到 UART1，可在该板 DTS 的根节点覆盖 `chosen` 选择。只想为某个应用改用 UART1 时，把覆盖放入该应用的 overlay，就能让其他应用继续采用板默认值。[MPS2 的 UART 节点](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/boards/arm/mps2/mps2_base.dtsi)
 
@@ -113,15 +119,37 @@ CONFIG_UART_CONSOLE=y
 
 Windows 读者在 UCRT64 中完成下面五步。先按 [P015 15.2.1](../P02_zephyr_make_project/P015_新增开发板与芯片支持.md#section-15-2-1) 将 `ZEPHYR_BASE` 指向自己的 Zephyr 实验源码根并激活该根的 `.venv`；检查 `cmake`、`ninja`、`dtc`、SDK 的 Arm 工具链、CMSIS 模块和 `samples/hello_world` 都已就绪。这里从**还没有练习板目录**开始。源码、工具链与模块如果还未准备，可先按 P02 的环境路线取得。
 
-以下每个命令附件都是一个完整的 UCRT64 命令块，可以按顺序复制。创建后，自己的板文件位于 `$ZEPHYR_BASE/build/learning-tools/p003/new-board/boards/others/practice_mps2/`。用新目录承载这块板，官方 `boards/arm/mps2/` 只用来读取参考文件。需要对照完整命令与解释时，分别打开[登记新板](../P02_zephyr_make_project/P015_新增开发板与芯片支持.md#section-15-4-1)、[加入硬件描述](../P02_zephyr_make_project/P015_新增开发板与芯片支持.md#section-15-4-2)和[配置与构建](../P02_zephyr_make_project/P015_新增开发板与芯片支持.md#section-15-4-3)。
+以下五步依次对应官方指南的建目录与写板 YAML、编写设备树和 Kconfig，以及构建、测试与修正。每步的附件都是可以顺序复制的完整 UCRT64 命令块。创建后，自己的板文件位于 `$ZEPHYR_BASE/build/learning-tools/p003/new-board/boards/others/practice_mps2/`。用新目录承载这块板，官方 `boards/arm/mps2/` 只用来读取参考文件。需要对照完整命令与解释时，分别打开[登记新板](../P02_zephyr_make_project/P015_新增开发板与芯片支持.md#section-15-4-1)、[加入硬件描述](../P02_zephyr_make_project/P015_新增开发板与芯片支持.md#section-15-4-2)和[配置与构建](../P02_zephyr_make_project/P015_新增开发板与芯片支持.md#section-15-4-3)。
 
-| 顺序与官方指南中的步骤 | 在练习目录实际做什么 | 做完怎样核对 |
-| --- | --- | --- |
-| 1 · Create your board directory / Write your board YAML | [创建目录并写两个文件（011）](../P02_zephyr_make_project/commands/current/P015_新增开发板与芯片支持/011-bash.txt)。向 `board.yml` 填 `name: practice_mps2`，在 `socs` 列表中填 `name: an386`，向 `Kconfig.practice_mps2` 填 `select SOC_AN386`。两份文件的完整内容在 2.2。 | 板目录里先只有这两份文件。已有同名目录时，命令会停止，让你检查现有内容。 |
-| 2 · 核对刚登记的板 | [运行板查询（012）](../P02_zephyr_make_project/commands/current/P015_新增开发板与芯片支持/012-bash.txt)。`scripts/list_boards.py` 在 `--board-root` 指定的位置查板，用 `--soc-root .` 查询官方源码的 SoC。 | 输出含 `NAME;practice_mps2;DIR;…/boards/others/practice_mps2;QUALIFIERS;an386`，此时尚无 DTS。 |
-| 3 · Write your devicetree / Write Kconfig files | [加入硬件描述和默认配置（013）](../P02_zephyr_make_project/commands/current/P015_新增开发板与芯片支持/013-bash.txt)。从 `boards/arm/mps2/` 复制同修订的 `mps2_an386.dts`，改名为 `practice_mps2_an386.dts`，复制它所需的两个 `.dtsi`，再写入 2.3 的四行板默认开关。 | 与 2.1 的目录树比对，板目录现在有六份文件。 |
-| 4 · Build, test, and fix：先配置 | [运行 CMake（014）](../P02_zephyr_make_project/commands/current/P015_新增开发板与芯片支持/014-bash.txt)。`-S samples/hello_world` 选择应用，`-DBOARD_ROOT=…/new-board` 指向自有硬件根，`-DBOARD=practice_mps2/an386` 选择板目标。 | 日志的 `Found BOARD.dts` 指向练习目录，`Loaded configuration` 指向同目录的 `practice_mps2_an386_defconfig`，`Merged configuration` 指向应用的 `prj.conf`。 |
-| 5 · Build, test, and fix：生成并检查镜像 | [构建并核对结果（015）](../P02_zephyr_make_project/commands/current/P015_新增开发板与芯片支持/015-bash.txt)。`cmake --build` 让 Ninja 按上一步生成的规则编译、链接。 | 输出目录 `build/learning-tools/p003/build-practice-sdk-auto/zephyr/` 中有 `zephyr.elf`，同目录 `.config` 能找到 `CONFIG_BOARD_TARGET="practice_mps2/an386"` 和 `CONFIG_SOC_AN386=y`。 |
+### 2.4.1\_写入板名和 SoC 选择
+
+向 `board.yml` 填 `name: practice_mps2`，在 `socs` 列表中填 `name: an386`，向 `Kconfig.practice_mps2` 填 `select SOC_AN386`。两份文件的完整内容在 2.2。
+
+[创建目录并写两个文件（011）](../P02_zephyr_make_project/commands/current/P015_新增开发板与芯片支持/011-bash.txt) · **核对结果。** 板目录里先只有这两份文件。已有同名目录时，命令会停止，让你检查现有内容。
+
+### 2.4.2\_枚举新板和限定符
+
+`scripts/list_boards.py` 在 `--board-root` 指定的位置查板，用 `--soc-root .` 查询官方源码的 SoC。
+
+[运行板查询（012）](../P02_zephyr_make_project/commands/current/P015_新增开发板与芯片支持/012-bash.txt) · **核对结果。** 输出含 `NAME;practice_mps2;DIR;…/boards/others/practice_mps2;QUALIFIERS;an386`，此时尚无 DTS。
+
+### 2.4.3\_补上设备树和默认配置
+
+从 `boards/arm/mps2/` 复制同修订的 `mps2_an386.dts`，改名为 `practice_mps2_an386.dts`，复制它所需的两个 `.dtsi`，再写入 2.3 的四行板默认开关。
+
+[加入硬件描述和默认配置（013）](../P02_zephyr_make_project/commands/current/P015_新增开发板与芯片支持/013-bash.txt) · **核对结果。** 与 2.1 的目录树比对，板目录现在有六份文件。
+
+### 2.4.4\_配置并核对输入路径
+
+`-S samples/hello_world` 选择应用，`-DBOARD_ROOT=…/new-board` 指向自有硬件根，`-DBOARD=practice_mps2/an386` 选择板目标。
+
+[运行 CMake（014）](../P02_zephyr_make_project/commands/current/P015_新增开发板与芯片支持/014-bash.txt) · **核对结果。** 日志的 `Found BOARD.dts` 指向练习目录，`Loaded configuration` 指向同目录的 `practice_mps2_an386_defconfig`，`Merged configuration` 指向应用的 `prj.conf`。
+
+### 2.4.5\_编译并核对镜像
+
+`cmake --build` 让 Ninja 按上一步生成的规则编译、链接。
+
+[构建并核对结果（015）](../P02_zephyr_make_project/commands/current/P015_新增开发板与芯片支持/015-bash.txt) · **核对结果。** 输出目录 `build/learning-tools/p003/build-practice-sdk-auto/zephyr/` 中有 `zephyr.elf`，同目录 `.config` 能找到 `CONFIG_BOARD_TARGET="practice_mps2/an386"` 和 `CONFIG_SOC_AN386=y`。
 
 如果第 2 步就查不到板，先核对 `BOARD_ROOT` 和 `board.yml` 中的名字。如果第 4 步报 DTS 的 `#include` 找不到，从板 DTS 沿包含链逐层找文件。要继续确认控制台，打开生成的 `zephyr.dts`，沿 `zephyr,console` 找到 `uart0`；`include/generated/zephyr/devicetree_generated.h` 中的 `DT_CHOSEN_zephyr_console` 应指向地址含 `40004000` 的节点，`.config` 中则应有 `CONFIG_UART_CONSOLE=y`。[官方指南的必需和可选文件清单](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/hardware/porting/board_porting.rst#L274-L311)
 
