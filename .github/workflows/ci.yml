@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: Copyright The zephyr_hc32f4a0 Contributors
+# SPDX-License-Identifier: Apache-2.0
+name: Project tools
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tooling:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+    defaults:
+      run:
+        working-directory: hc32-downstream
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: hc32-downstream
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-tools.txt
+      - run: west init -l .
+      - run: west update --narrow --fetch-opt=--depth=1
+      - run: west manifest --validate
+      - run: python learning/check_docs.py
+      - name: Check project tooling
+        shell: bash
+        run: |
+          # Git Bash supplies sh for the hook integration tests on Windows.
+          set -o pipefail
+          log="$RUNNER_TEMP/project-tooling.log"
+          if ! python scripts/project.py check 2>&1 | tee "$log"; then
+            # Surface the failing test and assertion in the job summary.
+            sed -n '/^====/,$p' "$log" >> "$GITHUB_STEP_SUMMARY"
+            grep -E '^(FAIL:|ERROR:|AssertionError:|FileNotFoundError:|NotADirectoryError:|Unicode.*Error:|fatal:)' "$log" |
+              tail -12 | while IFS= read -r cause; do echo "::error::$cause"; done
+            exit 1
+          fi
