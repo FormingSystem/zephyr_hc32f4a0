@@ -53,7 +53,7 @@ class HardwareRegistrationTests(unittest.TestCase):
             jsonschema.validate(meta, read_yaml(BASE / "scripts/schemas/module-schema.yaml"))
             settings = meta["build"]["settings"]
             for key in ("board_root", "soc_root", "dts_root"):
-                self.assertEqual(settings[key], "hardware" if root == PORT else ".")
+                self.assertEqual(settings[key], "hardware" if root == PORT and key != "dts_root" else ".")
 
     def test_standalone_vendor_registration(self):
         # Do not let vendor entries in the integrated tree mask a module omission.

@@ -6,4 +6,4 @@ build:
   settings:
     board_root: hardware
     soc_root: hardware
-    dts_root: hardware
+    dts_root: .

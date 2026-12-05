@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 # HC32 Devicetree 组件
 
-下游模块的 `dts_root: hardware` 让 Zephyr 在此查找芯片描述和绑定。HC32 当前实现包括：
+模块声明中的 `dts_root: .` 指向模块根 `hc32/`，设备树工具在其 `dts/` 子目录查找芯片描述和绑定。HC32 当前实现包括：
 
 | 文件 | 描述 |
 | --- | --- |
