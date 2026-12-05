@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: Apache-2.0
+# Downstream tools. setup_environment.py also installs the selected Zephyr requirements.
+-r requirements-tools.txt
