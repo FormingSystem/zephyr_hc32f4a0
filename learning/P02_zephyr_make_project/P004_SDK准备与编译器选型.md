@@ -373,7 +373,7 @@ cd /g/zephyr_practice/arm-zephyr-eabi
 | 找不到 `Zephyr-sdk` 包 | 根是否含 `cmake/Zephyr-sdkConfig.cmake`，路径层级和注册记录是否有效 | 4.3 |
 | 找到 SDK，缺 ARM 编译器 | Minimal 是否补齐 `gnu/arm-zephyr-eabi`，是否多套一层目录 | [4.2.3 补装](reference/用UCRT64安装Windows版Zephyr_SDK.md#install-arm)、[4.2.4 核验](reference/用UCRT64安装Windows版Zephyr_SDK.md#section-4-2-4) |
 | SDK 路径仍为旧值 | 当前 shell、CMake 缓存；换路线先用新 `-B` | P012 |
-| `west update` 报 `^commit: not a valid SHA1` | Windows Python 实际选择的 Git，`^{commit}` 是否变形 | [P005 故障案例](reference/CMSIS来源与历史排错.md#west-git-compat) |
+| `west update` 报 `^commit: not a valid SHA1` | Windows Python 实际选择的 Git，`^{commit}` 是否变形 | [P005 故障案例](reference/west更新CMSIS时的Git修订表达式排错.md) |
 | SDK 已找到，MPS2 随后缺 CMSIS | 检查当前清单指定的 CMSIS_6 是否取得并被发现 | P005—P010 |
 | HC32 配置缺 HAL / 设备头 | 检查 HC32 分支的源码根和模块输入；与 SDK 安装分开判断 | P013、P014 |
 
@@ -402,6 +402,6 @@ python -c "import sys, shutil; print(sys.executable); print(shutil.which('git'))
 git --version
 ```
 
-优先选择 `/ucrt64/bin/git`，已安装的 Git for Windows 也可使用；若输出仍在 `usr/bin`，先停止下载，按 [P003 的 Git 入口检查](P003_主机工具与Python环境_UCRT64.md#section-3-1-1) 修正。MSYS2 官方区分了 [Windows 原生与 MSYS2 两种 Git](https://www.msys2.org/docs/git/)。完整报错、对照证据、恢复命令及结果判断见 [Git/Python 兼容排错参考](reference/CMSIS来源与历史排错.md#west-git-compat)。无需因此重装 SDK 或修改清单。
+优先选择 `/ucrt64/bin/git`，已安装的 Git for Windows 也可使用；若输出仍在 `usr/bin`，先停止下载，按 [P003 的 Git 入口检查](P003_主机工具与Python环境_UCRT64.md#section-3-1-1) 修正。MSYS2 官方区分了 [Windows 原生与 MSYS2 两种 Git](https://www.msys2.org/docs/git/)。完整报错、对照证据、恢复命令及结果判断见 [Git/Python 兼容排错参考](reference/west更新CMSIS时的Git修订表达式排错.md)。无需因此重装 SDK 或修改清单。
 
 阅读导航：前一阶段：[P003_主机工具与Python环境_UCRT64](P003_主机工具与Python环境_UCRT64.md)；下一阶段：[P005_源码依赖与离线准备](P005_源码依赖与离线准备.md)。

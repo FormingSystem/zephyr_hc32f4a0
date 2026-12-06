@@ -67,7 +67,7 @@ Windows SDK 的 setup.cmd 在 PowerShell 中运行，需要该窗口能找到 Wi
 
 Python 单独使用 Windows CPython 创建的项目 .venv，不把 pacman 自带 Python 当作它的替代品。这样 pip、west 和 CMake 子进程可固定到同一个解释器。
 
-Windows CPython/west 应配合 Windows 原生 Git。本系列优先使用 P002 准备的 `/ucrt64/bin/git`，已安装的 Git for Windows 也可复用。`/usr/bin/git` 依赖 MSYS2 运行时，与 Windows Python 的调用边界不同；只看 `git --version` 无法确认选中哪一种。本次故障记录是在 Windows west 调用 `/usr/bin/git` 时看到 `^{commit}` 变成 `^commit`，保持清单和提交不变、改用 `/ucrt64/bin/git` 后恢复；花括号具体在哪一层改变尚未跟踪定位。原生版本的区分见 [MSYS2 Git 说明](https://www.msys2.org/docs/git/)，完整故障证据见 [Git 兼容故障参考](reference/CMSIS来源与历史排错.md#west-git-compat)。
+Windows CPython/west 应配合 Windows 原生 Git。本系列优先使用 P002 准备的 `/ucrt64/bin/git`，已安装的 Git for Windows 也可复用。`/usr/bin/git` 依赖 MSYS2 运行时，与 Windows Python 的调用边界不同；只看 `git --version` 无法确认选中哪一种。本次故障记录是在 Windows west 调用 `/usr/bin/git` 时看到 `^{commit}` 变成 `^commit`，保持清单和提交不变、改用 `/ucrt64/bin/git` 后恢复；花括号具体在哪一层改变尚未跟踪定位。原生版本的区分见 [MSYS2 Git 说明](https://www.msys2.org/docs/git/)，完整故障证据见 [Git 兼容故障参考](reference/west更新CMSIS时的Git修订表达式排错.md)。
 
 ```bash
 # Windows UCRT64；任意目录；先查看别名、函数和多个 Git 候选。
