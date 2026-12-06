@@ -1,6 +1,6 @@
 ---
 id: learning.west.zephyr-beginner
-title: west 零基础与 Zephyr 构建
+title: west 工作区与构建入口
 kind: engineering
 status: maintained
 domains: [zephyr, west, cmake]
@@ -8,27 +8,22 @@ domains: [zephyr, west, cmake]
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# 第9章\_west零基础与Zephyr构建
+# 第 9 章　west 工作区与构建入口
 
-当 `west update` 准备源码时，west 根据工作区里指定的清单找到各仓库和修订。当 `west build` 构建应用时，同一个程序却要接受应用目录、板目标和输出目录，还会启动 CMake。为什么管理源码的工具也认识构建命令？区别在于命令由谁提供：west 自带工作区管理命令，Zephyr 仓库另外向它登记了构建扩展。下面沿这两次调用各走一遍。[工作区与清单的准备实验](P005_源码依赖与离线准备.md#section-5-1)
+先在同一个终端比较两条命令。它们都叫 west，读取的文件和产生的结果各不相同。
 
-本章沿同一工程逐步查看 `.west/config`、官方清单、CMSIS 项目和 Zephyr 扩展声明，再把 west 的构建调用与 P008 的直接 CMake 调用对照。前半章把已经用过的操作对应到具体文件，后半章才展开扩展加载和构建参数；已有正确工作区的读者只做查询，不重新 init 或 update。自定义源码组件还没有引入，将在 P013 基于这里建立的认识继续。
+| 命令 | 命令由谁提供 | 沿哪份输入查到结果 |
+| --- | --- | --- |
+| `west update` | west 内置的工作区管理命令 | 从 `.west/config` 找到选用的 manifest，按清单中的项目和修订取得源码 |
+| `west build -b mps2/an386 samples/hello_world` | Zephyr 在清单中登记的 west 扩展 | 扩展把应用和板目标交给 CMake；由 Zephyr 的构建规则发现板、处理配置并生成构建系统 |
 
-本章沿用 `zephyr-main/west.yml` 和已有工作区。9.2.1 节介绍项目自行维护清单时的目录关系。采用源码归档和显式模块路径的工程可继续使用 P008 的构建目录。
+使用 [P005 准备好的工作区](P005_源码依赖与离线准备.md#section-5-1)可以跟查 `zephyr-main/west.yml`。使用归档的读者也可沿用 P008 的构建结果，先对照后半章的 CMake 调用。9.2.1 节另列由下游维护清单时的目录关系。
 
 ![west零基础与Zephyr构建](assets/p009-diagram-01.svg)
 
-图例与读图：蓝框是从 west 核心到构建扩展的阅读阶段，灰箭头表示认识顺序。
+沿图先查看工作区和清单，再查扩展如何接收 `-b`。已有完整工作区时，可以全程从查询开始；只有清单项目确实缺失，才需要选择允许访问的来源并更新。
 
-先弄清工作区和清单，再看 Zephyr 如何向 west 提供 build 命令。
-
-本章命令均在 Windows UCRT64 执行，以 `/g/zephyr_practice/zephyr-main` 为源码根，使用 [P003 §3.2.2 恢复的 `.venv`](P003_主机工具与Python环境_UCRT64.md#section-3-2-2)。版本基线为 west 1.5.0 和 Zephyr 提交 `25c8f4a23988dd3b2cfb463613622738298c2d6c`。先做只读查询，发现确实缺失的清单项目后才进入更新分支。
-
-上图串起工具的职责，不表示每次构建都要重复六个阶段。材料已经齐全时，第三步直接核对现有源码；禁止访问 GitHub 的环境中，下载仍受 P005 的来源条件约束。下面看到官方 URL 是在识别这份清单的内容，不是要求内部 Git 用户改回官方服务器。
-
-west 核心管理工作区和清单中的项目。`west build` 则由当前 Zephyr 源码提供的扩展实现，因此构建命令的选项随这份源码确定。
-
-**复制命令：** [当前命令索引](commands/current/P009_west工作区与构建入口/README.md)。按正文选择分支，不把整个目录的命令依次执行。
+**实验基线**　Windows UCRT64，源码根 `/g/zephyr_practice/zephyr-main`，west 1.5.0，Zephyr 修订 `25c8f4a23988dd3b2cfb463613622738298c2d6c`。先按 [P003 恢复项目 Python](P003_主机工具与Python环境_UCRT64.md#section-3-2-2)，再使用[本章命令索引](commands/current/P009_west工作区与构建入口/README.md)。
 
 <a id="west-core"></a>
 
@@ -38,7 +33,7 @@ west 核心管理工作区和清单中的项目。`west build` 则由当前 Zeph
 
 无论选择哪种后端，`west build -d 构建目录 -t menuconfig` 都是在请求该目录的配置菜单目标，并不是运行名为 `west menuconfig` 的内置命令。直接 CMake 路线和菜单保存规则见 [P008 配置实验](P008_选择应用与硬件目标并构建.md#menuconfig-and-kbuild)。依据：[west 构建配置](https://docs.zephyrproject.org/latest/develop/west/build-flash-debug.html)，本地 `doc/develop/west/build-flash-debug.rst`；默认值与命令分派见 `scripts/west_commands/zcmake.py`、`build.py`。
 
-## 9.1\_先把 west 程序与 Zephyr 分开
+## 9.1 先把 west 程序与 Zephyr 分开
 
 west 是 Python 程序。`python -m pip install west==1.5.0` 将它装入当时选中的 Python 环境；本系列已在 P003 完成，不要在每次打开终端时重装。激活 `.venv` 后，终端可以找到该环境中的 `west` 入口。west 核心负责按照清单管理多个 Git 项目，也允许项目提供额外命令。
 
@@ -65,7 +60,7 @@ west --help
 
 <a id="section-9-2"></a>
 
-## 9.2\_工作区怎样找到正确的清单
+## 9.2 工作区怎样找到正确的清单
 
 同一台电脑上可能有几份 `west.yml`。运行 `west topdir` 取得当前工作区根后，到它下面打开 `.west/config`。在本例中，`[manifest]` 的 `path = zephyr-main` 和 `file = west.yml` 合在一起才指向接下来要读的文件。因此排查“为什么更新了另一组模块”时，第一步是认出这份清单，再到它的 `projects` 中找模块名。下图中的目录均可沿这两项设置找到。
 
@@ -151,27 +146,21 @@ file = west.yml
 
 <a id="downstream-manifest"></a>
 
-### 9.2.1\_官方清单与下游清单
+### 9.2.1 官方清单与下游清单
 
-现在就能理解 P005 提到的“自己初始化”和“沿用官方配置”。**初始化工作区**决定本机从哪里读清单；**编写或复用清单**决定读到哪些项目。二者不是同一个选择：官方 west.yml 已在本机时，可以自己执行本地 init；公司自己编写的清单，也可以通过远程 init 从内部 Git 取得。
+同样执行 `west update`，为何一台电脑从公司 Git 下载，另一台却连接 GitHub？先运行 `west manifest --path` 确认当前清单位置；本例指向 `zephyr-main/west.yml`。初始化工作区只建立本地与清单的联系，所选项目及其版本要看解析后的清单。
 
-沿用官方清单时，模块组合由所选 Zephyr 修订提供。清单仓库若是 Zephyr 本身，`.west/config` 就指向 zephyr-main；更换主源码版本后，再核对新清单要求的模块版本。这解释了为什么下载模块时应以当前源码为准，而不是从另一篇教程复制 CMSIS 提交号。
+1. **直接使用 Zephyr 清单。** 该源码修订的 `west.yml` 给出 CMSIS 等项目的地址、修订和路径。换了主源码版本，先核对新清单的记录。
+2. **清单含有 `import`。** 顶层若只把 Zephyr 指向内部 Git，导入项目中未覆盖的 CMSIS 地址仍可能指向 GitHub。顶层为同名项目提供的完整定义优先，核对其 `url`、`path` 和 `revision`。
+3. **解析出的版本与预想不同。** 从项目导入时，west 通常读项目 `manifest-rev` 所指提交中的清单。编辑该项目工作树内的文件未必改变导入结果。补齐允许来源的 Git 对象后，用 `west manifest --resolve` 检查最终项目定义。
 
-自己维护清单时，维护者接手的是“哪些仓库的哪些修订组成一套工程”这项责任。清单可以放在产品仓库或单独的管理仓库中，`projects` 列出项目，每项的 `url`、`revision`、`path` 分别决定来源、版本和工作区内位置。已经把这种清单交付到本机，就用 P005 的本地 init 关联；尚需从内部 Git 取得清单仓库，就用带内部地址的远程 init。<span style="color:var(--typora-code-color-b42318, #b42318)">`west init`</span><span style="color:var(--typora-code-color-b42318, #b42318)"> 不会替维护者推导应用所需依赖，也不会自动生成一份完整公司清单</span>。
-
-第三种情况是公司清单用 `import` 继续读取 Zephyr 的清单。这样可以继承上游配套关系，同时覆盖少数项目，但也继承了尚未覆盖项目的地址。**导入的是项目定义，不是把所有地址换成顶层的服务器。** 例如顶层只把 Zephyr 的 URL 改为内部 Git，而导入清单中的 cmsis_6 仍指向 GitHub，那么取得 Zephyr 成功后，取得 CMSIS 仍可能失败。
-
-公司需要维护内部可用的清单，或在顶层为所需同名项目提供完整的内部定义。项目名相同时，顶层定义可以覆盖项目导入中的定义；这是整项选择，不能只写一个 URL 就期待自动继承原项的 path 和 revision。导入规则、项目范围和所有实际来源应一起复核，不能用修改一个 remote 来假定完成了整个工程的内网适配。
-
-导入还涉及“读哪个版本”。从项目导入时，west 通常读取该项目 `manifest-rev` 所指提交中的清单；`manifest-rev` 是 west 在项目仓库中维护的修订引用。直接修改该项目工作树里的 west.yml，不等于修改了被导入的内容。若提供导入内容的仓库或对应 Git 对象尚未在本机，普通清单查询可能失败；应先根据公司交付安排从允许的来源补齐。已有导入材料时，`west manifest --resolve` 可显示展开后的清单，用来核对最终项目来源，而不把 init 成功当成全部依赖已就绪。
-
-本例的清单仓库就是 `zephyr-main`。`west update` 读取其中的 `west.yml`，据此取得 CMSIS 等项目。用归档准备依赖时，可将对应版本的模块目录直接传给 P008 的构建命令。
+要自己建立产品仓库、固定上游并管理这些定义，参见 [P03 的下游工作区](../P03_zephyr_project_architecture/P005_树外下游与树内贡献工程.md#downstream-workspace)。使用归档时，可将与清单修订相符的模块目录交给 P008 的 CMake 路线。
 
 <a id="west-download"></a>
 
 <a id="section-9-3"></a>
 
-## 9.3\_清单怎样决定下载什么
+## 9.3 清单怎样决定下载什么
 
 这里沿 MPS2 对照查询 `cmsis` 和 `cmsis_6` 两个配套项目。它们的名字可用于 west 查询和下载，是因为当前清单声明了这些项目。当前 Core 头由 cmsis_6 提供，不意味着准备材料时省略 cmsis。随后再查 `hal_xhsc`，用一次缺项查询理解清单的边界：它没有列出某个厂商仓库，不代表这个芯片永远无法使用 Zephyr，而是当前不能按该名字执行 `west update`。HC32 的清单外 HAL 分支在 [P014](P014_HC32与外部源码模块接入.md) 核对来源、取得固定版本，再按模块规则接入。
 
@@ -235,7 +224,7 @@ fi
 
 <a id="section-9-4"></a>
 
-## 9.4\_Zephyr 怎样把 build 命令交给 west
+## 9.4 Zephyr 怎样把 build 命令交给 west
 
 west 核心不内置每个版本的 Zephyr 构建细节。它读取清单中的扩展声明，由当前项目提供命令实现。下面都是**官方现有文件的只读摘录**，不能另存后覆盖原文件：
 
@@ -277,7 +266,7 @@ west build --help
 
 <a id="section-9-5"></a>
 
-## 9.5\_把 west build 展开为 CMake 调用
+## 9.5 把 west build 展开为 CMake 调用
 
 本节仍用官方 `samples/hello_world` 与 `mps2/an386`。该目标是 Arm MPS2 的 Cortex-M4 系统配置，不是 HC32 实板；本例无需连接开发板。需要的主机工具、Python、SDK ARM 工具链与 CMSIS 已由 P003—P005 准备，并通过 P008 首次构建检查。
 
@@ -314,12 +303,7 @@ sequenceDiagram
     West-->>User: 命令结束与结果
 ```
 
-图例与读图：
-
-- **实线箭头**是调用或启动。
-- **虚线箭头**是结束状态返回。
-- **窄竖条**表示该次活动区间。
-- **注释框**说明进程内部动作。
+**图例**　实线箭头是调用或启动，虚线箭头是结束状态返回，窄竖条表示该次活动区间，注释框说明进程内部动作。
 
 节点底色随阅读器主题变化，不承担额外含义；纵向距离不表示耗时，多个活动条也不表示有多个 CPU。
 
@@ -341,7 +325,7 @@ sequenceDiagram
 
 <a id="section-9-5-1"></a>
 
-### 9.5.1\_先只配置，观察 west 传给 CMake 的参数
+### 9.5.1 先只配置，观察 west 传给 CMake 的参数
 
 这里复用 [P008 §8.5](P008_选择应用与硬件目标并构建.md#85_windows-ucrt64-明确工具和路径边界) 已验证的工具、SDK 和 CMSIS；工作区核对见[本章 §9.2](P009_west工作区与构建入口.md#section-9-2)。
 
@@ -367,7 +351,7 @@ west 还会传 `WEST_PYTHON`、`WEST_TOPDIR`、`WEST_VERSION` 等来源信息，
 
 <a id="section-9-5-2"></a>
 
-### 9.5.2\_构建，以及与直接 CMake 共用目录
+### 9.5.2 构建，以及与直接 CMake 共用目录
 
 先完成[§9.5.1 的配置](P009_west工作区与构建入口.md#section-9-5-1)，再运行下面的构建；不要删除刚生成的 `west-demo`。
 
@@ -413,7 +397,7 @@ west build -d build/learning-tools/first-ucrt-zip
 
 <a id="section-9-6"></a>
 
-## 9.6\_常用方式要分清参数交给谁
+## 9.6 常用方式要分清参数交给谁
 
 至此，同一工程已有两种操作：维护清单中的源码版本，或按现有源码编译应用。以后只改 `main.c` 就构建；清单修订变了才核对并更新相应项目；增加清单外组件则调整模块输入。把动作和对象对应起来，比记住一组固定的命令顺序更适合日常开发。
 
@@ -454,7 +438,7 @@ west 的 `.west/config` 和 CMake 的 `CMakeCache.txt` 也不同：前者保存�
 
 `west zephyr-export` 是 [P008 源码包导出](P008_选择应用与硬件目标并构建.md#zephyr-package-export)的 west 封装：`scripts/west_commands/export.py` 调用 CMake，以 `-P` 执行源码的 `share/zephyr-package/cmake/zephyr_export.cmake`。它依赖当前工作区能加载正确的 Zephyr 扩展；导出脚本本身也可直接运行，适用于没有 west 工作区的 ZIP 路线。SDK 的 `setup.cmd /c` 注册 SDK 自己的包，作用范围见 P004。两种注册都不能下载 CMSIS，也不等于把东西安装进 venv。本例已经显式给出 Zephyr_DIR，无须为了构建再重复注册。
 
-### 9.6.1\_按失败发生在哪一层处理
+### 9.6.1 按失败发生在哪一层处理
 
 | 现象 | 先查哪里 | 不应当用什么替代 |
 | --- | --- | --- |
@@ -471,4 +455,6 @@ flash/debug 属于 Zephyr 扩展，通过所选板与生成的 runner 配置调�
 完成本章后，读者应能指出：west 程序装在哪里；`.west/config` 怎样选中官方清单；CMSIS 落在哪个目录；build 命令从哪个源码文件来；一条 west build 怎样成为 CMake configure/generate 和 build；为什么原来的 SDK 查找错误不会因为换入口自动消失。接着读 [P011 输入与依赖发现](P011_Zephyr的CMake输入与依赖发现.md)，深入工程怎样消费已经准备好的对象。
 
 
-阅读导航：前一阶段：[P008_选择应用与硬件目标并构建](P008_选择应用与硬件目标并构建.md)；下一阶段：[P010_工程分层与驱动模型](P010_工程分层与驱动模型.md)。
+---
+
+上一章　[第 8 章 · 选择应用与硬件目标并构建](P008_选择应用与硬件目标并构建.md)　·　下一章　[第 10 章 · 从板目标到串口驱动](P010_工程分层与驱动模型.md)

@@ -8,13 +8,15 @@ domains: [zephyr, cmake, tools]
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# 第12章\_从构建目录读懂一次 Zephyr 构建
+# 第 12 章　从构建目录读懂一次 Zephyr 构建
 
-P011 从 `samples/hello_world/CMakeLists.txt` 中的 `target_sources(app PRIVATE src/main.c)` 出发，解释了应用和驱动如何加入同一份固件。现在从另一个方向读这个工程：手里有一份构建目录，怎样知道它编的是哪个应用、哪块板，又用的是哪一个编译器？
+拿到一个刚编过的目录，先别重新配置。上次选了哪个应用、哪块板、哪一套编译器？如果编译命令还在引用旧路径，又该从哪里查起？
+
+先在 `CMakeCache.txt` 中找配置时采用的值，再在 `build.ninja` 或编译数据库中找实际生成的命令。上一章从 `target_sources(app PRIVATE src/main.c)` 追到源文件，这一章从留下的结果倒查同一次构建。
 
 <a id="section-12-1"></a>
 
-## 12.1\_一次构建留下什么
+## 12.1 一次构建留下什么
 
 沿用 [P010 直接用 CMake 构建 AN386 的实验](P010_工程分层与驱动模型.md#section-10-1-1)。命令中的 `-S samples/hello_world` 指向应用，`-B build/learning-tools/p010/cmake-an386` 指定输出位置。以下文件名都从这个输出目录算起。用 west 或 P008 做过同一单镜像构建的读者也可以读自己的输出目录。
 
@@ -44,7 +46,7 @@ flowchart TD
 <a id="section-12-2-1"></a>
 <a id="section-12-2-2"></a>
 
-## 12.2\_从记录中认出应用和工具链
+## 12.2 从记录中认出应用和工具链
 
 先确认查的是哪一次配置。下面的命令默认读 P010 的直接 CMake 路线；若要读 P008 的结果，在同一 UCRT64 终端先执行 `export AN386_BUILD_DIR=build/learning-tools/first-ucrt-zip`。两条查询使用同一个目录。
 
@@ -101,7 +103,7 @@ PY
 <a id="section-12-1-2"></a>
 <a id="section-12-3"></a>
 
-## 12.3\_换了终端里的 SDK，为何仍用旧编译器
+## 12.3 换了终端里的 SDK，为何仍用旧编译器
 
 普通 CMake 工程也会遇到这个问题的前半段：`-D名字=值` 把值写进所选构建目录，关闭终端后仍然保留。在脚本中写 `${名字}` 时，CMake <span style="color:var(--typora-code-color-175cd3, #175cd3)">先查当前可见的普通变量，再查同名缓存项</span>；要专门读启动进程时的环境，则写 `$ENV{名字}`。环境和缓存同时给了 SDK 路径，究竟取哪个，要看 Zephyr 怎样写它的 SDK 查找脚本。
 
@@ -131,7 +133,7 @@ set(${var} $ENV{${var}} CACHE INTERNAL "Cached environment variable ${var}")
 
 <a id="section-12-2-3"></a>
 
-## 12.4\_从第一处失败找回工程输入
+## 12.4 从第一处失败找回工程输入
 
 假设编译 Cortex-M 源文件时，第一条错误是找不到 `core_cm4.h`。这时 Ninja 已经开始执行编译任务，可以从失败的文件向前追三步：
 
@@ -148,4 +150,6 @@ set(${var} $ENV{${var}} CACHE INTERNAL "Cached environment variable ${var}")
 
 下载时的代理认证和配置时 Python 打不开 YAML 各有自己的报错现场。[按原始诊断核对 UCRT64 故障](reference/UCRT64构建故障与源码依据.md)
 
-阅读导航：[P011 Zephyr 的 CMake 输入与依赖发现](P011_Zephyr的CMake输入与依赖发现.md) · [P013 自定义源码模块与配置开关](P013_自定义源码模块与配置开关.md)
+---
+
+[P011 Zephyr 的 CMake 输入与依赖发现](P011_Zephyr的CMake输入与依赖发现.md) · [P013 自定义源码模块与配置开关](P013_自定义源码模块与配置开关.md)
