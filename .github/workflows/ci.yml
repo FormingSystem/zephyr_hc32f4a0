@@ -27,6 +27,13 @@ jobs:
       - run: west init -l .
       - run: west update --narrow --fetch-opt=--depth=1
       - run: west manifest --validate
+      - name: Link the west checkout for local source references
+        shell: pwsh
+        run: |
+          $type = if ($IsWindows) { 'Junction' } else { 'SymbolicLink' }
+          New-Item -ItemType $type -Path zephyr -Target (Resolve-Path ../zephyr).Path
+          New-Item -ItemType Directory -Path modules -Force | Out-Null
+          New-Item -ItemType $type -Path modules/hal -Target (Resolve-Path ../modules/hal).Path
       - run: python learning/check_docs.py
       - name: Check project tooling
         shell: bash

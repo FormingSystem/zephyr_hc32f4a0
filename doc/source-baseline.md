@@ -68,6 +68,44 @@ python -c "from pathlib import Path; files = ['zephyr/VERSION', 'zephyr/CMakeLis
 
 五项都应为 `True`。其中 `zephyr/VERSION` 检查官方源码的位置，`hc32/zephyr/module.yml` 检查本项目的 HC32 模块入口。离线机器可以直接接收这三个 ZIP，解压后直接配置工程。
 
+<a id="reading-source-links"></a>
+
+## 让教材直接打开本机的 Zephyr 源码
+
+P01—P03 的源码链接从下游仓库根的 `zephyr/` 查找文件。例如 P03 的「应用的 CMakeLists.txt」打开 [hello_world/CMakeLists.txt](../zephyr/samples/hello_world/CMakeLists.txt)。如果你把官方下载包解压在本仓，只要 `zephyr/VERSION` 位于这一层，就可以直接在本地阅读器里点开。
+
+如果你用上方的 west 清单建立了工作区，实际源码在下游仓库旁边。可以在下游目录建立指向那份源码的目录链接。两种终端选一种执行；示例同时接入 `zephyr/` 和 `modules/hal/`，这样教材中的 CMSIS 与厂商代码也能点开。已有对应目录时直接复用。
+
+**Windows PowerShell**，从工作区根进入下游仓库：
+
+```powershell
+cd hc32-downstream
+if ((Test-Path -LiteralPath ../zephyr/VERSION) -and !(Test-Path -LiteralPath zephyr)) {
+    New-Item -ItemType Junction -Path zephyr -Target (Resolve-Path ../zephyr).Path
+}
+if ((Test-Path -LiteralPath ../modules/hal/cmsis_6) -and !(Test-Path -LiteralPath modules/hal)) {
+    New-Item -ItemType Directory -Path modules -Force | Out-Null
+    New-Item -ItemType Junction -Path modules/hal -Target (Resolve-Path ../modules/hal).Path
+}
+Get-Item zephyr/samples/hello_world/CMakeLists.txt
+```
+
+**Linux 或 macOS Bash**，从工作区根进入下游仓库：
+
+```bash
+cd hc32-downstream
+if [ -f ../zephyr/VERSION ] && [ ! -e zephyr ] && [ ! -L zephyr ]; then
+    ln -s ../zephyr zephyr
+fi
+if [ -d ../modules/hal/cmsis_6 ] && [ ! -e modules/hal ] && [ ! -L modules/hal ]; then
+    mkdir -p modules
+    ln -s ../../modules/hal modules/hal
+fi
+ls zephyr/samples/hello_world/CMakeLists.txt
+```
+
+两个路径指向同一份文件，源码仍由 west 管理，下游 Git 忽略这个阅读入口。对照历史实验时，先看章节注明的修订；本机版本有差异时，可用正文保留的固定修订链接核对当时的实现。
+
 ## 在已有下游克隆中使用 west
 
 已经采用 `仓库根/zephyr` 与 `仓库根/modules/hal` 的工作目录可以保留这个布局。在一个新克隆的下游 Git 根执行 `west init -l hc32`，接着执行 `west update`。此时 `west topdir` 是下游 Git 根，`west manifest --path` 指向 `hc32/west.yml`，应用仍位于 `apps/`。已存在下载文件的目录请使用上节的离线路线。处于另一个 west 工作区之内、需要独立管理的旧布局，可从本工程根运行 `python scripts/configure_west.py`。

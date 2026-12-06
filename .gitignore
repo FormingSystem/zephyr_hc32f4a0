@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 FormingSystem
 # SPDX-License-Identifier: Apache-2.0
 # Reproducible build output and local dependency installations.
-/zephyr/
-/modules/hal/
+/zephyr
+/modules/hal
 /build/
 /build-*/
 /build_*/

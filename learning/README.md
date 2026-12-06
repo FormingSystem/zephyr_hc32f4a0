@@ -11,7 +11,7 @@ domains: [documentation]
 
 # 学习中心
 
-本目录维护原创教材和可复现实验。查上游接口、板卡支持与版本说明，可直接访问 [Zephyr 官方文档](https://docs.zephyrproject.org/latest/index.html)。历史实验的环境补充见[项目实验说明](zephyr_project_notes/README.md)。
+本目录维护原创教材和可复现实验。查上游接口、板卡支持与版本说明，可直接访问 [Zephyr 官方文档](https://docs.zephyrproject.org/latest/index.html)。历史实验的环境补充见[项目实验说明](zephyr_project_notes/README.md)。 教材引用具体实现时，点击文件名即可查看本仓根 `zephyr/` 下的源码。使用 west 同级目录布局时，先按[本地源码阅读入口](../doc/source-baseline.md#reading-source-links)接到已有检出。
 
 这里提供从零准备 Zephyr 环境、理解构建工具并逐步开展实验的 Markdown 笔记、PPT 和配套材料。Windows 主线使用读者自行选择的实验源码根目录；命令执行位置以各章说明为准，不要求固定盘符或作者目录。源码下载、依赖安装、编译、调试及后续移植都围绕这份源码展开。实验会逐步加入 HC32 板级支持、厂商模块、构建与调试工具和文档，最终形成能够独立开发和维护的完整工程。每个文件或工具都在对应实验中创建并解释，不要求起步时已经具备最终目录。
 
