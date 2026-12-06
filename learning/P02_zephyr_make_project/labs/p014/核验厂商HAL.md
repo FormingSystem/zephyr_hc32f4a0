@@ -26,7 +26,7 @@ CMSIS 的已声明项目已在 P005 核验。这里 HAL 的精确匹配无输出
 
 ## 选择源码目录并核验版本
 
-**准备 HC32F4A0 主线时才执行本节；只进行 MPS2 对照构建时跳过这次下载。** 14.2 已确认当前官方清单没有 `hal_xhsc`，因此不能直接写 `west update hal_xhsc`。这与 CMSIS 已有清单项不同。先在 [hal_xhsc 固定提交](https://github.com/zephyrproject-rtos/hal_xhsc/tree/a84e04900616f68097d80cda2e89eaa8af3afadd) 核对 `hc32_ddl/hc32f4a0/soc/hc32f4a0.h` 和 `drivers/inc/hc32_ll_usart.h`，确认芯片和 API 与本次移植匹配。
+**准备 HC32F4A0 主线时才执行本节；只进行 MPS2 对照构建时跳过这次下载。** 14.2 已确认当前官方清单没有 `hal_xhsc`，因此不能直接写 `west update hal_xhsc`。这与 CMSIS 已有清单项不同。先在 [hal_xhsc 固定提交](../../../../modules/hal/xhsc/) 核对 `hc32_ddl/hc32f4a0/soc/hc32f4a0.h` 和 `drivers/inc/hc32_ll_usart.h`，确认芯片和 API 与本次移植匹配。
 
 首次获取时，将 HAL 克隆到与 Zephyr 源码根同级的 `hal_xhsc` 目录。已有 `hal_xhsc-zephyr` 的读者可直接使用原目录。两者的模块名都由 `zephyr/module.yml` 声明；许可证和 DDL 源码随厂商库提供。
 

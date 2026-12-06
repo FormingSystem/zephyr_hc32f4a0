@@ -6,7 +6,7 @@
 
 ## 查找适配驱动的 Kconfig 和 CMake 入口
 
-在本次构建目录打开 `Kconfig/Kconfig.modules`，搜索 `hc32_port/Kconfig`。模块发现脚本根据 `build.kconfig` 把这条路径写成 `osource` 引用。Kconfig 求值时沿引用进入模块，在 `if SERIAL` 下读入 `drivers/serial/Kconfig.hc32`。当串口子系统启用、SoC 为 `HC32F4A0PITB` 且存在已启用的 `xhsc,hc32-uart` 节点时，`UART_HC32` 默认取 `y`。可在 `zephyr/.config` 核对 `CONFIG_UART_HC32=y`，再读模块根 CMakeLists.txt 中按此值选源的语句。[生成 Kconfig 入口的实现](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/scripts/zephyr_module.py#L235-L261) · [适配模块的串口配置定义](../../board/labs/hc32_port/drivers/serial/Kconfig.hc32)
+在本次构建目录打开 `Kconfig/Kconfig.modules`，搜索 `hc32_port/Kconfig`。模块发现脚本根据 `build.kconfig` 把这条路径写成 `osource` 引用。Kconfig 求值时沿引用进入模块，在 `if SERIAL` 下读入 `drivers/serial/Kconfig.hc32`。当串口子系统启用、SoC 为 `HC32F4A0PITB` 且存在已启用的 `xhsc,hc32-uart` 节点时，`UART_HC32` 默认取 `y`。可在 `zephyr/.config` 核对 `CONFIG_UART_HC32=y`，再读模块根 CMakeLists.txt 中按此值选源的语句。[生成 Kconfig 入口的实现（第 235–261 行）](../../../zephyr/scripts/zephyr_module.py) · [适配模块的串口配置定义](../../board/labs/hc32_port/drivers/serial/Kconfig.hc32)
 
 ```cmake
 # 只读：教材原件 hc32_port/CMakeLists.txt 中的 UART 选源语句。
