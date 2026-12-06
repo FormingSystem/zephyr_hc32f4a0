@@ -8,12 +8,13 @@ domains: [computer-architecture, embedded]
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# 第1章\_DMA缓冲所有权与缓存交接
+# 第 1 章　DMA 缓冲所有权与缓存交接
 
-> [P01 总目录](../大纲.md) / [P017 DMA缓存与总线竞争](大纲.md) / 第 1 篇（共 3 篇）
+CPU 刚在发送缓冲里改了像素，DMA 却可能读到旧画面。CPU 可以在缓存里持有新值，DMA 沿自己的路径访问 RAM。先跟一幅图从绘制到发送的所有权变化，再把数据方向反过来，判断接收时该处理哪一份副本。
 
+<a id="opening-model"></a>
 
-CPU 与 DMA 都能访问某块 RAM，并不意味着它们此刻看到相同数据。缓存可能保存 CPU 的副本，DMA 则沿自己的路径访问内存。本专题用显示发送缓冲解释所有权，再把方向反转到接收。
+## 1.1 从 CPU 绘图到 DMA 读取同一块缓冲
 
 ```mermaid
 %%{init: {"markdownAutoWrap": false, "flowchart": {"wrappingWidth": 280}, "themeVariables": {"fontSize": "16px"}}}%%
@@ -37,11 +38,9 @@ flowchart TB
  class CACHE,RAM storage
 ```
 
-图例：**蓝色节点表示一般参与者，紫色突出处理或决策，橙色表示保存的数据或状态。**
+**图例**　先区分橙色的两个位置，即 CPU 缓存行与 DMA 可达的 RAM。紫色节点依次完成同步、启动和完成条件检查。实线是数据或所有权交接顺序；两个阶段共享同一缓冲，不是复制出两份应用数组。
 
-实线是数据或所有权交接顺序；两个阶段共享同一缓冲，不是复制出两份应用数组。
-
-- `D-cache(Data Cache-数据缓存)：保留 CPU 数据访问的缓存副本。`
+- **D-cache**（Data Cache，数据缓存），保留 CPU 数据访问的缓存副本。
 - clean 将需要写回的修改送向内存。
 - invalidate 丢弃缓存副本，使后续读取重新获得内存内容。
 
@@ -53,7 +52,7 @@ M7 数据缓存行按32字节组织。维护 API 的范围扩展可能涉及缓�
 
 <a id="section-1"></a>
 
-## 1.1\_缓存维护之前先约定谁可以碰缓冲
+## 1.2 缓存维护之前先约定谁可以碰缓冲
 
 设 CPU 在可缓存的 SRAM 中画好一帧，再由 DMA 送往显示器。发送缓冲在三个时刻分别归谁使用？
 

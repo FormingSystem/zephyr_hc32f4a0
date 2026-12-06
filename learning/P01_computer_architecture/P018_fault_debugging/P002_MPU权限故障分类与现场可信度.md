@@ -8,20 +8,15 @@ domains: [computer-architecture, debugging]
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# 第2章\_MPU权限故障分类与现场可信度
-
-> [P01 总目录](../大纲.md) / [P018 MPU故障与调试](大纲.md) / 第 2 篇（共 3 篇）
-
-本篇路线：
-
-- [2.1_MPU 限制访问，但不把地址变成另一地址](#section-1)
-- [2.2_故障分类怎样帮助缩小范围](#section-2)
-- [2.3_先确认帧合法，再从返回 PC 找代码](#section-3)
-- [2.4_用一条故意非法的指令预测故障路径](#section-4)
-- [2.5_调试器看见的状态也有观察条件](#section-5)
-
+# 第 2 章　MPU 权限故障分类与现场可信度
 
 前面已经能生成固件、解释栈帧，也知道不正确的地址和并发交接会产生问题。现在程序突然进入 `Default_Handler`，CPU 为什么停在这里？若只反复点击运行，我们无法知道是中断入口缺失、非法指令还是访存错误。
+
+- [2.1 MPU 限制访问，但不把地址变成另一地址](#section-1)
+- [2.2 故障分类怎样帮助缩小范围](#section-2)
+- [2.3 先确认帧合法，再从返回 PC 找代码](#section-3)
+- [2.4 用一条故意非法的指令预测故障路径](#section-4)
+- [2.5 调试器看见的状态也有观察条件](#section-5)
 
 诊断的第一步是保留并解释现场：当前在哪种异常里，哪一层报告错误，被打断时的 PC 与栈是否可信。保护机制和调试接口提供了观察依据，但它们不会自动把所有错误归纳成一行 C 源码。
 
@@ -29,7 +24,7 @@ domains: [computer-architecture, debugging]
 
 <a id="section-1"></a>
 
-## 2.1\_MPU 限制访问，但不把地址变成另一地址
+## 2.1 MPU 限制访问，但不把地址变成另一地址
 
 **存储器保护单元（Memory Protection Unit，MPU）** 按区域设置访问权限、执行权限和存储属性。例如，可以把一块区域设为不允许执行，避免把数据缓冲区误当代码；也可以给 DMA 缓冲区设置合适缓存属性。
 
@@ -45,19 +40,19 @@ M7 MPU 区域设置涉及基址、以 2 的幂为单位的大小、对齐、访�
 
 <a id="section-2"></a>
 
-## 2.2\_故障分类怎样帮助缩小范围
+## 2.2 故障分类怎样帮助缩小范围
 
 先从左图的故障状态读原因，再到右图验证栈帧。例如，[labs/fault_demo.S](../labs/fault_demo.S) 的 `udf #0` 会触发未定义指令故障。在 CMSIS 的 [core_cm7.h](../../../modules/hal/cmsis_6/CMSIS/Core/Include/core_cm7.h) 搜索 `SCB_CFSR_UNDEFINSTR_Msk`，就能把硬件报告的 CFSR 位和这个具体原因对应起来。随后仍要确认异常成功入栈、帧落在可读 RAM 内，才从保存的 PC 回查反汇编。
 
 ![故障状态与异常帧两条证据路径及有效性条件](../assets/p018-fault-evidence.svg)
 
-图例：**紫色是观察起点，蓝色是故障状态及地址证据，橙色是栈帧可靠性与代码定位**。两条路径是诊断职责，不表示两颗 CPU，也不要求先执行完一侧才允许查看另一侧。
+**图例**　**紫色是观察起点，蓝色是故障状态及地址证据，橙色是栈帧可靠性与代码定位**。两条路径是诊断职责，不表示两颗 CPU，也不要求先执行完一侧才允许查看另一侧。
 
-名称注释：
+**图中术语**
 
-- `CFSR（Configurable Fault Status Register－可配置故障状态寄存器）：记录分类故障状态。`
-- `HFSR（HardFault Status Register－硬故障状态寄存器）：记录升级等原因。`
-- `MMFAR / BFAR（MemManage / BusFault Address Register－存储管理/总线故障地址寄存器）：在相应有效位成立时提供地址线索。`
+- **CFSR**（Configurable Fault Status Register，可配置故障状态寄存器），记录分类故障状态。
+- **HFSR**（HardFault Status Register，硬故障状态寄存器），记录升级等原因。
+- **MMFAR / BFAR**（MemManage / BusFault Address Register，存储管理/总线故障地址寄存器），在相应有效位成立时提供地址线索。
 
 MMARVALID、BFARVALID 是地址有效位，PC 是程序计数器；图下继续解释各状态之间的关系。
 
@@ -85,7 +80,7 @@ MMFAR（MemManage Fault Address Register，存储管理故障地址寄存器）�
 
 <a id="section-3"></a>
 
-## 2.3\_先确认帧合法，再从返回 PC 找代码
+## 2.3 先确认帧合法，再从返回 PC 找代码
 
 若异常进入成功、栈未损坏且帧类型已确定，可按第16专题的布局读取保存的 PC，再用 ELF 符号和反汇编定位附近指令。但若错误恰好发生在入栈、出栈或非法栈地址上，不能先假设帧完整，然后对其任意解引用。
 
@@ -99,7 +94,7 @@ MMFAR（MemManage Fault Address Register，存储管理故障地址寄存器）�
 
 <a id="section-4"></a>
 
-## 2.4\_用一条故意非法的指令预测故障路径
+## 2.4 用一条故意非法的指令预测故障路径
 
 下面是一份可汇编的实验函数。`UDF` 是 Undefined，未定义指令，用于主动触发相应异常。它是故障实验，**不要在未保留恢复办法的产品程序中随意调用**。
 
@@ -125,7 +120,7 @@ trigger_usage_fault:
 
 <a id="section-5"></a>
 
-## 2.5\_调试器看见的状态也有观察条件
+## 2.5 调试器看见的状态也有观察条件
 
 **串行线调试（Serial Wire Debug，SWD）** 是 Arm 调试接口，常用 SWDIO、SWCLK 等连接探针与芯片。探针可以帮助下载、暂停、读取寄存器、设置断点；这些操作通过调试硬件完成，不能与普通 UART 通信混为一谈。
 
