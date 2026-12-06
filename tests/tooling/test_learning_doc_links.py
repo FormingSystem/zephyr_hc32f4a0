@@ -40,6 +40,21 @@ class LearningDocLinksTest(unittest.TestCase):
         )
         self.assertFalse(result)
 
+    def test_chapter_title_with_book_spacing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            chapter = root / "learning/P008_构建.md"
+            chapter.parent.mkdir()
+            body = ("id: build\ntitle: 构建\nkind: lab\nstatus: maintained\ndomains: [build]\n"
+                    "# 第 8 章　构建\n## 8.1 选择应用\n## 8.2　核验产物\n")
+            for title, fails in ((body, False), (body.replace("第 8 章", "第 9 章"), True),
+                                 (body.replace("8.2", "8.3"), True)):
+                with self.subTest(title=title), patch.object(check_docs, "ROOT", root), \
+                        patch.object(check_docs, "files", return_value=iter([chapter])), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    chapter.write_text(title, encoding="utf-8")
+                    self.assertEqual(bool(check_docs.main()), fails)
+
     def test_missing_local_anchor_is_reported(self):
         result, output = self.check_document("[本章](#missing)\n")
         self.assertTrue(result)

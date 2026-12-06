@@ -75,9 +75,9 @@ def main():
             if not re.match(r"P\d{3}_", path.name):
                 errors.append(f"{path.name}: 章节文件使用三位编号 P000/P001")
             number = int(chapter.group(1))
-            if not re.search(rf"^# (?:{number}\. |第{number}章\\_)\S", body, re.M):
+            if not re.search(rf"^# (?:{number}\. |第{number}章\\_|第 {number} 章[ \u3000]+)\S", body, re.M):
                 errors.append(f"{path.name}: 章编号与文件名不一致")
-            sections = re.findall(rf"^## {number}\.(\d+)(?: |\\_)", body, re.M)
+            sections = re.findall(rf"^## {number}\.(\d+)(?:[ \u3000]|\\_)", body, re.M)
             if re.match(r"P\d{3}_\d{2}_", path.name):
                 errors.append(f"{path.name}: 独立主题须递增三位章号，不使用二级文件序号")
             if list(map(int, sections)) != list(range(1, len(sections) + 1)):
