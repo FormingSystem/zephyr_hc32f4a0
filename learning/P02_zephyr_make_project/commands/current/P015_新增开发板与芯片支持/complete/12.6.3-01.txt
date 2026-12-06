@@ -1,4 +1,4 @@
-# P015 / 15.6.3\_接入复位、时钟和链接布局
+# P03 / 参考模块 · 引入启动与链接输入
 # 先核对正文的终端、目录与前提，再执行此完整操作单元。
 # UCRT64；源码根；保留原 SPDX 和版权。
 (
@@ -6,6 +6,7 @@ set -eu
 cd "$ZEPHYR_BASE"
 test -f build/learning-tools/p003/hc32_port/soc/xhsc/hc32f4a0/soc.yml
 for name in CMakeLists.txt soc.c soc.h reset_hook.S icg.ld hc32_ll_conf.h hc32f4xx_conf.h; do
+  test -f "$HC32_PORT_SOURCE/soc/xhsc/hc32f4a0/$name" || { printf '原件缺少 %s\n' "$name" >&2; exit 1; }
   if test -e "build/learning-tools/p003/hc32_port/soc/xhsc/hc32f4a0/$name"; then
     printf '目标已存在，停止复制：%s\n' "$name" >&2
     exit 1
