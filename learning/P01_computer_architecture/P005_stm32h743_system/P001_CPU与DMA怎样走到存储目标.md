@@ -8,20 +8,21 @@ domains: [computer-architecture, embedded]
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# 第1章\_CPU与DMA怎样走到存储目标
+# 第 1 章　CPU 与 DMA 怎样走到存储目标
 
-> [P01 总目录](../大纲.md) / [P005 走进STM32H743芯片架构](大纲.md) / 第 1 篇（共 3 篇）
+把一块接收缓冲放进 H743 的 RAM，CPU 能够读写它。换成 DMA 搬运，怎样确认 DMA 也能到达同一地址？要从发起访问的部件出发，沿互连、桥和时钟域找到存储器或外设；地址表给出的是目的地。
 
+<a id="opening-model"></a>
 
-本专题把 CPU 看作能发起访问的执行者，把存储器与外设看作目标。要理解 H743，必须再加入连接二者的互连、桥和时钟域。能在地址地图上找到一块 RAM，不等于所有主设备都能以相同路径访问它。
+## 1.1 在 H743 上从访问发起者找到存储目标
 
 ![H743中CPU与DMA沿不同接口访问存储及外设](../assets/p005-topic-system.svg)
 
-图例：蓝色实线沿请求方向表示选取的逻辑访问路径，读取结果沿相应接口返回；D1蓝底与D2橙底表示不同域，不是完整芯片连线图。RCC配置依赖写在图下。省略 D3、其他主设备及若干存储目标，不据此推断被省略对象不存在。
+**图例**　蓝色实线沿请求方向表示选取的逻辑访问路径，读取结果沿相应接口返回；D1蓝底与D2橙底表示不同域，不是完整芯片连线图。RCC配置依赖写在图下。省略 D3、其他主设备及若干存储目标，不据此推断被省略对象不存在。
 
-- `TCM(Tightly Coupled Memory-紧耦合存储器)：通过核侧接口服务指令或数据。`
-- `DMA(Direct Memory Access-直接存储器访问)：在配置后搬运数据。`
-- `RCC(Reset and Clock Control-复位与时钟控制)：管理相关时钟与复位。`
+- **TCM**（Tightly Coupled Memory，紧耦合存储器），通过核侧接口服务指令或数据。
+- **DMA**（Direct Memory Access，直接存储器访问），在配置后搬运数据。
+- **RCC**（Reset and Clock Control，复位与时钟控制），管理相关时钟与复位。
 - AXI、AHB 分别是 Advanced eXtensible Interface、Advanced High-performance Bus，属于互连协议。
 
 从 CPU 访问 AXI SRAM 与从 DMA1 访问某缓冲区，是两次由不同主设备发起的事务。选择缓冲区时，要从**发起者**沿手册中的互连走向目标，不能只看 CPU 是否能读到。典型 H743 中 DMA1/2 不能像 CPU 一样直接使用 DTCM；把数组放入 DTCM 后，CPU 测试成功也不能证明 DMA 接入正确。MDMA 等其他主设备另查其路径，不把 DMA 当成一种完全相同的器件。
@@ -30,7 +31,7 @@ domains: [computer-architecture, embedded]
 
 <a id="section-1"></a>
 
-## 1.1\_同一根引脚为什么还需要时钟和复用选择
+## 1.2 同一根引脚为什么还需要时钟和复用选择
 
 在板上看到一根引脚，不意味着 CPU 写一个串口寄存器就会从它发送数据。引脚单元可以连接不同内部功能，复用选择负责把指定外设的输入输出接到这个引脚。外设时钟则决定内部状态机能否推进，<span style="color:var(--typora-code-color-175cd3, #175cd3)">二者分别解决“连到哪里”与“是否工作”</span>。
 

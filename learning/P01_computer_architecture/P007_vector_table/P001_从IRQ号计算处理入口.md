@@ -8,12 +8,13 @@ domains: [computer-architecture, embedded]
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# 第1章\_从IRQ号计算处理入口
+# 第 1 章　从 IRQ 号计算处理入口
 
-> [P01 总目录](../大纲.md) / [P007 复位与中断向量表](大纲.md) / 第 1 篇（共 3 篇）
+已知一个外部 IRQ 号，处理器怎样找到处理函数？向量表的每个槽保存四字节入口数据。先按字节地址算出槽位，再读取槽里的入口值；实际芯片的 IRQ 号要从器件头文件与参考手册核对。
 
+<a id="opening-model"></a>
 
-向量表是一组入口数据。先具备字节地址与四字节读取的概念，就能把“发生中断后跳到函数”拆成可计算步骤。下面使用一个普通外部 IRQ 的模型；实际 IRQ 号必须来自当前芯片的器件头与手册。
+## 1.1 从中断号算出向量槽地址
 
 ```mermaid
 %%{init: {"markdownAutoWrap": false, "flowchart": {"wrappingWidth": 280}, "themeVariables": {"fontSize": "16px"}}}%%
@@ -34,12 +35,10 @@ flowchart TB
  class BASE,WORD,STACK storage
 ```
 
-图例：**蓝色节点表示一般参与者，紫色突出处理或决策，橙色表示保存的数据或状态。**
+**图例**　紫色节点检查中断资格与入口，橙色节点给出向量表基址、入口值和返回所需的栈帧。实线是选择入口的依赖关系，虚线连接返回所需状态，图没有把向量查找与压栈画成逐周期时序。
 
-实线是选择入口的依赖关系，虚线连接返回所需状态，图没有把向量查找与压栈画成逐周期时序。
-
-- `NVIC(Nested Vectored Interrupt Controller-嵌套向量中断控制器)：管理中断挂起、优先级与接受条件。`
-- `VTOR(Vector Table Offset Register-向量表偏移寄存器)：提供可重定位向量表的位置。`
+- **NVIC**（Nested Vectored Interrupt Controller，嵌套向量中断控制器），管理中断挂起、优先级与接受条件。
+- **VTOR**（Vector Table Offset Register，向量表偏移寄存器），提供可重定位向量表的位置。
 
 假设 VTOR 为 `0x08000000`，IRQ 为 40，则异常编号为 56，槽位偏移为 `56×4=224=0xE0`。CPU 要读的地址是 `0x080000E0`。若其中保存 `0x08001235`，它包含 Thumb 入口状态，代码位置对应 `0x08001234`。表项地址与代码地址完全不同；把代码直接放进表项会把机器码误当作指针。
 
@@ -49,7 +48,7 @@ flowchart TB
 
 <a id="section-1"></a>
 
-## 1.1\_一张正确的表怎样仍然跳进错误处理函数
+## 1.2 一张正确的表怎样仍然跳进错误处理函数
 
 先在 [labs/startup.S](../labs/startup.S) 找到 `vector_table`。教学镜像把外部中断槽位统一填为：
 
