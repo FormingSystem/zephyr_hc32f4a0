@@ -1,4 +1,4 @@
-# Linux Bash；沿用 P003 Linux 的 SDK 与 P006 模块位置。
+# Linux Bash。使用 P002 Linux 安装的 SDK 和 P005 核验的模块目录。
 (
 set -e
 cd ~/zephyrproject/zephyr

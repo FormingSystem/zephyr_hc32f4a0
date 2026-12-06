@@ -1,4 +1,4 @@
-# Windows PowerShell；P005、P006 与 8.4 已完成；不下载依赖。
+# Windows PowerShell。使用 P004 的 SDK 和 P005 核验的模块，先完成 8.4 的单镜像构建。
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath 'G:\zephyr_practice\zephyr-main'
 $src = (Get-Location).Path.Replace('\', '/')

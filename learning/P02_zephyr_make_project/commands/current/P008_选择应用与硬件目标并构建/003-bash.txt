@@ -1,4 +1,4 @@
-# Windows UCRT64；当前目录任意；使用 P004 准备的原生 Windows CMake。
+# Windows UCRT64，任意目录。使用 P003 准备的 Windows 原生 CMake。
 (
 set -e
 cd /g/zephyr_practice/zephyr-main

@@ -1,4 +1,4 @@
-# Linux Bash；P003 Linux、P006 与 8.3 已完成；不下载依赖。
+# Linux Bash。按 P002 Linux 准备环境和 SDK，按 P005 核验模块，并完成 8.3 的单镜像构建。
 (
 set -e
 cd ~/zephyrproject/zephyr

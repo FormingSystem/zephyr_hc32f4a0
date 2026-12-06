@@ -1,4 +1,4 @@
-# Linux Bash；当前目录任意；沿用 P003 Linux 的源码位置。
+# Linux Bash，任意目录。源码位于 P002 Linux 准备的 ~/zephyrproject/zephyr。
 (
 set -e
 cd ~/zephyrproject/zephyr

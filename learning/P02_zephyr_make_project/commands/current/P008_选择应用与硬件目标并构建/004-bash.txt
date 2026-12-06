@@ -1,4 +1,4 @@
-# Linux Bash；P003 Linux 与 P006 已完成；不在 UCRT64 执行。
+# Linux Bash。按 P002 Linux 准备源码、venv 和 SDK，按 P005 核验模块。
 (
 set -e
 cd ~/zephyrproject/zephyr

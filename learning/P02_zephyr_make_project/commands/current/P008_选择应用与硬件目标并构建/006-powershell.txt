@@ -1,4 +1,4 @@
-# Windows PowerShell；P003 PowerShell、P005 和 P006 已完成。
+# Windows PowerShell。按 P002 PowerShell 准备源码和 venv，按 P004 安装 SDK，按 P005 核验模块。
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath 'G:\zephyr_practice\zephyr-main'
 $route = 'zip'                   # 正确 west 工作区可改为 west

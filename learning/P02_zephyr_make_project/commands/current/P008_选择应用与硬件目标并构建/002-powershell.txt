@@ -1,4 +1,4 @@
-# Windows PowerShell；当前目录任意；沿用 P003 PowerShell 的源码位置。
+# Windows PowerShell，任意目录。使用 P002 PowerShell 准备的源码目录。
 $ErrorActionPreference = 'Stop'
 $zephyrSource = 'G:\zephyr_practice\zephyr-main'
 $exportScript = Join-Path $zephyrSource 'share\zephyr-package\cmake\zephyr_export.cmake'
