@@ -10,7 +10,7 @@ domains: [zephyr, build]
 
 # 用自己的清单仓库构建树外应用
 
-第一章的问候语能在你的机器上打印。换一位同事，把 `CMakeLists.txt`、`prj.conf`、`src/main.c` 交给他，他拿到了程序，却仍不知道该配哪一版 Zephyr 和 CMSIS。这个实验从这三个文件开始，把构建过它们的依赖版本也记进产品提交。最后请从新工作区的编译记录找出 `main.c` 的绝对路径，验证实际编译的是交给同事的那一份。
+第 2 章的问候语能在你的机器上打印。换一位同事，把 `CMakeLists.txt`、`prj.conf`、`src/main.c` 交给他，他拿到了程序，却仍不知道该配哪一版 Zephyr 和 CMSIS。这个实验从这三个文件开始，把构建过它们的依赖版本也记进产品提交。最后请从新工作区的编译记录找出 `main.c` 的绝对路径，验证实际编译的是交给同事的那一份。
 
 先准备 [P02 的 west、Python 环境、SDK 和构建工具](../../P02_zephyr_make_project/大纲.md)。
 
@@ -36,7 +36,7 @@ flowchart TD
 | `product/zephyr/module.yml` | Zephyr CMake 调起的 `scripts/zephyr_module.py` | 命名可发现的模块，为将来放到 `product/boards/` 下的板登记搜索根 |
 | `product/app/CMakeLists.txt` | CMake | `find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})` 加载构建系统，`target_sources(app PRIVATE src/main.c)` 登记自己的源码 |
 | `product/app/prj.conf` | Zephyr 的 Kconfig 配置步骤 | `CONFIG_KERNEL_BIN_NAME="reader"` 让最终 ELF 采用可辨认的名字 |
-| `product/app/src/main.c` | 构建后端调起的 C 编译器 | 用 `printf` 打印 `P03 application on ...`；完整的三个应用文件见 [P001 第 1.4 节](../P001_从应用到固件的工程分工.md#first-standalone-app) |
+| `product/app/src/main.c` | 构建后端调起的 C 编译器 | 用 `printf` 打印 `P03 application on ...`；完整的三个应用文件见 [第 2 章 1.4 节](../P002_从应用到固件的工程分工.md#first-standalone-app) |
 
 <a id="product-files"></a>
 
@@ -63,7 +63,7 @@ manifest:
 
 ### 用 zephyr/module.yml 登记目录
 
-清单解决了取源码的问题。若以后在产品仓库中新增板卡，还要让配置过程知道去哪里搜。把下面的描述写进 `product/zephyr/module.yml`。`board_root: .` 的点相对于模块根 `product/`，因此读者以后创建的是 `product/boards/`。眼下使用的 AN386 仍由上游提供；把模块取名为 `p03_product` 的好处是构建后能在 `zephyr_modules.txt` 中直接认出它。[给模块中的已有 SoC 新增板卡](../P002_为已有SoC新增开发板.md#board-port-files)
+清单解决了取源码的问题。若以后在产品仓库中新增板卡，还要让配置过程知道去哪里搜。把下面的描述写进 `product/zephyr/module.yml`。`board_root: .` 的点相对于模块根 `product/`，因此读者以后创建的是 `product/boards/`。眼下使用的 AN386 仍由上游提供；把模块取名为 `p03_product` 的好处是构建后能在 `zephyr_modules.txt` 中直接认出它。[给模块中的已有 SoC 新增板卡](../P005_为已有SoC新增开发板.md#board-port-files)
 
 ```yaml
 name: p03_product
@@ -104,4 +104,4 @@ west build -b mps2/an386 -d build/tree-out product/app -- -DCMAKE_EXPORT_COMPILE
 
 从 `workspace/` 执行 `git -C product status --short`，应该能看到自有的 `app/`、`west.yml` 和模块描述所在的 `zephyr/`。最后这一个目录属于 `product/`，里面只有模块描述；真正的上游在与 `product/` 同级的 `workspace/zephyr/`，有自己的 Git 根。这样检查过再提交产品文件，另一台机器就能凭同一份清单复原依赖。
 
-[返回树外下游的工作区布局](../P005_树外下游与树内贡献工程.md#downstream-workspace) · [返回专题大纲](../大纲.md)
+[返回树外下游的工作区布局](../P009_树外下游与树内贡献工程.md#downstream-workspace) · [返回专题大纲](../大纲.md)

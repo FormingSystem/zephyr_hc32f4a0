@@ -1,0 +1,5 @@
+# UCRT64；从已设置的 Zephyr 源码根构建 samples/hello_world，使用 west 工作区。
+cd "$ZEPHYR_BASE"
+west list cmsis cmsis_6 -f '{name} {abspath}'
+west build -b mps2/an386 -d build/learning-tools/p010/west-an386 \
+  samples/hello_world -- -DCMAKE_EXPORT_COMPILE_COMMANDS=ON

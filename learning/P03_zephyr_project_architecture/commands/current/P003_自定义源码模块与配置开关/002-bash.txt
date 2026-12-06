@@ -1,0 +1,12 @@
+# P013 13.4.1：保留开启版，独立构建关闭组件的应用
+# 起点为当前终端 ZEPHYR_BASE 指向的 Zephyr 源码根。
+# Windows UCRT64；前提：模块/应用仍存在；off.conf 是创建应用时提供的附加配置。
+# 使用独立输出目录保留ON结果，只改变本次配置的APP_GREETING开关。
+cd "$ZEPHYR_BASE"
+source .venv/Scripts/activate
+export ZEPHYR_BASE="$PWD"
+west build -b mps2/an386 ../applications/component_hello \
+  -d build/learning-tools/p006/component_hello-off \
+  -- "-DEXTRA_ZEPHYR_MODULES=$PWD/../components/app_greeting" \
+  "-DEXTRA_CONF_FILE=$PWD/../applications/component_hello/off.conf" \
+  -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
