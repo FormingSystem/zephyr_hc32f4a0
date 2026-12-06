@@ -16,7 +16,7 @@ domains: [zephyr, linux, tools]
 
 ![从主机工具到成套源码的准备顺序](assets/p003-linux-diagram-01.svg)
 
-先装主机工具和 Python，再取得 Zephyr 源码及其模块。工作区是 `~/zephyrproject`，其中 `zephyr/` 放主仓，`.venv/` 放项目 Python。本章结束时，应能在新终端恢复环境、找到源码并检查 SDK。应用的编译和板目标的验证在第 8 章完成。
+先装主机工具和 Python，再取得 Zephyr 源码及其模块。工作区是 `~/zephyrproject`，其中 `zephyr/` 放主仓，`.venv/` 放项目 Python。本章结束时，应能在新终端恢复环境、找到源码并检查 SDK。应用的编译和板目标的验证在第 7 章完成。
 
 [按步骤复制 Linux 命令](commands/current/P002_环境安装与源码准备_Linux/README.md) · [专题目录](大纲.md)
 
@@ -73,7 +73,7 @@ type -a cmake ninja python3 dtc gperf
 
 若 CMake 已满足当前源码下限，可跳过 2.2.2。若已有符合要求的 Linux Python，可用它创建 venv 并记录实际版本；以下提供从零安装教程固定版本 3.12.10 的路径。这个补丁号用于复现教程，并非 Zephyr 指定的唯一版本，也不代表最新安全补丁版本。
 
-Linux 安装清单同时包含 `ninja-build` 和 `make`。它们是构建任务执行器，不是目标编译器；Zephyr 在 Linux 上支持两者。P008 先用 Ninja 建立基线，再用 [Make 分支](P008_选择应用与硬件目标并构建.md#linux-make-build)构建同一个应用。后续 Linux 内核专题使用 GNU Make 驱动 Kbuild，因此这里保留 Make。下文构建 CPython 时的 `make` 又属于 CPython 自己的构建规则，不是正在构建 Zephyr。安装了两个工具不会让一次构建自动执行两遍，实际选择由工程入口与生成规则决定。
+Linux 安装清单同时包含 `ninja-build` 和 `make`。它们是构建任务执行器，不是目标编译器；Zephyr 在 Linux 上支持两者。P007 先用 Ninja 建立基线，再用 [Make 分支](P007_选择应用与硬件目标并构建.md#linux-make-build)构建同一个应用。后续 Linux 内核专题使用 GNU Make 驱动 Kbuild，因此这里保留 Make。下文构建 CPython 时的 `make` 又属于 CPython 自己的构建规则，不是正在构建 Zephyr。安装了两个工具不会让一次构建自动执行两遍，实际选择由工程入口与生成规则决定。
 
 依据：[Zephyr 应用构建的主机支持范围](https://docs.zephyrproject.org/latest/develop/application/index.html#building-an-application)，本地原文为 `doc/develop/application/index.rst`。WSL 路线应在 Linux 文件系统中使用 Linux 工具；不要把 Windows 的 mingw32-make 或 SDK 加入这套命令来替换 Linux 包。
 
@@ -220,13 +220,13 @@ cat ../modules/hal/cmsis_6/zephyr/module.yml
 
 **对应模块准备块：** 第 3 行 `west topdir` 应输出 `~/zephyrproject` 的实际绝对路径；第 4 行 `west list` 按 `{url} {revision} {abspath}` 输出来源、修订和落盘位置；第 5 行 `west update cmsis cmsis_6` 才获取模块；第 6—7 行核对本例实际采用的 Core 头及其模块声明。`test -f` 成功时没有文本输出，后续 `cat` 应显示 `name: cmsis_6`。
 
-MPS2 的硬件支持并非只由下载包提供。Zephyr 主仓已有它的板、SoC、ARM 启动架构和所需驱动；这些代码共同实现当前 Zephyr 路线的硬件抽象。Arm Keil 也另外发布 MPS2 BSP/Pack，但本次构建不消费该包，不能将“当前不用外部厂商包”理解为“平台没有 HAL”。设备树、标准驱动接口、具体 IP 实现和独立 HAL 的边界在 [P010 驱动模型](P010_工程分层与驱动模型.md#section-10-3-5) 展开。
+MPS2 的硬件支持并非只由下载包提供。Zephyr 主仓已有它的板、SoC、ARM 启动架构和所需驱动；这些代码共同实现当前 Zephyr 路线的硬件抽象。Arm Keil 也另外发布 MPS2 BSP/Pack，但本次构建不消费该包，不能将“当前不用外部厂商包”理解为“平台没有 HAL”。设备树、标准驱动接口、具体 IP 实现和独立 HAL 的边界在 [P03 P007 驱动模型](../P03_zephyr_project_architecture/P007_从配置产物追到驱动实例.md) 展开。
 
-这条路线为什么还需要 CMSIS？本源码的 `boards/arm/mps2/board.yml` 提供 AN386 目标，`soc/arm/mps2/Kconfig` 选择 Cortex-M4，`modules/cmsis_6/CMakeLists.txt` 为它加入 CMSIS Core 头文件。MPS2 的 UART 则由树内 `drivers/serial/uart_cmsdk_apb.c` 支持；它不是 HC32 外设，华大 DDL 不参与这个应用。可对照 [官方 MPS2 板说明](https://docs.zephyrproject.org/latest/boards/arm/mps2/doc/index.html) 和本地上述文件；真正转向 HC32 时才按 P014 查其设备头与 HAL 来源。
+这条路线为什么还需要 CMSIS？本源码的 `boards/arm/mps2/board.yml` 提供 AN386 目标，`soc/arm/mps2/Kconfig` 选择 Cortex-M4，`modules/cmsis_6/CMakeLists.txt` 为它加入 CMSIS Core 头文件。MPS2 的 UART 则由树内 `drivers/serial/uart_cmsdk_apb.c` 支持；它不是 HC32 外设，华大 DDL 不参与这个应用。可对照 [官方 MPS2 板说明](https://docs.zephyrproject.org/latest/boards/arm/mps2/doc/index.html) 和本地上述文件；真正转向 HC32 时才按 [P03 P004](../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 查其设备头与 HAL 来源。
 
 这次 `west update` 按 `~/zephyrproject/zephyr/west.yml` 取得 CMSIS 源码。到了构建的配置阶段，Zephyr 的模块发现脚本 `scripts/zephyr_module.py` 从工作区取得候选项目的本地路径，再读 CMSIS_6 目录里的 `zephyr/module.yml`。其中的 `cmake-ext: true` 表示 CMake 接入规则放在模块外，本例由 Zephyr 主仓的 `modules/cmsis_6/CMakeLists.txt` 把 Core 头文件目录加入编译路径。板目录里的 `board.yml` 供 Zephyr 的板发现脚本核对硬件目标，与获取哪一版 CMSIS 分属两个步骤。[Zephyr 模块与 west 项目](https://docs.zephyrproject.org/latest/develop/modules.html#modules-vs-west-projects) · [板目标的命名](https://docs.zephyrproject.org/latest/hardware/porting/board_porting.html#board-terminology)
 
-若不存在这个项目，先检查所选修订的清单及 import；不能照旧截图新建一个假的模块。Windows 的 P005 下载与 P008/P014 构建主线同样由 west 管理 CMSIS，直接调用 CMake 也可自动发现；ZIP 路线与 west 路线是并列选择，前者显式设置 ZEPHYR_MODULES，不要求先建工作区。
+若不存在这个项目，先检查所选修订的清单及 import；不能照旧截图新建一个假的模块。Windows 的 P005 下载与 P007/P03 P004 构建主线同样由 west 管理 CMSIS，直接调用 CMake 也可自动发现；ZIP 路线与 west 路线是并列选择，前者显式设置 ZEPHYR_MODULES，不要求先建工作区。
 
 下载完成后打开 `doc/develop/getting_started/index.rst`，重新核对本章的主机清单和下限。若与当前源码不同，以当前源码官方指南修订安装步骤后再继续。
 
@@ -272,7 +272,7 @@ test -d hosttools/sysroots && printf 'Linux SDK 主机工具已展开。\n'
 
 `-c` 调用 SDK 包内的导出脚本，在当前 Linux 用户的 `~/.cmake/packages/Zephyr-sdk/` 下写入地址记录，内容指向 SDK 的 cmake 目录。它跨终端和重启保存，供同一 Linux 用户的多个 CMake 工程自动查找，不绑定当前工程或 .venv，也不写 Windows 注册表。可查看该目录中文件核对；取消某条记录时只移除内容指向对应 SDK 的文件，不删除其他 SDK 项。
 
-临时 export、-D 保存到构建目录缓存、应用旁的 CMakeUserPresets.json 是另外三种范围；激活 .venv 默认不设置 SDK。预设与缓存的概念见 P012 的缓存与预设说明，Linux 实际值用本机 Linux SDK 路径，不复制 Windows 盘符。`-c` 不等于把 GCC 放进所有终端的 PATH。需要显式路径的项目可在 Linux Bash 设置 `export ZEPHYR_SDK_INSTALL_DIR="$HOME/zephyr-sdk-1.0.1"`；这是 Zephyr 原生环境接口，指 SDK 安装根。使用默认 SDK 类型时不必再设置 `ZEPHYR_TOOLCHAIN_VARIANT=zephyr`。换目录后更新值，重开终端后重新设置；已配置的构建目录会保留 SDK 缓存，换 SDK 时使用新的构建目录。`west zephyr-export` 登记的是 Zephyr 源码包，不是 SDK，也不负责下载 CMSIS。
+临时 export、-D 保存到构建目录缓存、应用旁的 CMakeUserPresets.json 是另外三种范围；激活 .venv 默认不设置 SDK。预设与缓存的概念见 P010 的缓存与预设说明，Linux 实际值用本机 Linux SDK 路径，不复制 Windows 盘符。`-c` 不等于把 GCC 放进所有终端的 PATH。需要显式路径的项目可在 Linux Bash 设置 `export ZEPHYR_SDK_INSTALL_DIR="$HOME/zephyr-sdk-1.0.1"`；这是 Zephyr 原生环境接口，指 SDK 安装根。使用默认 SDK 类型时不必再设置 `ZEPHYR_TOOLCHAIN_VARIANT=zephyr`。换目录后更新值，重开终端后重新设置；已配置的构建目录会保留 SDK 缓存，换 SDK 时使用新的构建目录。`west zephyr-export` 登记的是 Zephyr 源码包，不是 SDK，也不负责下载 CMSIS。
 
 完全离线优先转移已经下载并校验的完整 GNU SDK 归档；Minimal 的在线 -t 安装在无网络时不可执行。完整包解压后按当前 setup.sh 的帮助初始化主机工具并按需注册，不再下载已经包含的 ARM 工具链。其他手动下载方式从[官方 SDK 安装说明](https://docs.zephyrproject.org/latest/develop/toolchains/zephyr_sdk.html)与 [SDK Releases](https://github.com/zephyrproject-rtos/sdk-ng/releases)选择与源码、Linux 主机架构匹配的归档，检查官方校验值，按该版本 Linux `setup.sh` 说明安装。不要在 Linux 上运行 Windows SDK 的 `.exe`。
 
@@ -281,7 +281,7 @@ test -d hosttools/sysroots && printf 'Linux SDK 主机工具已展开。\n'
 
 在 Ubuntu 22.04 上，GNU 包预带多种目标工具链，Minimal 包保留 SDK 基础文件与主机工具安装器，再由 `setup.sh -t arm-zephyr-eabi` 在线安装 ARM（离线时必须预先提供同版目标工具链）。两种包都要执行 `setup.sh -h` 初始化 Linux 主机工具，或合并为上面的 `-t ... -h -c` 操作。两种路线最终都以含 `sdk_version`、`cmake` 和 `gnu` 的 SDK 根接到 Zephyr。单独的工具链压缩包只含目标工具与库，不能代替 SDK 基础包。主机包要选 Linux，对应脚本是 setup.sh，不能复制 Windows 的 setup.cmd 命令。
 
-工程先通过路径或当前 Linux 用户的 CMake 包记录找到 SDK，再由板与 SoC 的架构配置选择 ARM 工具链。新增 Cortex-M4 芯片一般复用 ARM 工具链，新增工作落在 SoC、板和驱动；CMSIS/HAL 属于源码模块。详细概念与官方文件位置见 [P004 的三种归档与接入说明](P004_SDK准备与编译器选型.md#section-4-2)和 [P011 的工具链发现机制](P011_Zephyr的CMake输入与依赖发现.md#toolchain-contract)，其中 Windows 下载和注册表命令只适用于 Windows。
+工程先通过路径或当前 Linux 用户的 CMake 包记录找到 SDK，再由板与 SoC 的架构配置选择 ARM 工具链。新增 Cortex-M4 芯片一般复用 ARM 工具链，新增工作落在 SoC、板和驱动；CMSIS/HAL 属于源码模块。详细概念与官方文件位置见 [P004 的三种归档与接入说明](P004_SDK准备与编译器选型.md#section-4-2)和 [P009 的工具链发现机制](P009_Zephyr的CMake输入与依赖发现.md#toolchain-contract)，其中 Windows 下载和注册表命令只适用于 Windows。
 
 ![GNU 与 Minimal 的接入关系](assets/p003-linux-diagram-02.svg)
 
@@ -306,11 +306,11 @@ dtc --version
 
 **对应恢复块第 4—8 行：** 先核对解释器路径与 `linux`，再确认 `pip check` 通过，最后记录 west、CMake、dtc 的版本。Git/west 路线再查询 `west topdir` 与 `west sdk list`；ZIP 路线检查 P005 的模块文件和实际 SDK 根，不要求这两个工作区命令成功。
 
-下一步到 [P008 的 Linux 构建流程](P008_选择应用与硬件目标并构建.md#83_linux-bash-完成配置和构建)，完成同一应用的配置与链接。Windows 的 P003 与 P004 操作无需在 Linux 重做。
+下一步到 [P007 的 Linux 构建流程](P007_选择应用与硬件目标并构建.md#83_linux-bash-完成配置和构建)，完成同一应用的配置与链接。Windows 的 P003 与 P004 操作无需在 Linux 重做。
 
 这些检查把四项材料交给后续工程：`~/zephyrproject/zephyr` 中的官方应用与板支持、工作区 `.venv`、清单锁定的 `modules/hal/cmsis` 与 `modules/hal/cmsis_6`，以及带 ARM 工具链的 Linux SDK。它们准备就绪后，才有条件把应用、目标板和生成目录组合成一次构建；当前还没有 ELF，也不要求先准备 HC32 HAL。
 
-接下来按 [P005 源码依赖与离线准备](P005_源码依赖与离线准备.md)核验配套模块，再进入 [P008 的 Linux 构建](P008_选择应用与硬件目标并构建.md#83_linux-bash-完成配置和构建)。成功后再读驱动模型。其他章节中的概念和官方源文件可对照阅读，执行命令仍使用 Linux 路径、`.venv/bin/activate` 和原生 Linux SDK，不直接复制 `cygpath`、盘符和 `.exe`。
+接下来按 [P005 源码依赖与离线准备](P005_源码依赖与离线准备.md)核验配套模块，再进入 [P007 的 Linux 构建](P007_选择应用与硬件目标并构建.md#83_linux-bash-完成配置和构建)。成功后再读驱动模型。其他章节中的概念和官方源文件可对照阅读，执行命令仍使用 Linux 路径、`.venv/bin/activate` 和原生 Linux SDK，不直接复制 `cygpath`、盘符和 `.exe`。
 
 **中断后的检查顺序。** 先激活已有 venv，再进入原 workspace 的 zephyr 目录；不要为了恢复终端而重新 west init。工具版本低于 2.1 的要求时，先升级并重查版本，不靠重新创建 venv 修复 CMake。
 

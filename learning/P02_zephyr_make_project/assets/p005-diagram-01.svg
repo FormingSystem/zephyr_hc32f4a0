@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="190" viewBox="0 0 800 190" role="img" aria-labelledby="title desc"><title id="title">SDK 从下载到工程发现</title><desc id="desc">本章完成选包、下载校验、解压补装和核验，最后选择发现方式。完整应用配置在 P008 执行。</desc><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="190" viewBox="0 0 800 190" role="img" aria-labelledby="title desc"><title id="title">SDK 从下载到工程发现</title><desc id="desc">本章完成选包、下载校验、解压补装和核验，最后选择发现方式。完整应用配置在 P007 执行。</desc><defs>
 <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
 <marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b95309"/></marker>
 <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c3aed"/></marker>
@@ -28,6 +28,6 @@
 <rect x="644" y="34" width="140" height="88" rx="7" fill="#edf8f0" stroke="#15804a" stroke-width="1.5"/>
 <text x="714" y="62" font-weight="600" fill="#243447" text-anchor="middle">⑤ 选择发现方式</text>
 <text x="714" y="84" font-weight="400" fill="#243447" text-anchor="middle">注册或显式路径</text>
-<text x="714" y="106" font-weight="400" fill="#243447" text-anchor="middle">P008 配置应用</text>
+<text x="714" y="106" font-weight="400" fill="#243447" text-anchor="middle">P007 配置应用</text>
 <text x="18" y="154" font-weight="400" fill="#243447" text-anchor="start">蓝色箭头：准备顺序。绿色框：把已安装的工具交给后续工程配置。</text>
 </g></svg>

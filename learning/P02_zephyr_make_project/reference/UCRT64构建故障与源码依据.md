@@ -2,7 +2,7 @@
 
 # UCRT64 构建故障与源码依据
 
-本篇使用 Windows UCRT64、Zephyr 源码归档和 P008 的 AN386 工程。<span style="color:var(--typora-code-color-b54708, #b54708)">按实际出现的第一条错误选择对应小节</span>。每组检查都给出工具、输入及预期结果；使用 PowerShell 或 Linux 的工程可直接在本机的配置日志中核对同一项输入。文末列出构建接口的官方说明与本版源码。
+本篇使用 Windows UCRT64、Zephyr 源码归档和 P007 的 AN386 工程。<span style="color:var(--typora-code-color-b54708, #b54708)">按实际出现的第一条错误选择对应小节</span>。每组检查都给出工具、输入及预期结果；使用 PowerShell 或 Linux 的工程可直接在本机的配置日志中核对同一项输入。文末列出构建接口的官方说明与本版源码。
 
 先选图中实际失败的阶段，再回到下文对应的终端、路径与缓存检查。
 
@@ -10,7 +10,7 @@
 
 先确定首条错误属于哪个阶段。编译阶段可在编译清单中重查同一源文件；已经成功链接却没有输出时，检查对象才转到镜像、启动和设备连接。
 
-本节沿 UCRT64 中的普通构建检查故障：Windows CPython 项目 venv 运行构建脚本，Windows SDK 提供编译器，ZIP 源码与本地模块共同构建 mps2/an386。先判断故障发生在下载、路径传递、模块发现还是编译阶段，再选择相应检查。标准完整命令在 P008；以下诊断只在出现对应现象时使用。
+本节沿 UCRT64 中的普通构建检查故障：Windows CPython 项目 venv 运行构建脚本，Windows SDK 提供编译器，ZIP 源码与本地模块共同构建 mps2/an386。先判断故障发生在下载、路径传递、模块发现还是编译阶段，再选择相应检查。标准完整命令在 P007；以下诊断只在出现对应现象时使用。
 
 <a id="section-12-4-1"></a>
 
@@ -50,7 +50,7 @@ UCRT64 启动 Windows 原生进程时会处理可识别的路径参数。若一�
 用项目的 Windows Python 打印收到的两个参数。第一项是单个 YAML 文件，第二项是准备交给 CMake 的模块列表。
 
 ```bash
-# UCRT64；已完成 P008 的环境准备。从 Zephyr 源码根读取项目内现有文件。
+# UCRT64；已完成 P007 的环境准备。从 Zephyr 源码根读取项目内现有文件。
 cd "$ZEPHYR_BASE"
 module_root="$(cd ../modules/hal && pwd)"
 python -c 'import sys; print(*sys.argv[1:], sep="\n")' \
@@ -58,7 +58,7 @@ python -c 'import sys; print(*sys.argv[1:], sep="\n")' \
   "-DZEPHYR_MODULES=$module_root/cmsis;$module_root/cmsis_6"
 ```
 
-第一项应显示带盘符的 Windows 路径，第二项的等号后仍是 `/g/…/cmsis;/g/…/cmsis_6`。可在 [P010 的本地 CMake 构建](../P010_工程分层与驱动模型.md#section-10-1-1)中替换这一项，每次使用一个新输出目录。从 Zephyr 源码根对同一个 AN386 应用实测的结果如下（UCRT64 原生 CMake 4.4.3、Windows Python 3.12.10）。
+第一项应显示带盘符的 Windows 路径，第二项的等号后仍是 `/g/…/cmsis;/g/…/cmsis_6`。可在 [P007 首次构建](../P007_选择应用与硬件目标并构建.md)中替换这一项，每次使用一个新输出目录。从 Zephyr 源码根对同一个 AN386 应用实测的结果如下（UCRT64 原生 CMake 4.4.3、Windows Python 3.12.10）。
 
 | 传给构建命令的路径 | 观察结果 |
 | --- | --- |
@@ -82,13 +82,13 @@ type -a cmake ninja python
 /ucrt64/bin/ninja --version
 ```
 
-确认后用 P008 完整 UCRT64 块和一个新构建目录复现。将同一个 cygpath 表达式先赋变量，可以方便检查字符串，但不改变路径含义；真正需要统一的是工具运行时、绝对路径、参数传递和缓存。-a 只保证绝对化，也不会把 MSYS CMake 变成 Windows CMake。
+确认后用 P007 完整 UCRT64 块和一个新构建目录复现。将同一个 cygpath 表达式先赋变量，可以方便检查字符串，但不改变路径含义；真正需要统一的是工具运行时、绝对路径、参数传递和缓存。-a 只保证绝对化，也不会把 MSYS CMake 变成 Windows CMake。
 
 ### 12.4.4\_HAS_CMSIS_CORE 警告先检查模块发现
 
 如果生成的 Kconfig/Kconfig.modules 写着 No west and no Zephyr modules，就说明本次配置没有接入模块的 Kconfig 定义。这个证据比“磁盘上有 cmsis_6 目录”更直接：后续 CPU 配置选择相关功能时，依赖可能因定义未加载而不满足。
 
-先检查模块真实位置和 module.yml，再检查 P008 的 ZEPHYR_MODULES 参数。zip 分支使用的是完整列表；遗漏必需模块会让它从本次配置中消失。分号必须留在同一个参数内。已经有正确 west 工作区时可让其发现默认项目，新增一个自定义模块才考虑 EXTRA_ZEPHYR_MODULES；两者不是可随意互换的“追加路径”。
+先检查模块真实位置和 module.yml，再检查 P007 的 ZEPHYR_MODULES 参数。zip 分支使用的是完整列表；遗漏必需模块会让它从本次配置中消失。分号必须留在同一个参数内。已经有正确 west 工作区时可让其发现默认项目，新增一个自定义模块才考虑 EXTRA_ZEPHYR_MODULES；两者不是可随意互换的“追加路径”。
 
 CMSIS 与 CMSIS_6 可以分别位于不同目录。显式模块路线要把两个实际模块根交给 CMake，重新配置后确认生成记录；保留已有布局即可，无须搬动源码。
 
@@ -100,7 +100,7 @@ HAS_CMSIS_CORE 这类警告也可能来自源码与模块版本不兼容。模�
 
 | 现象 | 应核验的事实 | 怎样判断 |
 | --- | --- | --- |
-| Could NOT find Dtc | dtc 是否在本次 CMake 可见的路径；后续是否因此退出 | 本版部分配置可跳过对应诊断；按 P008 准备工具，再确认实际检测版本 |
+| Could NOT find Dtc | dtc 是否在本次 CMake 可见的路径；后续是否因此退出 | 本版部分配置可跳过对应诊断；按 P007 准备工具，再确认实际检测版本 |
 | Could NOT find Ccache | 是否安装缓存工具，配置是否要求它 | Ccache 可选；用版本命令和包查询判断安装状态 |
 | git describe 失败 | 当前源码是否有正确 .git；后续是否继续构建 | ZIP 缺少 Git 版本描述；继续按构建退出状态与产物判断 |
 | Git 中文错误乱码 | 原生 Git 输出编码与终端显示是否匹配 | 用同一 Git 命令复查；locale 中文输出正常不能证明 Git 输出正常 |
@@ -143,15 +143,15 @@ pacman -Q mingw-w64-ucrt-x86_64-ccache
 
 | 当前想理解什么 | 直接阅读的官方页面与仓库原件 | 本章位置 |
 | --- | --- | --- |
-| CMake、Ninja、配置和构建阶段 | [构建阶段说明](https://docs.zephyrproject.org/latest/build/cmake/index.html#build-and-configuration-phases)（原件 `doc/build/cmake/index.rst`，第 52 行附近） | [P007 7.1](../P007_原生CMake与目标模型.md#section-7-1)—7.3 与 P008 |
-| 应用入口怎样组织 | [应用开发说明](https://docs.zephyrproject.org/latest/develop/application/index.html)（原件 `doc/develop/application/index.rst`，第 3 行附近） | [P008 8.1](../P008_选择应用与硬件目标并构建.md#81_应用入口和板目标分别选择什么) |
-| 包入口选择哪份源码 | [Zephyr 包发现说明](https://docs.zephyrproject.org/latest/build/zephyr_cmake_package.html)（原件 `doc/build/zephyr_cmake_package.rst`，第 3 行附近） | [P008 8.1.4](../P008_选择应用与硬件目标并构建.md#zephyr-package-export)、[P011 11.1.2](../P011_Zephyr的CMake输入与依赖发现.md#section-11-1-2) |
+| CMake、Ninja、配置和构建阶段 | [构建阶段说明](https://docs.zephyrproject.org/latest/build/cmake/index.html#build-and-configuration-phases)（原件 `doc/build/cmake/index.rst`，第 52 行附近） | [P006 6.1](../P006_原生CMake与目标模型.md#section-6-1)—6.3 与 P007 |
+| 应用入口怎样组织 | [应用开发说明](https://docs.zephyrproject.org/latest/develop/application/index.html)（原件 `doc/develop/application/index.rst`，第 3 行附近） | [P007 7.1](../P007_选择应用与硬件目标并构建.md#81_应用入口和板目标分别选择什么) |
+| 包入口选择哪份源码 | [Zephyr 包发现说明](https://docs.zephyrproject.org/latest/build/zephyr_cmake_package.html)（原件 `doc/build/zephyr_cmake_package.rst`，第 3 行附近） | [P007 7.1.4](../P007_选择应用与硬件目标并构建.md#zephyr-package-export)、[P009 9.1.2](../P009_Zephyr的CMake输入与依赖发现.md#section-9-1-2) |
 | 命令、变量、模块的分类说明 | [CMake Reference 分类入口](https://docs.zephyrproject.org/latest/build/cmake-ref/index.html)（原件 `doc/build/cmake-ref/index.rst`，第 3 行附近） | 11.1、12.3.2 |
 | 板目标与配置片段输入 | [BOARD 变量参考](https://docs.zephyrproject.org/latest/build/cmake-ref/variable/BOARD.html)（原件 `doc/build/cmake-ref/variable/BOARD.rst`，第 4 行附近）；[CONF_FILE 变量参考](https://docs.zephyrproject.org/latest/build/cmake-ref/variable/CONF_FILE.html)（原件 `doc/build/cmake-ref/variable/CONF_FILE.rst`，第 4 行附近） | 11.1.3—11.1.4 |
 | SDK、独立编译器与自定义规则 | [SDK 文档](https://docs.zephyrproject.org/latest/develop/toolchains/zephyr_sdk.html)（原件 `doc/develop/toolchains/zephyr_sdk.rst`，第 3 行附近）；[独立 GNU 接入说明](https://docs.zephyrproject.org/latest/develop/toolchains/other_x_compilers.html)（原件 `doc/develop/toolchains/other_x_compilers.rst`，第 3 行附近）；[树外工具链设计说明](https://docs.zephyrproject.org/latest/develop/toolchains/custom_cmake.html)（原件 `doc/develop/toolchains/custom_cmake.rst`，第 3 行附近） | 11.2 |
 | module.yml 与外部源码接入 | [外部项目模块说明](https://docs.zephyrproject.org/latest/develop/modules.html)（原件 `doc/develop/modules.rst`，第 3 行附近） | 11.3 |
-| west build 的职责 | [west 构建命令说明](https://docs.zephyrproject.org/latest/develop/west/build-flash-debug.html)（原件 `doc/develop/west/build-flash-debug.rst`，第 3 行附近） | [P006 6.4](../P006_工程布局与构建全景.md#section-6-4) |
-| 多镜像与配置组合 | [多镜像构建入口](https://docs.zephyrproject.org/latest/build/sysbuild/index.html)（原件 `doc/build/sysbuild/index.rst`，第 3 行附近）；[配置片段组合入口](https://docs.zephyrproject.org/latest/build/snippets/index.html)（原件 `doc/build/snippets/index.rst`，第 3 行附近） | [P008 用现有应用观察 sysbuild 的输出目录](../P008_选择应用与硬件目标并构建.md#section-8-8-4) |
+| west build 的职责 | [west 构建命令说明](https://docs.zephyrproject.org/latest/develop/west/build-flash-debug.html)（原件 `doc/develop/west/build-flash-debug.rst`，第 3 行附近） | [P03 P001 1.4](../../P03_zephyr_project_architecture/P001_一次构建的工程布局.md) |
+| 多镜像与配置组合 | [多镜像构建入口](https://docs.zephyrproject.org/latest/build/sysbuild/index.html)（原件 `doc/build/sysbuild/index.rst`，第 3 行附近）；[配置片段组合入口](https://docs.zephyrproject.org/latest/build/snippets/index.html)（原件 `doc/build/snippets/index.rst`，第 3 行附近） | [P007 用现有应用观察 sysbuild 的输出目录](../P007_选择应用与硬件目标并构建.md#section-7-8-4) |
 
 <a id="section-12-3-2"></a>
 

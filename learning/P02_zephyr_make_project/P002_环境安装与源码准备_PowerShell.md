@@ -10,7 +10,7 @@ domains: [zephyr, windows, tools]
 
 # 第 2 章　在 PowerShell 中准备工具和源码
 
-本章从一台 Windows x64 电脑开始，准备原生工具和 Zephyr 源码。所有日常操作都在 PowerShell 中完成；不需要安装 MSYS2。读完 P001 后，先按本章取得源码与工具，随后到 [P004 的 Windows SDK 安装](P004_SDK准备与编译器选型.md#sdk-native-powershell)、[P005 的模块准备](P005_源码依赖与离线准备.md#section-5-1)；材料就位后经 P006、P007 认识实际工程与构建模型，再到 P008 构建同一个 hello_world。
+本章从一台 Windows x64 电脑开始，准备原生工具和 Zephyr 源码。所有日常操作都在 PowerShell 中完成；不需要安装 MSYS2。读完 P001 后，先按本章取得源码与工具，随后到 [P004 的 Windows SDK 安装](P004_SDK准备与编译器选型.md#sdk-native-powershell)、[P005 的模块准备](P005_源码依赖与离线准备.md#section-5-1)；材料就位后经 [P03 第 1 章](../P03_zephyr_project_architecture/P001_一次构建的工程布局.md)、P006 认识实际工程与构建模型，再到 P007 构建同一个 hello_world。
 
 这里使用 `G:\zephyr_practice\zephyr-main` 作示例源码根。你可以选自己的位置，但后续整套命令要保持同一目录。先检查已有环境，只有缺少时安装，不要求卸载其他项目的工具。
 
@@ -18,7 +18,7 @@ domains: [zephyr, windows, tools]
 
 ## 2.1 准备在 Windows 上运行的工具
 
-先把工具放回它们运行的那台电脑。这里准备 Windows 原生环境，后续构建使用 Ninja，芯片工具链在 SDK 一章安装。Linux 内核实验使用 Linux 或 WSL。需要比较 Windows 上不同 Make 程序与 CMake 生成器时，查 [P008 的环境对照](P008_选择应用与硬件目标并构建.md#build-backend-choice)。
+先把工具放回它们运行的那台电脑。这里准备 Windows 原生环境，后续构建使用 Ninja，芯片工具链在 SDK 一章安装。Linux 内核实验使用 Linux 或 WSL。需要比较 Windows 上不同 Make 程序与 CMake 生成器时，查 [P007 的环境对照](P007_选择应用与硬件目标并构建.md#build-backend-choice)。
 
 ![PowerShell路线中的主机工具源码与项目环境](assets/p002-powershell-preparation.svg)
 

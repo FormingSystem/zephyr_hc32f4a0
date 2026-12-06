@@ -1,4 +1,4 @@
-# UCRT64；已按 P008 激活环境，应用及两个 CMSIS 模块均已就绪。
+# UCRT64；已按 P007 激活环境，应用及两个 CMSIS 模块均已就绪。
 (
 set -e
 cd "$ZEPHYR_BASE"

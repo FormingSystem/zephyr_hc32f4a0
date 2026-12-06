@@ -85,7 +85,7 @@ grep -F 'zephyr,console =' "$build_dir/zephyr/zephyr.dts"
 | `zephyr/.config` | `CONFIG_SOC_AN386=y`、`CONFIG_CPU_CORTEX_M4=y`、`CONFIG_UART_CMSDK_APB=y` 分别对应芯片、内核与串口驱动。 |
 | `zephyr/zephyr.dts` | 在 `chosen` 中找到 `zephyr,console`，顺着引用定位控制台设备。 |
 
-[回到第 8 章，解读本次固件](../../P008_选择应用与硬件目标并构建.md#firmware-formats)。要比较两种后端，继续下面的对照实验。
+[回到第 7 章，解读本次固件](../../P007_选择应用与硬件目标并构建.md#firmware-formats)。要比较两种后端，继续下面的对照实验。
 
 <a id="linux-make-build"></a>
 
@@ -132,4 +132,4 @@ test -s "$BUILD/zephyr/zephyr.elf"
 
 对照两个构建目录可以发现：执行规则从 `build.ninja` 换成了 `Makefile`，但各自仍有 `zephyr/.config`、配置头和 ELF。软件功能仍由 Kconfig 决定。不要要求两个 ELF 必须逐字节相同，调试路径等构建信息可能不同。后面的菜单实验可以直接复用这个 Make 目录。
 
-[从 ELF 追查配置与控制台](../../P008_选择应用与硬件目标并构建.md#firmware-formats)。
+[从 ELF 追查配置与控制台](../../P007_选择应用与硬件目标并构建.md#firmware-formats)。

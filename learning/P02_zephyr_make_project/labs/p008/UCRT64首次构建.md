@@ -89,4 +89,4 @@ grep -F 'zephyr,console =' "$build_dir/zephyr/zephyr.dts"
 | `zephyr/.config` | `CONFIG_SOC_AN386=y`、`CONFIG_CPU_CORTEX_M4=y`、`CONFIG_UART_CMSDK_APB=y` 分别对应芯片、内核与串口驱动。 |
 | `zephyr/zephyr.dts` | 在 `chosen` 中找到 `zephyr,console`，顺着引用定位控制台设备。 |
 
-[回到第 8 章，将固件与输入文件逐项对上](../../P008_选择应用与硬件目标并构建.md#firmware-formats)
+[回到第 7 章，将固件与输入文件逐项对上](../../P007_选择应用与硬件目标并构建.md#firmware-formats)

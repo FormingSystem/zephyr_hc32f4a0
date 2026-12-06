@@ -62,7 +62,7 @@ type -a cmake ninja dtc gperf 7z cygpath
 /ucrt64/bin/dtc --version
 ```
 
-**对应主机工具安装块：** 第 2—4 行 `pacman -S` 安装原生 UCRT64 包；第 5 行 `type -a` 核对入口，第 6—8 行分别显示 CMake、Ninja、dtc 版本。构建工具使用 `/ucrt64/bin` 下的程序；负责路径转换的 `cygpath` 则应来自当前 MSYS2 的 `/usr/bin`，不能混用其他软件附带的同名程序。`/usr/bin/cmake` 属于另一套运行时，不作为本教程的构建入口。后续 Zephyr 配置明确调用 /ucrt64/bin/cmake，并把跨进程路径转换成 Windows 绝对路径。P008 给出完整操作，不只凭同名命令的版本判断。
+**对应主机工具安装块：** 第 2—4 行 `pacman -S` 安装原生 UCRT64 包；第 5 行 `type -a` 核对入口，第 6—8 行分别显示 CMake、Ninja、dtc 版本。构建工具使用 `/ucrt64/bin` 下的程序；负责路径转换的 `cygpath` 则应来自当前 MSYS2 的 `/usr/bin`，不能混用其他软件附带的同名程序。`/usr/bin/cmake` 属于另一套运行时，不作为本教程的构建入口。后续 Zephyr 配置明确调用 /ucrt64/bin/cmake，并把跨进程路径转换成 Windows 绝对路径。P007 给出完整操作，不只凭同名命令的版本判断。
 
 Windows SDK 的 setup.cmd 在 PowerShell 中运行，需要该窗口能找到 Windows CMake 和 7-Zip。若 PowerShell 的 Get-Command cmake,7z 找不到，可以从官方安装器准备这两个 Windows 工具，并重开窗口；这不改变 UCRT64 构建固定使用的工具来源。
 
@@ -269,7 +269,7 @@ python -c "import shutil; print(shutil.which('git'))"
 
 已有 `.venv` 时，只需激活并核对，不再创建。独立复核操作见 [当前命令索引](commands/current/P003_主机工具与Python环境_UCRT64/README.md)。
 
-现在才开始安装包，避免把“装了哪个包”和“给哪个 Python 装包”混在一起。这里一并安装 west：它负责读取当前源码随附的 `west.yml` 依赖清单，并调用 Git 管理多个源码仓库。这个程序装进 `.venv`，工作区配置却由之后的 init 保存在父目录 `.west`，二者作用不同。安装完成只代表工具能运行，P005 才把它与当前源码和模块关联起来；需要构建时，P008 先直接使用 CMake，P009 再解释 west 怎样提供同一构建过程的命令入口。
+现在才开始安装包，避免把“装了哪个包”和“给哪个 Python 装包”混在一起。这里一并安装 west：它负责读取当前源码随附的 `west.yml` 依赖清单，并调用 Git 管理多个源码仓库。这个程序装进 `.venv`，工作区配置却由之后的 init 保存在父目录 `.west`，二者作用不同。安装完成只代表工具能运行，P005 才把它与当前源码和模块关联起来；需要构建时，P007 先直接使用 CMake，P008 再解释 west 怎样提供同一构建过程的命令入口。
 
 下面要求能访问所用 Python 包索引，内部索引也可以提供这些包。完全离线时使用 [P005 的本地包安装](P005_源码依赖与离线准备.md#offline-host-tools)，已有依赖齐全时不重复安装：
 
@@ -316,7 +316,7 @@ python -c "import shutil; print(shutil.which('git'))"
 
 前一次终端中的 `export PATH` 不会自动传到这次新终端。
 
-这里只恢复 Python 工具环境；接着在 P004 准备 SDK，P005 确定并下载 CMSIS，P010 解释工程与驱动模型，P014 再接入 HC32 DDL 和外部模块。工程怎样发现这些输入在后续 P011 展开，不是当前安装的前提。虚拟环境不会替你选择板卡，也不会自动下载清单中的源码。
+这里只恢复 Python 工具环境；接着在 P004 准备 SDK，P005 确定并下载 CMSIS，[P03 第 2 章](../P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md) 解释工程与驱动模型，[P03 P004](../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 再接入 HC32 DDL 和外部模块。工程怎样发现这些输入在后续 P009 展开，不是当前安装的前提。虚拟环境不会替你选择板卡，也不会自动下载清单中的源码。
 
 基础 Python 依赖来自当前源码，下面截图仅用于定位，实际内容以当前 checkout 为准。
 

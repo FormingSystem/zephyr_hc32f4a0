@@ -31,12 +31,12 @@
 | --- | --- |
 | [sdk-arm-offline.txt](complete/sdk-arm-offline.txt) | Windows UCRT64；Minimal 已解压；ARM 包来自同版 Release。 |
 | [sdk-arm-online.txt](complete/sdk-arm-online.txt) | Windows PowerShell；Minimal 已解压，且尚未安装 ARM 工具链。 |
-| [sdk-configure.txt](complete/sdk-configure.txt) | Windows UCRT64；完成 P008 首次构建后，按参考页执行；新构建目录。 |
+| [sdk-configure.txt](complete/sdk-configure.txt) | Windows UCRT64；完成 P007 首次构建后，按参考页执行；新构建目录。 |
 | [sdk-environment.txt](complete/sdk-environment.txt) | Windows UCRT64；源码根；可选：把 SDK 根交给本窗口启动的 CMake。 |
 | [sdk-evidence.txt](complete/sdk-evidence.txt) | Windows UCRT64；构建后参考第 1 节的 CMake 配置成功后，才有这些产物。 |
 | [sdk-gnu.txt](complete/sdk-gnu.txt) | Windows UCRT64；下载目录；已取得 GNU 包与同版 sha256.sum。 |
 | [sdk-minimal.txt](complete/sdk-minimal.txt) | Windows UCRT64；下载目录；选择 Minimal 才执行。 |
 | [sdk-register.txt](complete/sdk-register.txt) | Windows PowerShell；可选：准备当前用户的自动发现入口。 |
-| [sdk-standalone.txt](complete/sdk-standalone.txt) | Windows UCRT64；完成 P008 首次构建；已解压同版独立 ARM 包。 |
+| [sdk-standalone.txt](complete/sdk-standalone.txt) | Windows UCRT64；完成 P007 首次构建；已解压同版独立 ARM 包。 |
 | [sdk-verify.txt](complete/sdk-verify.txt) | Windows UCRT64；GNU 或 Minimal + ARM 均用相同目录核验。 |
 | [west-git-check.txt](complete/west-git-check.txt) | Windows UCRT64；实验源码根；先激活 P003 创建的 Windows Python 环境。 |

@@ -56,7 +56,7 @@ Minimal 自带 `cmake/Zephyr-sdkConfig.cmake`，因此可以被定位；但还�
 
 “多种工具链”指 ARM、RISC-V 等不同目标架构，不是同一个 GCC 的多个版本。`1.0.1` 是 SDK 发行版本，`14.3.0` 是该发行内 GCC 的版本。`Source code (zip/tar.gz)` 则是构建 SDK 的工程源码，不能当成上表的预编译工具包安装。[官方发行表](https://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v1.0.1)
 
-SDK 提供把源码变成目标指令的工具。MPS2 的板描述、芯片支持和驱动在 Zephyr 源码中；CMSIS_6 是下一章按 `west.yml` 清单取得的 ARM 配套源码模块；HC32 的厂商库与适配另在 P014 准备。因此“SDK 安装成功”和“某块板所需源码已经齐全”是两个判断。工程各部分怎样连接，留到 P010 展开。
+SDK 提供把源码变成目标指令的工具。MPS2 的板描述、芯片支持和驱动在 Zephyr 源码中；CMSIS_6 是下一章按 `west.yml` 清单取得的 ARM 配套源码模块；HC32 的厂商库与适配另在 [P03 P004](../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 准备。因此“SDK 安装成功”和“某块板所需源码已经齐全”是两个判断。工程各部分怎样连接，留到 [P03 第 2 章](../P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md) 展开。
 
 ### 4.1.1 三条路线分别走到哪里
 
@@ -125,7 +125,7 @@ cat SDK_VERSION
 
 ![Windows 设置中的 x64 主机架构](assets/p002-windows-x64.png)
 
-这里检查的是运行编译器的电脑。开发目标 **MPS2 / AN386（Cortex-M4）** 与后续实板 **HC32F4A0（Cortex-M4F）** 都选 `arm-zephyr-eabi`，但不因此改下载 ARM 主机包。HC32 的板与芯片适配在 P014 准备，SDK 安装不会自动增加芯片支持。
+这里检查的是运行编译器的电脑。开发目标 **MPS2 / AN386（Cortex-M4）** 与后续实板 **HC32F4A0（Cortex-M4F）** 都选 `arm-zephyr-eabi`，但不因此改下载 ARM 主机包。HC32 的板与芯片适配在 [P03 P004](../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 准备，SDK 安装不会自动增加芯片支持。
 
 **最后在浏览器中下载所选路线的文件。** 打开 [SDK 1.0.1 发行页](https://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v1.0.1)，先确认页面标题为 `Zephyr SDK 1.0.1`，再向下找到 Downloads。按下表定位行列，点击交叉处的 **x86-64** 链接：
 
@@ -221,7 +221,7 @@ find_package(Zephyr-sdk ${Zephyr-sdk_FIND_VERSION_COMPLETE}
              REQUIRED QUIET CONFIG HINTS ${ZEPHYR_SDK_INSTALL_DIR} NO_DEFAULT_PATH)
 ```
 
-**对应 `FindZephyr-sdk.cmake` 片段中的 `find_package(Zephyr-sdk …)`：** 末尾的 `NO_DEFAULT_PATH` 限制这次查包使用的默认搜索位置；在没有旧包缓存或其他直接包目录输入的新构建目录中，不会因指定位置不兼容而退回注册表里的另一套 SDK。给定位置仍可采用上一段的多版本父目录布局。它不会清空已有 `Zephyr-sdk_DIR` 包缓存，因此改 SDK 时应使用新的构建目录，或按 P012 明确更新相应缓存，不能把这一选项理解为“强制覆盖旧选择”。未显式指定 SDK 路径时，Zephyr 则进入后续自动搜索分支。
+**对应 `FindZephyr-sdk.cmake` 片段中的 `find_package(Zephyr-sdk …)`：** 末尾的 `NO_DEFAULT_PATH` 限制这次查包使用的默认搜索位置；在没有旧包缓存或其他直接包目录输入的新构建目录中，不会因指定位置不兼容而退回注册表里的另一套 SDK。给定位置仍可采用上一段的多版本父目录布局。它不会清空已有 `Zephyr-sdk_DIR` 包缓存，因此改 SDK 时应使用新的构建目录，或按 P010 明确更新相应缓存，不能把这一选项理解为“强制覆盖旧选择”。未显式指定 SDK 路径时，Zephyr 则进入后续自动搜索分支。
 
 <a id="section-4-2-6"></a>
 <a id="sdk-registry"></a>
@@ -260,7 +260,7 @@ reg.exe query 'HKCU\Software\Kitware\CMake\Packages\Zephyr-sdk'
 
 SDK 移动后需在新根重新注册，或改用显式根；旧缓存不会随之更新。若要删除一条记录，在 Windows 注册表编辑器定位上述键，按值数据中的目录识别相应值，不删除其他 SDK 项。此操作不卸载工具链。
 
-应用首先要找到 **Zephyr 源码包**，<span style="color:var(--typora-code-color-175cd3, #175cd3)">随后才由 Zephyr 查找本节的 SDK 包</span>。源码包有自己的注册入口 `west zephyr-export`，也能直接用 CMake 脚本导出；Windows 保存到同级的 `Packages\Zephyr`，与本节的 `Packages\Zephyr-sdk` 分开。完整操作放在 [P008：让 CMake 找到这份 Zephyr](P008_选择应用与硬件目标并构建.md#zephyr-package-export)，紧接应用的 find_package 讲解。`.venv` 负责 Python，不负责这两种包注册。
+应用首先要找到 **Zephyr 源码包**，<span style="color:var(--typora-code-color-175cd3, #175cd3)">随后才由 Zephyr 查找本节的 SDK 包</span>。源码包有自己的注册入口 `west zephyr-export`，也能直接用 CMake 脚本导出；Windows 保存到同级的 `Packages\Zephyr`，与本节的 `Packages\Zephyr-sdk` 分开。完整操作放在 [P007：让 CMake 找到这份 Zephyr](P007_选择应用与硬件目标并构建.md#zephyr-package-export)，紧接应用的 find_package 讲解。`.venv` 负责 Python，不负责这两种包注册。
 
 <a id="section-4-2-5"></a>
 <a id="sdk-environment"></a>
@@ -283,13 +283,13 @@ printf '%s\n' "$ZEPHYR_SDK_INSTALL_DIR"
 unset ZEPHYR_SDK_INSTALL_DIR
 ```
 
-不要把设置写进 Python 生成的 `.venv/Scripts/activate`：重建虚拟环境会丢失，`deactivate` 也不会自动恢复你手工添加的 SDK 设置。需要长期保存应用的配置组合时，用 P012 讲解的 `CMakeUserPresets.json`；它在应用源码目录创建，由 `cmake --preset` 读取，不是 SDK 提供的文件。
+不要把设置写进 Python 生成的 `.venv/Scripts/activate`：重建虚拟环境会丢失，`deactivate` 也不会自动恢复你手工添加的 SDK 设置。需要长期保存应用的配置组合时，用 P010 讲解的 `CMakeUserPresets.json`；它在应用源码目录创建，由 `cmake --preset` 读取，不是 SDK 提供的文件。
 
 <a id="sdk-configure"></a>
 
 ### 4.3.4 不注册：在完整应用配置命令中传入 SDK 根
 
-显式路径由一次应用配置的 `-DZEPHYR_SDK_INSTALL_DIR=SDK根` 参数交给 CMake，并保存在那个构建目录的缓存中。本章先取得并核验 SDK 根；P008 的首次构建会在配套模块齐全后实际传入这个参数。完整的路径对照实验与逐项解释放在[构建后的 SDK 选择验证](reference/SDK选择与构建证据.md#sdk-configure)，不属于安装阶段的操作。
+显式路径由一次应用配置的 `-DZEPHYR_SDK_INSTALL_DIR=SDK根` 参数交给 CMake，并保存在那个构建目录的缓存中。本章先取得并核验 SDK 根；P007 的首次构建会在配套模块齐全后实际传入这个参数。完整的路径对照实验与逐项解释放在[构建后的 SDK 选择验证](reference/SDK选择与构建证据.md#sdk-configure)，不属于安装阶段的操作。
 
 <a id="compiler-selection"></a>
 
@@ -299,7 +299,7 @@ SDK 已经定位后，还要根据板目标决定用其中哪套编译器。下�
 
 ### 4.4.1 SDK 根与芯片配置分别决定什么
 
-打开安装目录的 `gnu/arm-zephyr-eabi/bin`，并排找 `arm-zephyr-eabi-gcc.exe` 和 `arm-zephyr-eabi-objdump.exe`。前者把 C 函数编成目标文件，后者能把其中的机器指令显示出来。两次操作用的是不同程序，路径和程序名的前半段却完全相同。例如终端执行 `arm-zephyr-eabi-gcc -c probe.c -o probe.o` 时写出目标文件，再执行 `arm-zephyr-eabi-objdump -d probe.o` 时就能读回其中的指令。把两条命令并排看，`arm-zephyr-eabi-` 一样，末尾的名字才决定由哪个程序工作。独立工具链的 `CROSS_COMPILE` 保存目录和这段共同前缀，后续规则分别补上 `gcc`、`objdump` 等名字。[亲手编译一个函数并反汇编](P011_Zephyr的CMake输入与依赖发现.md#section-11-2-2)
+打开安装目录的 `gnu/arm-zephyr-eabi/bin`，并排找 `arm-zephyr-eabi-gcc.exe` 和 `arm-zephyr-eabi-objdump.exe`。前者把 C 函数编成目标文件，后者能把其中的机器指令显示出来。两次操作用的是不同程序，路径和程序名的前半段却完全相同。例如终端执行 `arm-zephyr-eabi-gcc -c probe.c -o probe.o` 时写出目标文件，再执行 `arm-zephyr-eabi-objdump -d probe.o` 时就能读回其中的指令。把两条命令并排看，`arm-zephyr-eabi-` 一样，末尾的名字才决定由哪个程序工作。独立工具链的 `CROSS_COMPILE` 保存目录和这段共同前缀，后续规则分别补上 `gcc`、`objdump` 等名字。[亲手编译一个函数并反汇编](P009_Zephyr的CMake输入与依赖发现.md#section-9-2-2)
 
 SDK 根决定使用哪一套发行包；板与 SoC 的配置给出目标架构、CPU、FPU 与 ABI。对于本系列 32 位 ARM 目标，SDK 的 `cmake/zephyr/gnu/target.cmake` 把 `ARCH=arm` 对应到 `arm-zephyr-eabi`，据此组成 `SDK根/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-` 前缀。Zephyr 的 GCC 规则再选择程序、生成 CPU/FPU 参数。
 
@@ -309,7 +309,7 @@ SDK 根决定使用哪一套发行包；板与 SoC 的配置给出目标架构�
 
 CPU 是处理器内核，FPU（Floating-Point Unit，浮点运算单元）是硬件浮点单元。ABI（Application Binary Interface，应用二进制接口）约定编译后如何传递参数和返回值。选择工具包以后，仍须核对这些目标参数。
 
-调用入口在官方源码 `cmake/toolchain/zephyr/target.cmake`，它加载 SDK 的目标规则；参数来源在 `cmake/compiler/gcc/target_arm.cmake`。对于 HC32F4A0 的 Cortex-M4F，需要 ARM 工具链与正确的 CPU/FPU 选择，而非下载一个叫 HC32 的专用 SDK。新增芯片的存储器、时钟、引脚与驱动属于 P014 的板 / SoC 适配工作。其他架构的映射应看本版 SDK 文件，不能把 ARM 前缀套给 RISC-V。
+调用入口在官方源码 `cmake/toolchain/zephyr/target.cmake`，它加载 SDK 的目标规则；参数来源在 `cmake/compiler/gcc/target_arm.cmake`。对于 HC32F4A0 的 Cortex-M4F，需要 ARM 工具链与正确的 CPU/FPU 选择，而非下载一个叫 HC32 的专用 SDK。新增芯片的存储器、时钟、引脚与驱动属于 [P03 P004](../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 的板 / SoC 适配工作。其他架构的映射应看本版 SDK 文件，不能把 ARM 前缀套给 RISC-V。
 
 <a id="standalone-toolchain"></a>
 
@@ -347,14 +347,14 @@ cd /g/zephyr_practice/arm-zephyr-eabi
 | `CROSS_COMPILE` | 目录加程序共同前缀；末尾必须保留 `arm-zephyr-eabi-` 的横线 |
 | `CROSS_COMPILE_TOOLCHAIN_PATH` | 独立根，供当前源码检查配套 Newlib/Picolibc 头文件等 C 库能力 |
 
-安装阶段确认目录、GCC 版本与目标架构即可。P008 先完成默认 SDK 路线的首次构建；需要比较独立工具链时，再使用[独立 ARM 工具链配置实验](reference/SDK选择与构建证据.md#standalone-toolchain)，对照同一应用如何传入上述三个变量。
+安装阶段确认目录、GCC 版本与目标架构即可。P007 先完成默认 SDK 路线的首次构建；需要比较独立工具链时，再使用[独立 ARM 工具链配置实验](reference/SDK选择与构建证据.md#standalone-toolchain)，对照同一应用如何传入上述三个变量。
 
 <a id="sdk-evidence"></a>
 <a id="section-4-2-8"></a>
 
 ## 4.5 核验安装结果并进入源码依赖准备
 
-本章用 GCC 版本、目标三元组和 SDK 文件核验安装结果；此时应用尚未配置，不要求存在 `CMakeCache.txt` 或 `compile_commands.json`。P008 生成实际构建结果后，可在[SDK 选择验证参考](reference/SDK选择与构建证据.md#sdk-evidence)读取配置记录，证明工程选中了哪套工具。
+本章用 GCC 版本、目标三元组和 SDK 文件核验安装结果；此时应用尚未配置，不要求存在 `CMakeCache.txt` 或 `compile_commands.json`。P007 生成实际构建结果后，可在[SDK 选择验证参考](reference/SDK选择与构建证据.md#sdk-evidence)读取配置记录，证明工程选中了哪套工具。
 
 | 现象 | 先检查 | 返回位置 |
 | --- | --- | --- |
@@ -362,16 +362,16 @@ cd /g/zephyr_practice/arm-zephyr-eabi
 | `.\setup.cmd` 无法执行，或双击后窗口消失 | 是否使用 PowerShell、是否在 SDK 根；在窗口中重跑以查看缺失依赖 | [4.2.3 补装 ARM](reference/用UCRT64安装Windows版Zephyr_SDK.md#install-arm) |
 | 找不到 `Zephyr-sdk` 包 | 根是否含 `cmake/Zephyr-sdkConfig.cmake`，路径层级和注册记录是否有效 | 4.3 |
 | 找到 SDK，缺 ARM 编译器 | Minimal 是否补齐 `gnu/arm-zephyr-eabi`，是否多套一层目录 | [4.2.3 补装](reference/用UCRT64安装Windows版Zephyr_SDK.md#install-arm)、[4.2.4 核验](reference/用UCRT64安装Windows版Zephyr_SDK.md#section-4-2-4) |
-| SDK 路径仍为旧值 | 当前 shell、CMake 缓存；换路线先用新 `-B` | P012 |
+| SDK 路径仍为旧值 | 当前 shell、CMake 缓存；换路线先用新 `-B` | P010 |
 | `west update` 报 `^commit: not a valid SHA1` | Windows Python 实际选择的 Git，`^{commit}` 是否变形 | [P005 故障案例](reference/west更新CMSIS时的Git修订表达式排错.md) |
-| SDK 已找到，MPS2 随后缺 CMSIS | 检查当前清单指定的 CMSIS_6 是否取得并被发现 | P005—P010 |
-| HC32 配置缺 HAL / 设备头 | 检查 HC32 分支的源码根和模块输入；与 SDK 安装分开判断 | P013、P014 |
+| SDK 已找到，MPS2 随后缺 CMSIS | 检查当前清单指定的 CMSIS_6 是否取得并被发现 | P005—P009 |
+| HC32 配置缺 HAL / 设备头 | 检查 HC32 分支的源码根和模块输入；与 SDK 安装分开判断 | P03 P003、P004 |
 
-按主线①或②读到这里，应得到一个含 `sdk_version` 的 SDK 根、能运行的 `arm-zephyr-eabi-gcc`，以及自己选定的 SDK 发现方式。选择③的读者得到的是独立 ARM 根，使用 `cross-compile` 输入。首次阅读还没有执行完整应用配置时，缓存和编译数据库不存在是正常状态；后续在 P008 完成首次构建，再用参考页中的产物核验确认工程确实选用了这套工具。
+按主线①或②读到这里，应得到一个含 `sdk_version` 的 SDK 根、能运行的 `arm-zephyr-eabi-gcc`，以及自己选定的 SDK 发现方式。选择③的读者得到的是独立 ARM 根，使用 `cross-compile` 输入。首次阅读还没有执行完整应用配置时，缓存和编译数据库不存在是正常状态；后续在 P007 完成首次构建，再用参考页中的产物核验确认工程确实选用了这套工具。
 
-下一章 [P005](P005_源码依赖与离线准备.md) 从已知芯片与当前架构规则确定 CMSIS-Core 需求，再按清单取得配套版本。[P010](P010_工程分层与驱动模型.md) 解释官方工程的设备树、配置、驱动和实例如何连接；[P014](P014_HC32与外部源码模块接入.md) 再取得 HC32 DDL 并接入适配模块。源码依赖不放入 SDK/gnu；SDK 安装成功也不会自动生成它们。
+下一章 [P005](P005_源码依赖与离线准备.md) 从已知芯片与当前架构规则确定 CMSIS-Core 需求，再按清单取得配套版本。[P03 P002 从应用到固件的工程分工](../P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md) 解释官方工程的设备树、配置、驱动和实例如何连接；[P03 P004 HC32 接入](../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 再取得 HC32 DDL 并接入适配模块。源码依赖不放入 SDK/gnu；SDK 安装成功也不会自动生成它们。
 
-以后补装 SDK 已发布的其他目标工具链，先核对 SDK 的 `sdk_gnu_toolchains` 与同版发行附件；SDK 根和发现机制不变。若是外部 GNU 编译器，按对应原生 variant 的官方接口使用；如果要制作 SDK 自己未发布的架构 / 编译器发行，则属于 sdk-ng 构建和兼容验证工作，不是编辑清单或复制一个 exe 就能完成。本章到此为止，接口体系见 P011，新增板与芯片见 P014。
+以后补装 SDK 已发布的其他目标工具链，先核对 SDK 的 `sdk_gnu_toolchains` 与同版发行附件；SDK 根和发现机制不变。若是外部 GNU 编译器，按对应原生 variant 的官方接口使用；如果要制作 SDK 自己未发布的架构 / 编译器发行，则属于 sdk-ng 构建和兼容验证工作，不是编辑清单或复制一个 exe 就能完成。本章到此为止，接口体系见 P009，新增板与芯片见 P03 P004。
 
 <a id="west-git-handoff"></a>
 

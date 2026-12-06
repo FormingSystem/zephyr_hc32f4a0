@@ -2,7 +2,7 @@
 
 # 同一份构建目录会记住上次的参数吗？
 
-在 [P008 的 UCRT64 环境](../P008_选择应用与硬件目标并构建.md#85_windows-ucrt64-明确工具和路径边界)中完成 `hello_world` 的首次构建后，可以用它的配置日志做一次小实验。保持应用、板和输出目录相同，只改变 CMake 自己的日志级别。完成第 3 步就可以回到 [P012 的 SDK 实例](../P012_CMake缓存与构建排错.md#input-lifetime)。
+在 [P007 的 UCRT64 环境](../P007_选择应用与硬件目标并构建.md#85_windows-ucrt64-明确工具和路径边界)中完成 `hello_world` 的首次构建后，可以用它的配置日志做一次小实验。保持应用、板和输出目录相同，只改变 CMake 自己的日志级别。完成第 3 步就可以回到 [P010 的 SDK 实例](../P010_CMake缓存与构建排错.md#input-lifetime)。
 
 <a id="cmake-cache-practice"></a>
 <a id="cmake-cache-types"></a>
@@ -13,7 +13,7 @@
 ```bash
 # Windows UCRT64；源码根；前提：8.5 的 first-ucrt-zip 配置成功。
 cd /g/zephyr_practice/zephyr-main
-# 只读缓存；不存在时停止并返回 P008 8.5，不创建空文件。
+# 只读缓存；不存在时停止并返回 P007 7.5，不创建空文件。
 test -f build/learning-tools/first-ucrt-zip/CMakeCache.txt && \
 cmake -N -LAH build/learning-tools/first-ucrt-zip
 # -LAH 不显示全部 INTERNAL 项，以下直接读取原生成文件。
@@ -21,7 +21,7 @@ grep -E '^(CMAKE_HOME_DIRECTORY|CMAKE_GENERATOR|BOARD|BOARD_QUALIFIERS|Zephyr_DI
   build/learning-tools/first-ucrt-zip/CMakeCache.txt
 ```
 
-`-N` 表示只查看。打开同一份 `CMakeCache.txt`，确认 `CMAKE_HOME_DIRECTORY` 以 `samples/hello_world` 结尾、`BOARD` 对应 `mps2/an386`。若没有这两项，先完成 P008 的应用配置。搜索 `CMAKE_MESSAGE_LOG_LEVEL:`，记下整行；若没有，记作“未设置”。后面要恢复到这个状态。
+`-N` 表示只查看。打开同一份 `CMakeCache.txt`，确认 `CMAKE_HOME_DIRECTORY` 以 `samples/hello_world` 结尾、`BOARD` 对应 `mps2/an386`。若没有这两项，先完成 P007 的应用配置。搜索 `CMAKE_MESSAGE_LOG_LEVEL:`，记下整行；若没有，记作“未设置”。后面要恢复到这个状态。
 
 <a id="cache-step-3"></a>
 
@@ -106,7 +106,7 @@ cmake --build build/learning-tools/first-ucrt-zip --parallel 4
 在 `samples/hello_world` 里创建 `CMakeUserPresets.json`，使用[配套预设](../labs/cmake_presets/CMakeUserPresets.json)。若已经有个人预设，只合并示例中的配置和构建条目，保留其他设置。打开示例，沿三个字段就能看出它怎样复用前面的命令：
 
 - **`binaryDir`** 选这组参数自己的输出目录，对应命令行的 `-B`。
-- **`cacheVariables`** 提供板、Zephyr 包入口和 Python 的初始输入，对应配置命令里的 `-D`。SDK 与模块仍须能按 P008 的方式找到。
+- **`cacheVariables`** 提供板、Zephyr 包入口和 Python 的初始输入，对应配置命令里的 `-D`。SDK 与模块仍须能按 P007 的方式找到。
 - **`buildPresets` 中的 `configurePreset`** 指向前面名为 `learning-mps2` 的配置，构建时据此找到输出目录。
 
 ```bash

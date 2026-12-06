@@ -16,7 +16,7 @@ P003 已准备好编译工具。第一次拿到 Zephyr 源码时，我们已知�
 
 本文使用固定修订的 Zephyr 清单核对 CMSIS 版本，并以本次目标所编译的代码确认它使用了哪些头文件。
 
-阅读顺序是 **确认 CMSIS 来源 → 核对 Git 与 west → 下载及版本核验 → 必要时排错**。完成后，P005 用官方 MPS2 目标解释 Zephyr 如何组织应用和设备驱动；理解这些规则后，P006 再选择 HC32 的 DDL 并接入工程。
+阅读顺序是 **确认 CMSIS 来源 → 核对 Git 与 west → 下载及版本核验 → 必要时排错**。完成后，[P03 第 2 章](../../P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md) 用官方 MPS2 目标解释 Zephyr 如何组织应用和设备驱动；理解这些规则后，[P03 P004](../../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 再选择 HC32 的 DDL 并接入工程。
 
 前提是 P001 的 `G:\zephyr_practice\zephyr-main`、P002 的 `.venv` 与 P003 的 SDK 已准备。默认终端为 Windows MSYS2 UCRT64，工作目录为 `/g/zephyr_practice/zephyr-main`。官方 `west.yml` 保持原样，已有工作区优先复用。
 
@@ -229,7 +229,7 @@ git ls-files -- '*core_cm4.h'
 
 资料依据：[小华 HC32F4A0 产品页](https://www.xhsc.com.cn/product/1220.html)、[Arm Cortex-M4 规格](https://support.arm.com/compute-ip/cortex-m4)。项目已核对的原件为 `DS_HC32F4A0系列数据手册_Rev1.60.pdf`；资料版本与板级事实记录在[硬件说明](../../../doc/hardware.md)。小华页面使用较宽泛的 ARMv7-M 家族表述，Arm 规格进一步明确为 Armv7E-M。
 
-**外部设备头还能给出交叉证据，但本节不要求先下载 DDL。** P006 会取得的厂商源码中，`hc32_ddl/hc32f4a0/soc/hc32f4a0.h` 标明 Cortex-M4，并在声明中断号和内核能力之后直接包含：
+**外部设备头还能给出交叉证据，但本节不要求先下载 DDL。** [P03 P004](../../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 会取得的厂商源码中，`hc32_ddl/hc32f4a0/soc/hc32f4a0.h` 标明 Cortex-M4，并在声明中断号和内核能力之后直接包含：
 
 ```c
 /* 厂商 hc32f4a0.h 的只读节选；不是要求新建的配置。 */
@@ -238,10 +238,10 @@ git ls-files -- '*core_cm4.h'
 
 这证明厂商需要 M4 的接口，却仍不能独自证明 CMSIS 主版本是 6，因为其他 CMSIS 版本也可能含同名头。**头文件确定接口，当前 Zephyr 的接入与 manifest 确定提供它的软件版本。** 不把厂商例程附带的整套旧 CMSIS 头目录一起塞进工程，避免同名头遮蔽当前选定的版本。
 
-接着才由移植者把这个硬件事实写入新的 SoC 支持。P006 随附的 `hc32_port/soc/xhsc/hc32f4a0/Kconfig` 已有以下选择；它是本教程新增适配的节选，当前官方主仓里查不到它是正常的，本节不要求先创建：
+接着才由移植者把这个硬件事实写入新的 SoC 支持。[P03 P004](../../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 随附的 `hc32_port/soc/xhsc/hc32f4a0/Kconfig` 已有以下选择；它是本教程新增适配的节选，当前官方主仓里查不到它是正常的，本节不要求先创建：
 
 ```kconfig
-# 教程 hc32_port 的只读节选；P006 再说明如何接入。
+# 教程 hc32_port 的只读节选；P03 P004 再说明如何接入。
 config SOC_HC32F4A0PITB
     select ARM
     select CPU_CORTEX_M4
@@ -252,7 +252,7 @@ config SOC_HC32F4A0PITB
 
 HC32 与 MPS2 最后包含 Core 头的入口也不同。MPS2 的 `soc.h` 经 Zephyr 的 `cmsis_core_m_defaults.h` 选择 `core_cm4.h`；本教程 HC32 的 `soc.h` 先包含厂商 `hc32f4a0.h`，再由厂商头包含 `core_cm4.h`。两条链最终使用同一个已接入的 Core 头目录，但 HC32 的设备定义、外设寄存器和 DDL 仍由厂商包及我们的适配提供。
 
-到此能确定的是 HC32 所需的通用 Core 接口及本版的供给包。缺少的 SoC 初始化、设备树、板描述和 UART 等适配仍要在 P006 完成；那里的 SoC CMake 对厂商设备头与 DDL 源文件的实际引用，才形成 `hal_xhsc` 需求。下载 CMSIS 不会替我们补出这些 HC32 支持。
+到此能确定的是 HC32 所需的通用 Core 接口及本版的供给包。缺少的 SoC 初始化、设备树、板描述和 UART 等适配仍要在 [P03 P004](../../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 完成；那里的 SoC CMake 对厂商设备头与 DDL 源文件的实际引用，才形成 `hal_xhsc` 需求。下载 CMSIS 不会替我们补出这些 HC32 支持。
 
 <a id="section-4-1-6"></a>
 
@@ -421,7 +421,7 @@ source .venv/Scripts/activate
 west list cmsis_6 -f '{name} | {url} | {revision} | {abspath}'
 ```
 
-本次 `cmsis_6` 返回 Zephyr 组织的 CMSIS_6 仓库、清单提交和 `G:\zephyr_practice\modules\hal\cmsis_6`。若整个 list 命令失败，先解决工作区或清单解析错误；查询到路径也不代表源码已下载。清单外依赖的具体例子放在 P006 的 HC32 路线。
+本次 `cmsis_6` 返回 Zephyr 组织的 CMSIS_6 仓库、清单提交和 `G:\zephyr_practice\modules\hal\cmsis_6`。若整个 list 命令失败，先解决工作区或清单解析错误；查询到路径也不代表源码已下载。清单外依赖的具体例子放在 [P03 P004](../../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 的 HC32 路线。
 
 `west.yml` 中的 `projects`、`defaults`、`remotes` 决定项目名、URL、revision 和相对工作区根的 path；若存在 `import`，只搜索这个文件会漏掉导入项目。需要追踪来源时，打开 `west manifest --path` 指向的文件和其中引用的清单，或读取展开结果：
 
@@ -564,6 +564,6 @@ build:
 
 本章的完成条件是：当前 west 工作区与官方清单位置正确，Python 调用原生 Git，CMSIS_6 已下载到工作区根下的 `modules/hal/cmsis_6`，关键头文件和模块入口存在，提交与当前清单相符。这证明源码准备完成，尚未证明某块板的固件已构建成功。
 
-下一章先选定 `hello_world + mps2/an386`，解释目录职责，再从 DTS、Kconfig 与板默认配置追到 CMake 选源、设备实例和标准 API。等这条链建立后，P006 再讨论为何 HC32 要选择 DDL，以及怎样下载和接入外部源码。
+下一章先选定 `hello_world + mps2/an386`，解释目录职责，再从 DTS、Kconfig 与板默认配置追到 CMake 选源、设备实例和标准 API。等这条链建立后，[P03 P004](../../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 再讨论为何 HC32 要选择 DDL，以及怎样下载和接入外部源码。
 
-上一篇：[P004 SDK 准备](../P004_SDK准备与编译器选型.md)；下一篇：[P010 Zephyr 工程组织与驱动模型](../P010_工程分层与驱动模型.md)。
+上一篇：[P004 SDK 准备](../P004_SDK准备与编译器选型.md)；下一篇：[P03 P002 从应用到固件的工程分工](../../P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md)。

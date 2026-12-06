@@ -243,7 +243,7 @@ for (;;) {
 
 这种复用有条件。新旧硬件都要有满足应用要求的驱动，接口的能力和行为也要匹配。如果原产品依赖某个芯片独有的外设功能，通用接口未覆盖它，应用就仍需保留专用实现。所谓跨平台价值，是减少反复适配的范围，并让差异有明确归属；更换芯片之后仍要重新构建并验证。
 
-芯片与开发板也不是一回事。同一颗芯片放到另一块板上，传感器连接、时钟和引脚可能变化。已有芯片支持能被复用，板上连接仍要描述。Zephyr 为这些差异提供不同职责的工程组件，准备好源码后，[P006 工程布局与构建全景](P006_工程布局与构建全景.md) 会按实际文件展开；此处先记住“复用通用部分、明确硬件差异”这一选择理由。官方 [Board Porting Guide / Hardware support hierarchy](https://docs.zephyrproject.org/latest/hardware/porting/board_porting.html#hardware-support-hierarchy) 可用于核对芯片与板的关系，源码包中对应 `doc/hardware/porting/board_porting.rst`。
+芯片与开发板也不是一回事。同一颗芯片放到另一块板上，传感器连接、时钟和引脚可能变化。已有芯片支持能被复用，板上连接仍要描述。Zephyr 为这些差异提供不同职责的工程组件，准备好源码后，[P03 第 1 章 一次构建的工程布局](../P03_zephyr_project_architecture/P001_一次构建的工程布局.md) 会按实际文件展开；此处先记住“复用通用部分、明确硬件差异”这一选择理由。官方 [Board Porting Guide / Hardware support hierarchy](https://docs.zephyrproject.org/latest/hardware/porting/board_porting.html#hardware-support-hierarchy) 可用于核对芯片与板的关系，源码包中对应 `doc/hardware/porting/board_porting.rst`。
 
 ### 1.3.2 复用产品所需的公共能力
 
@@ -288,6 +288,6 @@ for (;;) {
 
 本专题先用官方已有的 `hello_world` 应用完成构建。`hello_world` 是示例名，应用的任务是打印问候语；`mps2/an386` 是本专题选用的、已有支持的硬件目标标识。使用这一小任务，可以先把工具、源码依赖和构建输入弄清楚，再进入 HC32 的硬件适配。这个起点验证的是工程流程，不代表采集终端或 HC32 实板已通过产品测试。
 
-下一步按[环境与依赖导航](环境与依赖导航.md)选择 P002 的 [Linux](P002_环境安装与源码准备_Linux.md)、[Windows PowerShell](P002_环境安装与源码准备_PowerShell.md) 或 [Windows UCRT64](P002_环境安装与源码准备_UCRT64.md) 路线，先取得源码并按需要补齐工具、SDK 和依赖。材料就位后，读 [P006 工程布局与构建全景](P006_工程布局与构建全景.md)，对照真实文件认识应用与硬件支持，再经 P007 的工具模型进入 [P008 首次构建](P008_选择应用与硬件目标并构建.md#section-8-2)。
+下一步按[环境与依赖导航](环境与依赖导航.md)选择 P002 的 [Linux](P002_环境安装与源码准备_Linux.md)、[Windows PowerShell](P002_环境安装与源码准备_PowerShell.md) 或 [Windows UCRT64](P002_环境安装与源码准备_UCRT64.md) 路线，先取得源码并按需要补齐工具、SDK 和依赖。材料就位后，读 [P03 第 1 章 一次构建的工程布局](../P03_zephyr_project_architecture/P001_一次构建的工程布局.md)，对照真实文件认识应用与硬件支持，再经 [P006 原生 CMake 的工具模型](P006_原生CMake与目标模型.md) 进入 [P007 首次构建](P007_选择应用与硬件目标并构建.md#section-7-2)。
 
 带着“本项目希望复用什么、哪些条件仍需验证”进入这些章节，配置选项和目录分层就有了具体用途：它们帮助你把选定的软件能力组合到实际硬件上，并让这份组合能够继续维护。
