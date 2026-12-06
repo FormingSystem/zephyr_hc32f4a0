@@ -10,17 +10,36 @@ domains: [zephyr, build]
 
 # 用离线 Zephyr 与 CMSIS 源码包构建同一应用
 
-沿用[下游练习中的 product 目录](downstream-workspace.md)。如果直接从本页开始，先建立三个应用文件和 [product/zephyr/module.yml](downstream-workspace.md#product-files)。联网路线用 `west.yml` 下载依赖；本实验直接把已有的依赖目录交给 CMake。
+从源码包复现 `mps2/an386` 的树外构建，最后应能在缓存中读出选中的上游路径，并找到 `reader.elf`。沿用[下游练习中的 product 目录](downstream-workspace.md)。从本页单独开始时，先准备三个应用文件和 [product/zephyr/module.yml](downstream-workspace.md#product-files)，并装好 P02 使用的 Python 依赖、CMake、Ninja、设备树编译器和 SDK。
 
-## 放置源码包并选择 CMake 包目录
+```mermaid
+flowchart TD
+    A["product/app/CMakeLists.txt"] --> F["find_package 载入 Zephyr"]
+    Z["Zephyr 归档内的 ZephyrConfig.cmake"] -->|Zephyr_DIR| F
+    M["product/ 和 cmsis_6/ 模块根"] -->|ZEPHYR_MODULES| C["配置 mps2/an386"]
+    F --> C
+    C --> E["检查 CMakeCache.txt 和 reader.elf"]
+```
 
-假设你已有 Zephyr 修订 `f19d03c7…` 和匹配的 CMSIS_6 源码包，也已装好 P02 的 Python 依赖、CMake、Ninja、设备树编译器和 SDK。把 Zephyr 解压到 `workspace/zephyr/`，使 `zephyr/VERSION` 和 `zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake` 都能直接打开。把 **CMSIS_6 修订 `b2dfbe1a…`** 解压到 `workspace/modules/hal/cmsis_6/`。留意 GitHub 归档最外层带提交名的目录，应以实际含入口文件的目录为准。保留 `product/` 和 SDK 的独立位置。[Zephyr 固定修订源码](https://github.com/zephyrproject-rtos/zephyr/tree/f19d03c78ba70a670e3dadc2121523d33984a5c7) · [CMSIS_6 固定修订源码](https://github.com/zephyrproject-rtos/CMSIS_6/tree/b2dfbe1a20bbd49c2d2c605073799671074bbb30)
+归档名可以随下载方式改变。真正需要对齐的是解包后 `ZephyrConfig.cmake` 与 `zephyr/module.yml` 所在的位置。
+
+## 把归档解到能直接找到入口的目录
+
+| 现有材料 | 放在 `workspace/` 下的位置 | 解包后直接检查 |
+| --- | --- | --- |
+| Zephyr 源码，修订 `f19d03c7…` | `zephyr/` | `zephyr/VERSION` 与 `zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake` |
+| CMSIS_6 源码，修订 `b2dfbe1a…` | `modules/hal/cmsis_6/` | `modules/hal/cmsis_6/zephyr/module.yml` |
+| 自己的清单仓库和应用 | `product/` | `product/zephyr/module.yml` 与 `product/app/CMakeLists.txt` |
+
+GitHub 归档通常自带一层含提交名的目录。按表中实际入口放置两份源码，保留 SDK 的独立位置。[Zephyr 固定修订源码](https://github.com/zephyrproject-rtos/zephyr/tree/f19d03c78ba70a670e3dadc2121523d33984a5c7) · [CMSIS_6 固定修订源码](https://github.com/zephyrproject-rtos/CMSIS_6/tree/b2dfbe1a20bbd49c2d2c605073799671074bbb30)
 
 `Zephyr_DIR` 是给 **CMake 包查找器**的目录，里面有 `ZephyrConfig.cmake`。`ZEPHYR_BASE` 指向这份 **Zephyr 源码根**；`ZEPHYR_MODULES` 给 Zephyr 提供本次构建的**完整模块列表**，各项指向模块根。在可见的 west 工作区中，只补充额外模块时才用 `EXTRA_ZEPHYR_MODULES`。SDK 的位置用于查找交叉工具链，不能替代这三个源码位置。[Zephyr CMake package](https://docs.zephyrproject.org/latest/build/zephyr_cmake_package.html) · [模块发现入口 zephyr_module.cmake](../../../zephyr/cmake/modules/zephyr_module.cmake)
 
-在 `workspace/` 执行下列命令。它们直接使用现成的两份依赖和自己的 `product/`。每次换源码或模块根都使用新的构建目录，以便从缓存核对这次选中的实际路径。
+进入 `workspace/`，按终端选择 [PowerShell](#offline-powershell) 或 [UCRT64 Bash](#offline-ucrt64)。更换源码或模块根时使用新的构建目录，这样缓存就能对应本次选择。
 
-## PowerShell 构建与核对
+<a id="offline-powershell"></a>
+
+## 在 PowerShell 下指定本地路径
 
 ```powershell
 $z = (Resolve-Path zephyr).Path.Replace('\', '/')
@@ -34,7 +53,9 @@ Select-String 'Zephyr_DIR|ZEPHYR_BASE|ZEPHYR_MODULES' build/offline/CMakeCache.t
 Get-Item build/offline/zephyr/reader.elf
 ```
 
-## UCRT64 Bash 构建与核对
+<a id="offline-ucrt64"></a>
+
+## 在 UCRT64 Bash 下指定本地路径
 
 ```bash
 z=$(cygpath -am zephyr)
@@ -48,8 +69,10 @@ grep -E '^(Zephyr_DIR|ZEPHYR_BASE|ZEPHYR_MODULES):' build/offline/CMakeCache.txt
 ls build/offline/zephyr/reader.elf
 ```
 
-## 从缓存回到配置输入
+## 读缓存，确认 CMake 选中这两份源码
 
-这次启动的是 `cmake`。板枚举脚本仍会读取 `board.yml`，模块发现脚本仍会读取 `module.yml`，应用仍能取得 `CONFIG_BOARD_TARGET`。**YAML 是文件格式，每种文件的含义由读取它的程序规定。** `west.yml` 服务于工作区与依赖管理；`board.yml` 和 `soc.yml` 服务于 Zephyr 的硬件发现；`tests.yaml` 服务于 Twister。CMake 的 `find_package` 本身只负责加载被找到的包。硬件发现、Kconfig 和设备树的后续调用见 [P001 的文件分工](../P001_从应用到固件的工程分工.md#project-files)。
+上面两组命令的最后两行用于核对结果。在 `build/offline/CMakeCache.txt` 中，`Zephyr_DIR` 应指向刚解出的包目录，`ZEPHYR_BASE` 应落在对应源码根；`ZEPHYR_MODULES` 应同时包含 `product` 和 `cmsis_6` 的绝对路径。随后应能找到 `build/offline/zephyr/reader.elf`。
+
+这次直接启动了 CMake。应用的 `find_package` 加载 Zephyr 包之后，板枚举和模块发现脚本仍分别读取 `board.yml` 与 `module.yml`；应用照常取得 `CONFIG_BOARD_TARGET`。日后运行 Twister，它才会解释 `tests.yaml`。要辨认一份 YAML 的用途，先查哪个程序打开它。[P001 的文件分工](../P001_从应用到固件的工程分工.md#project-files)
 
 [返回源码包和搜索路径的分工](../P005_树外下游与树内贡献工程.md#offline-zephyr) · [返回专题大纲](../大纲.md)
