@@ -165,38 +165,38 @@ CMake 自身的命令与变量另读 [命令行手册](https://cmake.org/cmake/h
 
 本章的实现定位清单如下。每项链接固定到本章源码提交；SDK 两项明确指向安装包文件，发行链接用于取得同版原件。
 
-- [构建阶段说明](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/build/cmake/index.rst#L52)：`doc/build/cmake/index.rst`，第 52 行附近。
-- [扩展函数参考页](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/build/cmake-ref/module/extensions.rst#L1)：`doc/build/cmake-ref/module/extensions.rst`，第 1 行附近。
-- [Zephyr 包发现说明](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/build/zephyr_cmake_package.rst#L3)：`doc/build/zephyr_cmake_package.rst`，第 3 行附近。
-- [hello_world 原有入口](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/samples/hello_world/CMakeLists.txt#L3)：`samples/hello_world/CMakeLists.txt`，第 3 行附近。
-- [包入口 include_boilerplate](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/share/zephyr-package/cmake/ZephyrConfig.cmake#L28)：`share/zephyr-package/cmake/ZephyrConfig.cmake`，第 28 行附近。
-- [默认初始化顺序](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/zephyr_default.cmake#L71)：`cmake/modules/zephyr_default.cmake`，第 71 行附近。
-- [app 目标创建处](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/kernel.cmake#L236)：`cmake/modules/kernel.cmake`，第 236 行附近。
-- [外部模块 CMake 入口加载处](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/CMakeLists.txt#L778)：`CMakeLists.txt`，第 778 行附近。
-- [板选择的说明与实现](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/boards.cmake#L6)：`cmake/modules/boards.cmake`，第 6 行附近。
-- [BOARD 变量参考](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/build/cmake-ref/variable/BOARD.rst#L4)：`doc/build/cmake-ref/variable/BOARD.rst`，第 4 行附近。
-- [BOARD_ROOT 变量参考](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/build/cmake-ref/variable/BOARD_ROOT.rst#L4)：`doc/build/cmake-ref/variable/BOARD_ROOT.rst`，第 4 行附近。
-- [配置片段的选取](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/configuration_files.cmake#L43)：`cmake/modules/configuration_files.cmake`，第 43 行附近。
-- [CONF_FILE 变量参考](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/build/cmake-ref/variable/CONF_FILE.rst#L4)：`doc/build/cmake-ref/variable/CONF_FILE.rst`，第 4 行附近。
-- [设备树配置入口](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/dts.cmake#L9)：`cmake/modules/dts.cmake`，第 9 行附近。
-- [Kconfig 脚本调用处](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/kconfig.cmake#L473)：`cmake/modules/kconfig.cmake`，第 473 行附近。
-- [SDK 请求与通用工具规则](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/FindHostTools.cmake#L51)：`cmake/modules/FindHostTools.cmake`，第 51 行附近。
-- [SDK 输入与默认查找分支](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/FindZephyr-sdk.cmake#L44)：`cmake/modules/FindZephyr-sdk.cmake`，第 44 行附近。
-- [目标工具链规则](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/FindTargetTools.cmake#L30)：`cmake/modules/FindTargetTools.cmake`，第 30 行附近。
-- [树外工具链设计说明](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/develop/toolchains/custom_cmake.rst#L3)：`doc/develop/toolchains/custom_cmake.rst`，第 3 行附近。
-- [ARM CPU 参数实现](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/compiler/gcc/target_arm.cmake#L5)：`cmake/compiler/gcc/target_arm.cmake`，第 5 行附近。
-- [模块输入与发现脚本调用](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/zephyr_module.cmake#L34)：`cmake/modules/zephyr_module.cmake`，第 34 行附近。
-- [派生模块目录变量创建处](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/zephyr_module.cmake#L141)：`cmake/modules/zephyr_module.cmake`，第 141 行附近。
-- [候选项目解析实现](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/scripts/zephyr_module.py#L627)：`scripts/zephyr_module.py`，第 627 行附近。
-- [外置模块接入文件选择](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/modules/modules.cmake#L5)：`modules/modules.cmake`，第 5 行附近。
-- [CMSIS 头文件接入实现](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/modules/cmsis_6/CMakeLists.txt#L4)：`modules/cmsis_6/CMakeLists.txt`，第 4 行附近。
-- [Zephyr 库创建接口](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/extensions.cmake#L682)：`cmake/modules/extensions.cmake`，第 682 行附近。
-- [Zephyr 库源码接口](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/extensions.cmake#L769)：`cmake/modules/extensions.cmake`，第 769 行附近。
-- [按配置加入源码](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/extensions.cmake#L2831)：`cmake/modules/extensions.cmake`，第 2831 行附近。
-- [Zephyr 输入读取与优先级](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/extensions.cmake#L4088)：`cmake/modules/extensions.cmake`，第 4088 行附近。
-- [Python 选择模块](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/python.cmake#L4)：`cmake/modules/python.cmake`，第 4 行附近。
-- [west 构建命令说明](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/develop/west/build-flash-debug.rst#L3)：`doc/develop/west/build-flash-debug.rst`，第 3 行附近。
-- [多镜像构建入口](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/build/sysbuild/index.rst#L3)：`doc/build/sysbuild/index.rst`，第 3 行附近。
-- [配置片段组合入口](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/build/snippets/index.rst#L3)：`doc/build/snippets/index.rst`，第 3 行附近。
+- [构建阶段说明](../../../zephyr/doc/build/cmake/index.rst)：`doc/build/cmake/index.rst`，第 52 行附近。
+- [扩展函数参考页](../../../zephyr/doc/build/cmake-ref/module/extensions.rst)：`doc/build/cmake-ref/module/extensions.rst`，第 1 行附近。
+- [Zephyr 包发现说明](../../../zephyr/doc/build/zephyr_cmake_package.rst)：`doc/build/zephyr_cmake_package.rst`，第 3 行附近。
+- [hello_world 原有入口](../../../zephyr/samples/hello_world/CMakeLists.txt)：`samples/hello_world/CMakeLists.txt`，第 3 行附近。
+- [包入口 include_boilerplate](../../../zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake)：`share/zephyr-package/cmake/ZephyrConfig.cmake`，第 28 行附近。
+- [默认初始化顺序](../../../zephyr/cmake/modules/zephyr_default.cmake)：`cmake/modules/zephyr_default.cmake`，第 71 行附近。
+- [app 目标创建处](../../../zephyr/cmake/modules/kernel.cmake)：`cmake/modules/kernel.cmake`，第 236 行附近。
+- [外部模块 CMake 入口加载处（本地第 780 行）](../../../zephyr/CMakeLists.txt)（[实验版 25c8f4a2，L778](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/CMakeLists.txt#L778)）：`CMakeLists.txt`，实验版第 778 行附近。
+- [板选择的说明与实现](../../../zephyr/cmake/modules/boards.cmake)：`cmake/modules/boards.cmake`，第 6 行附近。
+- [BOARD 变量参考](../../../zephyr/doc/build/cmake-ref/variable/BOARD.rst)：`doc/build/cmake-ref/variable/BOARD.rst`，第 4 行附近。
+- [BOARD_ROOT 变量参考](../../../zephyr/doc/build/cmake-ref/variable/BOARD_ROOT.rst)：`doc/build/cmake-ref/variable/BOARD_ROOT.rst`，第 4 行附近。
+- [配置片段的选取](../../../zephyr/cmake/modules/configuration_files.cmake)：`cmake/modules/configuration_files.cmake`，第 43 行附近。
+- [CONF_FILE 变量参考](../../../zephyr/doc/build/cmake-ref/variable/CONF_FILE.rst)：`doc/build/cmake-ref/variable/CONF_FILE.rst`，第 4 行附近。
+- [设备树配置入口](../../../zephyr/cmake/modules/dts.cmake)：`cmake/modules/dts.cmake`，第 9 行附近。
+- [Kconfig 脚本调用处（本地第 454 行）](../../../zephyr/cmake/modules/kconfig.cmake)（[实验版 25c8f4a2，L473](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/kconfig.cmake#L473)）：`cmake/modules/kconfig.cmake`，实验版第 473 行附近。
+- [SDK 请求与通用工具规则](../../../zephyr/cmake/modules/FindHostTools.cmake)：`cmake/modules/FindHostTools.cmake`，第 51 行附近。
+- [SDK 输入与默认查找分支](../../../zephyr/cmake/modules/FindZephyr-sdk.cmake)：`cmake/modules/FindZephyr-sdk.cmake`，第 44 行附近。
+- [目标工具链规则](../../../zephyr/cmake/modules/FindTargetTools.cmake)：`cmake/modules/FindTargetTools.cmake`，第 30 行附近。
+- [树外工具链设计说明](../../../zephyr/doc/develop/toolchains/custom_cmake.rst)：`doc/develop/toolchains/custom_cmake.rst`，第 3 行附近。
+- [ARM CPU 参数实现](../../../zephyr/cmake/compiler/gcc/target_arm.cmake)：`cmake/compiler/gcc/target_arm.cmake`，第 5 行附近。
+- [模块输入与发现脚本调用](../../../zephyr/cmake/modules/zephyr_module.cmake)：`cmake/modules/zephyr_module.cmake`，第 34 行附近。
+- [派生模块目录变量创建处](../../../zephyr/cmake/modules/zephyr_module.cmake)：`cmake/modules/zephyr_module.cmake`，第 141 行附近。
+- [候选项目解析实现](../../../zephyr/scripts/zephyr_module.py)：`scripts/zephyr_module.py`，第 627 行附近。
+- [外置模块接入文件选择](../../../zephyr/modules/modules.cmake)：`modules/modules.cmake`，第 5 行附近。
+- [CMSIS 头文件接入实现](../../../zephyr/modules/cmsis_6/CMakeLists.txt)：`modules/cmsis_6/CMakeLists.txt`，第 4 行附近。
+- [Zephyr 库创建接口](../../../zephyr/cmake/modules/extensions.cmake)：`cmake/modules/extensions.cmake`，第 682 行附近。
+- [Zephyr 库源码接口](../../../zephyr/cmake/modules/extensions.cmake)：`cmake/modules/extensions.cmake`，第 769 行附近。
+- [按配置加入源码（本地第 2824 行）](../../../zephyr/cmake/modules/extensions.cmake)（[实验版 25c8f4a2，L2831](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/extensions.cmake#L2831)）：`cmake/modules/extensions.cmake`，实验版第 2831 行附近。
+- [Zephyr 输入读取与优先级（本地第 4081 行）](../../../zephyr/cmake/modules/extensions.cmake)（[实验版 25c8f4a2，L4088](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/extensions.cmake#L4088)）：`cmake/modules/extensions.cmake`，实验版第 4088 行附近。
+- [Python 选择模块](../../../zephyr/cmake/modules/python.cmake)：`cmake/modules/python.cmake`，第 4 行附近。
+- [west 构建命令说明](../../../zephyr/doc/develop/west/build-flash-debug.rst)：`doc/develop/west/build-flash-debug.rst`，第 3 行附近。
+- [多镜像构建入口](../../../zephyr/doc/build/sysbuild/index.rst)：`doc/build/sysbuild/index.rst`，第 3 行附近。
+- [配置片段组合入口](../../../zephyr/doc/build/snippets/index.rst)：`doc/build/snippets/index.rst`，第 3 行附近。
 - [SDK 1.0.1 的默认类型实现（安装包内）](https://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v1.0.1)：`cmake/Zephyr-sdkConfig.cmake`，第 15 行附近。
 - [SDK 1.0.1 的 ARM 映射（安装包内）](https://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v1.0.1)：`cmake/zephyr/gnu/target.cmake`，第 5 行附近。

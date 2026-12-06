@@ -34,7 +34,7 @@ CMSIS 是 Arm 的标准软件接口体系。本次首先要定位 CMSIS-Core：�
 
 **本节站在首次准备工程的位置：手中只有官方 Zephyr 主仓，尚未取得外部 CMSIS。** 官方入门流程本就分为取得主仓与取得清单中的外部模块两个动作。仓库原文 `doc/develop/getting_started/index.rst:300–306` 说明：`west init` 取得清单仓库，`west update` 再取得清单列出的 HAL、库等项目。只下载主仓 ZIP 或只 clone 主仓，不会把这些外部仓库一并装进主仓。
 
-官方完整准备路线通常执行 `west update`。本章为了让读者理解单项组件的依据，先证明 AN386 使用哪套 Core，再执行 `west update cmsis_6`。因此，下面关于 **AN386 的下载前判断都只依赖主仓已有文件**；外部包的 `module.yml`、头文件是否落盘和修订核验，放在下载后的 4.3。HC32 的硬件身份另由厂商与 Arm 资料确认，见 4.1.5。依据见[官方入门流程的本版原文](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/develop/getting_started/index.rst)。
+官方完整准备路线通常执行 `west update`。本章为了让读者理解单项组件的依据，先证明 AN386 使用哪套 Core，再执行 `west update cmsis_6`。因此，下面关于 **AN386 的下载前判断都只依赖主仓已有文件**；外部包的 `module.yml`、头文件是否落盘和修订核验，放在下载后的 4.3。HC32 的硬件身份另由厂商与 Arm 资料确认，见 4.1.5。依据见[官方入门流程的本版原文](../../../zephyr/doc/develop/getting_started/index.rst)。
 
 <a id="section-4-1-1"></a>
 
@@ -78,7 +78,7 @@ soc: an386 | ['G:\\zephyr_practice\\zephyr-main\\soc\\arm']
 
 ![image-20261011185845950](.././assets/image-20261011185845950.png)
 
-意思是：Cortex-M 的板与 SoC 现在需要 CMSIS6 才能正确构建，原先使用的是 CMSIS 5.9.0。紧接着，官方要求在构建 Cortex-M 板之前执行 `west update`，保证 CMSIS6 模块可用。这段说明**随 Zephyr 主仓提供**，尚未下载外部 CMSIS 时就可以阅读。来源：[本章固定修订的迁移说明](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/releases/migration-guide-4.2.rst#L793-L805)。
+意思是：Cortex-M 的板与 SoC 现在需要 CMSIS6 才能正确构建，原先使用的是 CMSIS 5.9.0。紧接着，官方要求在构建 Cortex-M 板之前执行 `west update`，保证 CMSIS6 模块可用。这段说明**随 Zephyr 主仓提供**，尚未下载外部 CMSIS 时就可以阅读。来源：[本章固定修订的迁移说明（第 793–805 行）](../../../zephyr/doc/releases/migration-guide-4.2.rst)。
 
 现在还要确认这条要求是否适用于我们的目标。AN386 的 SoC 配置选择 Cortex-M4，而 M4 属于 Cortex-M，所以属于官方说明的适用范围。下面逐步查配置，并用当前 CMake 确认该迁移规则在本版仍然成立。**官方规则说明要求，目标配置证明适用，当前代码证明实际接入，清单最后给出下载身份。**
 
@@ -146,7 +146,7 @@ endif()
 
 为什么上游选择版本 6，4.1.6 用迁移提交和前后代码补证；接下来先证明这个接口是实际构建所需，以及为何只取得主仓还不够。
 
-当前条件依据：[Cortex-M 接入 CMake](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/modules/cmsis_6/CMakeLists.txt)、[旧 cmsis 接入 CMake](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/modules/cmsis/CMakeLists.txt)。
+当前条件依据：[Cortex-M 接入 CMake](../../../zephyr/modules/cmsis_6/CMakeLists.txt)、[旧 cmsis 接入 CMake](../../../zephyr/modules/cmsis/CMakeLists.txt)。
 
 <a id="section-4-1-3"></a>
 
@@ -189,7 +189,7 @@ git ls-files -- '*core_cm4.h'
 
 这里不声称仓库有一张“AN386 必须下载 cmsis_6”的自动依赖表，也不预设缺包时第一条报错一定是 `core_cm4.h` 找不到；模块发现或配置可能更早失败。下载依据来自上述真实使用关系，不以人为制造一次失败作为前提。
 
-读取位置：[架构选源](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/arch/arm/core/cortex_m/CMakeLists.txt)、[实际包含 Core 的中断管理源码](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/arch/arm/core/cortex_m/irq_manage.c)、[MPS2 SoC 头](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/soc/arm/mps2/soc.h)、[M4 头文件分支](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/modules/cmsis_6/cmsis_core_m_defaults.h)。完整只读操作放在[必需头文件查询 TXT](../commands/P004_Windows/prove-cmsis-required.txt)。
+读取位置：[架构选源](../../../zephyr/arch/arm/core/cortex_m/CMakeLists.txt)、[实际包含 Core 的中断管理源码](../../../zephyr/arch/arm/core/cortex_m/irq_manage.c)、[MPS2 SoC 头](../../../zephyr/soc/arm/mps2/soc.h)、[M4 头文件分支](../../../zephyr/modules/cmsis_6/cmsis_core_m_defaults.h)。完整只读操作放在[必需头文件查询 TXT](../commands/P004_Windows/prove-cmsis-required.txt)。
 
 <a id="section-4-1-4"></a>
 
@@ -548,7 +548,7 @@ build:
 
 于是当前工作区中的实际连接是：主仓 `G:/zephyr_practice/zephyr-main/modules/cmsis_6` 执行接入规则，将外部 `G:/zephyr_practice/modules/hal/cmsis_6/CMSIS/Core/Include` 交给编译器。两处 `modules` 不是同一个目录。4.1.4 已用 `west.yml` 确定外部项目的 URL、revision 和 path；这里核验取得的包符合接入约定。模块发现只读取已有源码，不替我们联网下载。`ZEPHYR_CMSIS_6_MODULE` 是发现后的存在标记，不是手工触发下载的开关。
 
-绑定实现见主仓 `scripts/zephyr_module.py:110`、`modules/modules.cmake:3`、`cmake/modules/zephyr_module.cmake:114` 和根 `CMakeLists.txt:778`。外部声明见[固定修订的 module.yml](https://github.com/zephyrproject-rtos/CMSIS_6/blob/1c1840af7a7e757d6e2fec3ddb0e5ce0dfcc93c8/zephyr/module.yml)。
+绑定实现见主仓 `scripts/zephyr_module.py:110`、`modules/modules.cmake:3`、`cmake/modules/zephyr_module.cmake:114` 和根 `CMakeLists.txt:778`。外部声明见[module.yml](../../../modules/hal/cmsis_6/zephyr/module.yml)。
 
 <a id="section-4-4"></a>
 
