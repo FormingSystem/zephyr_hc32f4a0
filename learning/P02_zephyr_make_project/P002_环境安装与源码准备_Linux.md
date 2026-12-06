@@ -1,6 +1,6 @@
 ---
 id: zephyr-linux-official-environment
-title: Linux 官方环境安装与源码准备
+title: 在 Ubuntu 上准备工具和源码
 kind: engineering
 status: evolving
 domains: [zephyr, linux, tools]
@@ -8,34 +8,22 @@ domains: [zephyr, linux, tools]
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# 第2章\_Linux\_官方环境安装与源码准备
+# 第 2 章　在 Ubuntu 上准备工具和源码
 
-**复制命令：** [当前命令索引](commands/current/P002_环境安装与源码准备_Linux/README.md)。请连同注释复制，先读本节前提，再执行所选路线。
+在 Ubuntu 上，先为已有的 Arm MPS2 / AN386 准备构建环境。应用用 `samples/hello_world`，硬件目标用 `mps2/an386`。以后迁移到 HC32 时，就能把芯片适配带来的变化与主机安装问题分开检查。
 
-最终任务是在自己的芯片和板上运行 Zephyr 应用。Linux 路线也先使用官方 `samples/hello_world` 与已有目标 `mps2/an386`，让主机环境、ARM 工具链和源码依赖先有一个固定的对照；之后迁移到 HC32 时再增加芯片设备头、DDL、SoC 和板支持。第一步面对的问题是：一台 Ubuntu 电脑要提供哪些程序和源码，才能走到这次构建。
+**实验环境**　Ubuntu 22.04 LTS（Jammy）的 Bash，含 WSL Ubuntu。安装系统工具需要 sudo 权限；安装包可联网取得，也可由其他机器准备。不同发行版按[官方 Linux 依赖说明](https://docs.zephyrproject.org/latest/develop/getting_started/installation_linux.html)核对包名。使用 Windows 原生终端的读者从[环境与依赖导航](环境与依赖导航.md)选另一条路线。
 
-`hello_world` 是应用，入口文件为应用根的 `CMakeLists.txt` 和 `prj.conf`；`mps2/an386` 是所选硬件目标，表示 Arm MPS2 FPGA 平台的 Cortex-M4F 系统配置。应用回答做什么，板回答在哪里运行。以后同板换应用或同应用换板，都建立各自构建目录；先不把应用源码、板文件和生成目录混为一处。
+![从主机工具到成套源码的准备顺序](assets/p003-linux-diagram-01.svg)
 
-本章使用 Ubuntu 22.04，按后文步骤补齐该发行版所需的主机工具。源码与 SDK 版本按本章列出的修订和安装包配套。
+先装主机工具和 Python，再取得 Zephyr 源码及其模块。工作区是 `~/zephyrproject`，其中 `zephyr/` 放主仓，`.venv/` 放项目 Python。本章结束时，应能在新终端恢复环境、找到源码并检查 SDK。应用的编译和板目标的验证在第 8 章完成。
 
-本教程使用 **Ubuntu 22.04 LTS（Jammy）**，命令在 Linux Bash 执行。WSL Ubuntu 也按 Linux 分支处理。Windows UCRT64 读者转到 [Windows 环境](环境与依赖导航.md)。其他发行版使用[官方 Linux 依赖说明](https://docs.zephyrproject.org/latest/develop/getting_started/installation_linux.html)。
-
-返回[专题大纲](大纲.md)。本章采用官方 `~/zephyrproject/zephyr` 源码布局，`.venv` 在其父级工作区；这是 Linux 独立示例，不是在 Linux 上输入 Windows 的 `G:\...` 或 UCRT64 的 `/g/...`。
-
-![Linux_官方环境安装与源码准备](assets/p003-linux-diagram-01.svg)
-
-图例与读图：蓝框是依次建立的准备条件，灰色箭头是操作先后。
-
-先完成主机与 Python 环境，再取得源码和模块；末端的构建原理阅读不替代前面的实际准备。
-
-**动手前的起点：** Linux Bash，以及安装系统工具所需的 sudo 权限；联网获取或由其他机器准备安装包，系统为 Ubuntu 22.04 LTS，以下完整命令以 x86_64 主机为例。
-
-**完成本章后的状态：** Git/west 或 ZIP 源码、Linux venv 与 SDK 可检查并恢复；本章只完成环境准备，编译与实板操作另行验收。
+[按步骤复制 Linux 命令](commands/current/P002_环境安装与源码准备_Linux/README.md) · [专题目录](大纲.md)
 
 
 <a id="section-2-1"></a>
 
-## 2.1\_系统和官方依据
+## 2.1 系统和官方依据
 
 ```bash
 # 终端：Linux Bash；任意目录。只读检查。
@@ -57,7 +45,7 @@ uname -m
 
 <a id="section-2-2"></a>
 
-## 2.2\_用 apt 安装主机依赖
+## 2.2 用 apt 安装主机依赖
 
 本节安装的程序会运行在 Ubuntu 主机上。后面执行 `cmake`、`ninja` 时，终端要先能找到这两个程序；配置 Zephyr 时，CMake 还会启动 Python 来处理工程数据。安装位置决定了三个操作各自需要的权限：
 
@@ -67,7 +55,7 @@ uname -m
 
 <a id="section-2-2-1"></a>
 
-### 2.2.1\_安装基础工具并检查版本
+### 2.2.1 安装基础工具并检查版本
 
 ```bash
 # 终端：Ubuntu 22.04 Bash；任意目录。
@@ -91,7 +79,7 @@ Linux 安装清单同时包含 `ninja-build` 和 `make`。它们是构建任务�
 
 <a id="section-2-2-2"></a>
 
-### 2.2.2\_从 Kitware 官方 Jammy 源安装 CMake
+### 2.2.2 从 Kitware 官方 Jammy 源安装 CMake
 
 Zephyr 的 [Linux Host Dependencies](https://docs.zephyrproject.org/latest/develop/getting_started/installation_linux.html#cmake) 将 CMake 升级指向 [Kitware 官方 APT 仓库](https://apt.kitware.com/)。Kitware 是 CMake 的发布方，这里使用它提供的 **jammy** 源。该源属于额外配置的上游软件源，并非 Ubuntu 默认仓库。
 
@@ -123,7 +111,7 @@ apt-cache policy cmake
 
 <a id="section-2-2-3"></a>
 
-### 2.2.3\_从 Python 官方源码安装 3.12.10
+### 2.2.3 从 Python 官方源码安装 3.12.10
 
 Linux 使用 [Python 3.12.10 发布页](https://www.python.org/downloads/release/python-31210/)中的源码归档。Windows 的 `.exe` 安装器不能用于此步骤。[Python 官方 Unix 安装说明](https://docs.python.org/3.12/using/unix.html#building-python)给出源码构建方法，并推荐 `make altinstall` 保留带版本号的解释器入口。
 
@@ -165,7 +153,7 @@ python3.12 -m pip --version
 
 <a id="section-2-3"></a>
 
-## 2.3\_创建 Linux 虚拟环境
+## 2.3 创建 Linux 虚拟环境
 
 **当前阶段：③ venv。** 新工作区按以下顺序执行；已存在 `.venv` 时先激活检查，不重复覆盖。
 
@@ -197,7 +185,7 @@ test ! -e ~/zephyrproject/.venv-python310-backup && \
 
 <a id="section-2-4"></a>
 
-## 2.4\_按 Git 或 ZIP 取得源码
+## 2.4 按 Git 或 ZIP 取得源码
 
 下面的 west init/update 使用官方 GitHub 地址，适用于允许访问这些地址的环境。公司只允许内部 Git 时，先使用公司交付的源码和清单，按 [P005 的工作区与清单说明](P005_源码依赖与离线准备.md#west-manifest-origin)核对来源；只替换主仓地址不会自动替换所有模块地址。只能取得 ZIP 时跳过这些命令：将选定提交或标签的主源码归档解压到 ~/zephyrproject/zephyr，确认这一层直接含 VERSION、west.yml 和 samples。保留来源 URL、修订与归档摘要，不为构建补 .git。随后按 [P005 的 ZIP 分支](P005_源码依赖与离线准备.md#section-5-2)取得匹配模块，进入本章 2.5 的离线/手动安装路线。
 
@@ -244,7 +232,7 @@ MPS2 的硬件支持并非只由下载包提供。Zephyr 主仓已有它的板�
 
 <a id="section-2-5"></a>
 
-## 2.5\_安装源码要求的 Python 包和 SDK
+## 2.5 安装源码要求的 Python 包和 SDK
 
 **当前阶段：⑤ 项目依赖。** 以下 west 命令仅用于 Git/west 路线且网络可用的情况。ZIP 路线在源码根用已激活的 python -m pip install -r scripts/requirements-base.txt 安装基础依赖（完全离线用 [P005 的离线包准备](P005_源码依赖与离线准备.md#offline-host-tools)），然后使用本节手动 SDK 归档安装。不要因为没有 west 扩展就返回补 Git 历史。
 
@@ -289,7 +277,7 @@ test -d hosttools/sysroots && printf 'Linux SDK 主机工具已展开。\n'
 完全离线优先转移已经下载并校验的完整 GNU SDK 归档；Minimal 的在线 -t 安装在无网络时不可执行。完整包解压后按当前 setup.sh 的帮助初始化主机工具并按需注册，不再下载已经包含的 ARM 工具链。其他手动下载方式从[官方 SDK 安装说明](https://docs.zephyrproject.org/latest/develop/toolchains/zephyr_sdk.html)与 [SDK Releases](https://github.com/zephyrproject-rtos/sdk-ng/releases)选择与源码、Linux 主机架构匹配的归档，检查官方校验值，按该版本 Linux `setup.sh` 说明安装。不要在 Linux 上运行 Windows SDK 的 `.exe`。
 
 
-### 2.5.1\_GNU 与 Minimal 的接入关系
+### 2.5.1 GNU 与 Minimal 的接入关系
 
 在 Ubuntu 22.04 上，GNU 包预带多种目标工具链，Minimal 包保留 SDK 基础文件与主机工具安装器，再由 `setup.sh -t arm-zephyr-eabi` 在线安装 ARM（离线时必须预先提供同版目标工具链）。两种包都要执行 `setup.sh -h` 初始化 Linux 主机工具，或合并为上面的 `-t ... -h -c` 操作。两种路线最终都以含 `sdk_version`、`cmake` 和 `gnu` 的 SDK 根接到 Zephyr。单独的工具链压缩包只含目标工具与库，不能代替 SDK 基础包。主机包要选 Linux，对应脚本是 setup.sh，不能复制 Windows 的 setup.cmd 命令。
 
@@ -297,17 +285,13 @@ test -d hosttools/sysroots && printf 'Linux SDK 主机工具已展开。\n'
 
 ![GNU 与 Minimal 的接入关系](assets/p003-linux-diagram-02.svg)
 
-图例与读图：
-
-- **蓝框**表示两种取得工具链的路线及后续选择。
-- **绿框**是共同 SDK 根。
-- **灰箭头**表示汇入与后续使用。
+**图例**　蓝框表示两种取得工具链的路线及后续选择，绿框是共同 SDK 根，灰箭头表示汇入与后续使用。
 
 完整包与 Minimal 二选一；两者最终都要把同一个 SDK 根交给工程。
 
 <a id="section-2-6"></a>
 
-## 2.6\_验收与恢复
+## 2.6 验收与恢复
 
 ```bash
 # 终端：Linux Bash；重新打开终端后的恢复与只读检查。
@@ -342,4 +326,6 @@ dtc --version
 
 本章是以官方来源组织的 Ubuntu 22.04 适配路线，**尚未在 Linux 主机执行安装和固件构建**。工具能显示版本、pip check 通过、编译通过、实板运行分别是不同阶段；本章不把前一阶段的成功代替后一阶段。
 
-阅读导航：前一阶段：[P001_认识Zephyr与技术选型](P001_认识Zephyr与技术选型.md)；同阶段其他环境：[P002_环境安装与源码准备_PowerShell](P002_环境安装与源码准备_PowerShell.md)、[P002_环境安装与源码准备_UCRT64](P002_环境安装与源码准备_UCRT64.md)；下一阶段：[P005 源码依赖与离线准备](P005_源码依赖与离线准备.md)。
+---
+
+上一章　[第 1 章 · 从主循环到 Zephyr 选型](P001_认识Zephyr与技术选型.md)　·　同章其他环境　[第 2 章 · 在 PowerShell 中准备工具和源码](P002_环境安装与源码准备_PowerShell.md)、[第 2 章 · 准备 UCRT64 环境与 Zephyr 源码](P002_环境安装与源码准备_UCRT64.md)　·　下一章　[P005 源码依赖与离线准备](P005_源码依赖与离线准备.md)

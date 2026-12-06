@@ -1,6 +1,6 @@
 ---
 id: zephyr-p002-module-2
-title: SDK 准备与编译器选型
+title: 为 ARM 目标选择和安装 SDK
 kind: engineering
 status: evolving
 domains: [zephyr, tools]
@@ -8,25 +8,27 @@ domains: [zephyr, tools]
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# 第4章\_SDK准备与编译器选型
+# 第 4 章　为 ARM 目标选择和安装 SDK
 
-完成 [P003 的主机环境准备](P003_主机工具与Python环境_UCRT64.md#section-3-2)之后，CMake、Python 和 Ninja 能在电脑上运行了，但它们还不能替 Cortex-M4 生成指令。现在继续同一个任务：把官方 `hello_world` 交给 `mps2/an386`。我们需要一套运行于 Windows、面向 ARM 目标的编译器；后续 HC32F4A0 同样使用 Cortex-M4 系列内核，可以复用它，芯片外设支持另在源码中准备。
+上一章准备的 CMake、Ninja 和 Python 都在主机上工作。要让 `samples/hello_world` 在 AN386 上运行，还需要一套能在 Windows 上生成 Cortex-M 指令的交叉工具链。HC32F4A0 同属 Cortex-M4 系列，可以复用编译器；外设支持由相应芯片的源码提供。
 
-以下以 SDK 1.0.1 为例。SDK 安装包的内容决定还需下载哪些工具，Zephyr 的配置结果可以用来核对最终选中的编译器。
+本章以 **Zephyr SDK 1.0.1** 为例。先从下载页选包、校验并解压，再运行其中的 ARM 编译器核对版本，最后让 Zephyr 的配置步骤找到这一份 SDK。
 
-本章要把下载页上的压缩包变成电脑上可运行、工程能找到的 ARM 工具链。操作按 **选包 → 下载和校验 → 解压与必要的补装 → 核验 → 选择发现方式** 进行。下载、浏览目录和启动安装脚本可以用鼠标完成；摘要校验、精确指定安装目标和查询编译器版本保留可复制命令。鼠标与命令是完成同一步的不同入口，标为“替代”的操作不需要重复执行。[当前命令索引](commands/current/P004_SDK准备与编译器选型/README.md)、[环境与依赖导航](环境与依赖导航.md)。
+- **UCRT64**　完成 [P003 的主机环境准备](P003_主机工具与Python环境_UCRT64.md#section-3-2)后，沿本文操作。`setup.cmd` 与注册表步骤使用 PowerShell；新终端须重新确认当前目录和临时环境变量。
+- **PowerShell**　完成对应 P002 后，可直接按[完整 GNU 安装操作](reference/用PowerShell安装Windows版Zephyr_SDK.md)下载和解压。
+- **Linux**　沿用 [Ubuntu 的 SDK 安装步骤](P002_环境安装与源码准备_Linux.md)，使用 Linux 版软件包。
 
-前置：PowerShell 路线完成对应 P002；UCRT64 路线完成 [P003](P003_主机工具与Python环境_UCRT64.md)，已经准备 CMake、7-Zip、Python 与 `.venv`。UCRT64 分支的普通命令使用 **Windows UCRT64 Bash**，`setup.cmd` 和注册表命令切换 **Windows PowerShell**，也可按正文从 Windows 界面启动。两个终端的当前目录和临时环境变量不互相继承。选择原生 PowerShell 的读者使用[完整 GNU 安装操作](reference/用PowerShell安装Windows版Zephyr_SDK.md)，不必为解压启动 UCRT64。Linux 的安装操作见 [Ubuntu 22.04 分支](P002_环境安装与源码准备_Linux.md)，不要照抄本章 `.cmd` 和 Windows 注册表命令。
+图形界面与命令行均可完成文件下载、解压和启动安装脚本。需要复制摘要校验、安装或版本查询命令时，打开[本章命令索引](commands/current/P004_SDK准备与编译器选型/README.md)。[环境与依赖导航](环境与依赖导航.md)
 
 ![SDK准备与编译器选型](assets/p005-diagram-01.svg)
 
-图例与读图：蓝色箭头是选包、下载、解压和核验的推进，绿框是向工程交付工具的入口。
+**图例**　蓝色箭头是选包、下载、解压和核验的推进，绿框是向工程交付工具的入口。
 
 先在资源管理器确认安装结果，再决定注册或传路径；这两步都不是编译固件。
 
 <a id="section-4-1"></a>
 
-## 4.1\_先分清包类型，再选择安装路线
+## 4.1 先分清包类型，再选择安装路线
 
 先把下载时的两个选择分开：`windows-x86_64` 对应运行工具的电脑，`arm-zephyr-eabi` 对应接收固件的目标架构。开发板是 ARM，不代表要下载 ARM 主机的 SDK；MPS2 与 HC32 外设不同，也不意味着需要两套按芯片品牌命名的编译器。
 
@@ -56,20 +58,13 @@ Minimal 自带 `cmake/Zephyr-sdkConfig.cmake`，因此可以被定位；但还�
 
 SDK 提供把源码变成目标指令的工具。MPS2 的板描述、芯片支持和驱动在 Zephyr 源码中；CMSIS_6 是下一章按 `west.yml` 清单取得的 ARM 配套源码模块；HC32 的厂商库与适配另在 P014 准备。因此“SDK 安装成功”和“某块板所需源码已经齐全”是两个判断。工程各部分怎样连接，留到 P010 展开。
 
-### 4.1.1\_三条路线分别走到哪里
+### 4.1.1 三条路线分别走到哪里
 
 **第一次安装且不需要节省下载量，选择完整 GNU 包即可。** 只做 ARM 开发、希望减少下载和占用时，选择 Minimal 再补 ARM。已有独立工具链、希望自行管理它时，才选择第三条路线；它使用不同的工程输入。
 
 ![三条路线：完整 GNU 与 Minimal 加 ARM 汇入 SDK 接口，独立 ARM 使用 cross-compile 接口](assets/p005-diagram-02.svg)
 
-图例与读图：
-
-- **蓝色**是完整 GNU 包路线。
-- **橙色**是 Minimal 补装路线。
-- **紫色**是独立 ARM 路线。
-- **绿色**是 SDK 安装结果。
-- **实线**表示取得工具。
-- **灰色虚线**表示接入工程。
+**图例**　蓝色是完整 GNU 包路线，橙色是 Minimal 补装路线，紫色是独立 ARM 路线，绿色是 SDK 安装结果，实线表示取得工具，灰色虚线表示接入工程。
 
 先选一条路线，再沿其连线核对最终目录。
 
@@ -100,7 +95,7 @@ P003 安装的 `cmake.exe` 是在电脑上运行的工具；SDK 的 `cmake/` 是
 <a id="section-4-2"></a>
 <a id="download"></a>
 
-## 4.2\_下载、解压与补装
+## 4.2 下载、解压与补装
 
 先看下载包能否提供本例真正要运行的程序。对 AN386，目标是 SDK 中的 `gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-gcc.exe`。完整 GNU 包解压后即可检查该路径；选择 Minimal 包时，还要把 ARM 目标组件补齐。下载与资源管理器操作两种 Windows 路线共用，之后按当前终端继续：
 
@@ -109,7 +104,7 @@ P003 安装的 `cmake.exe` 是在电脑上运行的工具；SDK 的 `cmake/` 是
 
 <a id="section-4-2-1"></a>
 
-### 4.2.1\_从当前源码确定版本，再选主机与目标
+### 4.2.1 从当前源码确定版本，再选主机与目标
 
 **先在源码中看版本。** 在资源管理器地址栏输入 `G:\zephyr_practice\zephyr-main`，找到官方已有的 `SDK_VERSION`，右键用文本编辑器打开。本期内容是一行 `1.0.1`，它决定进入哪个 SDK Release。旁边的 `VERSION` 是 Zephyr 源码自身的版本文件，二者不要混淆，也不需要修改。
 
@@ -172,7 +167,7 @@ cat SDK_VERSION
 
 <a id="sdk-discovery"></a>
 
-## 4.3\_zephyr-main 怎样发现 SDK
+## 4.3 zephyr-main 怎样发现 SDK
 
 应用先加载 **Zephyr 源码包**，然后由 Zephyr 的 CMake 逻辑查找 **SDK 包**。二者分别有包配置文件：
 
@@ -183,18 +178,13 @@ cat SDK_VERSION
 
 ![zephyr-main 怎样发现 SDK](assets/p005-diagram-03.svg)
 
-图例与读图：
-
-- **蓝框**为查找和读取动作。
-- **橙色判断框**区分显式 SDK 根与自动搜索。
-- **绿色**是成功加载工具链规则。
-- **灰箭头**标出分支。
+**图例**　蓝框为查找和读取动作，橙色判断框区分显式 SDK 根与自动搜索，绿色是成功加载工具链规则，灰箭头标出分支。
 
 <span style="color:var(--typora-code-color-b54708, #b54708)">找到目录后还要满足包版本约束</span>，不能把存在一个 cmake 文件夹当成必然兼容。
 
 **沿图中的 SDK 查找分支阅读**：从“FindHostTools 请求 Zephyr-sdk 包”到“是否显式指定 SDK 根”，再按“是/否”进入给定目录或用户包记录，最后汇合到“读取 SDK/cmake/Zephyr-sdkConfig.cmake”。这些调用都发生在配置阶段的 CMake 进程内，图中的脚本不是独立服务。SDK 保持独立安装，不复制进 `zephyr-main`。GNU 与补齐 ARM 的 Minimal 走同一链路；CMake 不靠压缩包原文件名来判断安装方式。
 
-### 4.3.1\_发现入口与读取者
+### 4.3.1 发现入口与读取者
 
 安装文件齐全之后，CMake 还必须知道去哪里找 SDK。它按兼容性选择工具包：本期源码 `cmake/modules/FindHostTools.cmake` 请求 `find_package(Zephyr-sdk 1.0)`，随后由 SDK 的版本脚本判断能否接受。`SDK_VERSION` 的推荐版本与这个兼容版本请求承担不同职责，不要求两个字符串完全一样。
 
@@ -236,7 +226,7 @@ find_package(Zephyr-sdk ${Zephyr-sdk_FIND_VERSION_COMPLETE}
 <a id="section-4-2-6"></a>
 <a id="sdk-registry"></a>
 
-### 4.3.2\_可选注册：当前 Windows 用户的自动发现
+### 4.3.2 可选注册：当前 Windows 用户的自动发现
 
 `setup.cmd /c` 调用 SDK 自带的 `cmake/zephyr_sdk_export.cmake`，把 `SDK根/cmake` 写入当前用户的 `HKCU\Software\Kitware\CMake\Packages\Zephyr-sdk`。它保存的是 CMake 查包候选，不绑定某个工程，也不安装 ARM 编译器。已经有效注册则跳过；选择显式路径则可以完全不做。
 
@@ -275,7 +265,7 @@ SDK 移动后需在新根重新注册，或改用显式根；旧缓存不会随�
 <a id="section-4-2-5"></a>
 <a id="sdk-environment"></a>
 
-### 4.3.3\_不注册：环境变量传给当前终端启动的 CMake
+### 4.3.3 不注册：环境变量传给当前终端启动的 CMake
 
 ```bash
 # Windows UCRT64；源码根；可选：把 SDK 根交给本窗口启动的 CMake。
@@ -297,17 +287,17 @@ unset ZEPHYR_SDK_INSTALL_DIR
 
 <a id="sdk-configure"></a>
 
-### 4.3.4\_不注册：在完整应用配置命令中传入 SDK 根
+### 4.3.4 不注册：在完整应用配置命令中传入 SDK 根
 
 显式路径由一次应用配置的 `-DZEPHYR_SDK_INSTALL_DIR=SDK根` 参数交给 CMake，并保存在那个构建目录的缓存中。本章先取得并核验 SDK 根；P008 的首次构建会在配套模块齐全后实际传入这个参数。完整的路径对照实验与逐项解释放在[构建后的 SDK 选择验证](reference/SDK选择与构建证据.md#sdk-configure)，不属于安装阶段的操作。
 
 <a id="compiler-selection"></a>
 
-## 4.4\_找到 SDK 后，怎样选择编译器
+## 4.4 找到 SDK 后，怎样选择编译器
 
 SDK 已经定位后，还要根据板目标决定用其中哪套编译器。下面先说明这一选择如何发生，再对照保留独立工具链目录时的输入变化。
 
-### 4.4.1\_SDK 根与芯片配置分别决定什么
+### 4.4.1 SDK 根与芯片配置分别决定什么
 
 打开安装目录的 `gnu/arm-zephyr-eabi/bin`，并排找 `arm-zephyr-eabi-gcc.exe` 和 `arm-zephyr-eabi-objdump.exe`。前者把 C 函数编成目标文件，后者能把其中的机器指令显示出来。两次操作用的是不同程序，路径和程序名的前半段却完全相同。例如终端执行 `arm-zephyr-eabi-gcc -c probe.c -o probe.o` 时写出目标文件，再执行 `arm-zephyr-eabi-objdump -d probe.o` 时就能读回其中的指令。把两条命令并排看，`arm-zephyr-eabi-` 一样，末尾的名字才决定由哪个程序工作。独立工具链的 `CROSS_COMPILE` 保存目录和这段共同前缀，后续规则分别补上 `gcc`、`objdump` 等名字。[亲手编译一个函数并反汇编](P011_Zephyr的CMake输入与依赖发现.md#section-11-2-2)
 
@@ -323,7 +313,7 @@ CPU 是处理器内核，FPU（Floating-Point Unit，浮点运算单元）是硬
 
 <a id="standalone-toolchain"></a>
 
-### 4.4.2\_可选路线：保持独立 ARM 目录
+### 4.4.2 可选路线：保持独立 ARM 目录
 
 这是图中的 **③ 独立 ARM 路线**。它只取得工具链，不组装 Minimal，也不运行 SDK 的 setup。按 4.2.1 下载同版 ARM 组件与清单，按[4.2.3 的组件校验命令](reference/用UCRT64安装Windows版Zephyr_SDK.md#install-arm)确认 `OK`。用 7-Zip 的“提取文件…”把组件解压到 **`G:\zephyr_practice\`**，归档内的 `arm-zephyr-eabi` 成为独立根；这次不放到某个 SDK 的 `gnu` 里面。已有 GNU / Minimal 路线可用时无需另做一次。
 
@@ -362,7 +352,7 @@ cd /g/zephyr_practice/arm-zephyr-eabi
 <a id="sdk-evidence"></a>
 <a id="section-4-2-8"></a>
 
-## 4.5\_核验安装结果并进入源码依赖准备
+## 4.5 核验安装结果并进入源码依赖准备
 
 本章用 GCC 版本、目标三元组和 SDK 文件核验安装结果；此时应用尚未配置，不要求存在 `CMakeCache.txt` 或 `compile_commands.json`。P008 生成实际构建结果后，可在[SDK 选择验证参考](reference/SDK选择与构建证据.md#sdk-evidence)读取配置记录，证明工程选中了哪套工具。
 
@@ -385,7 +375,7 @@ cd /g/zephyr_practice/arm-zephyr-eabi
 
 <a id="west-git-handoff"></a>
 
-### 4.5.1\_转入 west 下载前的 Git 检查
+### 4.5.1 转入 west 下载前的 Git 检查
 
 SDK 和交叉编译器核验成功后，下一章按 Git/west 或归档路线取得模块。本节只对需要调用 Git 的路线检查工具；ZIP 路线可以跳过。若此时出现 `^commit: not a valid SHA1`，先对照原本的 `^{commit}`：这是 Git 修订表达式的字符差异，应进入 Git 调用排错。
 
@@ -404,4 +394,6 @@ git --version
 
 优先选择 `/ucrt64/bin/git`，已安装的 Git for Windows 也可使用；若输出仍在 `usr/bin`，先停止下载，按 [P003 的 Git 入口检查](P003_主机工具与Python环境_UCRT64.md#section-3-1-1) 修正。MSYS2 官方区分了 [Windows 原生与 MSYS2 两种 Git](https://www.msys2.org/docs/git/)。完整报错、对照证据、恢复命令及结果判断见 [Git/Python 兼容排错参考](reference/west更新CMSIS时的Git修订表达式排错.md)。无需因此重装 SDK 或修改清单。
 
-阅读导航：前一阶段：[P003_主机工具与Python环境_UCRT64](P003_主机工具与Python环境_UCRT64.md)；下一阶段：[P005_源码依赖与离线准备](P005_源码依赖与离线准备.md)。
+---
+
+上一章　[第 3 章 · 在 UCRT64 中固定主机工具和 Python 环境](P003_主机工具与Python环境_UCRT64.md)　·　下一章　[第 5 章 · 按清单准备源码依赖](P005_源码依赖与离线准备.md)

@@ -1,6 +1,6 @@
 ---
 id: zephyr-p002-module-1
-title: 主机工具与 Python 环境
+title: 在 UCRT64 中固定主机工具和 Python 环境
 kind: engineering
 status: evolving
 domains: [zephyr, tools]
@@ -8,21 +8,22 @@ domains: [zephyr, tools]
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# 第3章\_主机工具与Python环境：UCRT64
+# 第 3 章　在 UCRT64 中固定主机工具和 Python 环境
 
-按 [P002 的源码准备](P002_环境安装与源码准备_UCRT64.md#section-2-4)取得了 `zephyr-main` 源码，里面已经有 `hello_world` 应用和 `mps2/an386` 的板支持。可是文件放在磁盘上不会自行变成固件：CMake 要读取构建规则，Ninja 要执行编译任务，Python 要运行 Zephyr 的配置和模块工具。本章先让这些**在 Windows 主机上执行的程序**可用，并把项目需要的 Python 包放到同一份 `.venv`；下一章才准备生成 ARM 指令的目标编译器。
+上一步已取得包含 `hello_world` 和 MPS2 板支持的 [Zephyr 源码](P002_环境安装与源码准备_UCRT64.md#section-2-4)。现在新开一个 UCRT64 终端，输入 `python` 或 `cmake` 时，怎样知道它会选中哪一个可执行文件？
 
-对照板与后续 HC32 板共用这套主机环境，因此不因换芯片而重装一份 Python。我们要能在任意一个新开的 UCRT64 窗口里，回到同一源码根并恢复它。 返回 [环境与依赖导航](环境与依赖导航.md)。各章独立编号，完整复制单元按当前小节编号放在 [当前命令索引](commands/current/P003_主机工具与Python环境_UCRT64/README.md)。
+| 先核对的对象 | 用途 | 这一章要得到的结果 |
+| --- | --- | --- |
+| CMake 与 Ninja | 在主机上配置工程、执行生成的编译规则 | 在新开的终端中也能查到预期的程序路径 |
+| Windows CPython 3.12.10 与项目 `.venv` | 给 west 和配置脚本提供解释器、基础依赖 | 激活后能运行项目环境里的 west 1.5.0 |
 
-本章使用 Windows CPython 3.12.10 和 west 1.5.0，在 UCRT64 中安装基础构建依赖。后续取得完整工作区后，才具备按清单安装各模块 Python 依赖的条件。
+先安装本次构建所需的基础包。等工作区的模块齐全后，再按清单安装模块自己的 Python 依赖。同一套主机工具也可用于 HC32。
 
-本章使用 UCRT64；Windows 专用 setup.cmd 等步骤按正文切换 PowerShell。各模块不重复安装已经完成的前置工具。
-
-**复制命令：** [当前命令索引](commands/current/P003_主机工具与Python环境_UCRT64/README.md)。按正文选择分支，不把整个目录的命令依次执行。
+[环境与依赖导航](环境与依赖导航.md) · [按步骤复制 UCRT64 命令](commands/current/P003_主机工具与Python环境_UCRT64/README.md)
 
 <a id="section-3-1"></a>
 
-## 3.1\_固定 UCRT64 工具与 Windows Python
+## 3.1 固定 UCRT64 工具与 Windows Python
 
 ![当前终端能运行哪份构建工具](assets/p004-ucrt-diagram-01.svg)
 
@@ -46,7 +47,7 @@ echo "$MINGW_PREFIX"
 
 <a id="section-3-1-1"></a>
 
-### 3.1.1\_安装 UCRT64 原生构建工具
+### 3.1.1 安装 UCRT64 原生构建工具
 
 当前选择的是 UCRT64 路线，所以 CMake、Ninja 和 DTC 统一使用 UCRT64 的 Windows 原生包。PowerShell 原生路线已经在 P002 的对应章节独立说明，不在两个安装路线间来回切换。
 
@@ -127,7 +128,7 @@ PATH 调整只影响当前 UCRT64 及其子进程；重开终端后重新检查�
 
 <a id="section-3-1-2"></a>
 
-### 3.1.2\_固定 Windows Python 3.12.10
+### 3.1.2 固定 Windows Python 3.12.10
 
 本教程固定 **Windows CPython 3.12.10 x64**，west 固定 **1.5.0**，项目包统一装入源码根的 `.venv`。这里固定的是两个工具版本，不表示 pip 和所有传递依赖也已锁定。
 
@@ -156,7 +157,7 @@ Windows 图形安装：仅在尚未安装所需版本时，打开上述发行页
 
 <a id="section-3-1-3"></a>
 
-### 3.1.3\_从 UCRT64 下载并安装官方 Python
+### 3.1.3 从 UCRT64 下载并安装官方 Python
 
 这条路线与上面的图形安装二选一，安装的仍是 Windows CPython。它只改变下载、启动安装器的操作方式，安装后的使用方式相同。已有 3.12.10 时直接跳到 3.1.4。
 
@@ -186,7 +187,7 @@ MSYS2_ARG_CONV_EXCL='/passive' ./python-3.12.10-amd64.exe \
 
 <a id="section-3-1-4"></a>
 
-### 3.1.4\_用版本选择解释器，再交给虚拟环境
+### 3.1.4 用版本选择解释器，再交给虚拟环境
 
 `py -3.12` 让 Windows Launcher 查找已安装的 3.12 解释器，安装在 C 盘还是 E 盘都不改变这条命令。`python` 则由当前终端的 PATH 决定。前者能执行而后者报 `command not found`，通常只是短命令尚未进入 PATH；不需要为此重装或移动 Python。
 
@@ -219,7 +220,7 @@ python -c "import sys, sysconfig; print(sys.executable); print(sysconfig.get_pla
 
 <a id="section-3-2"></a>
 
-## 3.2\_给正确的\_Python\_安装依赖包
+## 3.2 给正确的 Python 安装依赖包
 
 先区分磁盘上的环境与终端里的选择：创建只需在合适位置做一次，重新开窗口通常只需恢复选择。
 
@@ -227,7 +228,7 @@ python -c "import sys, sysconfig; print(sys.executable); print(sysconfig.get_pla
 
 `py -3.12` 选创建环境的解释器，`.venv` 是创建位置。激活后用 `python -m pip --version` 检查输出路径，<span style="color:var(--typora-code-color-18794e, #18794e)">即可确认后续依赖装进哪一份环境</span>。
 
-名称注释：`CPython（Python 的常用实现）：本章选用 Windows 发行版。` `venv（Virtual Environment－虚拟环境）：隔离项目包及其解释器入口。` `PATH（命令搜索路径）：决定短命令优先找到哪个程序。`
+这里用 Windows 版 **CPython** 运行脚本，虚拟环境（venv）隔离项目的包和解释器入口。终端中只写程序名时，`PATH` 中目录的先后决定先找到哪一份程序。
 
 ![pip 给哪个环境安装哪些依赖](assets/p004-ucrt-diagram-02.svg)
 
@@ -239,7 +240,7 @@ python -c "import sys, sysconfig; print(sys.executable); print(sysconfig.get_pla
 
 <a id="section-3-2-1"></a>
 
-### 3.2.1\_上一期下载的是上游\_Zephyr\_源码
+### 3.2.1 上一期下载的是上游 Zephyr 源码
 
 回到上一期的源码目录。这里使用 `.venv` 作为本次练习自定的环境目录名；如果已经有可用 `.venv`，直接激活并检查，不覆盖或删除现有环境。下面直接使用 UCRT64 路径：
 
@@ -287,7 +288,7 @@ python -m west --version
 
 <a id="section-3-2-2"></a>
 
-### 3.2.2\_重新打开终端后恢复环境
+### 3.2.2 重新打开终端后恢复环境
 
 工具安装完成后，重新开一个 UCRT64 窗口，确认环境能从磁盘恢复：
 
@@ -326,4 +327,6 @@ python -c "import shutil; print(shutil.which('git'))"
 下一章 [P004 SDK 准备与编译器选型](P004_SDK准备与编译器选型.md) 沿同一 `hello_world + mps2/an386` 任务选 Windows 主机可运行的 ARM 工具链，并核对它的安装根。之后 P005 才处理源码依赖。
 
 
-阅读导航：前一阶段：[P002_环境安装与源码准备_UCRT64](P002_环境安装与源码准备_UCRT64.md)；下一阶段：[P004_SDK准备与编译器选型](P004_SDK准备与编译器选型.md)。
+---
+
+上一章　[第 2 章 · 准备 UCRT64 环境与 Zephyr 源码](P002_环境安装与源码准备_UCRT64.md)　·　下一章　[第 4 章 · 为 ARM 目标选择和安装 SDK](P004_SDK准备与编译器选型.md)

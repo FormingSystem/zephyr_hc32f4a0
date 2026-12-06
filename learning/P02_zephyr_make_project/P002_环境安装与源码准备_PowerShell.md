@@ -1,6 +1,6 @@
 ---
 id: zephyr-native-powershell
-title: 环境安装与源码准备 Windows PowerShell
+title: 在 PowerShell 中准备工具和源码
 kind: engineering
 status: maintained
 domains: [zephyr, windows, tools]
@@ -8,7 +8,7 @@ domains: [zephyr, windows, tools]
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# 第2章\_环境安装与源码准备：Windows PowerShell
+# 第 2 章　在 PowerShell 中准备工具和源码
 
 本章从一台 Windows x64 电脑开始，准备原生工具和 Zephyr 源码。所有日常操作都在 PowerShell 中完成；不需要安装 MSYS2。读完 P001 后，先按本章取得源码与工具，随后到 [P004 的 Windows SDK 安装](P004_SDK准备与编译器选型.md#sdk-native-powershell)、[P005 的模块准备](P005_源码依赖与离线准备.md#section-5-1)；材料就位后经 P006、P007 认识实际工程与构建模型，再到 P008 构建同一个 hello_world。
 
@@ -16,17 +16,15 @@ domains: [zephyr, windows, tools]
 
 <a id="section-2-1"></a>
 
-本篇是 Windows 原生环境路线，后续 Linux 内核实验则进入 Linux 或 WSL Linux。Windows 上也存在 GNU Make 移植；本篇安装 Ninja，是因为 Zephyr 官方明确以它作为 Windows 构建路线，不能据此推导所有 Windows C/C++ 工程只能用 Ninja。[P008 的环境对照](P008_选择应用与硬件目标并构建.md#build-backend-choice)进一步区分 MinGW Make、MSYS Make 与 CMake 生成器；安装了某个 make.exe 不等于 Zephyr 整套流程已受支持。
+## 2.1 准备在 Windows 上运行的工具
 
-## 2.1\_准备在电脑上执行的工具
-
-先把工具、源码和项目环境放在图上：下面的操作都发生在 Windows 电脑中，芯片工具链在后续 SDK 章节准备。
+先把工具放回它们运行的那台电脑。这里准备 Windows 原生环境，后续构建使用 Ninja，芯片工具链在 SDK 一章安装。Linux 内核实验使用 Linux 或 WSL。需要比较 Windows 上不同 Make 程序与 CMake 生成器时，查 [P008 的环境对照](P008_选择应用与硬件目标并构建.md#build-backend-choice)。
 
 ![PowerShell路线中的主机工具源码与项目环境](assets/p002-powershell-preparation.svg)
 
 图例：**蓝色是主机与源码取得方式，橙色是主机工具，绿色是下载后的文件，紫色是项目 Python 环境。** Git 克隆与 ZIP 下载二选一，不要把两条路线串成必做步骤。
 
-名称注释：`Host（主机）：运行构建工具的电脑。` `venv（Virtual Environment－虚拟环境）：为项目组织独立 Python 包。` SDK 是软件开发工具包，此图尚未展开目标编译器安装。
+运行构建工具的电脑叫**主机**（host）。项目用 Python 的虚拟环境（venv，virtual environment）保存独立的包。后续要安装的 SDK 则提供面向目标处理器的工具。
 
 沿上排先确认主机工具能执行，再沿中排取得源码。随后创建的 `.venv` 仍是主机上的文件，不是下载到 MCU 里的运行环境。现在逐项检查橙色框里的工具。
 
@@ -59,7 +57,7 @@ winget 的 Python 3.12 ID 选择一个版本系列，不承诺固定补丁号。
 
 <a id="section-2-2"></a>
 
-## 2.2\_Git 获取与 ZIP 获取只选一条
+## 2.2 Git 获取与 ZIP 获取只选一条
 
 选一种方式取得同一份 Zephyr 主源码，得到目录后先打开 `samples/hello_world/CMakeLists.txt`。Git 检出和 ZIP 解压都应能看到其中的 `target_sources(app PRIVATE src/main.c)`，后面会从这里开始构建。两条路线的区别在于如何取得下一批材料：Git 工作区可以由 west 按清单更新模块，归档路线需要另外准备清单指定版本的模块目录。SDK 放在主机上，两条路线共用。
 
@@ -114,7 +112,7 @@ Get-Item west.yml, samples/hello_world/CMakeLists.txt, boards/arm/mps2/board.yml
 
 <a id="section-2-3"></a>
 
-## 2.3\_为这份源码创建 Windows Python 环境
+## 2.3 为这份源码创建 Windows Python 环境
 
 不同项目可能要求不同的 Python 包版本。venv 为当前项目提供独立安装位置，避免把构建所需包塞进所有项目共用的全局环境。基础解释器仍由 Windows 安装；venv 不是随源码 ZIP 自带的目录。
 
@@ -155,7 +153,7 @@ if ($LASTEXITCODE -ne 0) { throw '依赖关系检查失败' }
 
 <a id="section-2-4"></a>
 
-## 2.4\_重新开窗口以后恢复什么
+## 2.4 重新开窗口以后恢复什么
 
 本章一直用完整的项目解释器路径，所以无需修改系统执行策略。新窗口只要重新进入源码根，再调用同一个解释器即可：
 
@@ -173,4 +171,6 @@ Set-Location -LiteralPath 'G:\zephyr_practice\zephyr-main'
 
 配套命令：[当前命令索引](commands/current/P002_环境安装与源码准备_PowerShell/README.md)。
 
-阅读导航：前一阶段：[P001_认识Zephyr与技术选型](P001_认识Zephyr与技术选型.md)；同阶段其他环境：[P002_环境安装与源码准备_Linux](P002_环境安装与源码准备_Linux.md)、[P002_环境安装与源码准备_UCRT64](P002_环境安装与源码准备_UCRT64.md)；下一阶段：[P004 的 PowerShell 原生 SDK 安装](P004_SDK准备与编译器选型.md#sdk-native-powershell)。
+---
+
+上一章　[第 1 章 · 从主循环到 Zephyr 选型](P001_认识Zephyr与技术选型.md)　·　同章其他环境　[第 2 章 · 在 Ubuntu 上准备工具和源码](P002_环境安装与源码准备_Linux.md)、[第 2 章 · 准备 UCRT64 环境与 Zephyr 源码](P002_环境安装与源码准备_UCRT64.md)　·　下一章　[P004 的 PowerShell 原生 SDK 安装](P004_SDK准备与编译器选型.md#sdk-native-powershell)
