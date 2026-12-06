@@ -1,10 +1,13 @@
-# P015 / 15.4.2\_加入硬件描述和默认配置
+# P03 / 练习板 · 加入设备树与默认配置
 # 先核对正文的终端、目录与前提，再执行此完整操作单元。
 # UCRT64；源码根。复制当前同一修订的官方文件，保留 SPDX 和版权。
 (
-set -eu
-cd "$ZEPHYR_BASE"
+set -euC
+cd "${ZEPHYR_BASE:?请先完成本页的准备步骤}"
 test -f build/learning-tools/p003/new-board/boards/others/practice_mps2/board.yml
+for source_file in mps2_an386.dts mps2_base.dtsi mps2-pinctrl.dtsi; do
+  test -f "boards/arm/mps2/$source_file" || { printf '缺少上游文件：%s\n' "$source_file" >&2; exit 1; }
+done
 for name in practice_mps2_an386.dts mps2_base.dtsi mps2-pinctrl.dtsi practice_mps2_an386_defconfig; do
   if test -e "build/learning-tools/p003/new-board/boards/others/practice_mps2/$name"; then
     printf '目标已存在，停止复制：%s\n' "$name" >&2

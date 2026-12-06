@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="316" viewBox="0 0 740 316" role="img" aria-labelledby="title desc">
+  <!-- SPDX-License-Identifier: Apache-2.0 -->
+  <title id="title">从板搜索根和目标名找到练习板</title>
+  <desc id="desc">BOARD_ROOT 的父目录下递归查找 board.yml。目标的板名与 SoC 名必须匹配，Python 查询返回所在目录与限定符。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526979"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size: 16px; fill: #1e3441; }
+      .head { font-size: 18px; font-weight: 700; } .code { font-family: Consolas,"Microsoft YaHei",monospace; }
+      rect { stroke-width: 1.5; } .source { fill: #eff5fb; stroke: #7794aa; } .tool { fill: #f9f4e9; stroke: #a2875e; } .result { fill: #eef6ef; stroke: #7b9b84; }
+      .arrow { fill: none; stroke: #526979; stroke-width: 1.8; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="740" height="316" fill="#ffffff"/>
+  <path d="M183 103V143" class="arrow"/>
+  <path d="M557 103V143" class="arrow"/>
+  <path d="M184 219V239H370V258" class="arrow"/>
+  <path d="M556 219V239H370V258" class="arrow"/>
+  <rect x="15" y="12" width="338" height="91" rx="8" class="source"/>
+  <text x="28" y="39" class="head">查找范围</text>
+  <text x="28" y="65" class="code">BOARD_ROOT = new-board</text>
+  <text x="28" y="89" class="body">从 new-board/boards/ 开始查找</text>
+  <rect x="387" y="12" width="338" height="91" rx="8" class="source"/>
+  <text x="400" y="39" class="head">本次请求</text>
+  <text x="400" y="65" class="code">BOARD = practice_mps2/an386</text>
+  <text x="400" y="89" class="body">斜杠两侧是板名和 SoC 限定符</text>
+  <rect x="15" y="144" width="338" height="75" rx="8" class="tool"/>
+  <text x="28" y="172" class="body">list_boards.py 找到 board.yml</text>
+  <text x="28" y="198" class="code">boards/others/practice_mps2/</text>
+  <rect x="387" y="144" width="338" height="75" rx="8" class="tool"/>
+  <text x="400" y="172" class="body">比对 board.yml 与已知 SoC</text>
+  <text x="400" y="198" class="body">name: practice_mps2；SoC: an386</text>
+  <rect x="58" y="259" width="624" height="46" rx="8" class="result"/>
+  <text x="71" y="288" class="body">查询结果     DIR → 练习板目录     ·     QUALIFIERS → an386</text>
+</svg>

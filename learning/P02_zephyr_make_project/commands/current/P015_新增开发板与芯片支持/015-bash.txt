@@ -1,5 +1,5 @@
-cd "$ZEPHYR_BASE"  # Windows UCRT64；Zephyr 源码根；根 .venv 已激活。
-cmake --build build/learning-tools/p003/build-practice-sdk-auto
+cd "${ZEPHYR_BASE:?请先准备源码根}" &&  # Windows UCRT64；Zephyr 源码根；根 .venv 已激活。
+cmake --build build/learning-tools/p003/build-practice-sdk-auto &&
 grep -E '^CONFIG_(BOARD|SOC|CPU_CORTEX_M4)' \
-  build/learning-tools/p003/build-practice-sdk-auto/zephyr/.config
+  build/learning-tools/p003/build-practice-sdk-auto/zephyr/.config &&
 ls -l build/learning-tools/p003/build-practice-sdk-auto/zephyr/zephyr.elf
