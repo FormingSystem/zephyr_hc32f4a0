@@ -47,7 +47,7 @@ M7 MPU 区域设置涉及基址、以 2 的幂为单位的大小、对齐、访�
 
 ## 2.2\_故障分类怎样帮助缩小范围
 
-先从左图的故障状态读原因，再到右图验证栈帧。例如，[labs/fault_demo.S](../labs/fault_demo.S) 的 `udf #0` 会触发未定义指令故障。在 CMSIS 的 [core_cm7.h](https://github.com/zephyrproject-rtos/CMSIS_6/blob/b2dfbe1a20bbd49c2d2c605073799671074bbb30/CMSIS/Core/Include/core_cm7.h) 搜索 `SCB_CFSR_UNDEFINSTR_Msk`，就能把硬件报告的 CFSR 位和这个具体原因对应起来。随后仍要确认异常成功入栈、帧落在可读 RAM 内，才从保存的 PC 回查反汇编。
+先从左图的故障状态读原因，再到右图验证栈帧。例如，[labs/fault_demo.S](../labs/fault_demo.S) 的 `udf #0` 会触发未定义指令故障。在 CMSIS 的 [core_cm7.h](../../../modules/hal/cmsis_6/CMSIS/Core/Include/core_cm7.h) 搜索 `SCB_CFSR_UNDEFINSTR_Msk`，就能把硬件报告的 CFSR 位和这个具体原因对应起来。随后仍要确认异常成功入栈、帧落在可读 RAM 内，才从保存的 PC 回查反汇编。
 
 ![故障状态与异常帧两条证据路径及有效性条件](../assets/p018-fault-evidence.svg)
 

@@ -75,7 +75,7 @@ Cortex-M 用 **Thread mode（线程模式）** 执行普通程序，用 **Handle
 
 ## 2.3\_处理入口的 LR 为什么看起来不像代码地址
 
-在处理程序里读 LR，要先问“这是硬件刚交给处理程序的 LR，还是栈中保存的旧 LR？”后者属于被打断的代码。前者是 **EXC_RETURN（Exception Return，异常返回编码）**。在 CMSIS 的 [core_cm7.h](https://github.com/zephyrproject-rtos/CMSIS_6/blob/b2dfbe1a20bbd49c2d2c605073799671074bbb30/CMSIS/Core/Include/core_cm7.h) 中搜索 `EXC_RETURN_THREAD_PSP`，可以看到基本帧示例值 `0xFFFFFFFD`。将它作为异常返回值交给处理器，硬件就知道要从 PSP 恢复基本帧并返回线程模式。要找线程接下来执行的指令地址，还得读那个帧里保存 PC 的槽位。
+在处理程序里读 LR，要先问“这是硬件刚交给处理程序的 LR，还是栈中保存的旧 LR？”后者属于被打断的代码。前者是 **EXC_RETURN（Exception Return，异常返回编码）**。在 CMSIS 的 [core_cm7.h](../../../modules/hal/cmsis_6/CMSIS/Core/Include/core_cm7.h) 中搜索 `EXC_RETURN_THREAD_PSP`，可以看到基本帧示例值 `0xFFFFFFFD`。将它作为异常返回值交给处理器，硬件就知道要从 PSP 恢复基本帧并返回线程模式。要找线程接下来执行的指令地址，还得读那个帧里保存 PC 的槽位。
 
 基本帧情形下，常见值如下：
 
