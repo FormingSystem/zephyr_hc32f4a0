@@ -2,15 +2,15 @@
 
 # 从 UART 配置追到 HC32 厂商 DDL
 
-构建 HC32 的 `hello_world` 时，Zephyr 适配驱动和厂商 USART 实现各有自己的选源规则。先在[已接入的适配模块](../../P02_zephyr_make_project/P014_HC32与外部源码模块接入.md#section-14-6-1)确认 `zephyr/module.yml`，再对照 UYUP 板的配置、CMake 源列表与预处理宏检查两份源码。
+第三章在编译清单里找到了 `uart_hc32.c`，但打开它会发现发送函数又调用了 `USART_WriteData`。这个符号由谁提供？打开那次 HC32 构建的 `zephyr_modules.txt`，先找到适配模块和厂商 HAL 各自的真实目录。自己组装模块的读者会看到 `my_hc32_port`，使用配套快照的读者会看到 `hc32_port`。拿着这两个目录，可以沿一次发送找出哪部分代码由板的移植者维护，哪部分来自厂商。
 
 ```mermaid
 flowchart TD
     A["板上的 USART1 已启用"] --> B["Kconfig 求值<br/>CONFIG_UART_HC32=y"]
     B --> C["模块 CMake 选入 uart_hc32.c"]
-    D["SoC CMake 选入 hc32_ll_usart.c"] --> E["厂商配置头启用 LL_USART_ENABLE"]
+    D["SoC CMake 选入 hc32_ll_usart.c"] --> G["编译得到 USART_WriteData 实现"]
+    E["厂商配置头启用 LL_USART_ENABLE"] --> G
     C --> F["链接后调用 uart_hc32_poll_out"]
-    E --> G["提供 USART_WriteData 的实现"]
     F --> G
 ```
 
@@ -18,7 +18,7 @@ flowchart TD
 
 ## 查找适配驱动的 Kconfig 和 CMake 入口
 
-在本次构建目录打开 `Kconfig/Kconfig.modules`，搜索 `hc32_port/Kconfig`。模块发现脚本根据 `build.kconfig` 把这条路径写成 `osource` 引用。Kconfig 求值时沿引用进入模块，在 `if SERIAL` 下读入 `drivers/serial/Kconfig.hc32`。当串口子系统启用、SoC 为 `HC32F4A0PITB` 且存在已启用的 `xhsc,hc32-uart` 节点时，`UART_HC32` 默认取 `y`。可在 `zephyr/.config` 核对 `CONFIG_UART_HC32=y`，再读模块根 CMakeLists.txt 中按此值选源的语句。[生成 Kconfig 入口的实现（第 235–261 行）](../../../zephyr/scripts/zephyr_module.py) · [适配模块的串口配置定义](../../board/labs/hc32_port/drivers/serial/Kconfig.hc32)
+在本次构建目录打开 `Kconfig/Kconfig.modules`，搜索刚在模块记录中找到的适配目录，找到指向该目录根 `Kconfig` 的那一行。模块发现脚本根据 `build.kconfig` 把这条路径写成 `osource` 引用。Kconfig 求值时沿引用进入模块，在 `if SERIAL` 下读入 `drivers/serial/Kconfig.hc32`。当串口子系统启用、SoC 为 `HC32F4A0PITB` 且存在已启用的 `xhsc,hc32-uart` 节点时，`UART_HC32` 默认取 `y`。可在 `zephyr/.config` 核对 `CONFIG_UART_HC32=y`，再读模块根 CMakeLists.txt 中按此值选源的语句。[生成 Kconfig 入口的实现（第 235–261 行）](../../../zephyr/scripts/zephyr_module.py) · [适配模块的串口配置定义](../../board/labs/hc32_port/drivers/serial/Kconfig.hc32)
 
 ```cmake
 # 只读：教材原件 hc32_port/CMakeLists.txt 中的 UART 选源语句。

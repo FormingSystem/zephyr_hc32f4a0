@@ -10,7 +10,7 @@ domains: [zephyr, cmake, devicetree, kconfig]
 
 # 第 2 章　为已有 SoC 新增开发板
 
-上一章的 `hello_world` 已经能在官方 `mps2/an386` 上打印问候语。现在为相同的参考硬件登记一个新板名 `practice_mps2`。如果选板列表里已经能找到它，原来的问候程序就能为它生成固件了吗？先只写一份文件，让工具分别回答“我认得这块板吗”和“我能为它构建吗”。
+上一章把自己写的 `p03_hello` 交给现成的 `mps2/an386`，生成了 `reader.elf`。这次只试验新板定义，用已经在官方板上验证过的 `samples/hello_world` 作对照，两轮硬件实验都沿用这份上游应用。先让同一套参考硬件再拥有一个板名 `practice_mps2`。如果选板列表里已经能找到它，原来的问候程序就能为它生成固件了吗？先只写一份文件，让工具分别回答“我认得这块板吗”和“我能为它构建吗”。
 
 <a id="board-port-roots"></a>
 
@@ -68,7 +68,7 @@ west build --cmake-only -b practice_mps2/an386 -d build/learning-tools/p003/name
 
 ### 2.2.2 由板符号选择 SOC_AN386
 
-配置系统根据选中的目标构造 `BOARD_PRACTICE_MPS2` 等板符号。新文件在该符号上补一个选择关系，写成下面两行。这个板只列了一个 SoC，选板后即可选择 `SOC_AN386`。在官方 MPS2 的多目标文件中，对应规则还带有 `if BOARD_MPS2_AN386`，使得选另一限定符时走另一条规则。[MPS2 的选择条件](../../zephyr/boards/arm/mps2/Kconfig.mps2)
+回看日志里的 `ARCH not defined`。芯片型号已可查询，欠缺的是“选择这块板时，把哪套芯片软件配置为启用”。在 `board.yml` 同目录新建 `Kconfig.practice_mps2`。配置系统已经为板名生成了板符号 `BOARD_PRACTICE_MPS2`，这个文件给该符号补上下面的选择关系。这个板只列了一个 SoC，选板后即可选择 `SOC_AN386`。在官方 MPS2 的多目标文件中，对应规则还带有 `if BOARD_MPS2_AN386`，使得选另一限定符时走另一条规则。[MPS2 的选择条件](../../zephyr/boards/arm/mps2/Kconfig.mps2)
 
 ```kconfig
 config BOARD_PRACTICE_MPS2
@@ -79,7 +79,7 @@ config BOARD_PRACTICE_MPS2
 
 ### 2.2.3 在板 DTS 里选择控制台
 
-现在已经知道处理器要用 Cortex-M4 的软件支持，可同一款处理器可以接不同的串口。要让 `hello_world` 的问候语继续从 UART0 输出，还要补上首次配置中缺失的硬件描述。Zephyr 的 `dts.cmake` 找到匹配目标的 DTS，安排 C 预处理器展开 `#include`，随后调用 Python 设备树工具结合绑定描述解析节点与属性。本例把官方 `mps2_an386.dts` 复制后改为目标文件名。它引入 `mps2_base.dtsi`，后者又引入 `mps2-pinctrl.dtsi`，所以练习目录中保留这两份同名文件。其他板需要哪些 `.dtsi` 由自身的包含关系决定。[AN386 的 DTS 入口](../../zephyr/boards/arm/mps2/mps2_an386.dts)
+现在已经知道处理器要用 Cortex-M4 的软件支持，可同一款处理器可以接不同的串口。要让 `hello_world` 的问候语继续从 UART0 输出，还要补上首次配置中缺失的硬件描述。Zephyr 的 `dts.cmake` 找到匹配目标的 DTS，安排 C 预处理器展开 `#include`，随后调用 Python 设备树工具结合绑定描述解析节点与属性。从 `boards/arm/mps2/` 取官方 `mps2_an386.dts`，复制到练习板目录并命名为 `practice_mps2_an386.dts`。这样 CMake 能以新目标的名字找到它。它引入 `mps2_base.dtsi`，后者又引入 `mps2-pinctrl.dtsi`，所以练习目录中保留这两份同名文件。其他板需要哪些 `.dtsi` 由自身的包含关系决定。[AN386 的 DTS 入口](../../zephyr/boards/arm/mps2/mps2_an386.dts)
 
 下面两行分别摘自同一份 `mps2_base.dtsi` 的 `chosen` 和 `uart0` 节点。第一行引用标签，第二行给出该节点的基址以及寄存器窗口长度。
 
@@ -91,9 +91,7 @@ reg = <0x40004000 0x1000>;
 
 沿着 `mps2_base.dtsi` 的 `chosen` 可以从 `uart0` 查到 UART0 的基址 `0x40004000`。同一文件的 `uart1` 节点对应 `0x40005000`。若另一个 PCB 把默认控制台接到 UART1，可在该板 DTS 的根节点覆盖 `chosen` 选择。只想为某个应用改用 UART1 时，把覆盖放入该应用的 overlay，就能让其他应用继续采用板默认值。[MPS2 的 UART 节点](../../zephyr/boards/arm/mps2/mps2_base.dtsi)
 
-<a id="board-port-optional"></a>
-
-## 2.3 为控制台设置默认值，再按需接入工具
+## 2.3 为选中的 UART 启用控制台软件
 
 完成前三份入口，构建系统已经有了板名、芯片选择和硬件描述。这个 `hello_world` 还需要串口控制台软件，练习板的 `practice_mps2_an386_defconfig` 为它提供默认开关。被板端选中的 UART 实例来自 DTS，而编进固件的控制台软件取决于 Kconfig 的最终求值。该板同时选 GPIO，因为复用的 MPS2 引脚控制驱动通过 GPIO 设备访问引脚复用寄存器。[MPS2 的默认配置](../../zephyr/boards/arm/mps2/mps2_an386_defconfig)
 
@@ -120,14 +118,51 @@ new-board/                                  ← BOARD_ROOT 指到这一层
                                             ← GPIO 和串口控制台的默认开关
 ```
 
-其余板文件随板要支持的功能添加。可以先问“谁会用这份文件”，再决定是否需要把它放进工程。
+<a id="board-port-verify"></a>
+
+## 2.4 用查询、配置与固件核验同一块板
+
+现在回到最初那次未完成的配置。预期会改变两件事：日志里的 `Found BOARD.dts` 应从 `stub.dts` 变成新板自己的文件，`ARCH not defined` 也应随着 AN386 的软件配置被选中而消失。至于应用，仍用同一份 `samples/hello_world`。在已激活项目 Python、能构建官方 AN386 的 UCRT64 环境中执行：
+
+```bash
+cd /g/zephyr_practice/zephyr-main
+out=build/learning-tools/p003/practice-full
+west build -b practice_mps2/an386 -d "$out" samples/hello_world -- \
+  "-DBOARD_ROOT=$(cygpath -am build/learning-tools/p003/new-board)"
+```
+
+`out` 指向一份新的完整构建目录，原来的 `name-only` 仍可用来对比。只建了 `board.yml` 的读者，可以保留现有文件，从 `2.2.2` 起补齐板输入；[配套实验](labs/practice-mps2-board.md)也给出了从空目录开始的分步命令和直接 CMake 入口。已经写好全部文件时，直接核对配置与固件即可。
+
+| 实验位置 | 看到什么才说明这一步成功 |
+| --- | --- |
+| 登记板名并运行板查询 | 查询返回 `NAME;practice_mps2` 和 `QUALIFIERS;an386`。只依靠板名和 SoC 声明就可以完成枚举。 |
+| 加入板的 DTS 和默认配置 | 练习板目录有自己的 `practice_mps2_an386.dts` 和 `practice_mps2_an386_defconfig`，DTS 包含的两份本地文件也能打开。 |
+| 配置并编译同一应用 | `Found BOARD.dts` 指向练习板的 DTS。首次配置时，`Loaded configuration` 指向练习板默认配置，`Merged configuration` 指向应用的 `prj.conf`。此处构建官方样例，固件为 `$out/zephyr/zephyr.elf`。在 `$out/zephyr/.config` 核对 `CONFIG_BOARD_TARGET="practice_mps2/an386"` 与 `CONFIG_SOC_AN386=y`。 |
+
+### 2.4.1 从第一个不符的结果定位输入
+
+如果只看最后有没有 ELF，板名拼错和硬件描述缺文件都会表现为没有固件。保留板查询输出、配置日志和最终目录，可以在它们第一次出现差别的地方停下来。
+
+| 观察到的现象 | 先打开哪里 |
+| --- | --- |
+| 运行板查询未列出板名 | 核对 `BOARD_ROOT` 下是否有 `boards/`，再看 `board.yml` 中的名字。 |
+| 配置期间报告缺少设备树包含文件 | 从 `practice_mps2_an386.dts` 沿 `#include` 找到缺失的 `.dtsi`。 |
+| 镜像生成，仍需确认控制台 | 从 `$out/zephyr/zephyr.dts` 的 `chosen` 找到 `uart0`，从该节点的 `reg` 读出 `0x40004000`。相应的 C 宏在 `$out/zephyr/include/generated/zephyr/devicetree_generated.h`；再核对 `$out/zephyr/.config` 中的 `CONFIG_UART_CONSOLE=y`。 |
+
+<a id="board-port-optional"></a>
+
+## 2.5 同一份板定义还可以交给哪些工具
+
+练习板已经能生成镜像。若要让同事用 `west flash` 下载程序，或者让自动测试识别这块板，他们还需要知道用哪种探针、应该运行哪些测试。这些需求各自有专门的读取工具和输入文件，可以按[官方板移植指南](../../zephyr/doc/hardware/porting/board_porting.rst)选择。
+
+已有的四个开关是板默认值。以它们为起点，下面把新增功能与需要增补的文件放在一起核对。
 
 | 想提供的功能 | 文件与直接使用者 | 怎样看出它生效 |
 | --- | --- | --- |
 | 为这个目标提供板默认开关 | `<目标>_defconfig` 是 Kconfig 加载的赋值片段，语法同应用的 `prj.conf` | 配置日志列出所加载的文件，最终值在 `zephyr/.config` |
 | 新增板独有的可配置项，或为现有符号提供条件默认值 | `Kconfig` 定义板选项，`Kconfig.defconfig` 通过 `default` 指定已有符号在本板上的默认值 | 用 `menuconfig` 查符号的定义和依赖，再查 `.config` 的实际值 |
 | 编译板独有的初始化代码 | 板目录的 `CMakeLists.txt` 把源文件加入构建目标，Ninja 按生成的规则调用编译器 | 在 `compile_commands.json` 中能找到板源文件及编译参数 |
-| 通过 west 烧录或调试 | `board.cmake` 在配置时指定 runner 和参数，`west flash` 或 `west debug` 再按构建目录内的 `zephyr/runners.yaml` 调用烧录、调试工具 | 官方 MPS2 通过 `board_set_flasher_ifnset(pyocd)` 指定默认烧录器 |
+| 通过 west 烧录或调试 | `board.cmake` 在配置时指定 runner 和参数，`west flash` 或 `west debug` 再按构建目录内的 `zephyr/runners.yaml` 调用烧录、调试工具 | 教学修订 `25c8f4a2` 的 MPS2 通过 `board_set_flasher_ifnset(pyocd)` 指定默认烧录器 |
 | 把板纳入自动化测试 | `<目标>.yaml` 供 Twister 读取，描述平台标识、已支持功能、模拟器等 | `mps2_an386.yaml` 的 `identifier` 为 `mps2/an386`，`simulation` 包含 `qemu` |
 | 将板贡献给 Zephyr 上游 | 按上游要求准备 `doc/index.rst` 和板图，由文档系统生成板页 | 读者能在板页核对实物、烧录方法与运行结果 |
 
@@ -135,7 +170,7 @@ new-board/                                  ← BOARD_ROOT 指到这一层
 
 AN386 的模拟与调试入口在同目录的 `board.cmake`。本仓锁定的 `f19d03c7` 通过 `qemu.board.cmake` 接入 QEMU，教学修订 `25c8f4a2` 还为 pyOCD 登记了 runner。[本地 MPS2 的 board.cmake](../../zephyr/boards/arm/mps2/board.cmake)
 
-### 2.3.1 将板目录交给其他工程复用
+### 2.5.1 将板目录交给其他工程复用
 
 如果板长期随外部模块维护，可在 `zephyr/module.yml` 的 `build.settings.board_root` 登记搜索根。模块进入本次构建后，脚本按模块根解析相对路径。例如 `.` 表示到该模块的 `boards/` 下查找。[外部板的搜索根](../../zephyr/doc/develop/application/index.rst)
 
@@ -144,28 +179,6 @@ AN386 的模拟与调试入口在同目录的 `board.cmake`。本仓锁定的 `f
 例如板文件放在 `new-board/boards/prototypes/v1/`，仍应给 `BOARD_ROOT` 传 `new-board`。实验版本的 `find_v2_boards()` 首次从板根发现硬件时，会在每个 `<root>/boards/` 下递归查找 `board.yml`，用该文件所在目录作为板目录。若传入 `prototypes/`，它就会去错误的位置找下一层 `boards/`。
 
 硬件模型的完整目标可表示为 `<板名>[@<修订>][/<SoC>[/<CPU cluster>[/<variant>]]]`。限定符中用来分层的 `/` 在板目标的 DTS 和默认配置文件名里转为 `_`。因此本例入口为 `practice_mps2_an386.dts`，选择 SoC 的 Kconfig 文件则只用板名，即 `Kconfig.practice_mps2`。对单 SoC、无其他限定符或变体的简单板可使用短文件名；保留显式限定名，未来增加可选 SoC 或变体时仍能辨认原目标的文件。[官方指南 · Board terminology 与 Create your board directory](../../zephyr/doc/hardware/porting/board_porting.rst)
-
-<a id="board-port-verify"></a>
-
-## 2.4 用查询、配置与固件核验同一块板
-
-[动手建立 `practice_mps2/an386` 板目录](labs/practice-mps2-board.md)。实验从空的板目录开始，写入本章的声明与配置，生成一份使用新板名的 `hello_world` 固件。全程使用同一份 AN386 SoC 支持。
-
-| 实验位置 | 看到什么才说明这一步成功 |
-| --- | --- |
-| 登记板名并运行板查询 | 查询返回 `NAME;practice_mps2` 和 `QUALIFIERS;an386`。只依靠板名和 SoC 声明就可以完成枚举。 |
-| 加入板的 DTS 和默认配置 | 练习板目录有自己的 `practice_mps2_an386.dts` 和 `practice_mps2_an386_defconfig`，DTS 包含的两份本地文件也能打开。 |
-| 配置并编译同一应用 | 日志中的 `Found BOARD.dts` 和 `Loaded configuration` 指向练习板，`Merged configuration` 指向应用的 `prj.conf`。最后查看 `zephyr/zephyr.elf`，并在 `.config` 核对板名改变且 `CONFIG_SOC_AN386=y`。 |
-
-## 2.5 从第一个不符的结果定位输入
-
-| 观察到的现象 | 先打开哪里 |
-| --- | --- |
-| 运行板查询未列出板名 | 核对 `BOARD_ROOT` 下是否有 `boards/`，再看 `board.yml` 中的名字。 |
-| 配置期间报告缺少设备树包含文件 | 从 `practice_mps2_an386.dts` 沿 `#include` 找到缺失的 `.dtsi`。 |
-| 镜像生成，仍需确认控制台 | 在 `zephyr.dts` 中从 `zephyr,console` 找到 `uart0`，在 `include/generated/zephyr/devicetree_generated.h` 中读 `DT_CHOSEN_zephyr_console` 对应的地址 `40004000`，再看 `.config` 是否包含 `CONFIG_UART_CONSOLE=y`。 |
-
-可按[官方指南的必需与可选文件清单](../../zephyr/doc/hardware/porting/board_porting.rst)补齐相应层的输入。
 
 ## 2.6 把同样的检查用于自己的 PCB
 

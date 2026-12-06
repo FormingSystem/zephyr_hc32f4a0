@@ -10,7 +10,7 @@ domains: [zephyr, build]
 
 # 用自己的清单仓库构建树外应用
 
-同一个 `mps2/an386` 应用可以由自己的 Git 仓库独立交付。本实验将代码放进 `product/app/`，用 `product/west.yml` 取回固定修订的 Zephyr 和 CMSIS_6。构建完成时，用编译数据库辨认代码来自哪个仓库。
+第一章的问候语能在你的机器上打印。换一位同事，把 `CMakeLists.txt`、`prj.conf`、`src/main.c` 交给他，他拿到了程序，却仍不知道该配哪一版 Zephyr 和 CMSIS。这个实验从这三个文件开始，把构建过它们的依赖版本也记进产品提交。最后请从新工作区的编译记录找出 `main.c` 的绝对路径，验证实际编译的是交给同事的那一份。
 
 先准备 [P02 的 west、Python 环境、SDK 和构建工具](../../P02_zephyr_make_project/大纲.md)。
 
@@ -24,7 +24,7 @@ flowchart TD
     C --> E["编译清单内的 main.c 来自 product/app/"]
 ```
 
-建好目录后应能单独进入 `product/` 查看 Git 状态。在它的同级查找 Zephyr 和 CMSIS，稍后再从编译清单核对这个边界。
+从图的左上角出发，第一次 Git 提交应该能独立保存问候程序；沿另一条支路读完 `west.yml`，才知道随后会在相邻目录取得哪些外部仓库。这两类输入会合的位置是构建目录。
 
 ## 组装自己的 product 仓库
 
@@ -44,7 +44,7 @@ flowchart TD
 
 ### 用 west.yml 固定依赖版本
 
-将以下内容保存到 `product/west.yml`。`revision` 固定具体提交，`import.name-allowlist` 只导入这一块板需要的依赖。更换芯片时，应根据所用板和驱动把必需模块加入清单。`self.path` 决定从远端初始化时把这个清单仓库放在哪里。[本地 Zephyr 的 west.yml](../../../zephyr/west.yml) · [West manifest imports](https://docs.zephyrproject.org/west/latest/manifest.html#manifest-imports)
+将下面的清单保存到 `product/west.yml`。先看一个条目 `name: zephyr`，它与 `remote` 合起来决定从哪里取源码。只给仓库名，下次取得的源码可能已经改变，所以 `revision` 写到具体提交。这个上游修订自己的 `west.yml` 里又固定了 CMSIS 的修订；`import.name-allowlist` 选出本例所用的 `cmsis_6`。日后换板时，根据实际板与驱动需要再调整列表。`self.path` 则决定从远端初始化时这份清单仓库的目录名。[本地 Zephyr 的 west.yml](../../../zephyr/west.yml) · [West manifest imports](https://docs.zephyrproject.org/west/latest/manifest.html#manifest-imports)
 
 ```yaml
 manifest:
@@ -63,7 +63,7 @@ manifest:
 
 ### 用 zephyr/module.yml 登记目录
 
-将以下内容保存到 `product/zephyr/module.yml`。这份最小描述只登记模块和搜索根，`.` 相对于模块根 `product/` 解析。练习直接使用上游已经支持的 MPS2；以后按 [P002 建板](../P002_为已有SoC新增开发板.md#board-port-files)时才需要自己的板目录。
+清单解决了取源码的问题。若以后在产品仓库中新增板卡，还要让配置过程知道去哪里搜。把下面的描述写进 `product/zephyr/module.yml`。`board_root: .` 的点相对于模块根 `product/`，因此读者以后创建的是 `product/boards/`。眼下使用的 AN386 仍由上游提供；把模块取名为 `p03_product` 的好处是构建后能在 `zephyr_modules.txt` 中直接认出它。[给模块中的已有 SoC 新增板卡](../P002_为已有SoC新增开发板.md#board-port-files)
 
 ```yaml
 name: p03_product
@@ -76,18 +76,25 @@ build:
 
 回到包含 `product/` 的 `workspace/`。如果当前终端曾为其他工程设置 `ZEPHYR_BASE`，先清除此会话变量。PowerShell 使用 `Remove-Item Env:ZEPHYR_BASE -ErrorAction SilentlyContinue`，Bash 使用 `unset ZEPHYR_BASE`。
 
-前两条命令让 west 读取现有的本地清单并取回依赖。第三条列出实际选中的项目。最后一条把板目标和应用目录交给 Zephyr CMake。
+先告诉 west 本次采用已有的 `product/west.yml`。`west init -l` 建立外层工作区的 `.west/config`，用 `west config --local manifest.path` 应能读到 `product`。即使上游仓库尚未下载，这个设置也能单独核对；下一步该取哪些仓库正由它指向的清单决定。
 
 ```sh
 west init -l product
+west config --local manifest.path
+```
+
+确认路径之后运行 `west update`。它先取得指定修订的 Zephyr，west 这才读得到从上游导入的 CMSIS 项目。下载完成后，`west manifest --path` 应指向 `product/west.yml`，`west list` 应列出 `zephyr` 及 `modules/hal/cmsis_6`。依赖已经就位，再告诉构建命令用哪份应用和板。
+
+```sh
 west update
+west manifest --path
 west list -f "{name} {revision} {path}"
 west build -b mps2/an386 -d build/tree-out product/app -- -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 ```
 
 ## 核对编译来自哪个仓库
 
-以下路径均相对于 `build/tree-out/`。可以按自己要验证的问题选择记录。
+最后一行里 `product/app`、`mps2/an386` 都是请求。要判断请求是否真正落到预期的工程上，打开 `build/tree-out/`。从编译数据库找业务源码，从有效配置找芯片，再到链接产物核对输出名；三样都位于同一次构建目录。
 
 | 要核对的问题 | 在构建目录中查找 |
 | --- | --- |
@@ -95,6 +102,6 @@ west build -b mps2/an386 -d build/tree-out product/app -- -DCMAKE_EXPORT_COMPILE
 | 哪个仓库提供了 main.c？ | `compile_commands.json` 的 `file` 指向 `product/app/src/main.c` |
 | 目标和应用配置是否生效？ | `zephyr/.config` 含 `CONFIG_SOC_AN386=y`，`zephyr/` 下生成 `reader.elf` |
 
-在 `product/` 提交应用、模块描述和清单。另一台机器取得该仓库后，west 可以按同一清单复原依赖版本。
+从 `workspace/` 执行 `git -C product status --short`，应该能看到自有的 `app/`、`west.yml` 和模块描述所在的 `zephyr/`。最后这一个目录属于 `product/`，里面只有模块描述；真正的上游在与 `product/` 同级的 `workspace/zephyr/`，有自己的 Git 根。这样检查过再提交产品文件，另一台机器就能凭同一份清单复原依赖。
 
 [返回树外下游的工作区布局](../P005_树外下游与树内贡献工程.md#downstream-workspace) · [返回专题大纲](../大纲.md)

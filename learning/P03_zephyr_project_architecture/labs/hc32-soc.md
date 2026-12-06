@@ -10,7 +10,7 @@ domains: [zephyr, build]
 
 # 从空目录组装 HC32F4A0PITB 模块并构建固件
 
-给自己的模块登记 `hc32f4a0pitb` 容易；证明它能为 `uyup_rpi_a` 生成带 USART1 驱动的固件，需要从板发现一路查到链接结果。本实验在已有 Arm 架构上完成这条路径。自己写模块、型号与配置规则，再从配套原件引入有硬件依据的复位、时钟和驱动实现。
+在 AN386 练习里，板只要引用已有芯片，就能沿用它的启动代码和驱动。现在保留同一个官方 `samples/hello_world`，把板换成 `uyup_rpi_a`。如果搜索根里还没有 `hc32f4a0pitb`，连这个板目标都无法完整解析。先让型号可见，再逐项补齐可链接镜像依赖的输入。本实验在已有 Arm 架构上完成这条路径。自己写模块、型号与配置规则，再从配套原件引入有硬件依据的复位、时钟和驱动实现。
 
 ```mermaid
 flowchart TD
@@ -87,6 +87,8 @@ YAML
 
 ## 2. 合并芯片资源和板上接线
 
+刚才的查询由你亲自指定 `--soc-root`，只回答了“这里有哪个型号”。它读出的那行文字没有板名，也没有一个寄存器地址。要让应用能在板上使用串口，我们至少要回答两件事：硅片把 USART1 放在哪里，这块 PCB 又把哪个 USART 接到了控制台。
+
 `hc32f4a0.dtsi` 保存系列公共的 CPU、UART 和 GPIO 节点。下面从原件取这个文件，自己写型号层 `hc32f4a0pitb.dtsi`。除了容量，还要按 LQFP100 封装限制可用引脚：例如这个封装没有引出 GPIOF/G 的引脚，H 和 I 也只引出了部分位。其余文件保留原来的名称和厂商前缀，让板 DTS 能找到型号文件，节点的 `compatible` 能找到对应绑定。[官方 · Write your SoC devicetree](../../../zephyr/doc/hardware/porting/soc_porting.rst) · [型号设备树的资料依据](../../board/labs/hc32_port/dts/arm/xhsc/hc32f4a0pitb.dtsi)
 
 ```bash
@@ -125,6 +127,8 @@ cp --parents --no-clobber "$board/board.yml" "$board/Kconfig.uyup_rpi_a" \
 - 板查询器读 `board.yml`，给出板名和可用型号。
 - Kconfig 读 `Kconfig.uyup_rpi_a` 和目标的 `_defconfig`，求出板和默认软件配置。
 - 设备树工具合并板的 `.dts`、包含的 `.dtsi` 和匹配的绑定。完成配置后，USART1 节点应同时具有芯片提供的地址与板设定的波特率。
+
+在刚写好的源码里沿 `&usart1` 回到系列 `.dtsi`，可以看到 `0x4001cc00` 这个片上地址，再回到板 `.dts` 找 `current-speed = <115200>`。先记下这两个来自不同文件的数，最后用生成的 `zephyr.dts` 检查它们是否落到同一节点。此刻还能直接核对 `board.yml` 与板 Kconfig 的型号拼写，最终的 `.config` 要等 CMake 配置后才会出现。
 
 本次构建单个应用，仅引入这四项。测试平台描述、板文档和烧录 runner 分别随 Twister、Sphinx 与烧录流程使用。
 
@@ -183,6 +187,8 @@ cp --no-clobber "$src/$soc/Kconfig.defconfig" "$chip/"
 
 ## 4. 接入能编译、链接的启动代码与驱动
 
+把上一步的选择顺着读下来，已经能解释为什么为 Cortex-M4 编译。可处理器从复位向量开始执行时，需要真正的机器指令来建立时钟，链接器也要知道芯片配置字放在哪里。打开教学原件中的 SoC `CMakeLists.txt`，按下面的用途找它带进来的文件，再复制这组实现。
+
 | 从教学原件引入的文件 | 消费者和职责 |
 | --- | --- |
 | 芯片目录的 `CMakeLists.txt` | Zephyr 选择该 SoC 后，CMake 读取它，加入芯片与 DDL 源码、头文件路径和 Cortex-M 链接脚本。 |
@@ -229,7 +235,7 @@ port=build/learning-tools/p03/my-hc32-port
 
 ### 编译并链接这个模块
 
-接下来要有可用的 Arm 工具链、本例所需的 CMSIS_6 和带 HC32F4A0 DDL 的厂商 HAL。如果还缺少其中之一，分别按 [SDK 准备](../../P02_zephyr_make_project/P004_SDK准备与编译器选型.md)和[HC32 外部依赖接入](../../P02_zephyr_make_project/P014_HC32与外部源码模块接入.md)取得。下面从本章的独立构建目录开始。命令用 `ZEPHYR_MODULES` 明确列出这个小实验使用的三个模块，`cygpath -am` 给 Windows 原生 CMake 提供绝对路径，分号分隔同一个 CMake 列表的成员。
+接下来要有可用的 Arm 工具链、本例所需的 CMSIS_6 和带 HC32F4A0 DDL 的厂商 HAL。如果还缺少其中之一，分别按 [SDK 准备](../../P02_zephyr_make_project/P004_SDK准备与编译器选型.md)和[HC32 外部依赖接入](../../P02_zephyr_make_project/P014_HC32与外部源码模块接入.md)取得。下面从本章的独立构建目录开始。命令用 `ZEPHYR_MODULES` 明确列出这个小实验使用的三个模块，`cygpath -am` 给 Windows 原生 CMake 提供绝对路径，分号分隔同一个 CMake 列表的成员。这里列入的是刚才亲手组装的 `my_hc32_port`。教学原件也登记了同名板和 SoC，同时加载两份会让同一个硬件身份出现两次。稍后要用 `zephyr_modules.txt` 的路径核实选中的是哪一份。
 
 ```bash
 # UCRT64；Zephyr SDK 已注册，或当前终端已按 P02 指定 SDK。

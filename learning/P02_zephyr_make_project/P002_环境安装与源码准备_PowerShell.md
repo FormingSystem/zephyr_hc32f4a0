@@ -22,7 +22,14 @@ domains: [zephyr, windows, tools]
 
 ![PowerShell路线中的主机工具源码与项目环境](assets/p002-powershell-preparation.svg)
 
-图例：**蓝色是主机与源码取得方式，橙色是主机工具，绿色是下载后的文件，紫色是项目 Python 环境。** Git 克隆与 ZIP 下载二选一，不要把两条路线串成必做步骤。
+图例：
+
+1. **蓝色是主机与源码取得方式，**
+2. **橙色是主机工具，**
+3. **绿色是下载后的文件，**
+4. **紫色是项目 Python 环境。**
+
+Git 克隆与 ZIP 下载二选一，不要把两条路线串成必做步骤。
 
 运行构建工具的电脑叫**主机**（host）。项目用 Python 的虚拟环境（venv，virtual environment）保存独立的包。后续要安装的 SDK 则提供面向目标处理器的工具。
 

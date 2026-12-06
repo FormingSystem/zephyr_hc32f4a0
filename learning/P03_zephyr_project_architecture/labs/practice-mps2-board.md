@@ -16,11 +16,7 @@ domains: [zephyr, hardware, build]
 
 图中两条输入分别决定“从哪里找”和“选择哪个板目标”。`BOARD_ROOT` 指向含 `boards/` 的 `build/learning-tools/p003/new-board`，`BOARD` 取 `practice_mps2/an386`。板查询程序从新目录读取身份，SoC 仍来自官方源码中已有的 `an386`。以下命令将按读取顺序创建板声明、Kconfig 选择、DTS 和默认配置。[硬件模型 v2 的目录命名与必需文件](../P002_为已有SoC新增开发板.md#board-port-files)
 
-| 本次新建或复用的文件 | 操作后能检验的结果 |
-| --- | --- |
-| 新建 `board.yml` 与 `Kconfig.practice_mps2` | 查询返回新板及限定名，配置时选中 `SOC_AN386` |
-| 将官方 `mps2_an386.dts` 复制为 `practice_mps2_an386.dts`，保留所包含的两份 `.dtsi` | 合并后的 `zephyr.dts` 仍把控制台指向相同的 UART0 |
-| 新建 `practice_mps2_an386_defconfig` | Kconfig 保留 GPIO 和串口控制台，最终值写入 `.config` |
+这块“树外板”由自己的 `BOARD_ROOT` 提供。为了和 P02 的命令共用路径，练习把它暂放在源码根的 `build/learning-tools/` 下。这里的 `new-board/` 装的是你写的源码，旁边的 `build-practice-sdk-auto/` 才是能重新生成的构建结果。如果要长期维护这块板，把 `new-board/` 放进自己的仓库，让 `BOARD_ROOT` 随它移动。
 
 ## 准备源码根与基准固件
 
@@ -39,7 +35,9 @@ export ZEPHYR_BASE="$(cygpath -am .)" && printf '%s\n' "$ZEPHYR_BASE"
 
 ## 先登记新板身份
 
-下面创建的是新板，不是在编辑官方原板。`mkdir` 创建目录，`cat > 文件 <<'EOF'` 将 EOF 之间的内容写成文件；终止行 EOF 必须单独一行。board.yml 说明新板叫什么、复用哪个 SoC；Kconfig 文件把选板动作连接到已有 SOC_AN386。第一次操作前目标目录应不存在，已存在时先打开核对，避免覆盖自己的改动。
+**从空目录开始**，执行下面的完整块。它创建两个相邻文件。`board.yml` 把名字和 SoC 报给板查询器，`Kconfig.practice_mps2` 则在稍后的配置阶段把选板动作接到 `SOC_AN386`。Bash 会将每对 `<<'EOF'` 与独占一行的 `EOF` 之间的文本写入指定文件。
+
+**从第二章接着做**，如果已经写好了 `board.yml`，跳过下面的创建命令，保留自己的文件。先对照块中板名和 `socs`，再看看同目录里有没有 `Kconfig.practice_mps2`。缺这一个文件时，在编辑器中新建它，内容取第二段 `EOF` 之间的三行，从 `# SPDX-License-Identifier` 到 `select SOC_AN386`。两个文件都在，就直接运行块后的板查询。
 
 ```bash
 # UCRT64；源码根。首次创建；已存在则先检查，勿覆盖已有练习。
@@ -83,6 +81,8 @@ cd "${ZEPHYR_BASE:?请先准备源码根}" &&  # UCRT64；源码根。BOARD_ROOT
 
 ## 加入硬件描述和默认配置
 
+查询器已经给出 `practice_mps2/an386`，但这个名字还没告诉设备树工具 UART 在哪，也没告诉 Kconfig 本板默认打开串口。为了让结果能与原板逐项比较，下面直接沿用原板的接线和引脚描述，只给顶层 DTS 换上新板目标对应的文件名。已经完成这一步的读者可以核对这四个文件，齐全后接着构建。
+
 ```bash
 # UCRT64；源码根。复制当前同一修订的官方文件，保留 SPDX 和版权。
 (
@@ -117,6 +117,8 @@ EOF
 <a id="section-15-4-3"></a>
 
 ## 用同一应用验证最小增量
+
+如果已经在第二章 2.4 构建过，`practice-full/` 里就有同一块练习板的结果，可以直接对照本节末尾的观察。下面给单独跟做本实验的读者用直接 CMake 构建，结果放在 `build-practice-sdk-auto/`，板源码仍是同一份。
 
 仍在刚才的 UCRT64 终端。相对官方板的配置，只更换 `BOARD`、新增 `BOARD_ROOT`，并选择独立输出目录；`Zephyr_DIR` 指向这份源码内的 CMake 包。
 
@@ -155,8 +157,12 @@ ls -l build/learning-tools/p003/build-practice-sdk-auto/zephyr/zephyr.elf
 
 在输出中依次找 `CONFIG_BOARD_TARGET="practice_mps2/an386"`、`CONFIG_SOC="an386"` 和 `CONFIG_CPU_CORTEX_M4=y`。第一项随新板改变，后两项沿用原 SoC。打开两个构建目录中的 `zephyr/zephyr.dts`，沿 `chosen` 的 `zephyr,console` 所指节点找到 `uart@40004000`。若板能列出而设备树预处理报 include 找不到，从同名 DTS 开始检查两层 `#include`。若 UART 节点正确而控制台软件未启用，则打开最终 `.config` 核对 `CONFIG_UART_CONSOLE` 及其依赖。这几项观察把板发现、硬件描述、软件配置与 ELF 链接分开验证。
 
+| 本次新建或复用的文件 | 操作后能检验的结果 |
+| --- | --- |
+| 新建 `board.yml` 与 `Kconfig.practice_mps2` | 查询返回新板及限定名，配置时选中 `SOC_AN386` |
+| 将官方 `mps2_an386.dts` 复制为 `practice_mps2_an386.dts`，保留所包含的两份 `.dtsi` | 合并后的 `zephyr.dts` 仍把控制台指向相同的 UART0 |
+| 新建 `practice_mps2_an386_defconfig` | Kconfig 保留 GPIO 和串口控制台，最终值写入 `.config` |
+
 若准备为自己的板添加烧录器、调试器或 Twister 测试信息，可按[要实现的功能选择板文件](../P002_为已有SoC新增开发板.md#board-port-optional)。这份练习已经能把 `hello_world` 编译成新板目标的镜像，需要比较构建结果时，保留这个输出目录。
 
-[比较复用 AN386 与新增 HC32 SoC 所需的文件](../../P02_zephyr_make_project/P015_用同一应用核验不同板目标.md#section-15-5)。
-
-[返回第 2 章：建板规则与故障定位](../P002_为已有SoC新增开发板.md#board-port-verify)。
+把两份 `.config` 中的板名和 SoC 名带回[第 2 章的验证步骤](../P002_为已有SoC新增开发板.md#board-port-verify)。两者能分别变化，是因为芯片支持已经有人写好。下一次换到 Zephyr 里还查不到的型号，`select SOC_AN386` 所借用的那一层就得自己补上。[第 3 章 · 把新 SoC 接入已有架构](../P003_把新SoC接入已有架构.md)

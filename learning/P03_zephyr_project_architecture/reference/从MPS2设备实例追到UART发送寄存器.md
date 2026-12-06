@@ -10,7 +10,7 @@ domains: [zephyr, drivers, uart]
 
 # 从 MPS2 设备实例追到 UART 发送寄存器
 
-如果已经在第四章看到控制台从 `&uart0` 改到 `&uart1`，可以继续追问，为什么编译器只需要编译一次驱动。用 [MPS2 公共设备树](../../../zephyr/boards/arm/mps2/mps2_base.dtsi) 与 [CMSDK UART 驱动](../../../zephyr/drivers/serial/uart_cmsdk_apb.c) 对照阅读，沿相同的兼容串找到地址、设备对象、操作表和最终写寄存器的那一行。当前示例对应仓库清单固定的 Zephyr 修订。已有 `mps2/an386` 构建目录时，先在其中找到 `zephyr/.config`、`zephyr/include/generated/zephyr/devicetree_generated.h` 和 `compile_commands.json`。
+如果已经在第四章看到控制台从 `&uart0` 改到 `&uart1`，可以继续追问，为什么编译器只需要编译一次驱动。用 [MPS2 公共设备树](../../../zephyr/boards/arm/mps2/mps2_base.dtsi) 与 [CMSDK UART 驱动](../../../zephyr/drivers/serial/uart_cmsdk_apb.c) 对照阅读，沿相同的兼容串找到地址、设备对象、操作表和最终写寄存器的那一行。第四章留下了两份 `mps2/an386` 构建。先打开保留默认 UART0 的那份，下文第一个字符 `H` 的地址取自这里。等找到写寄存器的语句，再换到带 UART1 overlay 的构建，观察同一句 C 代码里的哪个值会变。两份目录中都要能找到 `zephyr/.config`、`zephyr/include/generated/zephyr/devicetree_generated.h` 和 `compile_commands.json`。
 
 <a id="section-10-3-5"></a>
 

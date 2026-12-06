@@ -14,7 +14,7 @@ domains: [zephyr, hardware, build]
 
 ![一个适配模块怎样提供板、SoC 和设备树搜索根](../assets/hc32-module-roots.svg)
 
-三个字段都写 `.`，构建系统却分别在模块根下查找 `boards/`、`soc/` 和 `dts/`。第四步加入的驱动实现通过模块构建规则选入。
+从上一节自行组装模块的读者，已经有 `my-hc32-port/`。这里另外还原教学快照到 `p003/hc32_port/`，供拿到现成移植包的人对照。两份模块分别用于各自的构建目录，选一份即可。图里的三个字段都写 `.`，构建系统却分别在模块根下查找 `boards/`、`soc/` 和 `dts/`。第四步加入的驱动实现通过模块构建规则选入。
 
 ## 准备源码、原件与工作副本
 
@@ -25,7 +25,7 @@ cd /g/zephyr_practice/zephyr-main &&
 test -f VERSION && test -f scripts/list_boards.py &&
 source .venv/Scripts/activate &&
 export ZEPHYR_BASE="$(cygpath -am .)" &&
-export HC32_PORT_SOURCE='/f/git_storage/zephyr_hc32f4a0/learning/board/labs/hc32_port' &&
+export HC32_PORT_SOURCE='/g/zephyr_practice/course-materials/learning/board/labs/hc32_port' &&
 test -f "$HC32_PORT_SOURCE/zephyr/module.yml" &&
 printf '源码根 %s；原件 %s\n' "$ZEPHYR_BASE" "$HC32_PORT_SOURCE"
 ```
@@ -38,7 +38,7 @@ printf '源码根 %s；原件 %s\n' "$ZEPHYR_BASE" "$HC32_PORT_SOURCE"
 
 ## 登记模块和 SoC 身份
 
-第一组文件登记模块名、硬件搜索根和 SoC 名称。此时构建规则还会引用后续步骤才加入的启动文件与驱动，完成这五步后再配置应用。
+第一组文件登记模块名、硬件搜索根和 SoC 名称。此时构建规则还会引用后续步骤才加入的启动文件与驱动，等四组输入都就位、第五步文件比对通过，再配置应用。
 
 ```bash
 # Windows UCRT64；源码根；已按本页准备步骤设置 HC32_PORT_SOURCE。
@@ -76,6 +76,8 @@ cp "$HC32_PORT_SOURCE"/soc/xhsc/hc32f4a0/{soc.yml,Kconfig.soc,Kconfig,Kconfig.de
 <a id="section-15-6-2"></a>
 
 ## 描述芯片资源，再描述 PCB 连接
+
+`soc.yml` 现在能给出型号，`Kconfig.soc` 也有相应符号。试着只靠这两个文件找 USART1 的地址，会发现里面根本没有外设节点。下面先把芯片的资源描述放回 `dts/`，再沿板文件里的 `&usart1` 找回它引用的节点。
 
 ```bash
 # UCRT64；源码根；工作模块已由第一组复制创建。
@@ -120,6 +122,8 @@ cd "${ZEPHYR_BASE:?请先准备源码根}" &&  # UCRT64；源码根；查询只�
 
 ## 接入复位、时钟和链接布局
 
+上面的查询已经打印出工作副本的板目录。现在设想镜像刚复位，CPU 要在能发送第一个字符之前建立时钟。板的 `current-speed` 记录了目标波特率，却不能执行一次时钟切换。下面在 SoC 目录找出上电时真正会执行的代码，以及使它进入镜像的构建规则。
+
 ```bash
 # UCRT64；源码根；保留原 SPDX 和版权。
 (
@@ -162,6 +166,8 @@ HAL 仓库来源、上游申请与清单尚未收录的原因见 [P014 HAL 来�
 
 ## 把 HAL 能力接成 Zephyr 驱动
 
+此时能从头文件找到 USART 寄存器，也知道厂商函数由哪一份源码编译。可应用只调用 Zephyr 的 UART 接口，谁把它接到厂商的发送函数？把下面的驱动加入模块后，打开 `uart_hc32.c`，从 `poll_out` 沿一次调用追到 DDL。
+
 ```bash
 # UCRT64；源码根。
 (
@@ -187,6 +193,8 @@ MPS2 的 CMSDK UART 和 HC32 的 USART 使用不同的外设寄存器。对 HC32
 <a id="section-15-6-5"></a>
 
 ## 检查工作模块与配套材料是否一致
+
+到这里工作副本应当同时具备身份、硬件描述、启动实现与驱动。先把这四组文件和原件逐一比较。这样若下一步构建失败，能够先排除漏复制、路径放错或误改一行这几种原因。
 
 ```bash
 # UCRT64；源码根；完成前四步后运行，只读比较，不修改文件。

@@ -10,7 +10,7 @@ domains: [zephyr, hardware, build]
 
 # 第 3 章　把新 SoC 接入已有架构
 
-上一章给 `hello_world` 换了一个板名，仍能从 MPS2 的 UART0 打出问候语。现在桌上换成 UYUP-RPI-A-2.5，芯片丝印是 **HC32F4A0PITB**。这颗芯片和 MPS2 的 AN386 FPGA 配置都用 Cortex-M4。如果继续沿用上一章的工程，究竟从哪一步开始就走不下去了？
+上一章为练习板链接出了官方 `samples/hello_world` 的 `zephyr.elf`。检查生成的设备树，控制台仍指向 MPS2 的 UART0；检查 `.config`，选中的芯片仍是 AN386。现在保留这一份上游应用，把目标换成 UYUP-RPI-A-2.5，板上芯片的完整型号是 **HC32F4A0PITB**。这颗芯片和 MPS2 的 AN386 FPGA 配置都用 Cortex-M4。如果继续沿用上一章的工程，究竟从哪一步开始就走不下去了？
 
 ## 3.1 从完整型号确定移植范围
 
@@ -26,7 +26,7 @@ cd /g/zephyr_practice/zephyr-main
 
 第一条打印 `soc an386 mps2 arm`。后三项依次是型号、系列和族，可在 Arm 的 `soc.yml` 中逐项对上；至于 AN386 用哪种内核，还要读系列的 Kconfig。[上游型号登记](../../zephyr/soc/arm/soc.yml)
 
-第二条运行后直接回到命令提示符，一行也没有。在同一个已经能查到 AN386 的目录中，这个结果说明：本次搜索范围里还没有名为 `hc32f4a0pitb` 的登记。如果手头已有别处维护的适配模块，可以再加一个 `--soc-root` 指向其 `soc/` 的父目录。本章的配套模块加入查询后，返回的便是 `soc hc32f4a0pitb hc32f4a0 xhsc`。
+第二条运行后直接回到命令提示符，一行也没有。在同一个已经能查到 AN386 的目录中，这个结果说明：本次搜索范围里还没有名为 `hc32f4a0pitb` 的登记。如果手头已有别处维护的适配模块，可以再加一个 `--soc-root` 指向其 `soc/` 的父目录。配套的 `hc32_port` 模块已经提供一份完成的移植，可先打开 `learning/board/labs/hc32_port/soc/xhsc/hc32f4a0/soc.yml` 对照。把这个模块的根目录也交给查询脚本时，才会多出 `soc hc32f4a0pitb hc32f4a0 xhsc` 这一行。若准备自己从空目录搭建，现在先记下空结果，等写完型号声明再重做同一项查询。
 
 能不能先给新型号取个名字，把原来的 Cortex-M4 配置拿来跑？想想问候语的第一个字符。AN386 的板文件把它送往基址为 `0x40004000` 的 CMSDK UART。另一块板上，串口线接在 HC32 的 USART1，这个控制器在 `0x4001cc00`。Cortex-M4 能执行访问寄存器的指令，却不会把固件中的第一个地址自动改成第二个。即使手工换掉地址，两种控制器的寄存器操作也各有要求。
 
@@ -44,46 +44,15 @@ cd /g/zephyr_practice/zephyr-main
 
 ## 3.2 让构建系统找到自己的 SoC 模块
 
-已经知道要接入哪颗芯片，还要让 Zephyr 能找到自己的目录。为什么同一份模块描述里会出现三次 `.`？
+上一节只给芯片查询脚本多指了一个目录，等它结束，这个参数便用完了。稍后直接构建 `hello_world` 时，CMake 还得同时找到这颗芯片、使用它的板以及串口的硬件描述。板实验只追加过一个 `BOARD_ROOT`，如今若仍只交一个板根，芯片登记和设备树文件就各自少了一个入口。把这几项维护在同一模块里，便能让使用它的人只交一次模块路径。
 
 ![模块中的三个点如何分别找到板、SoC 和设备树](assets/hc32-module-roots.svg)
 
-图中的 `.` 都指向 `hc32_port/`。板发现脚本从这里再找 `boards/`，芯片发现脚本找 `soc/`，设备树工具找 `dts/`。同一个起点按不同用途展开，才可以把几类支持放进同一个下游仓库。
+图中的 `.` 都指向 `hc32_port/`。先顺着一次实际配置往下走。在本章的独立组装实验里，`-DZEPHYR_MODULES=...` 显式列出三个模块根：CMSIS_6、厂商 HAL、自己组装的移植模块。Zephyr 的 CMake 规则从这些根发现模块，读取各自的 `zephyr/module.yml`。这时移植模块才能告诉脚本去哪里找自己的板和芯片。使用 west 清单发现模块的工作区同样要经过模块发现；已经在清单中的模块不必再手列一遍。
 
 Zephyr 硬件模型 v2 允许一个目录描述多颗 SoC。SoC 名称在参与发现的各根目录中应唯一。向 Zephyr 上游贡献时，目录在 `soc/<厂商>/` 下，厂商名须登记在 `dts/bindings/vendor-prefixes.txt`。放在自己的仓库时，官方允许自定 `soc/` 下的布局。新建支持时应优先沿用同厂同系列已有组织方式。
 
 板目录按板厂命名。UYUP 制作 PCB，芯片来自小华，处理器内核属于 Arm。因而这三部分分别落在 `boards/uyup/uyup_rpi_a`、`soc/xhsc/hc32f4a0` 和上游的 `arch/arm`。`boards/arm/mps2` 中的 `arm` 则是 MPS2 的板厂名。
-
-下面这棵目录树属于教学用 `hc32_port` 模块。从根上的 `zephyr/module.yml` 往下读，`soc/` 登记型号并实现启动，`dts/` 提供片上资源描述，`boards/` 指定板接线，`drivers/` 实现操作。
-
-```text
-hc32_port/
-├── zephyr/module.yml
-├── soc/xhsc/hc32f4a0/
-│   ├── soc.yml
-│   ├── Kconfig.soc
-│   ├── Kconfig
-│   ├── Kconfig.defconfig
-│   ├── CMakeLists.txt
-│   ├── soc.h
-│   ├── soc.c
-│   ├── reset_hook.S
-│   └── icg.ld
-├── dts/arm/xhsc/
-│   ├── hc32f4a0.dtsi
-│   └── hc32f4a0pitb.dtsi
-├── dts/bindings/serial/xhsc,hc32-uart.yaml
-├── boards/uyup/uyup_rpi_a/
-│   ├── board.yml
-│   ├── Kconfig.uyup_rpi_a
-│   ├── uyup_rpi_a_hc32f4a0pitb.dts
-│   └── uyup_rpi_a_hc32f4a0pitb_defconfig
-├── Kconfig
-├── CMakeLists.txt
-└── drivers/serial/
-    ├── Kconfig.hc32
-    └── uart_hc32.c
-```
 
 当这个模块进入构建，模块发现脚本先读 [zephyr/module.yml](../board/labs/hc32_port/zephyr/module.yml)。三项 `build.settings` 都填 `.`，让脚本从**同一个模块根**查找三类资源。
 
@@ -104,7 +73,7 @@ build:
 | `dts_root` | `dts/`，寻找芯片描述与绑定 | `DTS_ROOT` |
 | `board_root` | `boards/`，发现可选开发板 | `BOARD_ROOT` |
 
-驱动还需要构建与配置入口，由模块描述中的 `build.cmake` 和 `build.kconfig` 分别登记。
+表中三行解决了“到哪里找硬件”。还有两项容易漏掉：`build.kconfig: Kconfig` 把模块自己的配置定义接入求值，`build.cmake: .` 让 CMake 进入模块根的 `CMakeLists.txt`。两者在芯片终于有名字之后才显出作用；比如 UART 驱动能否被选入编译，就要靠这两份规则接力。
 
 本章修订的官方指南将 `soc.yml`、`Kconfig.soc`、`soc.h` 和 `CMakeLists.txt` 列为 SoC 支持的必备文件，已有系列可以共享其实现。SoC 目录下的 `Kconfig` 和 `Kconfig.defconfig` 按需要增补。为可启动的目标写设备树时，还要在设备树搜索根下组织芯片 `.dtsi`，由使用它的板显式包含。下面沿一次选板看这些文件各自怎样生效。
 
@@ -142,11 +111,11 @@ config SOC_HC32F4A0PITB
     select CPU_CORTEX_M4
 ```
 
-回到输出目录，先找 `zephyr/.config` 中的 `CONFIG_SOC="hc32f4a0pitb"`，再找 `CONFIG_CPU_CORTEX_M4=y`。两行同时出现，才说明软件配置沿着刚才的 `select` 关系选到了处理器。
+现在可以先作一个可检验的预测：完整构建配置通过后，`zephyr/.config` 应同时出现 `CONFIG_SOC="hc32f4a0pitb"` 和 `CONFIG_CPU_CORTEX_M4=y`。若手里只有刚才的查询输出，还没有这份文件，先保留这个预测。第 3.6 节会在构建目录里验证它。
 
 在上述四步之间传递的是两种不同的信息。查询芯片时，`hwm_v2.cmake` 运行 `scripts/list_hardware.py` 并生成各目录的 Kconfig 入口。求值完成后，构建系统再用 `CONFIG_SOC`、系列或族名定位 SoC 的构建规则，选入芯片的实现文件。因此仅能查到型号，还不能证明其代码已经参与编译。
 
-当一颗 SoC 确实包含需要分别选为构建目标的 CPU 簇（CPU cluster），可以在该 SoC 下登记 `cpuclusters`。例如上述 Arm 声明只在 AN521 下登记 `cpu0` 和 `cpu1`。构建 `mps2/an521/cpu0` 时，板的 Kconfig 选择对应簇符号，簇再选父 SoC。若两个簇可见的内存、外设不同，还要分别提供各簇的设备树视图。AN386 与本例的 HC32 型号均使用不带簇名的目标。
+回看本例的目标字符串，最后写到芯片型号就够了，因为只需为一个 CPU 构建。有些上游样例在型号后还多写一级：当一颗 SoC 包含需要分别选为构建目标的 CPU 簇（CPU cluster），可以在该 SoC 下登记 `cpuclusters`。例如上述 Arm 声明只在 AN521 下登记 `cpu0` 和 `cpu1`。构建 `mps2/an521/cpu0` 时，板的 Kconfig 选择对应簇符号，簇再选父 SoC。若两个簇可见的内存、外设不同，还要分别提供各簇的设备树视图。此处的 AN386 和 HC32 都可以停在型号一级。知道由谁执行程序之后，程序要访问的 USART1 又在哪里？内核符号 `CPU_CORTEX_M4` 不携带这块外设的地址，要转去芯片设备树找。
 
 ## 3.4 把片上地址和板上接线合到同一个节点
 
@@ -182,7 +151,7 @@ usart1: serial@4001cc00 {
 
 ## 3.5 交给链接器的布局与上电时执行的代码
 
-固件如何同时满足“芯片配置字放在 Flash 的指定地址”和“上电后以 12 MHz 运行”？前者能从链接结果查出，后者还依赖 CPU 在板上执行初始化。
+即使 USART1 的地址和驱动都对了，芯片复位时也不会直接跳进问候程序。镜像要先满足芯片对 Flash 布局的约束；上电后还要建立板上实际使用的时钟，驱动才能按预期配置串口。两者都属于这颗芯片的移植工作，但检查的时机不同。还没上板时，手中哪份产物已经能给出答案？
 
 ![构建阶段检查时基并放置配置字，复位后由 SoC 代码切换晶振](assets/hc32-clock-startup.svg)
 
@@ -190,7 +159,7 @@ usart1: serial@4001cc00 {
 
 在本例中，`soc.h` 提供厂商设备头入口。[芯片 CMakeLists.txt](../board/labs/hc32_port/soc/xhsc/hc32f4a0/CMakeLists.txt) 把设备头路径交给编译器，把 `soc.c`、`reset_hook.S` 和使用到的厂商源码列入构建，选用已有的 Cortex-M 链接脚本，并接入芯片专用的 `icg.ld` 片段。
 
-**链接阶段。** 这个片段要求芯片配置字在 Flash 的 `0x400` 处。其余芯片是否需要专用汇编或链接片段，取决于其复位与启动存储布局。
+**链接时先放好芯片配置字。** 打开同一目录的 `icg.ld`，从 `. = 0x400` 往下读。链接器在这里记下 `__hc32_icg_start`，保留输入段 `.icg_sec`，再记下 `__hc32_icg_end`。片段里的断言要求起点为 `0x400`，这段数据的长度等于 24 个 32 位字。若前面的向量表已经越过该位置，链接器会报错，单凭改 `main.c` 无法调整这段布局。构建通过后可以在 `zephyr/zephyr.map` 里搜索两个符号。教学模块得到的起点是 `0x400`，终点是 `0x460`，两数相差 `0x60`，正好是 24 个 32 位字占用的 96 字节。由此能在上电前检查配置字的位置与长度。其他芯片要不要这一段，应从各自的启动存储布局重新判断。
 
 **复位之后。** 以时钟为例，`Kconfig.defconfig` 在本型号条件内给系统时基默认值 12000000 Hz。<span style="color:var(--typora-code-color-b54708, #b54708)">这个数值告诉内核怎样换算时间，真正的时钟切换需要初始化代码。</span> 教学板装有 12 MHz 晶振，当前教学实现选择直接用它启动。Zephyr 复位流程在所选钩子处调用 [soc.c](../board/labs/hc32_port/soc/xhsc/hc32f4a0/soc.c) 的 `soc_early_init_hook()`，由 CPU 执行初始化代码。可以在钩子里找到 `clock_wait_stable(CLK_STB_FLAG_XTAL, SET)`，随后是 `CLK_SetSysClockSrc(CLK_SYSCLK_SRC_XTAL)`，最后调用 `CLK_GetBusClockFreq` 核对 HCLK。它们解释程序怎样等待、切换和检查，实际频率仍需在硬件上测量。换晶振或启用 PLL，需要同步检查实际切换顺序、总线分频、Flash 等待周期、软件时基和板上测量值。
 
@@ -198,7 +167,9 @@ usart1: serial@4001cc00 {
 
 ## 3.6 从空目录组装 HC32F4A0PITB 支持
 
-如果从芯片资料开始，[亲手写模块入口、SoC 登记、设备树和 Kconfig](labs/hc32-soc.md)。如果你拿到的已是配套适配包，需要查自己漏了哪个启动、设备头或驱动文件，[按组对照 HC32 参考模块](labs/hc32-reference-module.md)。前者产出自己写的模块，后者产出可以和原件逐文件比较的副本。
+现在可以把前面分头追过的输入交给同一次构建。如果要写自己的支持，先在空的 `my-hc32-port/` 中建立模块入口和身份声明，接着加入设备树、Kconfig、启动和驱动实现。在这个实验中，模块里保存自己正在维护的源文件，旁边的 `hc32-hello/` 才是用来核对结果的构建目录。它仍然用 `-S samples/hello_world`，产物名是 `zephyr/zephyr.elf`。[从空目录开始组装并构建](labs/hc32-soc.md)
+
+如果手中已经是一份移植包，眼下的问题会不同：少复制了一组文件，还是有一份内容和原件不一致？这时可以直接[按组复建并比较 HC32 参考模块](labs/hc32-reference-module.md)。两条路线各有自己的工作副本，选择与手头材料对应的一条即可。
 
 这个实例中，先有 `soc.yml`，板的 `socs[].name` 才能指向一个已登记的型号；再把板的 `select SOC_HC32F4A0PITB` 接到 SoC 的 Kconfig，最终配置才能选中 Cortex-M4。板 DTS 通过包含型号设备树取得 USART1 的地址，并在板上启用该节点。芯片 CMake 负责把启动实现与链接规则交给构建系统，模块 CMake 根据有效配置把 UART 驱动加入固件。
 
@@ -206,11 +177,44 @@ usart1: serial@4001cc00 {
 
 ### 3.6.1 按构建阶段查验结果
 
+回到第 3.1 节时，手里只有 AN386 的查询结果。现在哪一步能多拿出一份证据？从芯片与板的查询结果开始，再打开同一次配置留下的两个文件，最后看驱动是否出现在编译清单、镜像是否成功链接。下表里的产物均相对于你所选的构建目录。
+
 | 构建进行到哪一步 | 在哪里核对 | HC32 例子应看到什么 |
 | --- | --- | --- |
 | 发现型号和板 | `list_hardware.py`、`list_boards.py` 的查询结果 | 芯片 `hc32f4a0pitb` 属于 `hc32f4a0` 系列，`uyup_rpi_a` 的目标限定符是同一个型号 |
 | 求出软件配置，合并硬件描述 | `zephyr/.config` 与 `zephyr/zephyr.dts` | 型号与 Cortex-M4 已选中，USART1 位于 `0x4001cc00`，板将其启用并选择 115200 波特 |
 | 编译并链接 | `compile_commands.json` 与 `zephyr/zephyr.elf` | `reset_hook.S` 和 `uart_hc32.c` 的编译路径落在新模块，链接生成 ELF |
+
+组装完成后，把自己的模块和下面这棵树对照。刚查过的芯片名可以沿 `soc/` 找到，控制台可以沿 `boards/` 和 `dts/` 找到；如果缺的是复位实现，便知道该查芯片目录里的代码和 CMake 选源规则。
+
+```text
+hc32_port/
+├── zephyr/module.yml
+├── soc/xhsc/hc32f4a0/
+│   ├── soc.yml
+│   ├── Kconfig.soc
+│   ├── Kconfig
+│   ├── Kconfig.defconfig
+│   ├── CMakeLists.txt
+│   ├── soc.h
+│   ├── soc.c
+│   ├── reset_hook.S
+│   └── icg.ld
+├── dts/arm/xhsc/
+│   ├── hc32f4a0.dtsi
+│   └── hc32f4a0pitb.dtsi
+├── dts/bindings/serial/xhsc,hc32-uart.yaml
+├── boards/uyup/uyup_rpi_a/
+│   ├── board.yml
+│   ├── Kconfig.uyup_rpi_a
+│   ├── uyup_rpi_a_hc32f4a0pitb.dts
+│   └── uyup_rpi_a_hc32f4a0pitb_defconfig
+├── Kconfig
+├── CMakeLists.txt
+└── drivers/serial/
+    ├── Kconfig.hc32
+    └── uart_hc32.c
+```
 
 ### 3.6.2 再把两块板放在一起看
 
@@ -225,6 +229,6 @@ usart1: serial@4001cc00 {
 
 用一个改动检查这条链是否已经接通。假设 USART1 在 `zephyr.dts` 中已是 `okay`、地址也是 `0x4001cc00`，但编译数据库没有 `uart_hc32.c`。此时去改 `soc.yml` 会改变什么？芯片已经发现，串口节点也已合并，应先查 `.config` 中的 `CONFIG_UART_HC32`，再查模块 `CMakeLists.txt` 的选源条件。只有驱动被编译，才能继续追它为哪个节点生成设备对象。
 
-若能枚举芯片但没有固件，回到第 3.6.1 节，从最早缺失的那份构建记录查起。实验的查询和编译记录都取自各自选定的目录。下一章沿合并后的设备树继续追踪，[看生成的寄存器地址怎样进入驱动实例](P004_从配置产物追到驱动实例.md)。
+走到链接成功这一步，编译清单能证明 UART 驱动被纳入固件，设备树也写明它该使用的基址。还有一个问题靠这两份文件答不完：程序真的发出字符时，通用的控制台调用怎样得到这个具体实例？下一章回到 QEMU 中可以分别观察两个串口的 MPS2，拿第一章自己的 `p03_hello` 做两次对照。[从生成的地址追踪到驱动实例](P004_从配置产物追到驱动实例.md)。
 
 [上一章 · 为已有 SoC 新增开发板](P002_为已有SoC新增开发板.md) · [专题目录](大纲.md)
