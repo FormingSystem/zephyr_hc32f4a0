@@ -8,20 +8,15 @@ domains: [computer-architecture, assembly, abi]
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# 第2章\_AAPCS传参嵌套调用与栈对齐
-
-> [P01 总目录](../大纲.md) / [P014 函数调用与栈](大纲.md) / 第 2 篇（共 3 篇）
-
-本篇路线：
-
-- [2.1_调用约定让分别编译的函数能够合作](#section-1)
-- [2.2_栈只是有组织地使用一段 RAM](#section-2)
-- [2.3_亲手写一个会嵌套调用的汇编函数](#section-3)
-- [2.4_把栈指针的每一步算出来](#section-4)
-- [2.5_编译与观察尚未链接的调用](#section-5)
-
+# 第 2 章　AAPCS 传参嵌套调用与栈对齐
 
 前一专题看到参数从 r0、r1 进入，结果从 r0 返回，最后用 `BX LR` 回到调用者。现在让函数再调用另一个函数：新的 `BL` 会更新 LR，原来那个返回位置保存到哪里？如果两个函数都使用 r4，又由谁保证原值不丢？
+
+- [2.1 调用约定让分别编译的函数能够合作](#section-1)
+- [2.2 栈只是有组织地使用一段 RAM](#section-2)
+- [2.3 亲手写一个会嵌套调用的汇编函数](#section-3)
+- [2.4 把栈指针的每一步算出来](#section-4)
+- [2.5 编译与观察尚未链接的调用](#section-5)
 
 这些问题需要软件约定与存储空间共同解决。CPU 提供加载、存储、分支和栈相关指令，编译器与汇编程序按共同规则组织它们。
 
@@ -29,7 +24,7 @@ domains: [computer-architecture, assembly, abi]
 
 <a id="section-1"></a>
 
-## 2.1\_调用约定让分别编译的函数能够合作
+## 2.1 调用约定让分别编译的函数能够合作
 
 **应用二进制接口（Application Binary Interface，ABI）** 规定二进制层面如何协作，包括参数、结果、寄存器使用和对象布局等。这里使用其中的 **Arm 过程调用标准（Procedure Call Standard for the Arm Architecture，AAPCS32）** 来解释基本整数调用。
 
@@ -51,7 +46,7 @@ domains: [computer-architecture, assembly, abi]
 
 <a id="section-2"></a>
 
-## 2.2\_栈只是有组织地使用一段 RAM
+## 2.2 栈只是有组织地使用一段 RAM
 
 **栈（Stack）** 是按后进先出规则管理的存储区域。Cortex-M 的常见栈向低地址增长：保存内容时减小 SP，取回时增大 SP。栈内保存的可以是返回地址、被保存寄存器、局部变量或额外参数；其布局由当前代码和 ABI 决定。
 
@@ -59,7 +54,7 @@ domains: [computer-architecture, assembly, abi]
 
 ![外层调用与内层调用的两份栈帧和返回关系](../assets/p014-call-stack.svg)
 
-图例：
+**图例**
 
 - **蓝色表示外层函数保留的数据**
 - **橙色表示内层活动帧**
@@ -69,11 +64,11 @@ domains: [computer-architecture, assembly, abi]
 
 这是教学布局，具体编译器生成的栈帧可能不同。
 
-名称注释：
+**图中术语**
 
-- `SP（Stack Pointer－栈指针）：标识当前栈位置。`
-- `LR（Link Register－链接寄存器）：普通调用中保存返回信息。`
-- `ABI（Application Binary Interface－应用二进制接口）：约定函数之间的二进制协作规则。`
+- **SP**（Stack Pointer，栈指针），标识当前栈位置。
+- **LR**（Link Register，链接寄存器），普通调用中保存返回信息。
+- **ABI**（Application Binary Interface，应用二进制接口），约定函数之间的二进制协作规则。
 
 先看蓝色帧：它保存外层尚未用完的信息。内层使用橙色帧时不会覆盖蓝色帧，只要 SP 移动和访问范围正确。内层返回后释放橙色帧，外层仍能取回自己的数据。**空间被释放意味着可被后续调用重新使用，不代表 RAM 自动清零。** 因此返回局部栈对象的地址会留下指向失效生命周期的指针。
 
@@ -81,7 +76,7 @@ domains: [computer-architecture, assembly, abi]
 
 <a id="section-3"></a>
 
-## 2.3\_亲手写一个会嵌套调用的汇编函数
+## 2.3 亲手写一个会嵌套调用的汇编函数
 
 在[已配置 Arm 工具的练习目录](../P012_assembly_tools/P002_安装工具并保留各阶段产物.md#section-2)创建 `calls.S`，或复制 [配套原件](../labs/calls.S)。以下是完整的两个函数与必要指示语句：
 
@@ -121,7 +116,7 @@ add_then_accumulate:
 
 <a id="section-4"></a>
 
-## 2.4\_把栈指针的每一步算出来
+## 2.4 把栈指针的每一步算出来
 
 在 [labs/calls.S](../labs/calls.S) 里，从 `add_then_accumulate` 的第一条 `push {r4, lr}` 开始算。假设入口 SP 为 `0x20001000`，两个 32 位值共占 8 字节：
 
@@ -148,7 +143,7 @@ add_then_accumulate:
 
 <a id="section-5"></a>
 
-## 2.5\_编译与观察尚未链接的调用
+## 2.5 编译与观察尚未链接的调用
 
 在工具路径已设置的同一 Bash、练习目录中运行：
 
