@@ -67,11 +67,11 @@ YAML
 )
 ```
 
-预期输出 `soc hc32f4a0pitb hc32f4a0 xhsc`。这次独立查询直接把搜索根给 `list_hardware.py`，它就能从 `soc.yml` 读出身份。到完整配置时，Zephyr 的模块发现脚本才会读取 `module.yml`，取得同一个搜索根。这里把新模块命名为 `my_hc32_port`，后面可以在生成记录里辨认它；芯片登记名仍是数据手册对应的型号。[官方 · Write your SoC YAML](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/hardware/porting/soc_porting.rst#write-your-soc-yaml)
+预期输出 `soc hc32f4a0pitb hc32f4a0 xhsc`。这次独立查询直接把搜索根给 `list_hardware.py`，它就能从 `soc.yml` 读出身份。到完整配置时，Zephyr 的模块发现脚本才会读取 `module.yml`，取得同一个搜索根。这里把新模块命名为 `my_hc32_port`，后面可以在生成记录里辨认它；芯片登记名仍是数据手册对应的型号。[官方 · Write your SoC YAML](../../../zephyr/doc/hardware/porting/soc_porting.rst)
 
 ## 2. 写型号设备树，接入已有板的硬件连接
 
-`hc32f4a0.dtsi` 保存系列公共的 CPU、UART 和 GPIO 节点。下面从原件取这个文件，自己写型号层 `hc32f4a0pitb.dtsi`。除了容量，还要按 LQFP100 封装限制可用引脚：例如这个封装没有引出 GPIOF/G 的引脚，H 和 I 也只引出了部分位。其余文件保留原来的名称和厂商前缀，让板 DTS 能找到型号文件，节点的 `compatible` 能找到对应绑定。[官方 · Write your SoC devicetree](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/hardware/porting/soc_porting.rst#write-your-soc-devicetree) · [型号设备树的资料依据](../../board/labs/hc32_port/dts/arm/xhsc/hc32f4a0pitb.dtsi)
+`hc32f4a0.dtsi` 保存系列公共的 CPU、UART 和 GPIO 节点。下面从原件取这个文件，自己写型号层 `hc32f4a0pitb.dtsi`。除了容量，还要按 LQFP100 封装限制可用引脚：例如这个封装没有引出 GPIOF/G 的引脚，H 和 I 也只引出了部分位。其余文件保留原来的名称和厂商前缀，让板 DTS 能找到型号文件，节点的 `compatible` 能找到对应绑定。[官方 · Write your SoC devicetree](../../../zephyr/doc/hardware/porting/soc_porting.rst) · [型号设备树的资料依据](../../board/labs/hc32_port/dts/arm/xhsc/hc32f4a0pitb.dtsi)
 
 ```bash
 (
@@ -108,7 +108,7 @@ cp --parents --no-clobber "$board/board.yml" "$board/Kconfig.uyup_rpi_a" \
 
 ## 3. 把 SoC 名字接到 Kconfig 和架构选择
 
-在新模块同一个芯片目录里写两份规则。`Kconfig.soc` 让板 Kconfig 选中的符号推导出型号、系列和族的字符串。`Kconfig` 则把这个型号接到现有 Arm 架构的 Cortex-M4、FPU 和启动钩子。芯片现有的时基和中断默认值从对应的 `Kconfig.defconfig` 取得。[官方 · Write Kconfig files](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/hardware/porting/soc_porting.rst#write-kconfig-files)
+在新模块同一个芯片目录里写两份规则。`Kconfig.soc` 让板 Kconfig 选中的符号推导出型号、系列和族的字符串。`Kconfig` 则把这个型号接到现有 Arm 架构的 Cortex-M4、FPU 和启动钩子。芯片现有的时基和中断默认值从对应的 `Kconfig.defconfig` 取得。[官方 · Write Kconfig files](../../../zephyr/doc/hardware/porting/soc_porting.rst)
 
 ```bash
 (

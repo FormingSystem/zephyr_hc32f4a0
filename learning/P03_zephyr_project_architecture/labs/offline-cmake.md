@@ -16,7 +16,7 @@ domains: [zephyr, build]
 
 假设你已有 Zephyr 修订 `f19d03c7…` 和匹配的 CMSIS_6 源码包，也已装好 P02 的 Python 依赖、CMake、Ninja、设备树编译器和 SDK。把 Zephyr 解压到 `workspace/zephyr/`，使 `zephyr/VERSION` 和 `zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake` 都能直接打开。把 **CMSIS_6 修订 `b2dfbe1a…`** 解压到 `workspace/modules/hal/cmsis_6/`。留意 GitHub 归档最外层带提交名的目录，应以实际含入口文件的目录为准。保留 `product/` 和 SDK 的独立位置。[Zephyr 固定修订源码](https://github.com/zephyrproject-rtos/zephyr/tree/f19d03c78ba70a670e3dadc2121523d33984a5c7) · [CMSIS_6 固定修订源码](https://github.com/zephyrproject-rtos/CMSIS_6/tree/b2dfbe1a20bbd49c2d2c605073799671074bbb30)
 
-`Zephyr_DIR` 是给 **CMake 包查找器**的目录，里面有 `ZephyrConfig.cmake`。`ZEPHYR_BASE` 指向这份 **Zephyr 源码根**；`ZEPHYR_MODULES` 给 Zephyr 提供本次构建的**完整模块列表**，各项指向模块根。在可见的 west 工作区中，只补充额外模块时才用 `EXTRA_ZEPHYR_MODULES`。SDK 的位置用于查找交叉工具链，不能替代这三个源码位置。[Zephyr CMake package](https://docs.zephyrproject.org/latest/build/zephyr_cmake_package.html) · [固定修订的模块发现入口](https://github.com/zephyrproject-rtos/zephyr/blob/f19d03c78ba70a670e3dadc2121523d33984a5c7/cmake/modules/zephyr_module.cmake)
+`Zephyr_DIR` 是给 **CMake 包查找器**的目录，里面有 `ZephyrConfig.cmake`。`ZEPHYR_BASE` 指向这份 **Zephyr 源码根**；`ZEPHYR_MODULES` 给 Zephyr 提供本次构建的**完整模块列表**，各项指向模块根。在可见的 west 工作区中，只补充额外模块时才用 `EXTRA_ZEPHYR_MODULES`。SDK 的位置用于查找交叉工具链，不能替代这三个源码位置。[Zephyr CMake package](https://docs.zephyrproject.org/latest/build/zephyr_cmake_package.html) · [模块发现入口 zephyr_module.cmake](../../../zephyr/cmake/modules/zephyr_module.cmake)
 
 在 `workspace/` 执行下列命令。它们直接使用现成的两份依赖和自己的 `product/`。每次换源码或模块根都使用新的构建目录，以便从缓存核对这次选中的实际路径。
 

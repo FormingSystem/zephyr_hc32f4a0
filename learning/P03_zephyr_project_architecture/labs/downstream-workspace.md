@@ -28,7 +28,7 @@ domains: [zephyr, build]
 
 ## 写入清单和模块入口
 
-将以下内容保存到 `product/west.yml`。`revision` 固定具体提交，`import.name-allowlist` 只导入这一块板需要的依赖。更换芯片时，应根据所用板和驱动把必需模块加入清单。`self.path` 决定从远端初始化时把这个清单仓库放在哪里。[固定修订的上游清单](https://github.com/zephyrproject-rtos/zephyr/blob/f19d03c78ba70a670e3dadc2121523d33984a5c7/west.yml) · [West manifest imports](https://docs.zephyrproject.org/west/latest/manifest.html#manifest-imports)
+将以下内容保存到 `product/west.yml`。`revision` 固定具体提交，`import.name-allowlist` 只导入这一块板需要的依赖。更换芯片时，应根据所用板和驱动把必需模块加入清单。`self.path` 决定从远端初始化时把这个清单仓库放在哪里。[本地 Zephyr 的 west.yml](../../../zephyr/west.yml) · [West manifest imports](https://docs.zephyrproject.org/west/latest/manifest.html#manifest-imports)
 
 ```yaml
 manifest:

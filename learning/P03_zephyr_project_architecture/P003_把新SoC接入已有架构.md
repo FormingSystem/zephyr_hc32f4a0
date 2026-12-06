@@ -24,7 +24,7 @@ cd /g/zephyr_practice/zephyr-main
   --format '{type} {name} {series} {family}'
 ```
 
-在本章修订中，结果是 `soc an386 mps2 arm`。名字来自 [Arm 的 soc.yml](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/soc/arm/soc.yml)，而同系列的内核选择放在 [mps2/Kconfig](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/soc/arm/mps2/Kconfig)。`--soc-root .` 只查当前源码提供的身份。若还使用外部模块，要为它再加一项 `--soc-root`，指向含 `soc/` 的父目录。
+在本章修订中，结果是 `soc an386 mps2 arm`。名字来自 [Arm 的 soc.yml](../../zephyr/soc/arm/soc.yml)，而同系列的内核选择放在 [mps2/Kconfig](../../zephyr/soc/arm/mps2/Kconfig)。`--soc-root .` 只查当前源码提供的身份。若还使用外部模块，要为它再加一项 `--soc-root`，指向含 `soc/` 的父目录。
 
 | 手中硬件与已有支持的差异 | 从哪里改起 |
 | --- | --- |
@@ -32,13 +32,13 @@ cd /g/zephyr_practice/zephyr-main
 | 芯片已登记，只有目标外设尚未支持 | 查芯片设备树是否描述了该外设的地址和中断，再检查能否复用现有绑定与驱动。保留原有 SoC 身份。 |
 | 同一家族新型号，有不同的片上资源或封装限制 | 核实上游是否已用同一个 SoC 名称覆盖该型号。需要独立选择时，在现有系列加入新 SoC 名称和 Kconfig 符号；共享系列描述，将容量、可用引脚等差异放进型号文件。 |
 | 芯片或系列全新，处理器架构已获支持 | 创建 SoC 身份、配置、设备树和编译入口，复用架构代码。首个目标可以只实现启动、时基和一个已接出的控制台，再逐个加入其他外设。 |
-| 处理器架构本身尚未获支持 | 还要提供指令集相关的异常入口、线程上下文和工具链支持，范围已超出板和 SoC 配置。[官方 Architecture Porting Guide](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/hardware/porting/arch.rst) |
+| 处理器架构本身尚未获支持 | 还要提供指令集相关的异常入口、线程上下文和工具链支持，范围已超出板和 SoC 配置。[官方 Architecture Porting Guide](../../zephyr/doc/hardware/porting/arch.rst) |
 
 <a id="soc-port-files"></a>
 
 ## 3.2\_SoC 目录与搜索根
 
-Zephyr 硬件模型 v2 允许一个目录描述多颗 SoC。SoC 名称在参与发现的各根目录中应唯一。向 Zephyr 上游贡献时，目录在 `soc/<厂商>/` 下，厂商名须登记在 `dts/bindings/vendor-prefixes.txt`。放在自己的仓库时，官方允许自定 `soc/` 下的布局。新建支持时应优先沿用同厂同系列已有组织方式。[本章修订的 SoC Porting Guide · Create your SoC directory](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/hardware/porting/soc_porting.rst#create-your-soc-directory)
+Zephyr 硬件模型 v2 允许一个目录描述多颗 SoC。SoC 名称在参与发现的各根目录中应唯一。向 Zephyr 上游贡献时，目录在 `soc/<厂商>/` 下，厂商名须登记在 `dts/bindings/vendor-prefixes.txt`。放在自己的仓库时，官方允许自定 `soc/` 下的布局。新建支持时应优先沿用同厂同系列已有组织方式。[SoC Porting Guide · Create your SoC directory](../../zephyr/doc/hardware/porting/soc_porting.rst)
 
 下面是配套模块中从 SoC 登记一直走到串口所经过的文件。根目录为 `hc32_port/`，只列出本例要读的部分。
 
@@ -71,9 +71,9 @@ hc32_port/
     └── uart_hc32.c
 ```
 
-独立模块进入构建后，Zephyr 的模块发现脚本读取 [zephyr/module.yml](../board/labs/hc32_port/zephyr/module.yml)。本例的 `build.settings.soc_root: .` 让它在模块下找 `soc/`，`dts_root: .` 让它查找设备树及绑定，`board_root: .` 让它查找板。与三个搜索根并列的 `build.cmake`、`build.kconfig` 登记模块的驱动入口。采用模块以外的目录也可以分别传入 `SOC_ROOT`、`DTS_ROOT` 和 `BOARD_ROOT`。大小写的差异来自两个接口：小写键写在模块元数据中，大写名称供 CMake 使用。[Zephyr 模块的构建设置](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/develop/modules.rst#build-settings)
+独立模块进入构建后，Zephyr 的模块发现脚本读取 [zephyr/module.yml](../board/labs/hc32_port/zephyr/module.yml)。本例的 `build.settings.soc_root: .` 让它在模块下找 `soc/`，`dts_root: .` 让它查找设备树及绑定，`board_root: .` 让它查找板。与三个搜索根并列的 `build.cmake`、`build.kconfig` 登记模块的驱动入口。采用模块以外的目录也可以分别传入 `SOC_ROOT`、`DTS_ROOT` 和 `BOARD_ROOT`。大小写的差异来自两个接口：小写键写在模块元数据中，大写名称供 CMake 使用。[Zephyr 模块的构建设置](../../zephyr/doc/develop/modules.rst)
 
-本章修订的官方指南将 `soc.yml`、`Kconfig.soc`、`soc.h` 和 `CMakeLists.txt` 列为 SoC 支持的必备文件，已有系列可以共享其实现。SoC 目录下的 `Kconfig` 和 `Kconfig.defconfig` 按需要增补。为可启动的目标写设备树时，还要在设备树搜索根下组织芯片 `.dtsi`，由使用它的板显式包含。下面沿一次选板看这些文件各自怎样生效。[官方文件清单及设备树位置](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/hardware/porting/soc_porting.rst)
+本章修订的官方指南将 `soc.yml`、`Kconfig.soc`、`soc.h` 和 `CMakeLists.txt` 列为 SoC 支持的必备文件，已有系列可以共享其实现。SoC 目录下的 `Kconfig` 和 `Kconfig.defconfig` 按需要增补。为可启动的目标写设备树时，还要在设备树搜索根下组织芯片 `.dtsi`，由使用它的板显式包含。下面沿一次选板看这些文件各自怎样生效。[官方文件清单及设备树位置](../../zephyr/doc/hardware/porting/soc_porting.rst)
 
 ## 3.3\_从板目标选择芯片与内核
 
@@ -88,13 +88,13 @@ hc32_port/
              - name: hc32f4a0pitb
    ```
 
-2. **让板引用它。** [board.yml](../board/labs/hc32_port/boards/uyup/uyup_rpi_a/board.yml) 在 `board.socs[].name` 中写同一个 `hc32f4a0pitb`。配置阶段，Zephyr 通过 Python 查询板及 SoC 描述，于是目标 `uyup_rpi_a/hc32f4a0pitb` 可以通过名字检查。[板目标查询实现](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/scripts/list_boards.py)
+2. **让板引用它。** [board.yml](../board/labs/hc32_port/boards/uyup/uyup_rpi_a/board.yml) 在 `board.socs[].name` 中写同一个 `hc32f4a0pitb`。配置阶段，Zephyr 通过 Python 查询板及 SoC 描述，于是目标 `uyup_rpi_a/hc32f4a0pitb` 可以通过名字检查。[板目标查询实现](../../zephyr/scripts/list_boards.py)
 3. **让配置选中芯片。** [Kconfig.uyup_rpi_a](../board/labs/hc32_port/boards/uyup/uyup_rpi_a/Kconfig.uyup_rpi_a) 在板符号下写 `select SOC_HC32F4A0PITB`。[Kconfig.soc](../board/labs/hc32_port/soc/xhsc/hc32f4a0/Kconfig.soc) 定义这个布尔符号，让它选中系列，系列再选中族。它还给全局字符串 `SOC` 指定 `default "hc32f4a0pitb" if SOC_HC32F4A0PITB`。芯片、系列、族的字符串要与 YAML 中实际登记的名字一致。没有划分族或系列时，只定义本次存在的层级。
-4. **选择已有架构实现。** Kconfig 求值时，[SoC 的 Kconfig](../board/labs/hc32_port/soc/xhsc/hc32f4a0/Kconfig) 在同一型号符号下 `select ARM` 和 `select CPU_CORTEX_M4`。架构、FPU、启动钩子这类 Zephyr 通用选择放在这里。`Kconfig.soc` 还会被 sysbuild 的 Kconfig 树使用，所以应只引用可共享的 SoC 身份符号。[官方 Kconfig 文件分工](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/hardware/porting/soc_porting.rst#write-kconfig-files)
+4. **选择已有架构实现。** Kconfig 求值时，[SoC 的 Kconfig](../board/labs/hc32_port/soc/xhsc/hc32f4a0/Kconfig) 在同一型号符号下 `select ARM` 和 `select CPU_CORTEX_M4`。架构、FPU、启动钩子这类 Zephyr 通用选择放在这里。`Kconfig.soc` 还会被 sysbuild 的 Kconfig 树使用，所以应只引用可共享的 SoC 身份符号。[官方 Kconfig 文件分工](../../zephyr/doc/hardware/porting/soc_porting.rst)
 
-这几步靠什么串起来？Zephyr 的 `hwm_v2.cmake` 运行 `scripts/list_hardware.py` 查询已登记的 SoC，再生成指向各目录 Kconfig 文件的入口。Kconfig 完成求值后，构建系统用 `CONFIG_SOC`、系列或族名定位要加载的 SoC CMake 规则。这样，选板时提供的型号就能决定下一步编译哪些芯片源文件。[生成 Kconfig 入口](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/hwm_v2.cmake) · [加载 SoC 构建规则](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/soc/CMakeLists.txt)
+这几步靠什么串起来？Zephyr 的 `hwm_v2.cmake` 运行 `scripts/list_hardware.py` 查询已登记的 SoC，再生成指向各目录 Kconfig 文件的入口。Kconfig 完成求值后，构建系统用 `CONFIG_SOC`、系列或族名定位要加载的 SoC CMake 规则。这样，选板时提供的型号就能决定下一步编译哪些芯片源文件。[生成 Kconfig 入口](../../zephyr/cmake/modules/hwm_v2.cmake) · [加载 SoC 构建规则](../../zephyr/soc/CMakeLists.txt)
 
-当一颗 SoC 确实包含需要分别选为构建目标的 CPU 簇（CPU cluster），可以在该 SoC 下登记 `cpuclusters`。例如上述 Arm 声明只在 AN521 下登记 `cpu0` 和 `cpu1`。构建 `mps2/an521/cpu0` 时，板的 Kconfig 选择对应簇符号，簇再选父 SoC。若两个簇可见的内存、外设不同，还要分别提供各簇的设备树视图。AN386 与本例的 HC32 型号均使用不带簇名的目标。[MPS2 的簇选择](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/boards/arm/mps2/Kconfig.mps2)
+当一颗 SoC 确实包含需要分别选为构建目标的 CPU 簇（CPU cluster），可以在该 SoC 下登记 `cpuclusters`。例如上述 Arm 声明只在 AN521 下登记 `cpu0` 和 `cpu1`。构建 `mps2/an521/cpu0` 时，板的 Kconfig 选择对应簇符号，簇再选父 SoC。若两个簇可见的内存、外设不同，还要分别提供各簇的设备树视图。AN386 与本例的 HC32 型号均使用不带簇名的目标。[MPS2 的簇选择](../../zephyr/boards/arm/mps2/Kconfig.mps2)
 
 ## 3.4\_芯片设备树与板上连线
 

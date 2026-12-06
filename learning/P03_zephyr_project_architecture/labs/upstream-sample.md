@@ -41,7 +41,7 @@ west update
 
 ## 给 Sphinx 和 Twister 各写一份输入
 
-以固定修订 `f19d03c7…` 的 `samples/hello_world` 为对照，在新样例旁写 `README.rst`，使用 `.. zephyr:code-sample:: p03_hello` 说明示例、命令和串口预期输出。再写 `tests.yaml`，让 Twister 用控制台正则判断示例是否运行成功。`sample` 描述样例，`tests` 下的键是唯一测试场景 ID。保留移入文件的版权说明，新增文件遵循上游许可证与 SPDX 约定。[官方示例文档源文件](https://github.com/zephyrproject-rtos/zephyr/blob/f19d03c78ba70a670e3dadc2121523d33984a5c7/samples/hello_world/README.rst) · [官方示例测试元数据](https://github.com/zephyrproject-rtos/zephyr/blob/f19d03c78ba70a670e3dadc2121523d33984a5c7/samples/hello_world/tests.yaml)
+以固定修订 `f19d03c7…` 的 `samples/hello_world` 为对照，在新样例旁写 `README.rst`，使用 `.. zephyr:code-sample:: p03_hello` 说明示例、命令和串口预期输出。再写 `tests.yaml`，让 Twister 用控制台正则判断示例是否运行成功。`sample` 描述样例，`tests` 下的键是唯一测试场景 ID。保留移入文件的版权说明，新增文件遵循上游许可证与 SPDX 约定。[官方示例文档源文件](../../../zephyr/samples/hello_world/README.rst) · [官方示例测试元数据](../../../zephyr/samples/hello_world/tests.yaml)
 
 ```rst
 .. zephyr:code-sample:: p03_hello
