@@ -2,17 +2,15 @@
 
 <a id="85_windows-ucrt64-明确工具和路径边界"></a>
 
-# 在 UCRT64 下为 MPS2/AN386 构建 hello_world
+# UCRT64 首次构建：为 AN386 编译 hello_world
 
-在 Windows UCRT64 终端中调用原生 CMake，为 `samples/hello_world` 选择 `mps2/an386`。先确认终端调用的工具，再配置、构建并核对输出目录中的芯片与 UART。
+在 Windows 上由 Bash 输入命令，运行 UCRT64 的原生 CMake、Ninja 和项目的 Windows Python。构建对象是 [hello_world](../../../../zephyr/samples/hello_world/CMakeLists.txt)，目标是 `mps2/an386`。与 Linux 路线最容易混淆的地方，是哪种路径会交给 Windows 程序。
 
-执行前可回看[UCRT64 环境恢复](../../P003_主机工具与Python环境_UCRT64.md#section-3-2-2)与[P005 §5.3 的模块核验](../../P005_源码依赖与离线准备.md#53_先核验文件再让配置过程确认发现结果)；Windows SDK 的安装检查见 [UCRT64 核验 ARM 编译器](../../reference/用UCRT64安装Windows版Zephyr_SDK.md#section-4-2-4)。
+## 在同一个 UCRT64 窗口准备工具
 
-本节在 UCRT64 使用 Windows 原生工具；目录写法见 [P002 的路径示例](../../P002_环境安装与源码准备_UCRT64.md#section-2-4)。
+先[恢复项目 Python](../../P003_主机工具与Python环境_UCRT64.md#section-3-2-2)，确认 [ARM 编译器](../../reference/用UCRT64安装Windows版Zephyr_SDK.md#section-4-2-4)和[模块源码](../../P005_源码依赖与离线准备.md#53_先核验文件再让配置过程确认发现结果)已就位。[资源管理器和 Bash 的路径写法](../../P002_环境安装与源码准备_UCRT64.md#section-2-4)
 
-## 检查工具并准备终端
-
-先确认使用 UCRT64 构建工具。下面的补装块只适用于 P003 尚未装齐、并且允许访问所用软件仓库的环境；已有工具的读者跳过它，直接执行下一块版本查询。离线读者先用准备好的安装材料补齐，不能把 pacman 在线补装当成构建必经步骤。
+**工具尚未装齐时**，可联网的环境使用下面的补装命令；离线环境使用准备好的安装材料。工具已经齐备可直接进入版本检查。
 
 ```bash
 # Windows UCRT64；任意目录；仅缺少工具且允许访问软件仓库时执行。
@@ -20,7 +18,7 @@ pacman -S --needed mingw-w64-ucrt-x86_64-cmake \
   mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-dtc
 ```
 
-工具就绪后，在当前终端激活项目环境并核对所用程序。源码与 SDK 的位置在此设置一次。
+**检查本窗口实际调用的程序。** 在随后的输出中，`cmake` 和 `ninja` 应来自 `/ucrt64/bin`，`python` 应来自源码目录里的 `.venv`。下面导出的两个路径会传给本窗口启动的进程。
 
 ```bash
 # UCRT64；从任意目录进入示例源码根，准备本次终端的工具环境。
@@ -34,9 +32,9 @@ ninja --version
 dtc --version
 ```
 
-确认 `cmake` 和 `ninja` 来自 `/ucrt64/bin`，`python` 来自项目的 `.venv`。模块来自本地归档时选 `zip`，清单项目已由 west 取得时选 `west`。
-## 配置应用并选择模块来源
+## 将模块目录交给 Windows CMake
 
+若模块来自归档，保留 `route=zip`。Bash 用 `cygpath -am` 把模块的父目录写成 Windows 可识别的绝对路径，再将两个模块放在同一个 `ZEPHYR_MODULES` 参数中。若已在正确的 west 工作区完成同步，改为 `route=west` 并核对列出的项目路径。
 
 ```bash
 # UCRT64；已完成本节环境准备。以源码根为起点，配置 samples/hello_world。
@@ -62,19 +60,17 @@ cmake -S samples/hello_world -B "build/learning-tools/first-ucrt-$route" -G Ninj
 )
 ```
 
-<!-- parameter-lines:start -->
-| 块内行号 | 参数 | 作用 |
-| --- | --- | --- |
-| 12 | `ZEPHYR_MODULES` | 在本地归档路线中指定完整模块列表。 |
-| 19 | `-S`、`-B`、`-G` | 选择应用目录、构建目录和 Ninja 生成器。 |
-| 20 | `BOARD`、`CMAKE_EXPORT_COMPILE_COMMANDS` | 选择 AN386，并生成编译命令清单。 |
-<!-- parameter-lines:end -->
+| 块内行号 | 读取处 | 应核对的输入或结果 |
+| ---: | --- | --- |
+| 12 | `ZEPHYR_MODULES` | 本地归档分支给 Zephyr 两个模块根。 |
+| 19 | `-S`、`-B`、`-G` | 应用目录、当前路线的输出目录和 Ninja 生成器。 |
+| 20 | `BOARD`、`CMAKE_EXPORT_COMPILE_COMMANDS` | 本次选择 AN386，生成编译命令清单。 |
 
-日志若出现 `samples/hello_world/G:/...`，按 [P012 的源码包路径故障](../../reference/UCRT64构建故障与源码依据.md#section-12-4-3)检查实际调用的 CMake 和缓存。
+如果日志把 Windows 盘符接到了 `samples/hello_world/` 后面，先[检查原生 CMake 的实际路径及其缓存](../../reference/UCRT64构建故障与源码依据.md#section-12-4-3)。同名目录如果已有另一套工具生成的缓存，保留现场，给配置及下方构建命令同时换用新的输出目录。
 
-## 编译并核验芯片与控制台
+## 运行 Ninja，再查控制台指向哪个实例
 
-配置完成后编译：
+配置通过后，在同一窗口执行下面的命令，保持两处 `route` 一致。
 
 ```bash
 # UCRT64；已完成本节环境准备，route 应与配置时一致。
@@ -87,6 +83,10 @@ grep -E '^CONFIG_(SOC_AN386|CPU_CORTEX_M4|UART_CMSDK_APB)=y$' "$build_dir/zephyr
 grep -F 'zephyr,console =' "$build_dir/zephyr/zephyr.dts"
 ```
 
-不删除整个 build。若同名目录曾由别的 Python、SDK 或 CMake 配置，保留现场，为这次配置选择新的输出目录，并同步修改配置与构建两处路径。
+| 到构建目录看 | 本例应能确认的结果 |
+| --- | --- |
+| `zephyr/zephyr.elf` | 编译器和链接器已经为这次配置生成固件。运行效果还要在模拟器或硬件上观察。 |
+| `zephyr/.config` | `CONFIG_SOC_AN386=y`、`CONFIG_CPU_CORTEX_M4=y`、`CONFIG_UART_CMSDK_APB=y` 分别对应芯片、内核与串口驱动。 |
+| `zephyr/zephyr.dts` | 在 `chosen` 中找到 `zephyr,console`，顺着引用定位控制台设备。 |
 
-[从 ELF 追查配置与控制台](../../P008_选择应用与硬件目标并构建.md#firmware-formats)。
+[回到第 8 章，将固件与输入文件逐项对上](../../P008_选择应用与硬件目标并构建.md#firmware-formats)

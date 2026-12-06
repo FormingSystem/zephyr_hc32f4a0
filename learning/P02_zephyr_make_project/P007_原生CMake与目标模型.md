@@ -1,6 +1,6 @@
 ---
 id: learning.cmake.native-foundation
-title: 原生 CMake 与目标模型
+title: 用 CMake 描述编译目标
 kind: engineering
 status: maintained
 domains: [zephyr, cmake, tools]
@@ -8,23 +8,20 @@ domains: [zephyr, cmake, tools]
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# 第7章\_原生CMake与目标模型
+# 第 7 章　用 CMake 描述编译目标
 
-现在已经准备好了构建材料，但还没有把它们变成固件。先弄清一件事：文件放进目录以后，谁决定它应当怎样编译、使用哪些头文件、与哪个库链接？本章把这件事缩小成一个普通 C 程序，让读者亲手观察“程序调用库函数”怎样变成两个构建目标及其连接关系。
+一个 `main.c` 可以直接交给编译器。假如把其中一个函数移进库，谁告诉编译器去哪里找头文件，又是谁让链接器把这个库接回程序？先用一个普通 C 工程做出这个变化，再读 Zephyr 应用的 `find_package(Zephyr)`。
 
-前面用 west 或归档解决的是“取得哪些版本的源码”；接下来 CMake 解决“这些源码怎样参与这次构建”。即使依赖由内部 Git 或离线包交付，这个构建过程也相同。先直接观察 CMake，是为了看清后面 `west build` 所调用的步骤；并不是用了 west 准备源码以后，又换了一套互不相关的工程。
+1. 只有一个源文件时，先生成可执行程序，分清配置、生成与构建各做了什么。
+2. 把函数移进库后，用两个 CMake 目标表达谁提供实现、谁调用它。改一个输入，观察下一次要重编译哪些文件。
 
-本章动手部分使用 UCRT64 主机 GCC 生成 Windows 程序，不使用 ARM SDK。Linux 和原生 PowerShell 读者先理解同一配置/目标模型即可，第一次 Zephyr 构建在下一章有各自完整命令，不要求为这个辅助实验额外切换环境。看懂目标、源码和头文件路径如何传递后，下一章回到原来的 `hello_world + mps2/an386`，解释 Zephyr 怎样替我们建立 `app` 以及其他库。已准备的 CMSIS、SDK 和主线工作区继续保留。
+**实验环境**　使用 UCRT64 的主机 GCC 生成 Windows 程序。Linux 和原生 PowerShell 读者可先跟读目标关系，第 8 章另有对应终端的 Zephyr 首次构建。通过内部 Git、west 或离线包取得源码，沿用的仍是相同的构建模型。
 
-本文保留完整文件、操作、预期结果和排错方法。先得到一个可执行程序，再增加库，最后比较修改前后的构建关系。
-
-本章用主机上的小程序观察 CMake 如何从源码生成库与可执行文件。Zephyr 应用沿用这一目标模型，并通过 `find_package(Zephyr)` 加载构建规则。
-
-**复制命令：** [当前命令索引](commands/current/P007_原生CMake与目标模型/README.md)。按正文选择分支，不把整个目录的命令依次执行。
+[按步骤复制本章命令](commands/current/P007_原生CMake与目标模型/README.md)
 
 <a id="section-7-1"></a>
 
-## 7.1\_先认识三种工作，而不是背三条命令
+## 7.1 先认识三种工作，而不是背三条命令
 
 只有一个 `main.c` 时，直接调用编译器也能得到程序。文件变多后，我们还要描述哪些文件组成一个库、谁使用这个库、哪些头文件目录和编译条件应传给使用者，以及修改一个头文件后需要重编译哪些对象。这些关系不能靠“把目录里的所有文件都编译一次”表达。
 
@@ -34,7 +31,7 @@ CMake 执行项目的 `CMakeLists.txt` 和 `.cmake` 文件，建立目标及依�
 
 ![先认识三种工作，而不是背三条命令](assets/p007-diagram-01.svg)
 
-图例与读图：蓝框分别表示源文件、配置工具、生成规则和执行工具，灰箭头表示处理先后。
+**图例**　蓝框分别表示源文件、配置工具、生成规则和执行工具，灰箭头表示处理先后。
 
 CMake 建模和生成规则之后，<span style="color:var(--typora-code-color-175cd3, #175cd3)">Ninja 才按规则调用编译器</span>；my_app.exe 属于本章主机实验。
 
@@ -44,13 +41,13 @@ CMake 建模和生成规则之后，<span style="color:var(--typora-code-color-1
 
 <a id="section-7-2"></a>
 
-## 7.2\_用两个文件创建一个普通工程
+## 7.2 用两个文件创建一个普通工程
 
 先从两份手写文件开始：在 `main.c` 写入口函数，在同级 `CMakeLists.txt` 用 `add_executable(my_app main.c)` 把它登记到目标 `my_app`。此时目录中只有输入，CMake 还没有生成任务。指定 `-B out` 配置以后，打开 `out` 才能看到构建规则；执行构建以后，才有可运行的程序。遇到失败时，先看是找不到源文件、没有生成规则，还是编译器执行失败，就能决定应回到哪一步。
 
 <a id="section-7-2-1"></a>
 
-### 7.2.1\_工具、目录和文件来源
+### 7.2.1 工具、目录和文件来源
 
 CMake、Ninja 和主机 GCC 的准备见 [P003 §3.1.1](P003_主机工具与Python环境_UCRT64.md#section-3-1-1)；本节创建自己的练习文件。
 
@@ -119,7 +116,7 @@ EOF
 fi
 ```
 
-### 7.2.2\_逐行读懂项目入口
+### 7.2.2 逐行读懂项目入口
 
 **定位到刚生成的 `build/learning-tools/cmake-native/source/CMakeLists.txt`**，以下行号指这个文件，而非上方创建文件的 Bash 块。第 2 行 `cmake_minimum_required(VERSION 3.28)` 声明最低 CMake 版本和相关策略基线，不安装 CMake。第 3 行 `project(native_demo LANGUAGES C)` 设置项目名称并启用 C 语言，因而触发相应编译器识别；项目名 `native_demo` 不自动等于生成的程序名。
 
@@ -129,7 +126,7 @@ fi
 
 <a id="section-7-2-3"></a>
 
-### 7.2.3\_先配置和生成，再编译和运行
+### 7.2.3 先配置和生成，再编译和运行
 
 ```bash
 # Windows UCRT64；源码根；前提：8.2.1 的两个练习文件已经创建。
@@ -158,11 +155,11 @@ fi
 
 <a id="section-7-3"></a>
 
-## 7.3\_围绕目标增加源码和使用要求
+## 7.3 围绕目标增加源码和使用要求
 
 前一个程序把全部逻辑放进 `main.c`。现在把计算函数移进库：应用需要函数声明，库需要自己的源文件，两者在链接时汇合。这正对应 Zephyr 应用调用独立组件的关系。先预测头文件路径应提供给谁，再看 `target_*` 如何表达，而不是把所有目录都加进全局 include 列表。
 
-### 7.3.1\_目标是一组属性的归属点
+### 7.3.1 目标是一组属性的归属点
 
 下面是对象组成图，不表示执行顺序。它解释为什么现代 CMake 倾向于对指定目标调用 `target_*`，而不是把所有编译选项都写成全局变量。
 
@@ -184,7 +181,7 @@ target_sources(my_app PRIVATE main.c)
 
 **对应 `source/CMakeLists.txt` 第 4—5 行：** `add_executable(my_app)` 先创建目标，`target_sources(my_app PRIVATE main.c)` 再为它添加输入。此处 `PRIVATE` 表示 `main.c` 属于 `my_app` 自己的构建输入，不作为接口源码传播给使用者。它不是 C 语言访问权限，也不是目录的操作系统权限。
 
-### 7.3.2\_加入一个库，观察关系如何传播
+### 7.3.2 加入一个库，观察关系如何传播
 
 现在让程序调用 `add(2, 3)`。这次由读者在练习 `source/` 下新建 `include/add.h` 和 `src/add.c`，并用下面的内容替换当前练习入口与 `main.c`。这是同一个练习的第二阶段，不修改 Zephyr 官方应用。先保存需要保留的个人练习改动；可直接打开[目标定义](labs/cmake_native/02_targets/CMakeLists.txt)、[调用端](labs/cmake_native/02_targets/main.c)、[声明](labs/cmake_native/02_targets/include/add.h)和[实现](labs/cmake_native/02_targets/src/add.c)，对照下面的编译与链接结果。
 
@@ -250,13 +247,13 @@ target_link_libraries(my_app PRIVATE arithmetic)
 
 ![静态库的公开使用要求怎样传递给应用目标](assets/p007-diagram-03.svg)
 
-图例与读图：浅蓝节点表示文件或软件对象，深灰箭头的具体关系由线旁文字标明。
+**图例**　浅蓝节点表示文件或软件对象，深灰箭头的具体关系由线旁文字标明。
 
 先跟踪 arithmetic 的 PUBLIC 头文件要求怎样交给使用它的 my_app，再看静态库产物怎样参加最终链接。PRIVATE 源文件不会因此复制进调用方的源文件列表。
 
 完成文件编辑后，重跑 7.2.3 的配置块，再构建、运行同一目录，预期变成 `2 + 3 = 5`。若链接报 `add` 未定义，先看是否建立了目标链接关系；若预处理报 `add.h` 缺失，先看 include 目录及使用要求。不要用复制 `.a` 或把头文件到处拷贝来掩盖目标关系缺失。
 
-### 7.3.3\_PRIVATE、PUBLIC、INTERFACE 的边界
+### 7.3.3 PRIVATE、PUBLIC、INTERFACE 的边界
 
 下表解释的是支持这些关键字的目标接口中，本目标构建要求与传递给使用者的要求；具体命令仍有自己的限制。
 
@@ -274,11 +271,11 @@ target_link_libraries(my_app PRIVATE arithmetic)
 
 <a id="section-7-4"></a>
 
-## 7.4\_子目录与包分别从哪里引入规则
+## 7.4 子目录与包分别从哪里引入规则
 
 前面的目标都在同一个入口里定义。工程变大后，可以继续读取自己的子目录，也可以加载另一个项目提供的包；两种方式解决不同的组织问题。
 
-### 7.4.1\_add_subdirectory 继续处理工程内的目录
+### 7.4.1 add_subdirectory 继续处理工程内的目录
 
 工程变大时，可以把 `arithmetic` 的 CMake 描述搬到子目录。以下是**布局变体，只读对照**，不是要求在上一阶段继续追加同名库。`add_subdirectory(lib)` 在配置阶段处理 `lib/CMakeLists.txt`，<span style="color:var(--typora-code-color-175cd3, #175cd3)">子目录创建的目标随后供根目录使用</span>。
 
@@ -310,7 +307,7 @@ target_include_directories(arithmetic PUBLIC
 
 **把两个文件对起来读：** 根 `source/CMakeLists.txt` 第 4 行 `add_subdirectory(lib)` 进入子目录；随后 `lib/CMakeLists.txt` 第 4 行的 `CMAKE_CURRENT_SOURCE_DIR` 指向 `lib`，所以 `/include` 解析为 `lib/include`，不再是顶层 `source/include`。这类 CMake 原生目录变量帮助文件在移动位置后仍以所属目录解析路径。普通变量通常有目录作用域；目标是否可见则由目标类型等规则决定，不应简单当作同一套变量作用域。依据：[add_subdirectory](https://cmake.org/cmake/help/latest/command/add_subdirectory.html)。
 
-### 7.4.2\_find_package 查找并执行包提供的入口
+### 7.4.2 find_package 查找并执行包提供的入口
 
 `find_package` 用来查找包并加载相应规则，它自己不等于下载器。Config 模式查找 `NameConfig.cmake` 或 `name-config.cmake` 一类包入口；Module 模式寻找 `FindName.cmake`。基本调用还可能受模式优先级和配置影响，本文先认识两种入口，不假设每一个包都用相同方法。
 
@@ -339,7 +336,7 @@ sequenceDiagram
 
 <a id="section-7-5"></a>
 
-## 7.5\_变量、缓存与目标属性各管什么
+## 7.5 变量、缓存与目标属性各管什么
 
 `set(name value)` 通常建立当前作用域的普通变量。`-Dname=value` 向所选构建目录的缓存传值，下一次配置可能继续读取它；`set(... CACHE ...)` 和 `option(...)` 也可以声明缓存项。目标属性属于指定目标，影响该目标的构建或使用要求。三个对象需要各自的读取者，不能把“传了 -D”理解为对所有编译器自动添加同名宏。
 
@@ -365,7 +362,7 @@ cmake -N -LAH build/learning-tools/cmake-native/out
 
 取消本练习选项时，重新配置同一目录并传 `-DDEMO_TRACE:BOOL=OFF`。本节只建立保存范围概念；缓存优先级、`-U`、clean、fresh、pristine 和预设组合统一在 [P012](P012_CMake缓存与构建排错.md)展开。依据：[option](https://cmake.org/cmake/help/latest/command/option.html)、[set CACHE](https://cmake.org/cmake/help/latest/command/set.html#set-cache-entry)、[目标宏定义](https://cmake.org/cmake/help/latest/command/target_compile_definitions.html)。
 
-## 7.6\_把模型带入 Zephyr
+## 7.6 把模型带入 Zephyr
 
 同样的区别也适用于 Zephyr。`cmake -DBOARD=mps2/an386` 中的 `-D` 给 CMake 设置名为 `BOARD` 的缓存项。这个名字的含义来自 Zephyr 的选板规则，编译器能使用的板配置宏则由 Zephyr 在配置阶段生成。
 
@@ -386,4 +383,6 @@ cmake -N -LAH build/learning-tools/cmake-native/out
 自查时可以尝试回答：新增一个 `.c` 为什么不一定参与编译；`-G Ninja` 为什么不是选编译器；库的 PUBLIC 头文件目录如何抵达程序；为什么 `cmake --build` 与 Ninja 可以操作同一目录；一个只有源码 ZIP 的 Zephyr 目录还缺哪些外部输入。回答所需的关系应当能从前面的文件和图中逐步指出，不靠记住一串命令。
 
 
-阅读导航：前一阶段：[P006_工程布局与构建全景](P006_工程布局与构建全景.md)；下一阶段：[P008_选择应用与硬件目标并构建](P008_选择应用与硬件目标并构建.md)。
+---
+
+上一章　[第 6 章 · 一次 Zephyr 构建的工程布局](P006_工程布局与构建全景.md)　·　下一章　[第 8 章 · 选择应用与硬件目标并构建](P008_选择应用与硬件目标并构建.md)

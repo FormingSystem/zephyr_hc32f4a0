@@ -4,9 +4,9 @@
 
 | 操作 | 终端 | 所属讲解 | 内容 |
 | --- | --- | --- | --- |
-| 001 | bash | [8.1.1_让 CMake 找到这份 Zephyr：注册源码包或明确给出入口](../../../labs/p008/源码包注册.md#zephyr-package-export) | [完整命令](001-bash.txt) |
-| 002 | powershell | [8.1.1_让 CMake 找到这份 Zephyr：注册源码包或明确给出入口](../../../labs/p008/源码包注册.md#zephyr-package-export) | [完整命令](002-powershell.txt) |
-| 003 | bash | [8.1.1_让 CMake 找到这份 Zephyr：注册源码包或明确给出入口](../../../labs/p008/源码包注册.md#zephyr-package-export) | [完整命令](003-bash.txt) |
+| 001 | bash | [8.1.4 源码包与 SDK 的查找顺序](../../../labs/p008/源码包注册.md#zephyr-package-export) | [完整命令](001-bash.txt) |
+| 002 | powershell | [8.1.4 源码包与 SDK 的查找顺序](../../../labs/p008/源码包注册.md#zephyr-package-export) | [完整命令](002-powershell.txt) |
+| 003 | bash | [8.1.4 源码包与 SDK 的查找顺序](../../../labs/p008/源码包注册.md#zephyr-package-export) | [完整命令](003-bash.txt) |
 | 004 | bash | [8.3_Linux Bash 完成配置和构建](../../../labs/p008/Linux首次构建.md#83_linux-bash-完成配置和构建) | [完整命令](004-bash.txt) |
 | 005 | bash | [8.3_Linux Bash 完成配置和构建](../../../labs/p008/Linux首次构建.md#83_linux-bash-完成配置和构建) | [完整命令](005-bash.txt) |
 | Linux Make | bash | [8.3.1_用 Make 构建同一个应用](../../../labs/p008/Linux首次构建.md#linux-make-build) | [完整命令](linux-make-bash.txt) |

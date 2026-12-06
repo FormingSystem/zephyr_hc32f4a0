@@ -2,15 +2,15 @@
 
 <a id="84_windows-powershell-使用原生路径"></a>
 
-# 在 PowerShell 中为 MPS2/AN386 构建 hello_world
+# PowerShell 首次构建：为 AN386 编译 hello_world
 
-在 Windows PowerShell 中把同一个应用与板目标交给原生 CMake。用项目 Python、Windows SDK 和本地 CMSIS 配置，然后在同一输出目录构建并核对芯片与控制台。
+在 Windows PowerShell 中，用原生 CMake 读取[样例的入口文件](../../../../zephyr/samples/hello_world/CMakeLists.txt)，以 `mps2/an386` 为板目标。示例从 `G:\zephyr_practice\zephyr-main` 读取源码，配置和编译共用一个输出目录。
 
-执行前可回看[PowerShell 环境恢复](../../P002_环境安装与源码准备_PowerShell.md#section-2-4)与[P005 §5.3 的模块核验](../../P005_源码依赖与离线准备.md#53_先核验文件再让配置过程确认发现结果)；Windows SDK 的安装检查见 [PowerShell 核验完整 GNU SDK](../../reference/用PowerShell安装Windows版Zephyr_SDK.md)。
+## 选定解释器和模块来源
 
-## 设置原生路径并配置应用
+先准备[项目的 Windows Python](../../P002_环境安装与源码准备_PowerShell.md#section-2-4)、[ARM SDK](../../reference/用PowerShell安装Windows版Zephyr_SDK.md) 和 [CMSIS 模块](../../P005_源码依赖与离线准备.md#53_先核验文件再让配置过程确认发现结果)。命令直接调用项目中的 `python.exe`，新开 PowerShell 也能使用。
 
-本节用 PowerShell 准备章的 Windows 工具，直接调用项目解释器；不依赖激活脚本的执行策略，也不使用 source、export 或 cygpath。
+完整复制下面的配置块。源码来自归档时，保留 `$route = 'zip'`，两个模块目录会作为一个参数交给 CMake；由 west 管理时，将它改为 `'west'`，先检查工作区和项目路径。工具安装在别处时，同步调整开头的路径。
 
 ```powershell
 # Windows PowerShell。按 P002 PowerShell 准备源码和 venv，按 P004 安装 SDK，按 P005 核验模块。
@@ -61,21 +61,20 @@ $configureArgs = @(
 if ($LASTEXITCODE -ne 0) { throw '配置失败；不继续构建，先查首个错误' }
 ```
 
-<!-- parameter-lines:start -->
-| 命令行号（含注释） | 参数 | 读取者与作用 |
-| --- | --- | --- |
-| 28 | `-DZEPHYR_MODULES=` | Zephyr 使用显式完整模块列表，分号列表须保持为一个参数 |
-| 38 | `-S`、`-B`、`-G` | CMake 选择入口目录；普通构建为应用，sysbuild 为 share/sysbuild；CMake 把缓存、规则与产物写入所选构建目录；CMake 选择规则生成器，本例为 Ninja |
-| 39 | `-DBOARD=` | Zephyr 选择板、SoC 及适用的核目标 |
-| 40 | `-DZephyr_DIR=` | CMake 定位 Zephyr 包入口 |
-| 41 | `-DPYTHON_EXECUTABLE=`、`-DPython3_EXECUTABLE=` | 固定 Zephyr 构建脚本使用的 Python；固定 CMake Python3 查找所用解释器 |
-| 42 | `-DCMAKE_MAKE_PROGRAM=`、`-DZEPHYR_SDK_INSTALL_DIR=` | CMake 使用指定的构建后端程序；Zephyr 从指定 SDK 根选择工具链 |
-| 43 | `-DCMAKE_EXPORT_COMPILE_COMMANDS=` | CMake 导出 compile_commands.json 供核对编译命令 |
-<!-- parameter-lines:end -->
+**配置成功后**，先看 `-B` 指向的目录中有没有 `CMakeCache.txt` 和 `build.ninja`。参数数组保留了模块列表中的分号，关键原生程序之后用 `$LASTEXITCODE` 检查退出码。回查参数时，从代码块的第一行注释起数。
 
-## 编译并核验芯片与控制台
+| 在命令中找 | 块内行号 | 改动会影响什么 |
+| --- | ---: | --- |
+| `-S`、`-B`、`-G` | 38 | 应用入口是 `samples/hello_world`，输出进入 `$build`，生成器是 Ninja。 |
+| `BOARD` | 39 | 选中 MPS2 的 AN386 目标。 |
+| `Zephyr_DIR` | 40 | 让 CMake 加载对应源码中的 Zephyr 包。 |
+| 两个 Python 参数 | 41 | 把 Zephyr 脚本和 CMake 查找的解释器都固定到项目 venv。 |
+| `CMAKE_MAKE_PROGRAM` 与 SDK | 42 | 分别定位在主机运行的 Ninja 和为目标生成指令的工具链。 |
+| `CMAKE_EXPORT_COMPILE_COMMANDS` | 43 | 导出 `compile_commands.json`，用于查实际编译的源文件。 |
 
-参数数组保证模块列表处于同一个参数内。PowerShell 的错误偏好并不替代原生程序退出码检查，因此关键命令后单独检查 `$LASTEXITCODE`。当配置完成，再构建同一路径：
+## 构建固件并从输出验证选择
+
+下一块再次进入同一源码根。把 `$route` 设为配置时使用的值，`cmake --build` 就会在同一目录调用 Ninja。
 
 ```powershell
 # Windows PowerShell；上方配置成功；route 与上方保持相同。
@@ -89,6 +88,10 @@ Select-String -LiteralPath "$build/zephyr/.config" -Pattern '^CONFIG_(SOC_AN386|
 Select-String -LiteralPath "$build/zephyr/zephyr.dts" -SimpleMatch 'zephyr,console ='
 ```
 
-换窗口后先回到源码根；另一终端的目录和临时变量不会自动继承。
+| 到构建目录看 | 本例应能确认的结果 |
+| --- | --- |
+| `zephyr/zephyr.elf` | 编译器和链接器已经为这次配置生成固件。运行效果还要在模拟器或硬件上观察。 |
+| `zephyr/.config` | `CONFIG_SOC_AN386=y`、`CONFIG_CPU_CORTEX_M4=y`、`CONFIG_UART_CMSDK_APB=y` 分别对应芯片、内核与串口驱动。 |
+| `zephyr/zephyr.dts` | 在 `chosen` 中找到 `zephyr,console`，顺着引用定位控制台设备。 |
 
-[从 ELF 追查配置与控制台](../../P008_选择应用与硬件目标并构建.md#firmware-formats)。
+[回到第 8 章，用 ELF、设备树和配置核对本次构建](../../P008_选择应用与硬件目标并构建.md#firmware-formats)

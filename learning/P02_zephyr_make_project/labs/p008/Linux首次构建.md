@@ -2,15 +2,13 @@
 
 <a id="83_linux-bash-完成配置和构建"></a>
 
-# 在 Linux 下为 MPS2/AN386 构建 hello_world
+# Linux 首次构建：为 AN386 编译 hello_world
 
-在 Linux Bash 中固定应用 `samples/hello_world` 和板目标 `mps2/an386`，先用 Ninja 生成 ELF。如果要比较生成器，再用同一组输入生成 Makefile。
+把 `~/zephyrproject/zephyr` 中的 [hello_world](../../../../zephyr/samples/hello_world/CMakeLists.txt) 编译为 `mps2/an386` 的固件。第一次使用 Ninja；页末另有 Make 实验，便于在相同应用和硬件上比较生成规则。
 
-执行前可回看[Linux 环境恢复](../../P002_环境安装与源码准备_Linux.md#section-2-6)与[P005 §5.3 的模块核验](../../P005_源码依赖与离线准备.md#53_先核验文件再让配置过程确认发现结果)。
+## 用 Linux 工具链生成 Ninja 规则
 
-## 用 Ninja 配置应用
-
-本节采用 Linux 准备章的源码、父目录 venv 和 Linux SDK。SDK 在别处时修改 SDK 变量。以下子 shell 在错误处停止：
+按 [Linux 环境准备](../../P002_环境安装与源码准备_Linux.md#section-2-6)确认 SDK 和源码上一级的 `.venv/` 可用，再[核对 CMSIS 模块](../../P005_源码依赖与离线准备.md#53_先核验文件再让配置过程确认发现结果)。如果 SDK 在其他位置，修改下方的 `SDK`。这段命令使用子 shell，遇到错误就在当前步骤停下。
 
 ```bash
 # Linux Bash。按 P002 Linux 准备源码、venv 和 SDK，按 P005 核验模块。
@@ -54,23 +52,21 @@ cmake -S "$SRC/samples/hello_world" -B "$BUILD" -G Ninja \
 )
 ```
 
-<!-- parameter-lines:start -->
-| 命令行号（含注释） | 参数 | 读取者与作用 |
-| --- | --- | --- |
-| 25 | `-DZEPHYR_MODULES=` | Zephyr 使用显式完整模块列表，分号列表须保持为一个参数 |
-| 33 | `-S`、`-B`、`-G` | CMake 选择入口目录；普通构建为应用，sysbuild 为 share/sysbuild；CMake 把缓存、规则与产物写入所选构建目录；CMake 选择规则生成器，本例为 Ninja |
-| 34 | `-DBOARD=` | Zephyr 选择板、SoC 及适用的核目标 |
-| 35 | `-DZephyr_DIR=` | CMake 定位 Zephyr 包入口 |
-| 36 | `-DPYTHON_EXECUTABLE=`、`-DPython3_EXECUTABLE=` | 固定 Zephyr 构建脚本使用的 Python；固定 CMake Python3 查找所用解释器 |
-| 37 | `-DZEPHYR_SDK_INSTALL_DIR=` | Zephyr 从指定 SDK 根选择工具链 |
-| 38 | `-DCMAKE_EXPORT_COMPILE_COMMANDS=` | CMake 导出 compile_commands.json 供核对编译命令 |
-<!-- parameter-lines:end -->
+在 `zip` 路线中，CMake 收到用分号连接的两个模块根；`west` 路线从当前工作区查询模块。如果日志中的工作区根或模块目录与已核验的源码不符，先检查路径。出现 `Configuring done` 和 `Generating done` 后，核对输出目录，再开始编译。
 
-zip 分支把两个模块根作为一个分号列表参数交给 CMake；west 分支由配置过程查询当前工作区。日志中的 topdir 和模块位置若不符合 P005 的布局，先修正，不能继续使用相似名称的另一份目录。
+| 在命令中找 | 块内行号 | 改动会影响什么 |
+| --- | ---: | --- |
+| `ZEPHYR_MODULES` | 25 | 归档路线将两个 CMSIS 根作为一个参数传入。 |
+| `-S`、`-B`、`-G` | 33 | 分别选择应用目录、构建目录和 Ninja 生成器。 |
+| `BOARD` | 34 | 选择 `mps2/an386` 的芯片及板级配置。 |
+| `Zephyr_DIR` | 35 | 让 CMake 找到这份源码的 Zephyr 包。 |
+| 两个 Python 参数 | 36 | 为脚本和 CMake 的 Python3 查找指定 venv 解释器。 |
+| `ZEPHYR_SDK_INSTALL_DIR` | 37 | 选择 Linux 上安装的交叉工具链。 |
+| `CMAKE_EXPORT_COMPILE_COMMANDS` | 38 | 保存实际编译命令，供构建后追查源文件。 |
 
-## 编译并核验芯片与控制台
+## 从 Ninja 规则编译固件
 
-显示 `Configuring done`、`Generating done` 且输出目录正确后，再执行：
+下一个命令块重新设置 `route`，要与配置时一致。Ninja 根据刚生成的规则调用 ARM 编译器和链接器。
 
 ```bash
 # Linux Bash；上方配置成功；route 与上方保持相同。
@@ -83,11 +79,17 @@ grep -E '^CONFIG_(SOC_AN386|CPU_CORTEX_M4|UART_CMSDK_APB)=y$' "$build_dir/zephyr
 grep -F 'zephyr,console =' "$build_dir/zephyr/zephyr.dts"
 ```
 
-Ninja 此时才按规则调用 SDK 的 ARM 编译器和链接器。ELF 存在且非空是构建产物检查，不是程序已经运行。
+| 到构建目录看 | 本例应能确认的结果 |
+| --- | --- |
+| `zephyr/zephyr.elf` | 编译器和链接器已经为这次配置生成固件。运行效果还要在模拟器或硬件上观察。 |
+| `zephyr/.config` | `CONFIG_SOC_AN386=y`、`CONFIG_CPU_CORTEX_M4=y`、`CONFIG_UART_CMSDK_APB=y` 分别对应芯片、内核与串口驱动。 |
+| `zephyr/zephyr.dts` | 在 `chosen` 中找到 `zephyr,console`，顺着引用定位控制台设备。 |
+
+[回到第 8 章，解读本次固件](../../P008_选择应用与硬件目标并构建.md#firmware-formats)。要比较两种后端，继续下面的对照实验。
 
 <a id="linux-make-build"></a>
 
-## 8.3.1　用 Make 构建同一个应用
+## 对照实验：将生成器换成 Make
 
 完成上面的 Linux 环境与模块准备后，可以选用 GNU Make。下面继续使用同一份 hello_world、MPS2 目标和 ARM SDK，只改变生成器与输出目录。这次采用 P005 已核对的两个模块路径，Git 克隆和归档取得的模块都可以使用，不需要为了 Make 重新下载源码或初始化 west。
 

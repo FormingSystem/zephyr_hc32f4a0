@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="458" viewBox="0 0 736 458" role="img" aria-labelledby="title detail">
+  <!-- SPDX-License-Identifier: Apache-2.0 -->
+  <title id="title">MPS2/AN386 的内核选择与控制台连接</title>
+  <desc id="detail">从同一个板目标分出两条线。Kconfig 由 SOC_AN386 选择 Cortex-M4。板设备树将控制台指向 UART0，设备节点给出地址和兼容类型；驱动按配置参与编译。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#546573"/></marker>
+    <style>
+      .heading,.note,.file,.symbol { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #172e40; }
+      .heading { font-size: 19px; font-weight: 700; } .note { font-size: 16px; }
+      .file,.symbol { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 17px; }
+      .symbol { font-weight: 700; }
+      .frame { stroke-width: 1.4; } .board { fill: #eff5fc; stroke: #7691b5; }
+      .config { fill: #f3f7fa; stroke: #8096a6; } .device { fill: #f4f8f3; stroke: #839c86; }
+      .link { fill: none; stroke: #546573; stroke-width: 1.8; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="736" height="458" rx="8" fill="#fcfbf8"/>
+  <rect class="board frame" x="183" y="12" width="370" height="65" rx="6"/>
+  <text class="heading" x="368" y="38" text-anchor="middle">板目标　mps2/an386</text>
+  <text class="note" x="368" y="62" text-anchor="middle">board.yml 登记板名和可选 SoC</text>
+  <path class="link" d="M368 77 V90 H184 V108"/>
+  <path class="link" d="M368 90 H552 V108"/>
+  <rect class="config frame" x="12" y="112" width="344" height="77" rx="6"/>
+  <text class="heading" x="29" y="141">板级配置选择芯片</text>
+  <text class="file" x="29" y="170">Kconfig.mps2 → SOC_AN386</text>
+  <rect class="device frame" x="380" y="112" width="344" height="77" rx="6"/>
+  <text class="heading" x="397" y="141">板级设备树选择控制台</text>
+  <text class="file" x="397" y="170">mps2_an386.dts → mps2_base.dtsi</text>
+  <path class="link" d="M184 189 V220"/>
+  <path class="link" d="M552 189 V220"/>
+  <rect class="config frame" x="12" y="224" width="344" height="96" rx="6"/>
+  <text class="heading" x="29" y="251">SoC 配置选择处理器内核</text>
+  <text class="file" x="29" y="279">soc/arm/mps2/Kconfig</text>
+  <text class="symbol" x="29" y="303">select CPU_CORTEX_M4</text>
+  <rect class="device frame" x="380" y="224" width="344" height="96" rx="6"/>
+  <text class="heading" x="397" y="251">控制台引用 UART0 实例</text>
+  <text class="file" x="397" y="279">zephyr,console = &amp;uart0</text>
+  <text class="file" x="397" y="303">uart@40004000 · arm,cmsdk-uart</text>
+  <path class="link" d="M184 320 V350"/>
+  <path class="link" d="M552 320 V350"/>
+  <rect class="config frame" x="12" y="354" width="344" height="87" rx="6"/>
+  <text class="heading" x="29" y="383">架构共用 Cortex-M 实现</text>
+  <text class="file" x="29" y="408">arch/arm/core/cortex_m/</text>
+  <text class="note" x="29" y="430">在 .config 核对内核选择</text>
+  <rect class="device frame" x="380" y="354" width="344" height="87" rx="6"/>
+  <text class="heading" x="397" y="383">已启用的串口驱动使用该实例</text>
+  <text class="file" x="397" y="408">drivers/serial/uart_cmsdk_apb.c</text>
+  <text class="note" x="397" y="430">在 zephyr.dts 核对节点和寄存器地址</text>
+</svg>
