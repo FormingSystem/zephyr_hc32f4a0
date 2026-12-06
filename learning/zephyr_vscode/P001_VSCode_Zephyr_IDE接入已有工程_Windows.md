@@ -512,7 +512,7 @@ cat ../zephyr-sdk-1.0.1/sdk_version
 
 ## 1.10\_给同一应用增加 HC32 板配置
 
-第一次完成 MPS2 构建后，再为同一个应用增加 `ide-hc32`。这次换板需要两项额外输入：`hal_xhsc` 提供芯片头文件和厂商 DDL，`hc32_port` 提供 Zephyr 认识这块板所需的板、SoC、设备树和驱动。按 [P014 建立适配工作副本](../P02_zephyr_make_project/P014_HC32与外部源码模块接入.md#section-14-6-1)，逐层实现见 [P015 新增开发板与芯片支持](../P02_zephyr_make_project/P015_新增开发板与芯片支持.md)。
+第一次完成 MPS2 构建后，再为同一个应用增加 `ide-hc32`。这次换板需要两项额外输入：`hal_xhsc` 提供芯片头文件和厂商 DDL，`hc32_port` 提供 Zephyr 认识这块板所需的板、SoC、设备树和驱动。按 [P014 建立适配工作副本](../P02_zephyr_make_project/P014_HC32与外部源码模块接入.md#section-14-6-1)，逐层实现见 [P03 的板与芯片适配](../P03_zephyr_project_architecture/P003_把新SoC接入已有架构.md)。
 
 ![同一应用切换到 HC32 后，CMSIS、厂商 HAL 与树外适配模块的汇合位置](assets/hc32-inputs.svg)
 

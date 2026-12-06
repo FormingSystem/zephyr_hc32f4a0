@@ -11,42 +11,27 @@ domains: [documentation]
 
 # 学习中心
 
-本目录维护原创教材和可复现实验。查上游接口、板卡支持与版本说明，可直接访问 [Zephyr 官方文档](https://docs.zephyrproject.org/latest/index.html)。历史实验的环境补充见[项目实验说明](zephyr_project_notes/README.md)。 教材引用具体实现时，点击文件名即可查看本仓根 `zephyr/` 下的源码。使用 west 同级目录布局时，先按[本地源码阅读入口](../doc/source-baseline.md#reading-source-links)接到已有检出。
+同一行 C 代码，从谁来编译、在哪颗芯片上执行，到从哪个串口输出，可以沿这三本教材一路追下去。
 
-这里提供从零准备 Zephyr 环境、理解构建工具并逐步开展实验的 Markdown 笔记、PPT 和配套材料。Windows 主线使用读者自行选择的实验源码根目录；命令执行位置以各章说明为准，不要求固定盘符或作者目录。源码下载、依赖安装、编译、调试及后续移植都围绕这份源码展开。实验会逐步加入 HC32 板级支持、厂商模块、构建与调试工具和文档，最终形成能够独立开发和维护的完整工程。每个文件或工具都在对应实验中创建并解释，不要求起步时已经具备最终目录。
+## 三个专题
 
-学习主线按“先认识 MCU 硬件，再学习 Zephyr 工程”组织：
+### P01　计算机组成与 MCU 架构
 
-| 现在要解决什么问题 | 从哪里读起 | 读到什么结果 |
-| --- | --- | --- |
-| 程序怎样在 MCU 上运行？ | [P01 计算机组成与 MCU 架构](P01_computer_architecture/大纲.md) | 从一次按键输入走到寄存器、存储、编译链接、中断和 H743 启动。 |
-| 怎样用已有的应用和板生成固件？ | [P02 Zephyr 工程准备与构建](P02_zephyr_make_project/大纲.md) | 准备源码和工具，为 `mps2/an386` 构建 `hello_world`，再从输出目录核对选择。 |
-| 怎样组织自己的应用和硬件支持？ | [P03 Zephyr 工程架构](P03_zephyr_project_architecture/大纲.md) | 确定应用、板、SoC 文件的归属与读取工具，在下游建工程或按树内布局准备贡献。 |
+从按键电平进入 CPU、寄存器和总线，再用 STM32H743 的中断、启动代码和镜像解释程序怎样运行。初读从[一次按键操作](P01_computer_architecture/P001_input_output/P001_电平怎样变成一次按键操作.md)开始。[P01 全部 19 个专题](P01_computer_architecture/大纲.md)
 
-P01 至 P03 是学习主线编号。P01 下的 P001—P019 是独立专题目录。P02、P03 各自从 P001 编章。刚接触芯片架构的读者可以从 [P01 的按键与指示灯](P01_computer_architecture/P001_input_output/P001_电平怎样变成一次按键操作.md)开始。能构建固件，正在判断某个文件该放在哪里、由谁读取时，可直接从 [P03 的工程分工](P03_zephyr_project_architecture/P001_从应用到固件的工程分工.md)开始。
+### P02　Zephyr 工程准备与构建
 
-首次学习 Zephyr，可从 P02 专题的 [P001 认识 Zephyr 与技术选型](P02_zephyr_make_project/P001_认识Zephyr与技术选型.md)进入，再按[专题大纲](P02_zephyr_make_project/大纲.md)准备环境与源码，再对照实际文件理解工程。环境材料统一目录，文件名后缀区分 [Windows](P02_zephyr_make_project/环境与依赖导航.md)与 [Linux](P02_zephyr_make_project/P002_环境安装与源码准备_Linux.md)，安装依据见[官方工具来源](P02_zephyr_make_project/主机工具与官方安装来源.md)。Linux 教程使用 **Ubuntu 22.04 LTS**，按正文补齐工具版本并采用独立的官方工作区示例，不能照搬 Windows 盘符、UCRT64 路径或 venv 布局。
+用官方样例 `hello_world` 为 `mps2/an386` 生成第一份固件。还在选型时，先读[为什么采用 Zephyr](P02_zephyr_make_project/P001_认识Zephyr与技术选型.md)；环境已经就绪，就从[选定应用和板目标](P02_zephyr_make_project/P008_选择应用与硬件目标并构建.md)开始，到构建目录核对实际编译了哪些文件。[P02 章节与终端入口](P02_zephyr_make_project/大纲.md)
 
-默认使用 UCRT64 Bash，保持 Linux 命令习惯。只有 Zephyr 官方明确采用 PowerShell 的 Windows 下载/安装步骤，以及 setup.cmd 等 Windows 专用脚本和其 Windows 管理操作，才切换到 PowerShell。普通下载、摘要校验、解压、版本检查、Python/venv 与 CMake 工程操作仍用 UCRT64，不能仅因调用 Windows 可执行程序就整段改成 PowerShell。Ubuntu 22.04 使用原生 Linux Bash。每段标明终端和目录，切换时重新进入目录，临时变量不互相继承。
+### P03　Zephyr 工程架构
 
-## 怎样使用正文、PPT 和视频
+从[一个应用的三个文件](P03_zephyr_project_architecture/P001_从应用到固件的工程分工.md#first-standalone-app)出发，判断什么属于应用、开发板、SoC 和驱动。准备交付自己的工程时，可以直接比较[独立下游仓库与树内贡献](P03_zephyr_project_architecture/P005_树外下游与树内贡献工程.md)。[P03 工程搭建与文件索引](P03_zephyr_project_architecture/大纲.md)
 
-第一次学习时按 Markdown 的章节导航阅读，在正文指定位置完成实验并检查结果。PPT 用于配合视频讲清关键关系、复习阶段与典型操作；安装分支、完整命令、输出解释和排错细节以 Markdown 为完整入口。没有配套 PPT 的专题仍可按正文独立学习，不用等待演示材料。
-
-```mermaid
-flowchart LR
-    A["读 MD<br/>理解前提"] --> B["按正文操作<br/>核对结果"]
-    B --> C["看 PPT 和视频<br/>复盘重点"]
-    C --> D["回到正文<br/>查细节与排错"]
-```
-
-文件统一三位编号，配套 Markdown/PPT 同编号同题名；平台差异使用文件名后缀。章节内的导航对应实验阶段，目录中不另分 Windows/Linux 文件夹。维护规则见[资料编写约定](资料编写约定.md)。
+**阅读源码。** 教材里的文件名可以直接打开本仓库 `zephyr/` 下的实现。使用 west 的同级目录布局时，先接好[本地源码阅读入口](../doc/source-baseline.md#reading-source-links)。查接口、板卡和版本说明可用 [Zephyr 官方文档](https://docs.zephyrproject.org/latest/index.html)。
 
 ## 从哪里开始
 
-第一次阅读可沿各专题大纲顺序进行。遇到终端分支或完整移植实验，从正文进入对应操作页，核对结果后按页末链接回到主线。各专题的 `labs/` 保留实验材料，供复制和对照。
-
-面向已有 C/C++ 和嵌入式开发经验、尚未系统使用 Python 环境隔离与 west 的读者。“从零”针对专题知识，不要求重学编程语法。先核对[实验准备](P000_实验准备.md)，然后根据任务选择：
+下面按手头的任务选章。动手前核对[实验准备](P000_实验准备.md)。正文给出要解释的问题，独立实验页列出操作和判据，`labs/` 保存可取用的源码与配置。
 
 ### 准备主机并生成第一份固件
 
@@ -65,9 +50,10 @@ flowchart LR
 | 你遇到的问题 | 阅读路线 | 完成标志 |
 | --- | --- | --- |
 | 怎样在独立下游仓库或 Zephyr 树内建立应用 | [P03 树外下游与树内贡献工程](P03_zephyr_project_architecture/P005_树外下游与树内贡献工程.md) | 用同一个应用确认所选 Zephyr、板目标和编译源码的实际路径 |
-| 应用与芯片配置怎样接上驱动 | [P010 工程组织与驱动模型](P02_zephyr_make_project/P010_工程分层与驱动模型.md) | 用 MPS2 追踪 DTS、Kconfig、CMake、设备实例与寄存器操作 |
+| 应用与芯片配置怎样接上驱动 | [P03 · 从配置产物追到驱动实例](P03_zephyr_project_architecture/P004_从配置产物追到驱动实例.md) | 用 MPS2 追踪 DTS、Kconfig、CMake、设备实例与寄存器操作 |
 | 怎样确认芯片型号及 CMSIS/HAL 下载依据 | [型号与依赖选择](P02_zephyr_make_project/环境与依赖导航.md#chip-selection) | 丝印/BOM/手册对应 board/SoC，区分官方清单依赖与新增移植依赖 |
-| 环境准备之后，怎样编译并新增开发板 | [编译示例与新增开发板](P02_zephyr_make_project/P015_新增开发板与芯片支持.md) | 先认识并编译官方 MPS2，再逐文件新增 AN386 练习板、逐层接入 UYUP HC32 并核验 |
+| 同一个应用换板后，怎样确认编的是哪块板 | [P02 · 核验不同板目标](P02_zephyr_make_project/P015_用同一应用核验不同板目标.md) | 比较构建缓存、最终设备树和固件 |
+| 怎样为已支持的 SoC 新增一块板 | [P03 · 创建树外练习板](P03_zephyr_project_architecture/labs/practice-mps2-board.md) | 从板名登记到用同一个应用生成 ELF |
 | 为什么引入 HC32 DDL，怎样加入工程 | [P014 HC32 与外部源码模块](P02_zephyr_make_project/P014_HC32与外部源码模块接入.md) | 厂商库与适配层分工、下载、模块发现及自建组件实验 |
 | 怎样选芯片、适配 PCB 接线并验证 | [板级配置大纲](board/大纲.md) | 找到 Kconfig/DTS 输入，区分编译、模拟与实板证据 |
 
@@ -82,9 +68,17 @@ flowchart LR
 | 用 Zephyr View 应当打开哪个目录 | [Zephyr View 工程识别](../doc/zephyr-view.md) | 看到三个下游应用，选中 HC32 板并核对其 DTS |
 | 已有实验环境怎样接入 Zephyr IDE 插件 | [Zephyr IDE 手把手教程](zephyr_vscode/README.md) | 复用 SDK/venv、添加应用与 Build、构建并配置源码浏览 |
 
-west 安装承接 venv 前两章的环境与 pip 知识；已经掌握这些方法的读者可直接读 west。
-CMake 主机实验先于 VS Code 单步；板级 P001、P002、P003 依次学习，P003 的模块运行实验还承接 CMake P002 中已讲过的源码。Zephyr 模块与板级实验先完成准备章中的项目工具准备。
-先完成原生 `mps2/an386` 编译，确认工具、源码和模块能配合，再开展 HC32 移植。板级 P001/P002 属于移植完成后的配置练习，进入条件写在章节开头；原生源码下载成功不等于已经具备 HC32 支持。
+### 选择实验环境
+
+**Windows** 可按[环境与依赖导航](P02_zephyr_make_project/环境与依赖导航.md)选择 UCRT64 或 PowerShell。UCRT64 路线在 Bash 中使用 Windows 原生工具，遇到 `setup.cmd` 等专用步骤时依正文切换终端。更换窗口后，按所在小节重新进入目录并设置临时变量。
+
+**Linux** 使用 [Ubuntu 22.04 的准备步骤](P02_zephyr_make_project/P002_环境安装与源码准备_Linux.md)，配套 Linux Bash、Linux SDK 和自己的虚拟环境。SDK 和编译缓存按平台分别准备。[主机工具的官方安装来源](P02_zephyr_make_project/主机工具与官方安装来源.md)
+
+west 的安装示例承接 venv 的环境与 pip 知识；VS Code 的单步调试承接原生 CMake 实验。先完成已支持的 `mps2/an386` 构建，再移植 HC32；板级配置和模块运行实验的具体前提列在各章开头。
+
+## 怎样使用正文、PPT 和视频
+
+Markdown 按三个专题各自的章节组织，给出完整操作、输出解释和故障定位。配套 PPT 和视频适合在实验后复盘图中关系。历史环境补充见[项目实验说明](zephyr_project_notes/README.md)，正文、实验与演示材料的编写约定见[资料编写约定](资料编写约定.md)。
 
 ## 文件放在哪里
 
@@ -104,10 +98,4 @@ learning/
   check_labs.py        自动验收主线及关键失败场景
 ```
 
-配套材料按[实验准备](P000_实验准备.md)放入实验源码目录下的 `learning/`。练习副本与运行证据放在 实验源码根目录下的 `build/learning-tools/`；SDK 保存在源码外的工具目录。资料保存位置不决定实验命令的执行位置。
-
-新主题使用英文目录名，正文用 `P001_中文主题.md`，大纲说明先后顺序；可执行源文件放到主题的 `labs/`。需要分析特定版本的第三方源码时，再创建该主题的 `source_reading/`，注明版本、出处和修改边界。不要把实验产物、环境目录、个人凭据混进学习资料。
-
-每个实验至少给出：目的、前提、当前位置、命令、预期输出、失败原因、修改挑战和清理范围。脚本辅助建立重复数据，关键工具命令仍由读者亲手执行。
-
-当前工具路线的准备章及 venv、west、CMake、VS Code、板级配置正文均已按逐步教学方式整理：操作块标出位置，代码与配置配有注释，路线图帮助接回当前步骤。实际实验结果区分主机检查、编译、模拟和实板；已写明的图形操作或实板流程不自动表示维护者已经实测。
+源码、SDK 和输出目录分别放置。按[实验准备](P000_实验准备.md)把所需材料放到实验源码目录的 `learning/`，在正文指定的工作目录运行命令。练习副本与输出写入实验源码根的 `build/learning-tools/`，SDK 安装在源码以外。主机检查、编译、模拟和实板运行各有自己的验证结果。

@@ -1693,6 +1693,6 @@ Git 延后
 
 本系列从 G 盘原生 Zephyr 开始，按实际架构接入选择 CMSIS_6，再取当前 west.yml 要求的修订。不要按“Zephyr 4.x”范围推定所有源码的 CMSIS 版本。HC32F4A0PITB 的板、SoC 与驱动由配套材料接入；HAL 使用移植指定的 hal_xhsc 固定快照，当前原生清单不提供它。
 
-因此先完成官方 mps2/an386 的 CMSIS + SDK 编译实验，再下载 HC32 HAL、接入配套移植模块，编译 uyup_rpi_a/hc32f4a0pitb。所有可执行命令和实际目录统一见[主线 P015 编译示例与新增开发板](../P02_zephyr_make_project/P015_新增开发板与芯片支持.md)，不要求先下载一个已集成 HC32 的 fork。
+因此先完成官方 mps2/an386 的 CMSIS + SDK 编译实验，再下载 HC32 HAL、接入配套移植模块，编译 uyup_rpi_a/hc32f4a0pitb。所有可执行命令和实际目录统一见[P02 不同板目标的编译对照](../P02_zephyr_make_project/P015_用同一应用核验不同板目标.md)，不要求先下载一个已集成 HC32 的 fork。
 
 [参考资料目录](README.md) · [上一篇](P003_国内如何更快下载zephyr.md) · [下一篇](P005_SDK和交叉编译器下载说明.md)
