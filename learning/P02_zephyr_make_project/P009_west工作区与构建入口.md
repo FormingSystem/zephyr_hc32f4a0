@@ -271,7 +271,7 @@ west build --help
 
 应看到 `-b/--board`、`-d/--build-dir`、`-c/--cmake`、`--cmake-only`、`-p/--pristine` 等选项。若只识别 update、不识别 build，先看活动清单是否是 Zephyr 清单、声明文件是否完整、是否禁用了扩展 `commands.allow_extensions`；读取配置未设置而返回非零不等于 false，默认行为以官方说明为准。这里不通过重新安装 SDK 解决扩展发现问题。
 
-依据：[扩展机制](https://docs.zephyrproject.org/latest/develop/west/extensions.html)，原件 `doc/develop/west/extensions.rst`；固定源码 [命令声明](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/scripts/west-commands.yml)、[Build 实现](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/scripts/west_commands/build.py)。
+依据：[扩展机制](https://docs.zephyrproject.org/latest/develop/west/extensions.html)，原件 `doc/develop/west/extensions.rst`；固定源码 [命令声明](../../zephyr/scripts/west-commands.yml)、[Build 实现](../../zephyr/scripts/west_commands/build.py)。
 
 <a id="west-cmake"></a>
 
@@ -407,7 +407,7 @@ west build -d build/learning-tools/first-ucrt-zip
 
 **对应两个对照块**：前一块的 `cmake --build` 使用 west-demo，后一块的 `west build -d` 使用 P008 的 first-ucrt-zip。两种入口能共用有效构建目录，因为模型和规则相同；不是各自再保存一套板配置。这里使用 P008 已生成的实际目录，不搬迁早期实验缓存。切换入口也不意味着会自动清除旧 SDK 路径或自动换板；改变应用、板、工具链或生成器时，用新构建目录最清楚。
 
-依据：[Zephyr west 构建说明](https://docs.zephyrproject.org/latest/develop/west/build-flash-debug.html)，原件 `doc/develop/west/build-flash-debug.rst`；固定源码 [build.py](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/scripts/west_commands/build.py#L668) 的 `_run_cmake` / `_run_build`，以及 [zcmake.py](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/scripts/west_commands/zcmake.py#L82) 的 `run_build`。
+依据：[Zephyr west 构建说明](https://docs.zephyrproject.org/latest/develop/west/build-flash-debug.html)，原件 `doc/develop/west/build-flash-debug.rst`；固定源码 [build.py（第 668 行）](../../zephyr/scripts/west_commands/build.py) 的 `_run_cmake` / `_run_build`，以及 [zcmake.py（第 82 行）](../../zephyr/scripts/west_commands/zcmake.py) 的 `run_build`。
 
 <a id="west-options"></a>
 

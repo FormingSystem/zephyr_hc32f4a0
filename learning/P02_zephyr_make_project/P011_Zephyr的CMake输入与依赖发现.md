@@ -22,7 +22,7 @@ domains: [zephyr, cmake, tools]
 
 ## 11.1\_输入接口怎样把应用、板和配置交给构建系统
 
-打开 [samples/hello_world/CMakeLists.txt](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/samples/hello_world/CMakeLists.txt)。CMake 从应用目录开始配置，下面几行决定这个小工程能向谁借用平台代码，以及应用自己提供哪个源文件。
+打开 [samples/hello_world/CMakeLists.txt](../../zephyr/samples/hello_world/CMakeLists.txt)。CMake 从应用目录开始配置，下面几行决定这个小工程能向谁借用平台代码，以及应用自己提供哪个源文件。
 
 ```cmake
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
@@ -50,7 +50,7 @@ flowchart TD
     class I result
 ```
 
-看图中的串口分支。[drivers/serial/CMakeLists.txt](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/drivers/serial/CMakeLists.txt) 有这样一行：
+看图中的串口分支。[drivers/serial/CMakeLists.txt](../../zephyr/drivers/serial/CMakeLists.txt) 有这样一行：
 
 ```cmake
 zephyr_library_sources_ifdef(CONFIG_UART_CMSDK_APB uart_cmsdk_apb.c)
@@ -75,7 +75,7 @@ zephyr_library_sources_ifdef(CONFIG_UART_CMSDK_APB uart_cmsdk_apb.c)
 | `CONFIG_GPIO` | Kconfig 配置结果 | 供 CMake 和 C 代码决定是否启用相应功能 |
 | `ZEPHYR_HAL_XHSC_MODULE_DIR` | Zephyr 模块发现产生的结果 | 让后续 CMake 脚本引用已识别模块根 |
 
-`-D名字=值` 是 CMake 的传入语法；它本身不会赋予某个名字功能。如果 Zephyr 没有读取 `MY_HAL_PATH`，单独添加这个自造变量不会接入 HAL。同样，结果变量通常不该由使用者提前伪造。依据：[CMake 原生命令索引](https://cmake.org/cmake/help/latest/manual/cmake-commands.7.html)（原件 `CMake 原生命令手册`）；[扩展函数参考页](https://docs.zephyrproject.org/latest/build/cmake-ref/module/extensions.html)（原件 `doc/build/cmake-ref/module/extensions.rst`，第 1 行附近）；[派生模块目录变量创建处](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/zephyr_module.cmake#L141)（原件 `cmake/modules/zephyr_module.cmake`，第 141 行附近）。
+`-D名字=值` 是 CMake 的传入语法；它本身不会赋予某个名字功能。如果 Zephyr 没有读取 `MY_HAL_PATH`，单独添加这个自造变量不会接入 HAL。同样，结果变量通常不该由使用者提前伪造。依据：[CMake 原生命令索引](https://cmake.org/cmake/help/latest/manual/cmake-commands.7.html)（原件 `CMake 原生命令手册`）；[扩展函数参考页](https://docs.zephyrproject.org/latest/build/cmake-ref/module/extensions.html)（原件 `doc/build/cmake-ref/module/extensions.rst`，第 1 行附近）；[派生模块目录变量创建处（第 141 行）](../../zephyr/cmake/modules/zephyr_module.cmake)（原件 `cmake/modules/zephyr_module.cmake`，第 141 行附近）。
 
 <a id="section-11-1-2"></a>
 
@@ -86,7 +86,7 @@ zephyr_library_sources_ifdef(CONFIG_UART_CMSDK_APB uart_cmsdk_apb.c)
 - **`ZEPHYR_BASE` 指向 Zephyr 源码根。** 打开这个目录，能看到 `boards/`、`cmake/` 和 `kernel/`。
 - **`Zephyr_DIR` 指向 CMake 包目录。** 从同一源码根往下走到 `share/zephyr-package/cmake/`，其中的 `ZephyrConfig.cmake` 就是包入口。
 
-打开 [ZephyrConfig.cmake](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/share/zephyr-package/cmake/ZephyrConfig.cmake)，在 `include_boilerplate` 中可以直接看到二者如何关联：
+打开 [ZephyrConfig.cmake](../../zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake)，在 `include_boilerplate` 中可以直接看到二者如何关联：
 
 ```cmake
 set(Zephyr_DIR ${ZEPHYR_BASE}/share/zephyr-package/cmake CACHE PATH
@@ -102,7 +102,7 @@ set(Zephyr_DIR ${ZEPHYR_BASE}/share/zephyr-package/cmake CACHE PATH
 
 ### 11.1.3\_BOARD 怎样落实到硬件
 
-P010 用两条命令为同一份 [hello_world 应用](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/samples/hello_world/CMakeLists.txt) 选板。第一次配置时，`west build -b mps2/an386` 的 Python 扩展在 `Build._run_cmake()` 中拼出 `-DBOARD=mps2/an386`。直接执行 CMake 时，同一个参数由读者写在命令行上。CMake 的 `-D` 把完整字符串存入构建目录的缓存。应用随后执行 `find_package(Zephyr ...)`，加载的 Zephyr 脚本才赋予这个字符串“选择硬件目标”的含义。[west 组织 CMake 参数的源码](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/scripts/west_commands/build.py)
+P010 用两条命令为同一份 [hello_world 应用](../../zephyr/samples/hello_world/CMakeLists.txt) 选板。第一次配置时，`west build -b mps2/an386` 的 Python 扩展在 `Build._run_cmake()` 中拼出 `-DBOARD=mps2/an386`。直接执行 CMake 时，同一个参数由读者写在命令行上。CMake 的 `-D` 把完整字符串存入构建目录的缓存。应用随后执行 `find_package(Zephyr ...)`，加载的 Zephyr 脚本才赋予这个字符串“选择硬件目标”的含义。[west 组织 CMake 参数的源码](../../zephyr/scripts/west_commands/build.py)
 
 **谁打开了板目录里的 YAML？** `.yml` 和 `.yaml` 是同一种数据格式的两种扩展名。格式规定怎样写列表和键值，各工具约定读哪个文件、各字段有什么用。执行 `west update` 时，west 读取工作区清单 `west.yml` 里的项目路径和修订号，据此同步 Git 仓库。
 
@@ -125,17 +125,17 @@ sequenceDiagram
 
 在 `boards.cmake` 中搜索 `parse_board_components`。它从缓存中的完整目标取出板名 `mps2` 和限定符 `an386`，配置阶段分别用 `BOARD` 和 `BOARD_QUALIFIERS` 保存这两项。
 
-随后 `execute_process` 用 Python 运行 `scripts/list_boards.py`，查询参数是板名 `--board=mps2`。在脚本的 `load_v2_boards()` 中可以看到真正的读取动作：`board_yml.open(...)` 打开文件，`yaml.load(...)` 解析内容。[CMake 发起板查询](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/boards.cmake) · [Python 读取板声明](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/scripts/list_boards.py)
+随后 `execute_process` 用 Python 运行 `scripts/list_boards.py`，查询参数是板名 `--board=mps2`。在脚本的 `load_v2_boards()` 中可以看到真正的读取动作：`board_yml.open(...)` 打开文件，`yaml.load(...)` 解析内容。[CMake 发起板查询](../../zephyr/cmake/modules/boards.cmake) · [Python 读取板声明](../../zephyr/scripts/list_boards.py)
 
 打开 `boards/arm/mps2/board.yml`，可以看到 `name: mps2` 下方列出的 `socs` 中有一项 `name: an386`。Python 把板声明与 SoC 描述组合起来，返回板目录和可选目标。CMake 收到列表后检查 `mps2/an386` 是否在其中。
 
 若在新的构建目录中把目标误写为 `mps2/an368`，查询仍能找到 MPS2，<span style="color:var(--typora-code-color-b54708, #b54708)">随后 CMake 会指出限定符无效</span>，并列出可选目标。
 
-同一板目录里还有一份 `mps2_an386.yaml`，其中的 `simulation` 等字段供 Zephyr 测试工具 Twister 选择模拟环境。要查“这块板支持哪个 SoC”，应看前一份文件的 `socs`。[MPS2 的板声明](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/boards/arm/mps2/board.yml) · [AN386 的测试平台描述](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/boards/arm/mps2/mps2_an386.yaml)
+同一板目录里还有一份 `mps2_an386.yaml`，其中的 `simulation` 等字段供 Zephyr 测试工具 Twister 选择模拟环境。要查“这块板支持哪个 SoC”，应看前一份文件的 `socs`。[MPS2 的板声明](../../zephyr/boards/arm/mps2/board.yml) · [AN386 的测试平台描述](../../zephyr/boards/arm/mps2/mps2_an386.yaml)
 
-官方板移植指南把 `board.yml` 定义为板名、SoC 和变体的声明。上图中的 Python 函数和进程调用则是本章所用 Zephyr 修订实现这个约定的方式。[官方板目录说明](https://docs.zephyrproject.org/latest/hardware/porting/board_porting.html#create-your-board-directory) · [实验修订的 boards.cmake](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/boards.cmake)
+官方板移植指南把 `board.yml` 定义为板名、SoC 和变体的声明。上图中的 Python 函数和进程调用则是本章所用 Zephyr 修订实现这个约定的方式。[官方板目录说明](https://docs.zephyrproject.org/latest/hardware/porting/board_porting.html#create-your-board-directory) · [boards.cmake](../../zephyr/cmake/modules/boards.cmake)
 
-**板名怎样变成配置符号？** 查询成功以后，`kconfig.cmake` 把 `BOARD` 和 `BOARD_QUALIFIERS` 作为环境变量交给 Kconfig。Kconfig 根据配置规则求出本次构建启用的功能。下面两条规则摘自 `boards/Kconfig.v2`，它们决定板目标符号的名字和初值。[配置环境与 Kconfig 调用](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/kconfig.cmake) · [实验修订中板目标符号的定义](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/boards/Kconfig.v2#L5-L14)
+**板名怎样变成配置符号？** 查询成功以后，`kconfig.cmake` 把 `BOARD` 和 `BOARD_QUALIFIERS` 作为环境变量交给 Kconfig。Kconfig 根据配置规则求出本次构建启用的功能。下面两条规则摘自 `boards/Kconfig.v2`，它们决定板目标符号的名字和初值。[配置环境与 Kconfig 调用](../../zephyr/cmake/modules/kconfig.cmake) · [实验修订中板目标符号的定义（第 5–14 行）](../../zephyr/boards/Kconfig.v2)
 
 ```kconfig
 BOARD_TARGET_STRING := $(normalize_upper,$(BOARD)/$(BOARD_QUALIFIERS))
@@ -156,7 +156,7 @@ config BOARD_$(BOARD_TARGET_STRING)
 
 **CMake 怎样读回这个结果？** Kconfig 把求出的值写入 `zephyr/.config`。`kconfig.cmake` 调用 `import_kconfig()` 读取这份文件，将带 `CONFIG_` 前缀的名字变成 CMake 可以使用的变量。例如 MPS2 的 `board.cmake` 写有 `elseif(CONFIG_BOARD_MPS2_AN386)`。进入这个分支，就给 QEMU 选择 `-machine mps2-an386` 和 Cortex-M4。
 
-C 源码用的同名宏则由 Kconfig 写入生成的 `autoconf.h`。这解释了为什么能搜到 CMake 的条件判断，而符号的定义要在 Kconfig 的命名规则里找。[读取 .config 的实现](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/extensions.cmake) · [QEMU 机型选择](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/boards/arm/mps2/board.cmake)
+C 源码用的同名宏则由 Kconfig 写入生成的 `autoconf.h`。这解释了为什么能搜到 CMake 的条件判断，而符号的定义要在 Kconfig 的命名规则里找。[读取 .config 的实现](../../zephyr/cmake/modules/extensions.cmake)（[实验版 25c8f4a2](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/extensions.cmake)） · [QEMU 机型选择](../../zephyr/boards/arm/mps2/board.cmake)
 
 打开 [P010 两条构建路线](P010_工程分层与驱动模型.md#section-10-1-1)中自己完成的输出目录 `build/learning-tools/p010/west-an386` 或 `build/learning-tools/p010/cmake-an386`。在每个文件中搜索下表的内容。若两条路线都已构建，两个目录应给出相同的选板结果。
 
@@ -167,19 +167,19 @@ C 源码用的同名宏则由 Kconfig 写入生成的 `autoconf.h`。这解释�
 | `zephyr/.config` | `CONFIG_BOARD_MPS2_AN386=y`、`CONFIG_SOC="an386"`、`CONFIG_CPU_CORTEX_M4=y` | 板目标、SoC 和处理器的配置分别是什么？ |
 | `zephyr/include/generated/zephyr/autoconf.h` | `#define CONFIG_BOARD_MPS2_AN386 1` | C 代码看到的板目标宏是什么？ |
 
-回到开头的 `soc.c`，在同一目录的 `compile_commands.json` 中搜索 `soc/arm/mps2/soc.c`。板和 SoC 的配置确定了子目录，子目录中的 `zephyr_sources(soc.c)` 才让编译器收到这份源文件。[板级选择源码](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/boards/arm/mps2/Kconfig.mps2#L8) · [SoC 选入源码](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/soc/arm/mps2/CMakeLists.txt#L3)
+回到开头的 `soc.c`，在同一目录的 `compile_commands.json` 中搜索 `soc/arm/mps2/soc.c`。板和 SoC 的配置确定了子目录，子目录中的 `zephyr_sources(soc.c)` 才让编译器收到这份源文件。[板级选择源码（第 8 行）](../../zephyr/boards/arm/mps2/Kconfig.mps2) · [SoC 选入源码（第 3 行）](../../zephyr/soc/arm/mps2/CMakeLists.txt)
 
 官方板位于默认源码搜索范围内，通常不需要 `BOARD_ROOT`。当 P014 创建树外练习板时，`BOARD_ROOT` 才用于增加搜索根；它应指向**下面包含 boards 目录的上层目录**，而不是 `board.yml` 文件。模块的 `build.settings.board_root` 也能提供搜索根，这是前面先发现模块再找板的原因。
 
-`SOC_ROOT`、`DTS_ROOT` 分别扩展 SoC 和设备树相关文件的查找范围，各有目录约定。新增驱动、板、SoC 是不同工作，不能只增加 BOARD_ROOT 就声称芯片已完成支持。依据：[BOARD 变量参考](https://docs.zephyrproject.org/latest/build/cmake-ref/variable/BOARD.html)（原件 `doc/build/cmake-ref/variable/BOARD.rst`，第 4 行附近）；[BOARD_ROOT 变量参考](https://docs.zephyrproject.org/latest/build/cmake-ref/variable/BOARD_ROOT.html)（原件 `doc/build/cmake-ref/variable/BOARD_ROOT.rst`，第 4 行附近）；[板选择的说明与实现](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/boards.cmake#L6)（原件 `cmake/modules/boards.cmake`，第 6 行附近）；[外部项目模块说明](https://docs.zephyrproject.org/latest/develop/modules.html)（原件 `doc/develop/modules.rst`，第 3 行附近）。
+`SOC_ROOT`、`DTS_ROOT` 分别扩展 SoC 和设备树相关文件的查找范围，各有目录约定。新增驱动、板、SoC 是不同工作，不能只增加 BOARD_ROOT 就声称芯片已完成支持。依据：[BOARD 变量参考](https://docs.zephyrproject.org/latest/build/cmake-ref/variable/BOARD.html)（原件 `doc/build/cmake-ref/variable/BOARD.rst`，第 4 行附近）；[BOARD_ROOT 变量参考](https://docs.zephyrproject.org/latest/build/cmake-ref/variable/BOARD_ROOT.html)（原件 `doc/build/cmake-ref/variable/BOARD_ROOT.rst`，第 4 行附近）；[板选择的说明与实现（第 6 行）](../../zephyr/cmake/modules/boards.cmake)（原件 `cmake/modules/boards.cmake`，第 6 行附近）；[外部项目模块说明](https://docs.zephyrproject.org/latest/develop/modules.html)（原件 `doc/develop/modules.rst`，第 3 行附近）。
 
 <a id="section-11-1-4"></a>
 
 ### 11.1.4\_CONF_FILE 选文件，Kconfig 决定有效值
 
-打开 [samples/hello_world/prj.conf](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/samples/hello_world/prj.conf)，里面只有一行注释 `# nothing here`。这个应用没有要求打开串口，为什么在 AN386 上仍会编进 UART 驱动？先看应用提供的是哪份输入，再看板的默认配置。
+打开 [samples/hello_world/prj.conf](../../zephyr/samples/hello_world/prj.conf)，里面只有一行注释 `# nothing here`。这个应用没有要求打开串口，为什么在 AN386 上仍会编进 UART 驱动？先看应用提供的是哪份输入，再看板的默认配置。
 
-在 [cmake/modules/configuration_files.cmake](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/configuration_files.cmake) 中搜索 `if(NOT DEFINED CONF_FILE)`。默认分支用 `NAMES "prj.conf"` 查找应用配置，也会查找与 SoC 和板匹配的片段。需要改变应用输入时，有两种选择：
+在 [cmake/modules/configuration_files.cmake](../../zephyr/cmake/modules/configuration_files.cmake) 中搜索 `if(NOT DEFINED CONF_FILE)`。默认分支用 `NAMES "prj.conf"` 查找应用配置，也会查找与 SoC 和板匹配的片段。需要改变应用输入时，有两种选择：
 
 - `CONF_FILE` 选择这次使用的应用配置文件。
 - `EXTRA_CONF_FILE` 在基础配置之外追加文件。
@@ -188,7 +188,7 @@ C 源码用的同名宏则由 Kconfig 写入生成的 `autoconf.h`。这解释�
 
 如果请求了驱动，而它依赖的总线没有启用，就要读配置阶段的 Kconfig 诊断，再检查 `zephyr/.config` 中的最终值。
 
-把这条规则落到当前控制台：`mps2_an386_defconfig` 默认请求 `SERIAL`、`CONSOLE` 和 `UART_CONSOLE`；`drivers/serial/Kconfig.cmsdk_apb` 定义的 `UART_CMSDK_APB` 又依赖设备树给出的 `DT_HAS_ARM_CMSDK_UART_ENABLED`，条件满足时默认开启。最终 `.config` 的 `CONFIG_UART_CMSDK_APB=y`，才是下一步 CMake 选入驱动文件时读取的值。不是在应用里随便写一个同名变量就能跳过这些依赖。[UART 配置定义](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/drivers/serial/Kconfig.cmsdk_apb#L6)。
+把这条规则落到当前控制台：`mps2_an386_defconfig` 默认请求 `SERIAL`、`CONSOLE` 和 `UART_CONSOLE`；`drivers/serial/Kconfig.cmsdk_apb` 定义的 `UART_CMSDK_APB` 又依赖设备树给出的 `DT_HAS_ARM_CMSDK_UART_ENABLED`，条件满足时默认开启。最终 `.config` 的 `CONFIG_UART_CMSDK_APB=y`，才是下一步 CMake 选入驱动文件时读取的值。不是在应用里随便写一个同名变量就能跳过这些依赖。[UART 配置定义（第 6 行）](../../zephyr/drivers/serial/Kconfig.cmsdk_apb)。
 
 <a id="section-11-1-5"></a>
 
@@ -196,11 +196,11 @@ C 源码用的同名宏则由 Kconfig 写入生成的 `autoconf.h`。这解释�
 
 板的 `.dts` 和 SoC 的 `.dtsi` 描述硬件。应用的 overlay 可以覆盖相应节点属性。`DTC_OVERLAY_FILE` 指定应用 overlay 列表；`EXTRA_DTC_OVERLAY_FILE` 追加在基础 overlay 后处理的文件。不显式指定时有默认文件查找规则，不能把“追加”和“完全换掉选择”当成同一种动作。
 
-沿 AN386 的控制台看这次配置。板文件 `mps2_an386.dts` 包含 `mps2_base.dtsi`。后者把控制台指向 `uart0`，在这个节点写入设备类型 `compatible = "arm,cmsdk-uart"` 和寄存器范围 `reg = <0x40004000 0x1000>`。地址来自这份板的硬件描述。另一份文件 `dts/bindings/serial/arm,cmsdk-uart.yaml` 声明此类 UART 的 `reg` 属性必须存在。这样的文件叫设备树绑定（binding），用来规定工具怎样解释和检查这一类节点。[MPS2 的 UART 节点](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/boards/arm/mps2/mps2_base.dtsi) · [CMSDK UART 绑定](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/dts/bindings/serial/arm,cmsdk-uart.yaml)
+沿 AN386 的控制台看这次配置。板文件 `mps2_an386.dts` 包含 `mps2_base.dtsi`。后者把控制台指向 `uart0`，在这个节点写入设备类型 `compatible = "arm,cmsdk-uart"` 和寄存器范围 `reg = <0x40004000 0x1000>`。地址来自这份板的硬件描述。另一份文件 `dts/bindings/serial/arm,cmsdk-uart.yaml` 声明此类 UART 的 `reg` 属性必须存在。这样的文件叫设备树绑定（binding），用来规定工具怎样解释和检查这一类节点。[MPS2 的 UART 节点](../../zephyr/boards/arm/mps2/mps2_base.dtsi) · [CMSDK UART 绑定](../../zephyr/dts/bindings/serial/arm,cmsdk-uart.yaml)
 
-在本章修订中，`dts.cmake` 先运行预处理器展开包含文件，再把设备树和绑定搜索目录交给 `gen_edt.py`。脚本调用 Python 的 `edtlib.EDT`，按节点的 `compatible` 找到匹配的绑定，并校验属性。构建目录的 `zephyr/zephyr.dts` 可用来核对最终节点值。`gen_defines.py` 根据解析结果生成 `zephyr/include/generated/zephyr/devicetree_generated.h`，在该文件中搜索 `uart_40004000_REG_IDX_0_VAL_ADDRESS`，可以看到数值旁边的注释 `0x40004000`。这样就能从编译期地址一路查回板上的硬件描述。[官方绑定匹配与校验说明](https://docs.zephyrproject.org/latest/build/dts/bindings-intro.html) · [实验修订的设备树解析入口](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/scripts/dts/gen_edt.py#L45)
+在本章修订中，`dts.cmake` 先运行预处理器展开包含文件，再把设备树和绑定搜索目录交给 `gen_edt.py`。脚本调用 Python 的 `edtlib.EDT`，按节点的 `compatible` 找到匹配的绑定，并校验属性。构建目录的 `zephyr/zephyr.dts` 可用来核对最终节点值。`gen_defines.py` 根据解析结果生成 `zephyr/include/generated/zephyr/devicetree_generated.h`，在该文件中搜索 `uart_40004000_REG_IDX_0_VAL_ADDRESS`，可以看到数值旁边的注释 `0x40004000`。这样就能从编译期地址一路查回板上的硬件描述。[官方绑定匹配与校验说明](https://docs.zephyrproject.org/latest/build/dts/bindings-intro.html) · [实验修订的设备树解析入口（第 45 行）](../../zephyr/scripts/dts/gen_edt.py)
 
-启用外设一般还涉及 Kconfig 选择驱动，所以“设备树节点 okay”与“驱动功能启用”需要分别成立。这正是 Zephyr 没有把所有配置都混进一个 CMake 变量的原因：硬件数据、功能依赖和目标构建关系由各自工具处理，再共同进入固件。依据：[设备树配置入口](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/dts.cmake#L9)（原件 `cmake/modules/dts.cmake`，第 9 行附近）；[构建阶段说明](https://docs.zephyrproject.org/latest/build/cmake/index.html#build-and-configuration-phases)（原件 `doc/build/cmake/index.rst`，第 52 行附近）。
+启用外设一般还涉及 Kconfig 选择驱动，所以“设备树节点 okay”与“驱动功能启用”需要分别成立。这正是 Zephyr 没有把所有配置都混进一个 CMake 变量的原因：硬件数据、功能依赖和目标构建关系由各自工具处理，再共同进入固件。依据：[设备树配置入口（第 9 行）](../../zephyr/cmake/modules/dts.cmake)（原件 `cmake/modules/dts.cmake`，第 9 行附近）；[构建阶段说明](https://docs.zephyrproject.org/latest/build/cmake/index.html#build-and-configuration-phases)（原件 `doc/build/cmake/index.rst`，第 52 行附近）。
 
 驱动通过 `zephyr/devicetree.h` 提供的接口使用生成的硬件信息。下面的图沿两个方向读：设备树一支给驱动提供该实例的地址，配置一支让构建系统把相应驱动源文件加入镜像。
 
@@ -214,7 +214,7 @@ C 源码用的同名宏则由 Kconfig 写入生成的 `autoconf.h`。这解释�
 
 MPS2 另外也有 [Arm Keil 独立 BSP Pack](https://www.keil.arm.com/packs/v2m-mps2_cmx_bsp-keil/boards/)。这说明“厂商提供包”与“当前 Zephyr 构建采用哪些实现”是两件事；本例使用 Zephyr 架构/SoC/驱动与外部 CMSIS，没有直接把那个 Pack 加入构建。P008 的职责对照表列出完整来源，这里继续用一条 UART 路径展示查证方法。
 
-该驱动第 27 行起定义 CMSDK UART 寄存器结构，第 113 行直接写波特率寄存器；实例的寄存器基址由第 515 行 `DT_INST_REG_ADDR(n)` 取得。**MPS2 的这项硬件支持已由 Zephyr 内置驱动实现**，没有要求另下载一个 MPS2 HAL/DDL。其他芯片驱动可以采用另一种实现：调用厂商 HAL 函数；那时再根据它的 include、调用和模块 CMake 查外部厂商库，不能由“同为 Arm”推断。依据：[板级 UART 节点](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/boards/arm/mps2/mps2_base.dtsi#L116)、[CMSDK UART 驱动](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/drivers/serial/uart_cmsdk_apb.c#L104)。
+该驱动第 27 行起定义 CMSDK UART 寄存器结构，第 113 行直接写波特率寄存器；实例的寄存器基址由第 515 行 `DT_INST_REG_ADDR(n)` 取得。**MPS2 的这项硬件支持已由 Zephyr 内置驱动实现**，没有要求另下载一个 MPS2 HAL/DDL。其他芯片驱动可以采用另一种实现：调用厂商 HAL 函数；那时再根据它的 include、调用和模块 CMake 查外部厂商库，不能由“同为 Arm”推断。依据：[板级 UART 节点（第 116 行）](../../zephyr/boards/arm/mps2/mps2_base.dtsi)、[CMSDK UART 驱动（第 104 行）](../../zephyr/drivers/serial/uart_cmsdk_apb.c)。
 
 
 ### 11.1.6\_用两个生成结果解释一个设备为什么存在
@@ -255,7 +255,7 @@ AN386 的 `zephyr/.config` 中已经可以看到 `CONFIG_CPU_CORTEX_M4=y`。打�
 
 SDK 安装根的 `cmake/Zephyr-sdkConfig.cmake` 说明 SDK 在哪里，并在没有其他选择时提供默认工具链类型。Windows 的 `setup.cmd /c` 把 SDK 包位置写入当前用户的 CMake 包注册表，供之后不同工程的包搜索使用；它不把 SDK 复制到应用中，也不改应用 CMakeLists。该记录跨终端保留，Python venv 的启停不会删除它。
 
-没有显式选择其他工具链，且有效包记录可访问时，普通主线让 Zephyr 查找兼容 SDK 即可。**不要求再重复填写默认类型 `zephyr` 和 SDK 根。** 如果已有环境或缓存设置，默认分支可能被覆盖，12.1 再解释怎样定位。依据：[SDK 输入与默认查找分支](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/FindZephyr-sdk.cmake#L44)（原件 `cmake/modules/FindZephyr-sdk.cmake`，第 44 行附近）；[SDK 文档](https://docs.zephyrproject.org/latest/develop/toolchains/zephyr_sdk.html)（原件 `doc/develop/toolchains/zephyr_sdk.rst`，第 3 行附近）；[SDK 1.0.1 的默认类型实现（安装包内）](https://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v1.0.1)（原件 `cmake/Zephyr-sdkConfig.cmake`，第 15 行附近）。
+没有显式选择其他工具链，且有效包记录可访问时，普通主线让 Zephyr 查找兼容 SDK 即可。**不要求再重复填写默认类型 `zephyr` 和 SDK 根。** 如果已有环境或缓存设置，默认分支可能被覆盖，12.1 再解释怎样定位。依据：[SDK 输入与默认查找分支（第 44 行）](../../zephyr/cmake/modules/FindZephyr-sdk.cmake)（原件 `cmake/modules/FindZephyr-sdk.cmake`，第 44 行附近）；[SDK 文档](https://docs.zephyrproject.org/latest/develop/toolchains/zephyr_sdk.html)（原件 `doc/develop/toolchains/zephyr_sdk.rst`，第 3 行附近）；[SDK 1.0.1 的默认类型实现（安装包内）](https://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v1.0.1)（原件 `cmake/Zephyr-sdkConfig.cmake`，第 15 行附近）。
 
 <a id="section-11-2-2"></a>
 
@@ -290,7 +290,7 @@ prefix="$ZEPHYR_SDK_INSTALL_DIR/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-"
 
 `gcc -c` 驱动编译和汇编，在 `probe.o` 中留下目标机器码；`objdump -d` 读这个文件，在 `<increment>` 下可以看到本例的 `adds r0, #1` 和 `bx lr`，分别把参数加一、返回调用者。链接尚未发生，所以这里能检查函数，却还没有能启动的固件。继续构建时，链接器要按内存布局安置各目标文件，生成 ELF；若还要交付裸二进制，可让 `objcopy` 从 ELF 提取镜像。[读取 AN386 固件的段表，比较加载地址与运行地址](P016_从固件镜像到启动与运行验证.md#an386-elf-sections)
 
-再看两条实际命令：目录和 `arm-zephyr-eabi-` 相同，末尾的 `gcc`、`objdump` 决定动作。这是这套 GNU 工具的命名约定，手工调用时就已经成立。Zephyr 的 `cross-compile` 接口把重复部分保存为 `CROSS_COMPILE`，按任务查找不同的程序。如果给它填完整的 `gcc.exe`，按此前缀再接 `objdump` 就得不到磁盘上的程序名。前缀选定一套工具，`-mcpu=cortex-m4 -mthumb` 则告诉这套工具要为哪种内核和指令集生成代码。[独立 GNU 工具链接入规则](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/toolchain/cross-compile/generic.cmake) · [二进制工具的查找规则](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/bintools/gnu/target.cmake)
+再看两条实际命令：目录和 `arm-zephyr-eabi-` 相同，末尾的 `gcc`、`objdump` 决定动作。这是这套 GNU 工具的命名约定，手工调用时就已经成立。Zephyr 的 `cross-compile` 接口把重复部分保存为 `CROSS_COMPILE`，按任务查找不同的程序。如果给它填完整的 `gcc.exe`，按此前缀再接 `objdump` 就得不到磁盘上的程序名。前缀选定一套工具，`-mcpu=cortex-m4 -mthumb` 则告诉这套工具要为哪种内核和指令集生成代码。[独立 GNU 工具链接入规则](../../zephyr/cmake/toolchain/cross-compile/generic.cmake) · [二进制工具的查找规则](../../zephyr/cmake/bintools/gnu/target.cmake)
 
 `ZEPHYR_TOOLCHAIN_VARIANT` 就是该类型输入。`zephyr` 路线使用 SDK 的接入规则；`cross-compile` 路线接受独立 GNU 工具的共同前缀。其他类型须遵循各自文档，不能只替换名字继续套用 SDK 参数。
 
@@ -300,7 +300,7 @@ prefix="$ZEPHYR_SDK_INSTALL_DIR/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-"
 
 手工编译时，前缀、程序名和目标选项各有用途。Zephyr 在 `generic.cmake` 阶段准备通用工具，在 `target.cmake` 阶段组织目标编译与链接；两处可以沿用同一个工具前缀。
 
-注意 HostTools 中的 generic 不是要求先用 Windows 的本机 GCC 编一份固件。此阶段需要的是运行在主机上的工具及通用能力，可以使用交叉编译器做预处理。依据：[树外工具链设计说明](https://docs.zephyrproject.org/latest/develop/toolchains/custom_cmake.html)（原件 `doc/develop/toolchains/custom_cmake.rst`，第 3 行附近）；[SDK 请求与通用工具规则](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/FindHostTools.cmake#L51)（原件 `cmake/modules/FindHostTools.cmake`，第 51 行附近）；[目标工具链规则](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/FindTargetTools.cmake#L30)（原件 `cmake/modules/FindTargetTools.cmake`，第 30 行附近）。
+注意 HostTools 中的 generic 不是要求先用 Windows 的本机 GCC 编一份固件。此阶段需要的是运行在主机上的工具及通用能力，可以使用交叉编译器做预处理。依据：[树外工具链设计说明](https://docs.zephyrproject.org/latest/develop/toolchains/custom_cmake.html)（原件 `doc/develop/toolchains/custom_cmake.rst`，第 3 行附近）；[SDK 请求与通用工具规则（第 51 行）](../../zephyr/cmake/modules/FindHostTools.cmake)（原件 `cmake/modules/FindHostTools.cmake`，第 51 行附近）；[目标工具链规则（第 30 行）](../../zephyr/cmake/modules/FindTargetTools.cmake)（原件 `cmake/modules/FindTargetTools.cmake`，第 30 行附近）。
 
 <a id="section-11-2-3"></a>
 
@@ -310,7 +310,7 @@ prefix="$ZEPHYR_SDK_INSTALL_DIR/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-"
 
 所以同一 ARM 工具链可以服务多个 Cortex-M 芯片。给 HC32F4A0 增加板与 SoC 支持时，主要补硬件和驱动适配；不能因为换了厂商就凭空新增 `hc32` 工具链类型。反过来，选择 arm 工具链也不会替读者创建 HC32 的寄存器描述、启动、时钟和驱动。
 
-这条链中，BOARD 是读者输入；ARCH 与 CPU/FPU 配置是硬件选择产生的信息；编译器完整路径和参数是工具规则的结果。P014 最后通过 `compile_commands.json` 核对它们，而不是只看终端的 `gcc --version`。依据：[SDK 1.0.1 的 ARM 映射（安装包内）](https://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v1.0.1)（原件 `cmake/zephyr/gnu/target.cmake`，第 5 行附近）；[ARM CPU 参数实现](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/compiler/gcc/target_arm.cmake#L5)（原件 `cmake/compiler/gcc/target_arm.cmake`，第 5 行附近）。
+这条链中，BOARD 是读者输入；ARCH 与 CPU/FPU 配置是硬件选择产生的信息；编译器完整路径和参数是工具规则的结果。P014 最后通过 `compile_commands.json` 核对它们，而不是只看终端的 `gcc --version`。依据：[SDK 1.0.1 的 ARM 映射（安装包内）](https://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v1.0.1)（原件 `cmake/zephyr/gnu/target.cmake`，第 5 行附近）；[ARM CPU 参数实现（第 5 行）](../../zephyr/cmake/compiler/gcc/target_arm.cmake)（原件 `cmake/compiler/gcc/target_arm.cmake`，第 5 行附近）。
 
 <a id="section-11-2-4"></a>
 
@@ -354,7 +354,7 @@ west 清单告诉 west 去哪里、按哪个修订取得项目。下载到磁盘
 
 本例中，`west.yml` 的 `cmsis_6` 项目提供外部 CMSIS Core；`boards/arm/mps2`、`soc/arm/mps2`、`drivers/serial/uart_cmsdk_apb.c` 已在 Zephyr 主仓库里，不对应三个必须另外下载的 west 项目。将它们一起叫“包”会掩盖各自位置：查板看硬件目录，查可下载项目看 manifest，查实际使用看配置和编译规则。
 
-已在官方清单中的 CMSIS 先按 P005 交给 west 下载。清单之外的新增 HAL，可通过 `EXTRA_ZEPHYR_MODULES` 给**这次 CMake 配置**追加模块根。该变量接受以分号分隔的路径列表，指模块根，不是 module.yml 文件。`ZEPHYR_MODULES` 则可以显式取代默认基础候选列表，容易漏掉 CMSIS 等原依赖；单加一个 HAL 时通常使用追加接口。同名模块同时来自 west 和追加列表时，追加列表中的模块优先。依据：[外部项目模块说明](https://docs.zephyrproject.org/latest/develop/modules.html)（原件 `doc/develop/modules.rst`，第 3 行附近）；[模块输入与发现脚本调用](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/zephyr_module.cmake#L34)（原件 `cmake/modules/zephyr_module.cmake`，第 34 行附近）；[候选项目解析实现](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/scripts/zephyr_module.py#L627)（原件 `scripts/zephyr_module.py`，第 627 行附近）。
+已在官方清单中的 CMSIS 先按 P005 交给 west 下载。清单之外的新增 HAL，可通过 `EXTRA_ZEPHYR_MODULES` 给**这次 CMake 配置**追加模块根。该变量接受以分号分隔的路径列表，指模块根，不是 module.yml 文件。`ZEPHYR_MODULES` 则可以显式取代默认基础候选列表，容易漏掉 CMSIS 等原依赖；单加一个 HAL 时通常使用追加接口。同名模块同时来自 west 和追加列表时，追加列表中的模块优先。依据：[外部项目模块说明](https://docs.zephyrproject.org/latest/develop/modules.html)（原件 `doc/develop/modules.rst`，第 3 行附近）；[模块输入与发现脚本调用（第 34 行）](../../zephyr/cmake/modules/zephyr_module.cmake)（原件 `cmake/modules/zephyr_module.cmake`，第 34 行附近）；[候选项目解析实现（第 627 行）](../../zephyr/scripts/zephyr_module.py)（原件 `scripts/zephyr_module.py`，第 627 行附近）。
 
 <a id="section-11-3-2"></a>
 
@@ -374,19 +374,19 @@ build:
 
 `modules/modules.cmake` 为这些外置接入目录设置相应 CMake/Kconfig 位置。模块发现记录和后续调用最终把 CMSIS 库根交给接入脚本；其中按 `CONFIG_CPU_CORTEX_M` 条件加入 `${ZEPHYR_CURRENT_MODULE_DIR}/CMSIS/Core/Include`。因此没有必要把下载的 CMSIS 整包复制进应用，或把两处同名 modules 目录混为一谈。当前 `soc/arm/mps2/soc.h:10` 先包含 Zephyr 适配头，`modules/cmsis_6/cmsis_core_m_defaults.h:132` 的 Cortex-M4 分支再包含外部 `core_cm4.h`；这条头文件链解释了 CMSIS_6 为什么仍是本目标的外部依赖。
 
-另外一种模块会在 module.yml 写 `build.cmake: zephyr` 和 `build.kconfig: zephyr/Kconfig`，含义是入口位于模块自身；这些路径相对模块根。后面的 P013 用普通组件演示模块内入口，P014 再对照厂商 HAL 的完整目录，不能把一个项目的内部布局猜成所有模块的固定布局。依据：[外部项目模块说明](https://docs.zephyrproject.org/latest/develop/modules.html)（原件 `doc/develop/modules.rst`，第 3 行附近）；[外置模块接入文件选择](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/modules/modules.cmake#L5)（原件 `modules/modules.cmake`，第 5 行附近）；[CMSIS 头文件接入实现](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/modules/cmsis_6/CMakeLists.txt#L4)（原件 `modules/cmsis_6/CMakeLists.txt`，第 4 行附近）。
+另外一种模块会在 module.yml 写 `build.cmake: zephyr` 和 `build.kconfig: zephyr/Kconfig`，含义是入口位于模块自身；这些路径相对模块根。后面的 P013 用普通组件演示模块内入口，P014 再对照厂商 HAL 的完整目录，不能把一个项目的内部布局猜成所有模块的固定布局。依据：[外部项目模块说明](https://docs.zephyrproject.org/latest/develop/modules.html)（原件 `doc/develop/modules.rst`，第 3 行附近）；[外置模块接入文件选择（第 5 行）](../../zephyr/modules/modules.cmake)（原件 `modules/modules.cmake`，第 5 行附近）；[CMSIS 头文件接入实现（第 4 行）](../../zephyr/modules/cmsis_6/CMakeLists.txt)（原件 `modules/cmsis_6/CMakeLists.txt`，第 4 行附近）。
 
 <a id="section-11-3-3"></a>
 
 ### 11.3.3\_模块目录变量的来源
 
-模块目录可以位于 Zephyr 源码树以外。配置时，发现脚本把识别出的模块名、根目录和构建入口写入本次输出目录的 `zephyr_modules.txt`。CMake 读取记录，进入相应入口时用 `ZEPHYR_CURRENT_MODULE_DIR` 表示当前模块所在的位置。因此同一份接入代码既能使用 west 取得的模块，也能使用显式指定的本地归档。[模块记录的读取实现](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/zephyr_module.cmake)
+模块目录可以位于 Zephyr 源码树以外。配置时，发现脚本把识别出的模块名、根目录和构建入口写入本次输出目录的 `zephyr_modules.txt`。CMake 读取记录，进入相应入口时用 `ZEPHYR_CURRENT_MODULE_DIR` 表示当前模块所在的位置。因此同一份接入代码既能使用 west 取得的模块，也能使用显式指定的本地归档。[模块记录的读取实现](../../zephyr/cmake/modules/zephyr_module.cmake)
 
 <a id="section-11-3-4"></a>
 
 ### 11.3.4\_头文件目录与驱动源文件
 
-AN386 使用 Cortex-M4。Zephyr 的 `modules/cmsis_6/CMakeLists.txt` 在 Cortex-M 配置下，将当前模块根的 `CMSIS/Core/Include` 添加到头文件搜索目录，编译 Cortex-M 代码时便能找到 `core_cm4.h`。CMSDK 串口驱动则由 `drivers/serial/CMakeLists.txt` 依据 `CONFIG_UART_CMSDK_APB` 选入。这两种输入在编译器命令中的位置不同：前者给出到哪里查找头文件，后者指定本次编译的 C 文件。[CMSIS 接入规则](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/modules/cmsis_6/CMakeLists.txt) · [UART 驱动选源规则](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/drivers/serial/CMakeLists.txt)
+AN386 使用 Cortex-M4。Zephyr 的 `modules/cmsis_6/CMakeLists.txt` 在 Cortex-M 配置下，将当前模块根的 `CMSIS/Core/Include` 添加到头文件搜索目录，编译 Cortex-M 代码时便能找到 `core_cm4.h`。CMSDK 串口驱动则由 `drivers/serial/CMakeLists.txt` 依据 `CONFIG_UART_CMSDK_APB` 选入。这两种输入在编译器命令中的位置不同：前者给出到哪里查找头文件，后者指定本次编译的 C 文件。[CMSIS 接入规则](../../zephyr/modules/cmsis_6/CMakeLists.txt) · [UART 驱动选源规则](../../zephyr/drivers/serial/CMakeLists.txt)
 
 <a id="section-11-3-5"></a>
 

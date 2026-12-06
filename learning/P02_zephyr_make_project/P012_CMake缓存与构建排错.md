@@ -105,7 +105,7 @@ PY
 
 普通 CMake 工程也会遇到这个问题的前半段：`-D名字=值` 把值写进所选构建目录，关闭终端后仍然保留。在脚本中写 `${名字}` 时，CMake <span style="color:var(--typora-code-color-175cd3, #175cd3)">先查当前可见的普通变量，再查同名缓存项</span>；要专门读启动进程时的环境，则写 `$ENV{名字}`。环境和缓存同时给了 SDK 路径，究竟取哪个，要看 Zephyr 怎样写它的 SDK 查找脚本。
 
-打开 [cmake/modules/FindZephyr-sdk.cmake](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/FindZephyr-sdk.cmake)，搜索 `zephyr_get(ZEPHYR_SDK_INSTALL_DIR)`。脚本先调用这行取得搜索位置，随后在显式指定位置并加载 SDK 的分支执行：
+打开 [cmake/modules/FindZephyr-sdk.cmake](../../zephyr/cmake/modules/FindZephyr-sdk.cmake)，搜索 `zephyr_get(ZEPHYR_SDK_INSTALL_DIR)`。脚本先调用这行取得搜索位置，随后在显式指定位置并加载 SDK 的分支执行：
 
 ```cmake
 find_package(Zephyr-sdk ${Zephyr-sdk_FIND_VERSION_COMPLETE}
@@ -113,7 +113,7 @@ find_package(Zephyr-sdk ${Zephyr-sdk_FIND_VERSION_COMPLETE}
 )
 ```
 
-这里的 `HINTS` 把取到的位置交给 CMake 去找 SDK 包。这个位置可以是一套 SDK 的根，也可以是包含多个版本的上级目录。要知道传进去的究竟是哪一个值，再打开 [cmake/modules/extensions.cmake](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/extensions.cmake)，在 `function(zephyr_get` 中找下面两行。第一行规定尝试顺序，第二行位于选中环境值的分支：
+这里的 `HINTS` 把取到的位置交给 CMake 去找 SDK 包。这个位置可以是一套 SDK 的根，也可以是包含多个版本的上级目录。要知道传进去的究竟是哪一个值，再打开 [cmake/modules/extensions.cmake](../../zephyr/cmake/modules/extensions.cmake)（[实验版 25c8f4a2](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/cmake/modules/extensions.cmake)），在 `function(zephyr_get` 中找下面两行。第一行规定尝试顺序，第二行位于选中环境值的分支：
 
 ```cmake
 set(scopes "sysbuild_local;sysbuild_global;CACHE;snippets;ENV;current")
