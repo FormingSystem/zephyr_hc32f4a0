@@ -28,7 +28,7 @@ HAL 修订是本移植的 API 基线，不是由芯片型号自动推导；2026-
 
 完整 `.c`、`.S`、`.dtsi` 材料用于逐项阅读和复现已有适配。P011 11.6 在 `build/learning-tools/p003/hc32_port` 新建工作模块，按身份、设备树与板卡、启动与 HAL、驱动、完整性检查五个阶段逐组加入文件，正文说明各层如何接入，不把改板名等同于从零实现芯片驱动。后续若将支持移入源码根对应目录，须同时撤下本模块的重复定义，不能两套注册一起启用。
 
-目录按当前 Zephyr 硬件模型组织：`boards/uyup/uyup_rpi_a` 的 uyup 表示板厂，`soc/xhsc/hc32f4a0` 的 xhsc 表示芯片厂商；Arm/Cortex-M 共用实现来自 Zephyr 的 `arch/arm`。厂商名不代表独立架构，目录不按 `arm/cortex-m4/xhsc/uyup` 逐层嵌套。设计原因、异构硬件例子与配置关系见 [P03 · 板与芯片的维护边界](../../../P03_zephyr_project_architecture/P003_把新SoC接入已有架构.md)。
+目录按当前 Zephyr 硬件模型组织：`boards/uyup/uyup_rpi_a` 的 uyup 表示板厂，`soc/xhsc/hc32f4a0` 的 xhsc 表示芯片厂商；Arm/Cortex-M 共用实现来自 Zephyr 的 `arch/arm`。厂商名不代表独立架构，目录不按 `arm/cortex-m4/xhsc/uyup` 逐层嵌套。设计原因、异构硬件例子与配置关系见 [P03 · 板与芯片的维护边界](../../../P03_zephyr_project_architecture/P006_把新SoC接入已有架构.md)。
 
 正式登记使用模块名 `hc32_port`。随附 `dts/bindings/vendor-prefixes.txt` 使原生源码能够识别 uyup 与 xhsc；`board.yml`、`soc.yml`、`Kconfig.soc` 保持同一硬件身份，板平台 YAML 只登记已经实现的能力。SoC Kconfig 描述内核与硬件能力，HEX 输出放在板级 defconfig 中作为默认选项。SoC CMake 从原生 `ZEPHYR_HAL_XHSC_MODULE_DIR` 取得 HAL，缺失匹配设备头时明确报错。详细文件职责与检查步骤见 [模块文件分组与复核](../../../P03_zephyr_project_architecture/labs/hc32-reference-module.md)。
 

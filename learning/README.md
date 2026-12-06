@@ -21,11 +21,11 @@ domains: [documentation]
 
 ### P02　Zephyr 工程准备与构建
 
-用官方样例 `hello_world` 为 `mps2/an386` 生成第一份固件。还在选型时，先读[为什么采用 Zephyr](P02_zephyr_make_project/P001_认识Zephyr与技术选型.md)；环境已经就绪，就从[选定应用和板目标](P02_zephyr_make_project/P008_选择应用与硬件目标并构建.md)开始，到构建目录核对实际编译了哪些文件。[P02 章节与终端入口](P02_zephyr_make_project/大纲.md)
+用官方样例 `hello_world` 为 `mps2/an386` 生成第一份固件。还在选型时，先读[为什么采用 Zephyr](P02_zephyr_make_project/P001_认识Zephyr与技术选型.md)；环境已经就绪，就从[选定应用和板目标](P02_zephyr_make_project/P007_选择应用与硬件目标并构建.md)开始，到构建目录核对实际编译了哪些文件，最后读懂固件镜像怎样启动。[P02 章节与终端入口](P02_zephyr_make_project/大纲.md)
 
 ### P03　Zephyr 工程架构
 
-从[一个应用的三个文件](P03_zephyr_project_architecture/P001_从应用到固件的工程分工.md#first-standalone-app)出发，判断什么属于应用、开发板、SoC 和驱动。准备交付自己的工程时，可以直接比较[独立下游仓库与树内贡献](P03_zephyr_project_architecture/P005_树外下游与树内贡献工程.md)。[P03 工程搭建与文件索引](P03_zephyr_project_architecture/大纲.md)
+从[一次构建的工程布局](P03_zephyr_project_architecture/P001_一次构建的工程布局.md)认识应用、模块、板、SoC 与驱动各自的位置，再用[三个文件建立自己的应用](P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md#first-standalone-app)，随后把普通模块、厂商 HAL、新板和新芯片一件件接进工程体系。准备交付自己的工程时，可以直接比较[独立下游仓库与树内贡献](P03_zephyr_project_architecture/P009_树外下游与树内贡献工程.md)。[P03 工程搭建与文件索引](P03_zephyr_project_architecture/大纲.md)
 
 **阅读源码。** 教材里的文件名可以直接打开本仓库 `zephyr/` 下的实现。使用 west 的同级目录布局时，先接好[本地源码阅读入口](../doc/source-baseline.md#reading-source-links)。查接口、板卡和版本说明可用 [Zephyr 官方文档](https://docs.zephyrproject.org/latest/index.html)。
 
@@ -41,20 +41,20 @@ domains: [documentation]
 | Windows 上怎样安装终端、国内换源并下载源码 | [Zephyr 下载与工程准备](P02_zephyr_make_project/大纲.md) | 工具可用、源码取得成功，能区分源码快照与 Git 历史 |
 | 源码下载后，怎样选 SDK 包并安装构建依赖 | [下载 SDK 与安装依赖包](P02_zephyr_make_project/环境与依赖导航.md) | 主机工具与 Python/venv、SDK、CMSIS/HAL 按依据取得并逐项核验 |
 | 从已知芯片确定 CMSIS | [P005 CMSIS 选择与下载](P02_zephyr_make_project/P005_源码依赖与离线准备.md) | 查询当前 SoC/架构接入，再按清单取得配套修订 |
-| CMake 怎样描述和构建一个程序 | [P007 原生 CMake](P02_zephyr_make_project/P007_原生CMake与目标模型.md) → [P008 Zephyr 应用](P02_zephyr_make_project/P008_选择应用与硬件目标并构建.md) | 先理解 target、配置/生成和后端，再完成官方应用的首次构建 |
-| west 怎样管理工作区，又怎样与 CMake 配合 | [P009 west 零基础与 Zephyr 构建](P02_zephyr_make_project/P009_west工作区与构建入口.md) | 分清核心命令与 Zephyr 扩展，展开 west build 的调用和参数传递 |
-| Zephyr 怎样发现 SDK、模块并保存配置 | [P011 输入与依赖发现](P02_zephyr_make_project/P011_Zephyr的CMake输入与依赖发现.md) → [P012 从构建目录读懂一次构建](P02_zephyr_make_project/P012_CMake缓存与构建排错.md) | 沿输入、读取者和产物理解接口，按失败阶段定位问题 |
+| CMake 怎样描述和构建一个程序 | [P006 原生 CMake](P02_zephyr_make_project/P006_原生CMake与目标模型.md) → [P007 Zephyr 应用](P02_zephyr_make_project/P007_选择应用与硬件目标并构建.md) | 先理解 target、配置/生成和后端，再完成官方应用的首次构建 |
+| west 怎样管理工作区，又怎样与 CMake 配合 | [P008 west 零基础与 Zephyr 构建](P02_zephyr_make_project/P008_west工作区与构建入口.md) | 分清核心命令与 Zephyr 扩展，展开 west build 的调用和参数传递 |
+| Zephyr 怎样发现 SDK、模块并保存配置 | [P009 输入与依赖发现](P02_zephyr_make_project/P009_Zephyr的CMake输入与依赖发现.md) → [P010 从构建目录读懂一次构建](P02_zephyr_make_project/P010_CMake缓存与构建排错.md) | 沿输入、读取者和产物理解接口，按失败阶段定位问题 |
 
 ### 组织工程、移植硬件与驱动
 
 | 你遇到的问题 | 阅读路线 | 完成标志 |
 | --- | --- | --- |
-| 怎样在独立下游仓库或 Zephyr 树内建立应用 | [P03 树外下游与树内贡献工程](P03_zephyr_project_architecture/P005_树外下游与树内贡献工程.md) | 用同一个应用确认所选 Zephyr、板目标和编译源码的实际路径 |
-| 应用与芯片配置怎样接上驱动 | [P03 · 从配置产物追到驱动实例](P03_zephyr_project_architecture/P004_从配置产物追到驱动实例.md) | 用 MPS2 追踪 DTS、Kconfig、CMake、设备实例与寄存器操作 |
+| 怎样在独立下游仓库或 Zephyr 树内建立应用 | [P03 树外下游与树内贡献工程](P03_zephyr_project_architecture/P009_树外下游与树内贡献工程.md) | 用同一个应用确认所选 Zephyr、板目标和编译源码的实际路径 |
+| 应用与芯片配置怎样接上驱动 | [P03 · 从配置产物追到驱动实例](P03_zephyr_project_architecture/P007_从配置产物追到驱动实例.md) | 用 MPS2 追踪 DTS、Kconfig、CMake、设备实例与寄存器操作 |
 | 怎样确认芯片型号及 CMSIS/HAL 下载依据 | [型号与依赖选择](P02_zephyr_make_project/环境与依赖导航.md#chip-selection) | 丝印/BOM/手册对应 board/SoC，区分官方清单依赖与新增移植依赖 |
-| 同一个应用换板后，怎样确认编的是哪块板 | [P02 · 核验不同板目标](P02_zephyr_make_project/P015_用同一应用核验不同板目标.md) | 比较构建缓存、最终设备树和固件 |
+| 同一个应用换板后，怎样确认编的是哪块板 | [P03 · 核验不同板目标](P03_zephyr_project_architecture/P008_用同一应用核验不同板目标.md) | 比较构建缓存、最终设备树和固件 |
 | 怎样为已支持的 SoC 新增一块板 | [P03 · 创建树外练习板](P03_zephyr_project_architecture/labs/practice-mps2-board.md) | 从板名登记到用同一个应用生成 ELF |
-| 为什么引入 HC32 DDL，怎样加入工程 | [P014 HC32 与外部源码模块](P02_zephyr_make_project/P014_HC32与外部源码模块接入.md) | 厂商库与适配层分工、下载、模块发现及自建组件实验 |
+| 为什么引入 HC32 DDL，怎样加入工程 | [P03 P004 HC32 与外部源码模块](P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) | 厂商库与适配层分工、下载、模块发现及自建组件实验 |
 | 怎样选芯片、适配 PCB 接线并验证 | [板级配置大纲](board/大纲.md) | 找到 Kconfig/DTS 输入，区分编译、模拟与实板证据 |
 
 ### 配置开发工具与调试环境
@@ -85,8 +85,8 @@ Markdown 按三个专题各自的章节组织，给出完整操作、输出解�
 ```text
 learning/
   P01_computer_architecture/  计算机组成、H743 架构、中断、汇编与启动实验
-  P02_zephyr_make_project/  Windows/Linux 环境、共用实验、截图和演示文稿源码
-  P03_zephyr_project_architecture/  工程文件分工、硬件移植、树外开发与树内贡献
+  P02_zephyr_make_project/  Windows/Linux 环境、CMake/west 构建、镜像与演示文稿资产
+  P03_zephyr_project_architecture/  工程布局与分工、模块与厂商库接入、板/SoC 移植、驱动实例与交付
   download_zephyr/      下载方案参考草稿，版本与命令待进一步核验
   python/venv/          教程、大纲、labs 实验源码
   west/                教程、大纲、labs 实验源码
