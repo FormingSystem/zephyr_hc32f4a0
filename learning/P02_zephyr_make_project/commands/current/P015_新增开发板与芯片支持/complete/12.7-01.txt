@@ -1,4 +1,4 @@
-cd "$ZEPHYR_BASE"  # Windows UCRT64；源码根；15.2.1、15.5.1 和 15.6 均已完成。
+cd "$ZEPHYR_BASE"  # Windows UCRT64；源码根；工具链、HAL 路径与适配模块已准备好。
 # 当前终端未选择 HAL 时，整条配置不会执行。
 test -n "$HAL_XHSC_DIR" && test -f "$HAL_XHSC_DIR/zephyr/module.yml" &&
 cmake -S samples/hello_world -B build/learning-tools/p003/build-hc32-sdk-auto -G Ninja \
