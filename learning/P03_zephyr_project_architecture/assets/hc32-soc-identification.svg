@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="342" viewBox="0 0 740 342" role="img" aria-labelledby="title desc">
+  <!-- SPDX-License-Identifier: Apache-2.0 -->
+  <title id="title">从 HC32 板目标区分型号发现和 CPU 选择</title>
+  <desc id="desc">Python 用板声明引用 soc.yml 的型号。Kconfig 通过板符号的 select 关系选择芯片和 Cortex-M4。两个阶段有各自的证据。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526979"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size: 16px; fill: #1e3441; }
+      .head { font-size: 18px; font-weight: 700; } .code { font-family: Consolas,"Microsoft YaHei",monospace; }
+      rect { stroke-width: 1.5; } .source { fill: #eff5fb; stroke: #7794aa; } .tool { fill: #f9f4e9; stroke: #a2875e; } .result { fill: #eef6ef; stroke: #7b9b84; }
+      .arrow { fill: none; stroke: #526979; stroke-width: 1.8; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="740" height="342" fill="#ffffff"/>
+  <path d="M370 67V82H183V99" class="arrow"/>
+  <path d="M370 82H557V99" class="arrow"/>
+  <path d="M183 193V224" class="arrow"/>
+  <path d="M557 193V224" class="arrow"/>
+  <rect x="85" y="12" width="570" height="55" rx="8" class="source"/>
+  <text x="98" y="46" class="head">本次板目标      uyup_rpi_a/hc32f4a0pitb</text>
+  <rect x="15" y="100" width="338" height="93" rx="8" class="tool"/>
+  <text x="28" y="127" class="head">Python 发现硬件</text>
+  <text x="28" y="153" class="body">soc.yml 登记 hc32f4a0pitb</text>
+  <text x="28" y="177" class="body">board.yml 用同一名字引用它</text>
+  <rect x="387" y="100" width="338" height="93" rx="8" class="tool"/>
+  <text x="400" y="127" class="head">Kconfig 求出软件配置</text>
+  <text x="400" y="153" class="body">板选择 SOC_HC32F4A0PITB</text>
+  <text x="400" y="177" class="body">SoC 的 Kconfig 选择 CPU_CORTEX_M4</text>
+  <rect x="15" y="225" width="338" height="101" rx="8" class="result"/>
+  <text x="28" y="253" class="head">查询命令的输出</text>
+  <text x="28" y="281" class="body">系列 hc32f4a0；族 xhsc</text>
+  <text x="28" y="305" class="body">板限定符 hc32f4a0pitb</text>
+  <rect x="387" y="225" width="338" height="101" rx="8" class="result"/>
+  <text x="400" y="253" class="head">构建目录中的 zephyr/.config</text>
+  <text x="400" y="281" class="code">CONFIG_SOC="hc32f4a0pitb"</text>
+  <text x="400" y="305" class="code">CONFIG_CPU_CORTEX_M4=y</text>
+</svg>

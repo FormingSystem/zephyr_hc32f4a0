@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="300" viewBox="0 0 740 300" role="img" aria-labelledby="title desc">
+  <!-- SPDX-License-Identifier: Apache-2.0 -->
+  <title id="title">12 MHz 在配置、链接和复位以后的含义</title>
+  <desc id="desc">Kconfig 提供软件时基，CMake 引入启动代码和链接片段，链接器放置配置字。上电后代码等待晶振稳定，切换并核对总线频率。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526979"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size: 16px; fill: #1e3441; }
+      .head { font-size: 18px; font-weight: 700; } .code { font-family: Consolas,"Microsoft YaHei",monospace; }
+      rect { stroke-width: 1.5; } .source { fill: #eff5fb; stroke: #7794aa; } .tool { fill: #f9f4e9; stroke: #a2875e; } .result { fill: #eef6ef; stroke: #7b9b84; }
+      .arrow { fill: none; stroke: #526979; stroke-width: 1.8; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="740" height="300" fill="#ffffff"/>
+  <path d="M219 98H259" class="arrow"/>
+  <path d="M484 98H523" class="arrow"/>
+  <path d="M220 238H259" class="arrow"/>
+  <path d="M484 238H523" class="arrow"/>
+  <rect x="14" y="51" width="205" height="92" rx="8" class="source"/>
+  <text x="27" y="77" class="head">Kconfig.defconfig</text>
+  <text x="27" y="104" class="body">系统时基默认值</text>
+  <text x="27" y="128" class="code">12000000 Hz</text>
+  <rect x="261" y="51" width="223" height="92" rx="8" class="tool"/>
+  <text x="274" y="77" class="head">编译时 · soc.c</text>
+  <text x="274" y="104" class="body">BUILD_ASSERT 核对</text>
+  <text x="274" y="128" class="body">内核与 DDL 的频率常量</text>
+  <rect x="525" y="51" width="201" height="92" rx="8" class="result"/>
+  <text x="538" y="77" class="head">链接时 · icg.ld</text>
+  <text x="538" y="104" class="body">配置字固定在</text>
+  <text x="538" y="128" class="code">Flash 0x400</text>
+  <rect x="14" y="191" width="205" height="92" rx="8" class="source"/>
+  <text x="27" y="217" class="head">早期初始化钩子</text>
+  <text x="27" y="244" class="code">soc_early_init_hook</text>
+  <text x="27" y="268" class="body">CPU 执行时钟初始化</text>
+  <rect x="261" y="191" width="223" height="92" rx="8" class="tool"/>
+  <text x="274" y="217" class="head">晶振稳定后切换</text>
+  <text x="274" y="244" class="code">CLK_SetSysClockSrc</text>
+  <text x="274" y="268" class="body">选择外部 XTAL</text>
+  <rect x="525" y="191" width="201" height="92" rx="8" class="result"/>
+  <text x="538" y="217" class="head">核对运行时频率</text>
+  <text x="538" y="244" class="body">读取 HCLK 并检查</text>
+  <text x="538" y="268" class="body">是否为 12 MHz</text>
+  <text x="15" y="31" class="head">生成镜像时</text>
+  <text x="15" y="171" class="head">复位运行时</text>
+</svg>
