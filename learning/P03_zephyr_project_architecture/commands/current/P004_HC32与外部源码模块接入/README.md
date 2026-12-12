@@ -4,27 +4,30 @@
 
 | 操作 | 终端 | 所属讲解 | 内容 |
 | --- | --- | --- | --- |
+| 固定快照 | bash | [4.2.2 核对上游版本](../../../P004_HC32与外部源码模块接入.md#hal-origin) | [完整命令](upstream-manifest.txt) |
 | 001 | bash | [4.3_获取并核验持续使用的 HAL 源码](../../../labs/p014/核验厂商HAL.md#section-4-3) | [完整命令](001-bash.txt) |
+| 清单内获取 | bash | [仅有清单项、尚未检出](../../../labs/p014/核验厂商HAL.md#section-4-3) | [完整命令](complete/west-update-hal.txt) |
 | 002 | bash | [4.3_获取并核验持续使用的 HAL 源码](../../../labs/p014/核验厂商HAL.md#section-4-3) | [完整命令](002-bash.txt) |
 | 003 | bash | [4.3_获取并核验持续使用的 HAL 源码](../../../labs/p014/核验厂商HAL.md#section-4-3) | [完整命令](003-bash.txt) |
 | 004 | bash | [4.3_获取并核验持续使用的 HAL 源码](../../../labs/p014/核验厂商HAL.md#section-4-3) | [完整命令](004-bash.txt) |
 | 005 | bash | [4.3.1_已有目录优先的获取分支](../../../labs/p014/核验厂商HAL.md#section-4-3-1) | [完整命令](005-bash.txt) |
 | 006 | bash | [4.5.5_先验证默认发现，再按目标检查额外模块](../../../labs/p014/检查模块发现.md#section-4-5-5) | [完整命令](006-bash.txt) |
 | 007 | bash | [4.5.5_先验证默认发现，再按目标检查额外模块](../../../labs/p014/检查模块发现.md#section-4-5-5) | [完整命令](007-bash.txt) |
+| 新模块 | bash | [厂商库与外置规则](../../../labs/p014/厂商模块接入实验.md#vendor-configure) | [完整命令](vendor-probe.txt) |
 | 008 | bash | [4.6.1_复制适配模块并接入硬件搜索根](../../../P004_HC32与外部源码模块接入.md#section-4-6-1) | [完整命令](008-bash.txt) |
-| 009 | bash | [4.6.4_为这块板选择 hello_world 并配置构建](../../../labs/p014/构建HC32问候程序.md#section-4-6-4) | [完整命令](009-bash.txt) |
-| 010 | bash | [4.6.4_为这块板选择 hello_world 并配置构建](../../../labs/p014/构建HC32问候程序.md#section-4-6-4) | [完整命令](010-bash.txt) |
-| 011 | bash | [4.6.4_为这块板选择 hello_world 并配置构建](../../../labs/p014/构建HC32问候程序.md#section-4-6-4) | [完整命令](011-bash.txt) |
+| 009 | bash | [4.6.3_为这块板选择 hello_world 并配置构建](../../../labs/p014/构建HC32问候程序.md#section-4-6-4) | [完整命令](009-bash.txt) |
+| 010 | bash | [4.6.3_为这块板选择 hello_world 并配置构建](../../../labs/p014/构建HC32问候程序.md#section-4-6-4) | [完整命令](010-bash.txt) |
+| 011 | bash | [4.6.3_为这块板选择 hello_world 并配置构建](../../../labs/p014/构建HC32问候程序.md#section-4-6-4) | [完整命令](011-bash.txt) |
 
 ## 配套完整操作
 
-下列操作保留已验证实验的目录名，按当前正文前提选择；不能批量执行。与上面的逐块命令相比，它们包含创建文件或恢复必要环境的完整过程。
+下面按用途列出相同的操作。先在 003 选择实际 HAL 根，再在同一窗口核对版本并执行发现与构建。
 
 | 操作 | 说明 |
 | --- | --- |
-| [build-hc32-cmake.txt](complete/build-hc32-cmake.txt) | P004 4.6.4：相同 HC32 输入的直接 CMake 构建 |
-| [build-hc32-manual-modules.txt](complete/build-hc32-manual-modules.txt) | P004 4.6.4：HC32 显式 CMSIS、HAL 与适配模块列表 |
-| [build-hc32-west.txt](complete/build-hc32-west.txt) | P004 4.6.4：HC32 全部前提就绪后用 west 构建 |
+| [build-hc32-cmake.txt](complete/build-hc32-cmake.txt) | P004 4.6.3：相同 HC32 输入的直接 CMake 构建 |
+| [build-hc32-manual-modules.txt](complete/build-hc32-manual-modules.txt) | P004 4.6.3：HC32 显式 CMSIS、HAL 与适配模块列表 |
+| [build-hc32-west.txt](complete/build-hc32-west.txt) | P004 4.6.3：HC32 全部前提就绪后用 west 构建 |
 | [check-hal-files.txt](complete/check-hal-files.txt) | P004 4.3：选择已有 HAL 根并核对模块入口及器件文件 |
 | [copy-hc32-port.txt](complete/copy-hc32-port.txt) | P004 4.6.1：复制教材适配为工作副本，不覆盖现有目录 |
 | [discover-default-modules.txt](complete/discover-default-modules.txt) | P004 4.5.5：读取默认 west 项目的模块发现结果 |

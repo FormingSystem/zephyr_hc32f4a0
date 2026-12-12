@@ -1,0 +1,8 @@
+# UCRT64，在有该提交的 Zephyr 主仓根执行。冒号左边是 Zephyr 修订，右边是仓库内文件。
+# 先确认 git show 成功。cmsis_6 用作对照，避免把读文件失败误判为缺少项目。
+(
+set -eu
+rev=25c8f4a23988dd3b2cfb463613622738298c2d6c
+manifest="$(git show "$rev:west.yml")"
+printf '%s\n' "$manifest" | grep -nE 'cmsis_6|hal_xhsc'
+)

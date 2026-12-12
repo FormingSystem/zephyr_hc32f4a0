@@ -1,14 +1,17 @@
-# P014 14.3：选择已有 HAL 根并核对模块入口及器件文件
-# 起点为当前终端 ZEPHYR_BASE 指向的 Zephyr 源码根。
-# Windows UCRT64；从主线源码根选择实际 HAL 根，不创建或移动目录。
-cd "$ZEPHYR_BASE"
-HAL_DIR=../hal_xhsc
-if [ ! -d "$HAL_DIR" ]; then
-  HAL_DIR=../hal_xhsc-zephyr
+# Windows UCRT64，Zephyr 源码根。让后续实验沿用同一份已检查的 HAL。
+export ZEPHYR_BASE="$(cygpath -am .)"
+unset HAL_XHSC_DIR
+read -r -p "HAL 根目录（不带引号）> " hal_input
+# 转成传给 Windows CMake 的绝对路径，逐项核对入口、设备头、接口和实现。
+if test -n "$hal_input" && hal_root="$(cygpath -am "$hal_input")" &&
+   test -f "$hal_root/zephyr/module.yml" &&
+   test -f "$hal_root/CMakeLists.txt" &&
+   test -f "$hal_root/hc32_ddl/hc32f4a0/soc/hc32f4a0.h" &&
+   test -f "$hal_root/hc32_ddl/hc32f4a0/drivers/inc/hc32_ll_usart.h" &&
+   test -f "$hal_root/hc32_ddl/hc32f4a0/drivers/src/hc32_ll_usart.c"; then
+  export HAL_XHSC_DIR="$hal_root"
+  cat "$HAL_XHSC_DIR/zephyr/module.yml"
+  printf 'HAL_XHSC_DIR=%s\n' "$HAL_XHSC_DIR"
+else
+  echo '入口或器件文件缺失，请重新选择模块根。' >&2
 fi
-printf '检查实际 HAL 根：%s\n' "$HAL_DIR"
-test -f "$HAL_DIR/zephyr/module.yml" &&
-cat "$HAL_DIR/zephyr/module.yml" &&
-test -f "$HAL_DIR/hc32_ddl/hc32f4a0/soc/hc32f4a0.h" &&
-test -f "$HAL_DIR/hc32_ddl/hc32f4a0/drivers/inc/hc32_ll_usart.h" &&
-printf 'HAL file checks OK\n'

@@ -1,0 +1,110 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="4250" height="494" viewBox="0 0 4250 494">
+<title id="title">从固定提交获取一份独立的 HC32 HAL</title><desc id="desc">当前目录为 Zephyr 源码根。只在确认缺少可复用目录且目标路径不存在时执行。此命令不改变 west 清单。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="4250" height="494" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">从固定提交获取一份独立的 HC32 HAL</text>
+<text x="28" y="69" class="intro" text-anchor="start">当前目录为 Zephyr 源码根。只在确认缺少可复用目录且目标路径不存在时执行。此命令不改变 west 清单。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-c-url-0" class="net data" d="M545 189 H572 V168 H640" marker-end="url(#a-data)"/>
+<path id="wire-c-dir-1" class="net data" d="M545 218 H1247 V110 H1405" marker-end="url(#a-data)"/>
+<path id="wire-c-dir-2" class="net data" d="M545 247 H572 V234 H1263 V139 H1405" marker-end="url(#a-data)"/>
+<path id="wire-url-dir-3" class="net data" d="M1220 168 H1242 q5 -9 10 0 H1258 q5 -9 10 0 H1405" marker-end="url(#a-data)"/>
+<path id="wire-dir-co-4" class="net data" d="M1735 139 H2100" marker-end="url(#a-data)"/>
+<path id="wire-id-co-5" class="net data" d="M2005 324 H2032 V168 H2100" marker-end="url(#a-data)"/>
+<path id="wire-co-root-6" class="net data" d="M2650 153.5 H2745" marker-end="url(#a-data)"/>
+<path id="wire-root-check-7" class="net data" d="M3065 139 H3200" marker-end="url(#a-data)"/>
+<path id="wire-root-src-8" class="net data" d="M3065 168 H3092 V295 H3160" marker-end="url(#a-data)"/>
+<path id="wire-check-ready-9" class="net data" d="M3700 139 H3835" marker-end="url(#a-data)"/>
+<path id="wire-src-ready-10" class="net data" d="M3740 295 H3767 V168 H3835" marker-end="url(#a-data)"/>
+<g id="c"><rect x="25" y="105" width="520" height="168" rx="7" class="node cmd"/>
+<text x="42" y="135" class="name" text-anchor="start">git clone</text>
+<text x="42" y="160" class="detail" text-anchor="start">UCRT64 在源码根执行</text>
+<path d="M25 173h520" class="divider"/>
+<circle cx="545" cy="189" r="3.2" fill="#146876"/>
+<text x="534" y="194" class="pin data" text-anchor="end">https://github.com/zephyrproject-rtos/hal_xhsc</text>
+<circle cx="545" cy="218" r="3.2" fill="#146876"/>
+<text x="534" y="223" class="pin data" text-anchor="end">../hal_xhsc</text>
+<circle cx="545" cy="247" r="3.2" fill="#146876"/>
+<text x="534" y="252" class="pin data" text-anchor="end">--no-checkout</text>
+</g>
+<g id="url"><rect x="640" y="84" width="580" height="110" rx="7" class="node file"/>
+<text x="657" y="114" class="name" text-anchor="start">zephyrproject-rtos/hal_xhsc</text>
+<text x="657" y="139" class="detail" text-anchor="start">厂商 HAL 的 Git 对象与引用</text>
+<path d="M640 152h580" class="divider"/>
+<circle cx="640" cy="168" r="3.2" fill="#146876"/>
+<text x="651" y="173" class="pin data" text-anchor="start">https://github.com/zephyrproject-rtos/hal_xhsc</text>
+<circle cx="1220" cy="168" r="3.2" fill="#146876"/>
+<text x="1209" y="173" class="pin data" text-anchor="end">下载对象</text>
+</g>
+<g id="dir"><rect x="1405" y="26" width="330" height="168" rx="7" class="node file"/>
+<text x="1422" y="56" class="name" text-anchor="start">../hal_xhsc/.git</text>
+<text x="1422" y="81" class="detail" text-anchor="start">建立独立仓库，暂不检出默认分支文件</text>
+<path d="M1405 94h330" class="divider"/>
+<circle cx="1405" cy="110" r="3.2" fill="#146876"/>
+<text x="1416" y="115" class="pin data" text-anchor="start">../hal_xhsc</text>
+<circle cx="1405" cy="139" r="3.2" fill="#146876"/>
+<text x="1416" y="144" class="pin data" text-anchor="start">--no-checkout</text>
+<circle cx="1405" cy="168" r="3.2" fill="#146876"/>
+<text x="1416" y="173" class="pin data" text-anchor="start">下载对象</text>
+<circle cx="1735" cy="139" r="3.2" fill="#146876"/>
+<text x="1724" y="144" class="pin data" text-anchor="end">-C ../hal_xhsc</text>
+</g>
+<g id="co"><rect x="2100" y="55" width="550" height="139" rx="7" class="node cmd"/>
+<text x="2117" y="85" class="name" text-anchor="start">git -C ../hal_xhsc checkout --detach</text>
+<text x="2117" y="110" class="detail" text-anchor="start">在该仓库按完整提交 ID 检出</text>
+<path d="M2100 123h550" class="divider"/>
+<circle cx="2100" cy="139" r="3.2" fill="#146876"/>
+<text x="2111" y="144" class="pin data" text-anchor="start">-C ../hal_xhsc</text>
+<circle cx="2100" cy="168" r="3.2" fill="#146876"/>
+<text x="2111" y="173" class="pin data" text-anchor="start">&quot;$rev&quot;</text>
+<circle cx="2650" cy="153.5" r="3.2" fill="#146876"/>
+<text x="2639" y="158.5" class="pin data" text-anchor="end">检出工作树</text>
+</g>
+<g id="id"><rect x="1315" y="240" width="690" height="110" rx="7" class="node file"/>
+<text x="1332" y="270" class="name" text-anchor="start">rev = a84e04900616f68097d80cda2e89eaa8af3afadd</text>
+<text x="1332" y="295" class="detail" text-anchor="start">从 #95973 追到 HAL 仓库，核对提交树</text>
+<path d="M1315 308h690" class="divider"/>
+<circle cx="2005" cy="324" r="3.2" fill="#146876"/>
+<text x="1994" y="329" class="pin data" text-anchor="end">&quot;$rev&quot;</text>
+</g>
+<g id="root"><rect x="2745" y="55" width="320" height="139" rx="7" class="node file"/>
+<text x="2762" y="85" class="name" text-anchor="start">../hal_xhsc</text>
+<text x="2762" y="110" class="detail" text-anchor="start">工作树根 R，与 Zephyr 源码根同级</text>
+<path d="M2745 123h320" class="divider"/>
+<circle cx="2745" cy="153.5" r="3.2" fill="#146876"/>
+<text x="2756" y="158.5" class="pin data" text-anchor="start">检出工作树</text>
+<circle cx="3065" cy="139" r="3.2" fill="#146876"/>
+<text x="3054" y="144" class="pin data" text-anchor="end">读取 HEAD</text>
+<circle cx="3065" cy="168" r="3.2" fill="#146876"/>
+<text x="3054" y="173" class="pin data" text-anchor="end">核对器件目录</text>
+</g>
+<g id="check"><rect x="3200" y="55" width="500" height="110" rx="7" class="node cmd"/>
+<text x="3217" y="85" class="name" text-anchor="start">git -C ../hal_xhsc rev-parse HEAD</text>
+<text x="3217" y="110" class="detail" text-anchor="start">比较完整 SHA</text>
+<path d="M3200 123h500" class="divider"/>
+<circle cx="3200" cy="139" r="3.2" fill="#146876"/>
+<text x="3211" y="144" class="pin data" text-anchor="start">读取 HEAD</text>
+<circle cx="3700" cy="139" r="3.2" fill="#146876"/>
+<text x="3689" y="144" class="pin data" text-anchor="end">版本一致</text>
+</g>
+<g id="src"><rect x="3160" y="211" width="580" height="110" rx="7" class="node result"/>
+<text x="3177" y="241" class="name" text-anchor="start">检查实际文件</text>
+<text x="3177" y="266" class="detail" text-anchor="start">zephyr/module.yml、CMakeLists.txt、hc32_ddl/hc32f4a0</text>
+<path d="M3160 279h580" class="divider"/>
+<circle cx="3160" cy="295" r="3.2" fill="#146876"/>
+<text x="3171" y="300" class="pin data" text-anchor="start">核对器件目录</text>
+<circle cx="3740" cy="295" r="3.2" fill="#146876"/>
+<text x="3729" y="300" class="pin data" text-anchor="end">文件齐备</text>
+</g>
+<g id="ready"><rect x="3835" y="55" width="390" height="139" rx="7" class="node result"/>
+<text x="3852" y="85" class="name" text-anchor="start">可用于本次配置的 HAL_XHSC_DIR</text>
+<text x="3852" y="110" class="detail" text-anchor="start">路径指向 R，尚未选择任何 DDL 源文件</text>
+<path d="M3835 123h390" class="divider"/>
+<circle cx="3835" cy="139" r="3.2" fill="#146876"/>
+<text x="3846" y="144" class="pin data" text-anchor="start">版本一致</text>
+<circle cx="3835" cy="168" r="3.2" fill="#146876"/>
+<text x="3846" y="173" class="pin data" text-anchor="start">文件齐备</text>
+</g>
+</g></svg>

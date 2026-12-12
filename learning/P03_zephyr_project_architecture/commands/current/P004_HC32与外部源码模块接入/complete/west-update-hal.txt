@@ -1,0 +1,10 @@
+# Windows UCRT64，已确认项目活动且 URL 正确。只在缺少目标目录且版本匹配时允许下载。
+(
+set -eu
+cd "$ZEPHYR_BASE"
+test "$(west list hal_xhsc -f '{revision}')" = a84e04900616f68097d80cda2e89eaa8af3afadd
+dest="$(west list hal_xhsc -f '{abspath}')"
+test ! -e "$dest" || { echo '目标已存在，先核对 HEAD 和本地改动。' >&2; exit 1; }
+# west 按当前清单的 URL、revision 和 path 取得这一个项目。
+west update hal_xhsc
+)

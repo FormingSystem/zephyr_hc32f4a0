@@ -1,0 +1,115 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="3495" height="581" viewBox="0 0 3495 581">
+<title id="title">从默认工作区和显式追加项分别得到什么记录？</title><desc id="desc">两次都直接运行 Zephyr 的 Python 工具。第二次按模块名重新收集，已存在同名项时对照实际路径。两次都不调用编译器。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="3495" height="581" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">从默认工作区和显式追加项分别得到什么记录？</text>
+<text x="28" y="69" class="intro" text-anchor="start">两次都直接运行 Zephyr 的 Python 工具。第二次按模块名重新收集，已存在同名项时对照实际路径。两次都不调用编译器。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-a-z-0" class="net data" d="M695 139 H717 q5 -9 10 0 H790" marker-end="url(#a-data)"/>
+<path id="wire-b-z-1" class="net data" d="M695 324 H738 V139 H790" marker-end="url(#a-data)"/>
+<path id="wire-a-d-2" class="net data" d="M695 168 H722 V30 H2137 V110 H2231.6666666666665" marker-end="url(#a-data)"/>
+<path id="wire-b-e-3" class="net data" d="M695 353 H754 V249 H1607 q5 -9 10 0 H2137 V367.5 H2205" marker-end="url(#a-data)"/>
+<path id="wire-b-s-4" class="net data" d="M695 382 H1607 q5 -9 10 0 H1680" marker-end="url(#a-data)"/>
+<path id="wire-z-w-5" class="net data" d="M1110 139 H1205" marker-end="url(#a-data)"/>
+<path id="wire-w-f-6" class="net data" d="M1585 139 H1730" marker-end="url(#a-data)"/>
+<path id="wire-w-s-7" class="net data" d="M1585 139 H1612 V411 H1680" marker-end="url(#a-data)"/>
+<path id="wire-f-d-8" class="net data" d="M2060 139 H2231.6666666666665" marker-end="url(#a-data)"/>
+<path id="wire-s-e-9" class="net data" d="M2110 396.5 H2205" marker-end="url(#a-data)"/>
+<path id="wire-d-v-10" class="net data" d="M2901.6666666666665 124.5 H2982 V353 H3050" marker-end="url(#a-data)"/>
+<path id="wire-e-v-11" class="net data" d="M2955 382 H3050" marker-end="url(#a-data)"/>
+<circle cx="738" cy="139" r="4" fill="#146876"/>
+<circle cx="1612" cy="139" r="4" fill="#146876"/>
+<g id="a"><rect x="75" y="55" width="620" height="139" rx="7" class="node cmd"/>
+<text x="92" y="85" class="name" text-anchor="start">python scripts/zephyr_module.py</text>
+<text x="92" y="110" class="detail" text-anchor="start">第一次，保留默认工作区候选</text>
+<path d="M75 123h620" class="divider"/>
+<circle cx="695" cy="139" r="3.2" fill="#146876"/>
+<text x="684" y="144" class="pin data" text-anchor="end">--zephyr-base .</text>
+<circle cx="695" cy="168" r="3.2" fill="#146876"/>
+<text x="684" y="173" class="pin data" text-anchor="end">--cmake-out build/learning-tools/p002/zephyr_modules.txt</text>
+</g>
+<g id="b"><rect x="25" y="240" width="670" height="168" rx="7" class="node cmd"/>
+<text x="42" y="270" class="name" text-anchor="start">python scripts/zephyr_module.py</text>
+<text x="42" y="295" class="detail" text-anchor="start">第二次，给出已核验的 HAL 根</text>
+<path d="M25 308h670" class="divider"/>
+<circle cx="695" cy="324" r="3.2" fill="#146876"/>
+<text x="684" y="329" class="pin data" text-anchor="end">--zephyr-base .</text>
+<circle cx="695" cy="353" r="3.2" fill="#146876"/>
+<text x="684" y="358" class="pin data" text-anchor="end">--cmake-out build/learning-tools/p002/zephyr_modules_hc32.txt</text>
+<circle cx="695" cy="382" r="3.2" fill="#146876"/>
+<text x="684" y="387" class="pin data" text-anchor="end">--extra-modules &quot;$HAL_XHSC_DIR&quot;</text>
+</g>
+<g id="z"><rect x="790" y="55" width="320" height="110" rx="7" class="node file"/>
+<text x="807" y="85" class="name" text-anchor="start">当前目录为 Zephyr 源码根</text>
+<text x="807" y="110" class="detail" text-anchor="start">排除主仓自身</text>
+<path d="M790 123h320" class="divider"/>
+<circle cx="790" cy="139" r="3.2" fill="#146876"/>
+<text x="801" y="144" class="pin data" text-anchor="start">--zephyr-base .</text>
+<circle cx="1110" cy="139" r="3.2" fill="#146876"/>
+<text x="1099" y="144" class="pin data" text-anchor="end">定位工作区</text>
+</g>
+<g id="w"><rect x="1205" y="55" width="380" height="110" rx="7" class="node tool"/>
+<text x="1222" y="85" class="name" text-anchor="start">west_projects()</text>
+<text x="1222" y="110" class="detail" text-anchor="start">通过 Manifest API 获取活动项目的实际根</text>
+<path d="M1205 123h380" class="divider"/>
+<circle cx="1205" cy="139" r="3.2" fill="#146876"/>
+<text x="1216" y="144" class="pin data" text-anchor="start">定位工作区</text>
+<circle cx="1585" cy="139" r="3.2" fill="#146876"/>
+<text x="1574" y="144" class="pin data" text-anchor="end">基础候选</text>
+</g>
+<g id="f"><rect x="1730" y="55" width="330" height="110" rx="7" class="node tool"/>
+<text x="1747" y="85" class="name" text-anchor="start">第一次 parse_modules()</text>
+<text x="1747" y="110" class="detail" text-anchor="start">对项目根逐个调用 process_module</text>
+<path d="M1730 123h330" class="divider"/>
+<circle cx="1730" cy="139" r="3.2" fill="#146876"/>
+<text x="1741" y="144" class="pin data" text-anchor="start">基础候选</text>
+<circle cx="2060" cy="139" r="3.2" fill="#146876"/>
+<text x="2049" y="144" class="pin data" text-anchor="end">写出记录</text>
+</g>
+<g id="s"><rect x="1680" y="274" width="430" height="163" rx="7" class="node tool"/>
+<text x="1697" y="304" class="name" text-anchor="start">第二次 parse_modules()</text>
+<text x="1697" y="329" class="detail" text-anchor="start">先处理项目根，再处理指定的追加项</text>
+<text x="1697" y="353" class="detail" text-anchor="start">追加项命中 R/zephyr/module.yml</text>
+<path d="M1680 366h430" class="divider"/>
+<circle cx="1680" cy="382" r="3.2" fill="#146876"/>
+<text x="1691" y="387" class="pin data" text-anchor="start">--extra-modules &quot;$HAL_XHSC_DIR&quot;</text>
+<circle cx="1680" cy="411" r="3.2" fill="#146876"/>
+<text x="1691" y="416" class="pin data" text-anchor="start">基础候选</text>
+<circle cx="2110" cy="396.5" r="3.2" fill="#146876"/>
+<text x="2099" y="401.5" class="pin data" text-anchor="end">写出记录</text>
+</g>
+<g id="d"><rect x="2231.6666666666665" y="26" width="670" height="139" rx="7" class="node file"/>
+<text x="2248.6666666666665" y="56" class="name" text-anchor="start">build/learning-tools/p002/zephyr_modules.txt</text>
+<text x="2248.6666666666665" y="81" class="detail" text-anchor="start">先找到 cmsis_6，再看是否已有 hal_xhsc</text>
+<path d="M2231.6666666666665 94h670" class="divider"/>
+<circle cx="2231.6666666666665" cy="110" r="3.2" fill="#146876"/>
+<text x="2242.6666666666665" y="115" class="pin data" text-anchor="start">--cmake-out build/learning-tools/p002/zephyr_modules.txt</text>
+<circle cx="2231.6666666666665" cy="139" r="3.2" fill="#146876"/>
+<text x="2242.6666666666665" y="144" class="pin data" text-anchor="start">写出记录</text>
+<circle cx="2901.6666666666665" cy="124.5" r="3.2" fill="#146876"/>
+<text x="2890.6666666666665" y="129.5" class="pin data" text-anchor="end">原记录</text>
+</g>
+<g id="e"><rect x="2205" y="283.5" width="750" height="139" rx="7" class="node file"/>
+<text x="2222" y="313.5" class="name" text-anchor="start">build/learning-tools/p002/zephyr_modules_hc32.txt</text>
+<text x="2222" y="338.5" class="detail" text-anchor="start">按 name 留下 hal_xhsc、R、R 三字段</text>
+<path d="M2205 351.5h750" class="divider"/>
+<circle cx="2205" cy="367.5" r="3.2" fill="#146876"/>
+<text x="2216" y="372.5" class="pin data" text-anchor="start">--cmake-out build/learning-tools/p002/zephyr_modules_hc32.txt</text>
+<circle cx="2205" cy="396.5" r="3.2" fill="#146876"/>
+<text x="2216" y="401.5" class="pin data" text-anchor="start">写出记录</text>
+<circle cx="2955" cy="382" r="3.2" fill="#146876"/>
+<text x="2944" y="387" class="pin data" text-anchor="end">追加后记录</text>
+</g>
+<g id="v"><rect x="3050" y="245" width="420" height="163" rx="7" class="node result"/>
+<text x="3067" y="275" class="name" text-anchor="start">比较同名记录的第二字段</text>
+<text x="3067" y="300" class="detail" text-anchor="start">缺少项目时新增一行，已有同名项目时核对根是否变更</text>
+<text x="3067" y="324" class="detail" text-anchor="start">是否编译 USART 需到固件构建目录另查</text>
+<path d="M3050 337h420" class="divider"/>
+<circle cx="3050" cy="353" r="3.2" fill="#146876"/>
+<text x="3061" y="358" class="pin data" text-anchor="start">原记录</text>
+<circle cx="3050" cy="382" r="3.2" fill="#146876"/>
+<text x="3061" y="387" class="pin data" text-anchor="start">追加后记录</text>
+</g>
+</g></svg>

@@ -1,0 +1,81 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="3660" height="348" viewBox="0 0 3660 348">
+<title id="title">git show 查的是哪一份 west.yml？</title><desc id="desc">在含有指定提交的 Zephyr 主仓根执行。只读取 Git 对象，不修改检出文件，不读取 .west/config。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="3660" height="348" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">git show 查的是哪一份 west.yml？</text>
+<text x="28" y="69" class="intro" text-anchor="start">在含有指定提交的 Zephyr 主仓根执行。只读取 Git 对象，不修改检出文件，不读取 .west/config。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-a-rev-0" class="net data" d="M455 148.5 H550" marker-end="url(#a-data)"/>
+<path id="wire-a-f-1" class="net data" d="M455 177.5 H482 V198.5 H1177 V119.5 H1245" marker-end="url(#a-data)"/>
+<path id="wire-rev-f-2" class="net data" d="M1150 148.5 H1172 q5 -9 10 0 H1245" marker-end="url(#a-data)"/>
+<path id="wire-f-shell-3" class="net data" d="M1595 134 H1690" marker-end="url(#a-data)"/>
+<path id="wire-shell-pipe-4" class="net data" d="M2260 134 H2355" marker-end="url(#a-data)"/>
+<path id="wire-pipe-grep-5" class="net data" d="M2765 134 H2860" marker-end="url(#a-data)"/>
+<path id="wire-grep-out-6" class="net data" d="M3220 134 H3315" marker-end="url(#a-data)"/>
+<g id="a"><rect x="25" y="64.5" width="430" height="139" rx="7" class="node cmd"/>
+<text x="42" y="94.5" class="name" text-anchor="start">git show &quot;$rev:west.yml&quot;</text>
+<text x="42" y="119.5" class="detail" text-anchor="start">UCRT64 先把 rev 展开成 Zephyr 主仓的提交号</text>
+<path d="M25 132.5h430" class="divider"/>
+<circle cx="455" cy="148.5" r="3.2" fill="#146876"/>
+<text x="444" y="153.5" class="pin data" text-anchor="end">$rev</text>
+<circle cx="455" cy="177.5" r="3.2" fill="#146876"/>
+<text x="444" y="182.5" class="pin data" text-anchor="end">:west.yml</text>
+</g>
+<g id="rev"><rect x="550" y="64.5" width="600" height="110" rx="7" class="node file"/>
+<text x="567" y="94.5" class="name" text-anchor="start">25c8f4a23988dd3b2cfb463613622738298c2d6c</text>
+<text x="567" y="119.5" class="detail" text-anchor="start">取这一时刻的目录树</text>
+<path d="M550 132.5h600" class="divider"/>
+<circle cx="550" cy="148.5" r="3.2" fill="#146876"/>
+<text x="561" y="153.5" class="pin data" text-anchor="start">$rev</text>
+<circle cx="1150" cy="148.5" r="3.2" fill="#146876"/>
+<text x="1139" y="153.5" class="pin data" text-anchor="end">提交树</text>
+</g>
+<g id="f"><rect x="1245" y="35.5" width="350" height="139" rx="7" class="node tool"/>
+<text x="1262" y="65.5" class="name" text-anchor="start">Git 查找树顶层的 west.yml</text>
+<text x="1262" y="90.5" class="detail" text-anchor="start">提交和文件均存在时输出文件内容</text>
+<path d="M1245 103.5h350" class="divider"/>
+<circle cx="1245" cy="119.5" r="3.2" fill="#146876"/>
+<text x="1256" y="124.5" class="pin data" text-anchor="start">:west.yml</text>
+<circle cx="1245" cy="148.5" r="3.2" fill="#146876"/>
+<text x="1256" y="153.5" class="pin data" text-anchor="start">提交树</text>
+<circle cx="1595" cy="134" r="3.2" fill="#146876"/>
+<text x="1584" y="139" class="pin data" text-anchor="end">文件内容</text>
+</g>
+<g id="shell"><rect x="1690" y="50" width="570" height="110" rx="7" class="node cmd"/>
+<text x="1707" y="80" class="name" text-anchor="start">manifest=&quot;$(git show &quot;$rev:west.yml&quot;)&quot;</text>
+<text x="1707" y="105" class="detail" text-anchor="start">命令替换保存标准输出，失败则 set -e 停止该块</text>
+<path d="M1690 118h570" class="divider"/>
+<circle cx="1690" cy="134" r="3.2" fill="#146876"/>
+<text x="1701" y="139" class="pin data" text-anchor="start">文件内容</text>
+<circle cx="2260" cy="134" r="3.2" fill="#146876"/>
+<text x="2249" y="139" class="pin data" text-anchor="end">$manifest</text>
+</g>
+<g id="pipe"><rect x="2355" y="50" width="410" height="110" rx="7" class="node cmd"/>
+<text x="2372" y="80" class="name" text-anchor="start">printf '%s\\n' &quot;$manifest&quot;</text>
+<text x="2372" y="105" class="detail" text-anchor="start">把文本逐行送入管道</text>
+<path d="M2355 118h410" class="divider"/>
+<circle cx="2355" cy="134" r="3.2" fill="#146876"/>
+<text x="2366" y="139" class="pin data" text-anchor="start">$manifest</text>
+<circle cx="2765" cy="134" r="3.2" fill="#146876"/>
+<text x="2754" y="139" class="pin data" text-anchor="end">标准输入</text>
+</g>
+<g id="grep"><rect x="2860" y="50" width="360" height="110" rx="7" class="node tool"/>
+<text x="2877" y="80" class="name" text-anchor="start">grep -nE</text>
+<text x="2877" y="105" class="detail" text-anchor="start">按扩展正则匹配两个名字，输出行号和匹配行</text>
+<path d="M2860 118h360" class="divider"/>
+<circle cx="2860" cy="134" r="3.2" fill="#146876"/>
+<text x="2871" y="139" class="pin data" text-anchor="start">标准输入</text>
+<circle cx="3220" cy="134" r="3.2" fill="#146876"/>
+<text x="3209" y="139" class="pin data" text-anchor="end">匹配行和行号</text>
+</g>
+<g id="out"><rect x="3315" y="26" width="320" height="134" rx="7" class="node result"/>
+<text x="3332" y="56" class="name" text-anchor="start">检查匹配的项目声明</text>
+<text x="3332" y="81" class="detail" text-anchor="start">出现 cmsis_6，未找到 hal_xhsc</text>
+<text x="3332" y="105" class="detail" text-anchor="start">本次结果只适用于这个提交内的文件</text>
+<path d="M3315 118h320" class="divider"/>
+<circle cx="3315" cy="134" r="3.2" fill="#146876"/>
+<text x="3326" y="139" class="pin data" text-anchor="start">匹配行和行号</text>
+</g>
+</g></svg>

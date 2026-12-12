@@ -1,10 +1,11 @@
-# P014 14.3：没有可复用 HAL 时下载固定修订
-# 起点为当前终端 ZEPHYR_BASE 指向的 Zephyr 源码根。
-# Windows UCRT64；仅准备 HC32 且没有可复用 HAL 根时下载。
-# 已有 hal_xhsc-zephyr 等完整目录时跳过此块，不再克隆第二份。
-cd "$ZEPHYR_BASE"
-test ! -e ../hal_xhsc && \
-  git clone --no-checkout https://github.com/zephyrproject-rtos/hal_xhsc \
-    ../hal_xhsc && \
-  git -C ../hal_xhsc checkout --detach \
-    a84e04900616f68097d80cda2e89eaa8af3afadd
+# Windows UCRT64，在 Zephyr 源码根执行。需要能访问 GitHub，目标目录尚不存在。
+(
+set -eu
+test -f scripts/zephyr_module.py
+test ! -e ../hal_xhsc || { echo '目录已存在，先核对版本。' >&2; exit 1; }
+rev=a84e04900616f68097d80cda2e89eaa8af3afadd
+# --no-checkout 先取仓库对象。-C 切到新仓库，--detach 取固定的 HAL 提交。
+git clone --no-checkout https://github.com/zephyrproject-rtos/hal_xhsc ../hal_xhsc
+git -C ../hal_xhsc checkout --detach "$rev"
+test "$(git -C ../hal_xhsc rev-parse HEAD)" = "$rev"
+)

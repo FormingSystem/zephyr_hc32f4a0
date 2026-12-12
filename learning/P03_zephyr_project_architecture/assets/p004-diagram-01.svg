@@ -1,76 +1,184 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2255" height="460" viewBox="0 0 2255 460">
-<title id="title">独立的厂商 HAL 仓库怎样进入 west 工作区？</title><desc id="desc">仓库、清单条目和使用它的支持代码是三份可独立核对的输入。跟着实际使用的清单修订向右读。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="4190" height="1018" viewBox="0 0 4190 1018">
+<title id="title">在 GitHub 找到 hal_xhsc 后，怎样确定哪一份源码能交给构建？</title><desc id="desc">同名项目分别核对上游固定文件与实际工作区。两条获取路线最后都要拿到一个含 zephyr/module.yml 的本地根 R。</desc>
 <defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
-<rect width="2255" height="460" fill="white"/>
-<text x="26" y="40" class="title" text-anchor="start">独立的厂商 HAL 仓库怎样进入 west 工作区？</text>
-<text x="28" y="69" class="intro" text-anchor="start">仓库、清单条目和使用它的支持代码是三份可独立核对的输入。跟着实际使用的清单修订向右读。</text>
+<rect width="4190" height="1018" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">在 GitHub 找到 hal_xhsc 后，怎样确定哪一份源码能交给构建？</text>
+<text x="28" y="69" class="intro" text-anchor="start">同名项目分别核对上游固定文件与实际工作区。两条获取路线最后都要拿到一个含 zephyr/module.yml 的本地根 R。</text>
 <path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
 <g transform="translate(0 112)">
-<path id="wire-hal-review-0" class="net data" d="M325 110 H420" marker-end="url(#a-data)"/>
-<path id="wire-change-review-1" class="net data" d="M325 290 H352 V139 H420" marker-end="url(#a-data)"/>
-<path id="wire-review-wm-2" class="net data" d="M730 124.5 H825" marker-end="url(#a-data)"/>
-<path id="wire-wm-git-3" class="net data" d="M1125 124.5 H1220" marker-end="url(#a-data)"/>
-<path id="wire-git-cm-4" class="net data" d="M1510 124.5 H1605" marker-end="url(#a-data)"/>
-<path id="wire-cm-out-5" class="net data" d="M1855 124.5 H1950" marker-end="url(#a-data)"/>
-<g id="hal"><rect x="35" y="26" width="290" height="110" rx="7" class="node file"/>
-<text x="52" y="56" class="name" text-anchor="start">厂商 DDL 与 HAL 仓库</text>
-<text x="52" y="81" class="detail" text-anchor="start">保存底层代码及对应修订</text>
-<path d="M35 94h290" class="divider"/>
-<circle cx="325" cy="110" r="3.2" fill="#146876"/>
-<text x="314" y="115" class="pin data" text-anchor="end">仓库地址与修订</text>
+<path id="wire-search-repo-0" class="net data" d="M1170 638.5 H1265" marker-end="url(#a-data)"/>
+<path id="wire-issues-request-1" class="net data" d="M485 794.5 H735" marker-end="url(#a-data)"/>
+<path id="wire-issues-pr-2" class="net data" d="M485 823.5 H512 V847.5 H1305" marker-end="url(#a-data)"/>
+<path id="wire-request-repo-3" class="net data" d="M1015 794.5 H1197 V667.5 H1265" marker-end="url(#a-data)"/>
+<path id="wire-repo-sha-4" class="net data" d="M1815 653 H1930" marker-end="url(#a-data)"/>
+<path id="wire-pr-sha-5" class="net data" d="M1775 847.5 H1842 V682 H1930" marker-end="url(#a-data)"/>
+<path id="wire-up-origin-6" class="net data" d="M875 134 H970" marker-end="url(#a-data)"/>
+<path id="wire-wc-cfg-7" class="net data" d="M1170 317 H1335" marker-end="url(#a-data)"/>
+<path id="wire-cfg-list-8" class="net data" d="M1745 317 H1910" marker-end="url(#a-data)"/>
+<path id="wire-list-managed-9" class="net data" d="M2420 288 H2565" marker-end="url(#a-data)"/>
+<path id="wire-list-other-10" class="net data" d="M2420 317 H2463 V624 H2515" marker-end="url(#a-data)"/>
+<path id="wire-list-inactive-11" class="net data" d="M2420 346 H2447 V444 H2458 q5 -9 10 0 H2515" marker-end="url(#a-data)"/>
+<path id="wire-sha-other-12" class="net data" d="M2400 653 H2515" marker-end="url(#a-data)"/>
+<path id="wire-managed-root-13" class="net data" d="M2925 288 H3002 V609.5 H3070" marker-end="url(#a-data)"/>
+<path id="wire-other-root-14" class="net data" d="M2975 638.5 H3070" marker-end="url(#a-data)"/>
+<path id="wire-sha-root-15" class="net data" d="M2400 682 H2447 V703 H3002 V667.5 H3070" marker-end="url(#a-data)"/>
+<path id="wire-root-next-16" class="net data" d="M3650 638.5 H3745" marker-end="url(#a-data)"/>
+<g id="search"><rect x="840" y="530.5" width="330" height="134" rx="7" class="node cmd"/>
+<text x="857" y="560.5" class="name" text-anchor="start">GitHub 搜索仓库</text>
+<text x="857" y="585.5" class="detail" text-anchor="start">org:zephyrproject-rtos xhsc</text>
+<text x="857" y="609.5" class="detail" text-anchor="start">从 HC32F4A0 扩展到厂商名和仓库名</text>
+<path d="M840 622.5h330" class="divider"/>
+<circle cx="1170" cy="638.5" r="3.2" fill="#146876"/>
+<text x="1159" y="643.5" class="pin data" text-anchor="end">候选仓库</text>
 </g>
-<g id="change"><rect x="25" y="182" width="300" height="134" rx="7" class="node file"/>
-<text x="42" y="212" class="name" text-anchor="start">清单变更与支持代码</text>
-<text x="42" y="237" class="detail" text-anchor="start">项目名、URL、revision、path</text>
-<text x="42" y="261" class="detail" text-anchor="start">板、SoC 或驱动声明怎样使用它</text>
-<path d="M25 274h300" class="divider"/>
-<circle cx="325" cy="290" r="3.2" fill="#146876"/>
-<text x="314" y="295" class="pin data" text-anchor="end">清单与使用者改动</text>
+<g id="issues"><rect x="25" y="686.5" width="460" height="163" rx="7" class="node cmd"/>
+<text x="42" y="716.5" class="name" text-anchor="start">GitHub 搜索主仓讨论</text>
+<text x="42" y="741.5" class="detail" text-anchor="start">repo:zephyrproject-rtos/zephyr hal_xhsc</text>
+<text x="42" y="765.5" class="detail" text-anchor="start">同时查已关闭的 Issue 和 PR</text>
+<path d="M25 778.5h460" class="divider"/>
+<circle cx="485" cy="794.5" r="3.2" fill="#146876"/>
+<text x="474" y="799.5" class="pin data" text-anchor="end">查申请</text>
+<circle cx="485" cy="823.5" r="3.2" fill="#146876"/>
+<text x="474" y="828.5" class="pin data" text-anchor="end">查合入记录</text>
 </g>
-<g id="review"><rect x="420" y="26" width="310" height="139" rx="7" class="node tool"/>
-<text x="437" y="56" class="name" text-anchor="start">上游集成与评审</text>
-<text x="437" y="81" class="detail" text-anchor="start">本地工作区需使用含该条目的清单修订</text>
-<path d="M420 94h310" class="divider"/>
-<circle cx="420" cy="110" r="3.2" fill="#146876"/>
-<text x="431" y="115" class="pin data" text-anchor="start">仓库地址与修订</text>
-<circle cx="420" cy="139" r="3.2" fill="#146876"/>
-<text x="431" y="144" class="pin data" text-anchor="start">清单与使用者改动</text>
-<circle cx="730" cy="124.5" r="3.2" fill="#146876"/>
-<text x="719" y="129.5" class="pin data" text-anchor="end">已纳入条目的清单</text>
+<g id="repo"><rect x="1265" y="554.5" width="550" height="139" rx="7" class="node file"/>
+<text x="1282" y="584.5" class="name" text-anchor="start">zephyrproject-rtos/hal_xhsc</text>
+<text x="1282" y="609.5" class="detail" text-anchor="start">README 说明 DDL 用途，进入 hc32_ddl/hc32f4a0 核对器件</text>
+<path d="M1265 622.5h550" class="divider"/>
+<circle cx="1265" cy="638.5" r="3.2" fill="#146876"/>
+<text x="1276" y="643.5" class="pin data" text-anchor="start">候选仓库</text>
+<circle cx="1265" cy="667.5" r="3.2" fill="#146876"/>
+<text x="1276" y="672.5" class="pin data" text-anchor="start">核对仓库归属</text>
+<circle cx="1815" cy="653" r="3.2" fill="#146876"/>
+<text x="1804" y="658" class="pin data" text-anchor="end">打开 Commits</text>
 </g>
-<g id="wm"><rect x="825" y="40.5" width="300" height="110" rx="7" class="node tool"/>
-<text x="842" y="70.5" class="name" text-anchor="start">west 解析活动清单</text>
-<text x="842" y="95.5" class="detail" text-anchor="start">解析项目条目，展开导入项</text>
-<path d="M825 108.5h300" class="divider"/>
-<circle cx="825" cy="124.5" r="3.2" fill="#146876"/>
-<text x="836" y="129.5" class="pin data" text-anchor="start">已纳入条目的清单</text>
-<circle cx="1125" cy="124.5" r="3.2" fill="#146876"/>
-<text x="1114" y="129.5" class="pin data" text-anchor="end">URL、修订、路径</text>
+<g id="request"><rect x="735" y="710.5" width="280" height="110" rx="7" class="node file"/>
+<text x="752" y="740.5" class="name" text-anchor="start">模块申请 #86804</text>
+<text x="752" y="765.5" class="detail" text-anchor="start">追溯原始仓库、维护者和厂商关系</text>
+<path d="M735 778.5h280" class="divider"/>
+<circle cx="735" cy="794.5" r="3.2" fill="#146876"/>
+<text x="746" y="799.5" class="pin data" text-anchor="start">查申请</text>
+<circle cx="1015" cy="794.5" r="3.2" fill="#146876"/>
+<text x="1004" y="799.5" class="pin data" text-anchor="end">核对仓库归属</text>
 </g>
-<g id="git"><rect x="1220" y="40.5" width="290" height="110" rx="7" class="node tool"/>
-<text x="1237" y="70.5" class="name" text-anchor="start">west update → Git</text>
-<text x="1237" y="95.5" class="detail" text-anchor="start">按修订检出到指定路径</text>
-<path d="M1220 108.5h290" class="divider"/>
-<circle cx="1220" cy="124.5" r="3.2" fill="#146876"/>
-<text x="1231" y="129.5" class="pin data" text-anchor="start">URL、修订、路径</text>
-<circle cx="1510" cy="124.5" r="3.2" fill="#146876"/>
-<text x="1499" y="129.5" class="pin data" text-anchor="end">本地模块源码</text>
+<g id="pr"><rect x="1305" y="739.5" width="470" height="134" rx="7" class="node file"/>
+<text x="1322" y="769.5" class="name" text-anchor="start">主仓 PR #94044 与 Issue #95973</text>
+<text x="1322" y="794.5" class="detail" text-anchor="start">PR 提出增加 HAL，Issue 列出建议的完整 revision</text>
+<text x="1322" y="818.5" class="detail" text-anchor="start">关闭的 PR 不能替代目标修订的清单</text>
+<path d="M1305 831.5h470" class="divider"/>
+<circle cx="1305" cy="847.5" r="3.2" fill="#146876"/>
+<text x="1316" y="852.5" class="pin data" text-anchor="start">查合入记录</text>
+<circle cx="1775" cy="847.5" r="3.2" fill="#146876"/>
+<text x="1764" y="852.5" class="pin data" text-anchor="end">建议的 HAL 修订</text>
 </g>
-<g id="cm"><rect x="1605" y="40.5" width="250" height="110" rx="7" class="node tool"/>
-<text x="1622" y="70.5" class="name" text-anchor="start">Zephyr 配置与构建</text>
-<text x="1622" y="95.5" class="detail" text-anchor="start">发现模块，按配置选源并链接</text>
-<path d="M1605 108.5h250" class="divider"/>
-<circle cx="1605" cy="124.5" r="3.2" fill="#146876"/>
-<text x="1616" y="129.5" class="pin data" text-anchor="start">本地模块源码</text>
-<circle cx="1855" cy="124.5" r="3.2" fill="#146876"/>
-<text x="1844" y="129.5" class="pin data" text-anchor="end">已选入的实现</text>
+<g id="sha"><rect x="1930" y="545" width="470" height="163" rx="7" class="node tool"/>
+<text x="1947" y="575" class="name" text-anchor="start">核对 HAL 仓库的提交与整棵文件树</text>
+<text x="1947" y="600" class="detail" text-anchor="start">a84e04900616f68097d80cda2e89eaa8af3afadd</text>
+<text x="1947" y="624" class="detail" text-anchor="start">提交改动是差异，Browse files 展示该时刻完整目录</text>
+<path d="M1930 637h470" class="divider"/>
+<circle cx="1930" cy="653" r="3.2" fill="#146876"/>
+<text x="1941" y="658" class="pin data" text-anchor="start">打开 Commits</text>
+<circle cx="1930" cy="682" r="3.2" fill="#146876"/>
+<text x="1941" y="687" class="pin data" text-anchor="start">建议的 HAL 修订</text>
+<circle cx="2400" cy="653" r="3.2" fill="#146876"/>
+<text x="2389" y="658" class="pin data" text-anchor="end">URL 与固定提交</text>
+<circle cx="2400" cy="682" r="3.2" fill="#146876"/>
+<text x="2389" y="687" class="pin data" text-anchor="end">对照版本</text>
 </g>
-<g id="out"><rect x="1950" y="40.5" width="280" height="110" rx="7" class="node result"/>
-<text x="1967" y="70.5" class="name" text-anchor="start">本次固件</text>
-<text x="1967" y="95.5" class="detail" text-anchor="start">在编译清单中核对实际使用的源码</text>
-<path d="M1950 108.5h280" class="divider"/>
-<circle cx="1950" cy="124.5" r="3.2" fill="#146876"/>
-<text x="1961" y="129.5" class="pin data" text-anchor="start">已选入的实现</text>
+<g id="up"><rect x="25" y="50" width="850" height="110" rx="7" class="node cmd"/>
+<text x="42" y="80" class="name" text-anchor="start">git show 25c8f4a23988dd3b2cfb463613622738298c2d6c:west.yml</text>
+<text x="42" y="105" class="detail" text-anchor="start">在有该提交的 Zephyr 主仓中查看固定快照</text>
+<path d="M25 118h850" class="divider"/>
+<circle cx="875" cy="134" r="3.2" fill="#146876"/>
+<text x="864" y="139" class="pin data" text-anchor="end">读取提交中的文件</text>
+</g>
+<g id="origin"><rect x="970" y="26" width="330" height="134" rx="7" class="node result"/>
+<text x="987" y="56" class="name" text-anchor="start">这份上游文件</text>
+<text x="987" y="81" class="detail" text-anchor="start">有 cmsis_6，未直接列出 hal_xhsc</text>
+<text x="987" y="105" class="detail" text-anchor="start">不能据此推断所有工作区的结果</text>
+<path d="M970 118h330" class="divider"/>
+<circle cx="970" cy="134" r="3.2" fill="#146876"/>
+<text x="981" y="139" class="pin data" text-anchor="start">读取提交中的文件</text>
+</g>
+<g id="wc"><rect x="580" y="233" width="590" height="110" rx="7" class="node cmd"/>
+<text x="597" y="263" class="name" text-anchor="start">west topdir 与 west config manifest.path</text>
+<text x="597" y="288" class="detail" text-anchor="start">在要构建的工作区执行</text>
+<path d="M580 301h590" class="divider"/>
+<circle cx="1170" cy="317" r="3.2" fill="#146876"/>
+<text x="1159" y="322" class="pin data" text-anchor="end">工作区与清单项目</text>
+</g>
+<g id="cfg"><rect x="1335" y="209" width="410" height="134" rx="7" class="node file"/>
+<text x="1352" y="239" class="name" text-anchor="start">.west/config → 活动清单</text>
+<text x="1352" y="264" class="detail" text-anchor="start">核对 manifest.file 和导入项</text>
+<text x="1352" y="288" class="detail" text-anchor="start">教材下游由 west.yml 导入 hc32/west.yml</text>
+<path d="M1335 301h410" class="divider"/>
+<circle cx="1335" cy="317" r="3.2" fill="#146876"/>
+<text x="1346" y="322" class="pin data" text-anchor="start">工作区与清单项目</text>
+<circle cx="1745" cy="317" r="3.2" fill="#146876"/>
+<text x="1734" y="322" class="pin data" text-anchor="end">解析导入</text>
+</g>
+<g id="list"><rect x="1910" y="204" width="510" height="168" rx="7" class="node tool"/>
+<text x="1927" y="234" class="name" text-anchor="start">west list --all</text>
+<text x="1927" y="259" class="detail" text-anchor="start">按 name 精确匹配，再查是否活动、revision 与 abspath</text>
+<path d="M1910 272h510" class="divider"/>
+<circle cx="1910" cy="317" r="3.2" fill="#146876"/>
+<text x="1921" y="322" class="pin data" text-anchor="start">解析导入</text>
+<circle cx="2420" cy="288" r="3.2" fill="#146876"/>
+<text x="2409" y="293" class="pin data" text-anchor="end">活动项目</text>
+<circle cx="2420" cy="317" r="3.2" fill="#146876"/>
+<text x="2409" y="322" class="pin data" text-anchor="end">解析成功且确实缺项</text>
+<circle cx="2420" cy="346" r="3.2" fill="#146876"/>
+<text x="2409" y="351" class="pin data" text-anchor="end">被筛除</text>
+</g>
+<g id="managed"><rect x="2565" y="180" width="360" height="134" rx="7" class="node tool"/>
+<text x="2582" y="210" class="name" text-anchor="start">清单已声明且项目活动</text>
+<text x="2582" y="235" class="detail" text-anchor="start">缺源码时执行 west update hal_xhsc</text>
+<text x="2582" y="259" class="detail" text-anchor="start">已有检出先查 HEAD 和改动</text>
+<path d="M2565 272h360" class="divider"/>
+<circle cx="2565" cy="288" r="3.2" fill="#146876"/>
+<text x="2576" y="293" class="pin data" text-anchor="start">活动项目</text>
+<circle cx="2925" cy="288" r="3.2" fill="#146876"/>
+<text x="2914" y="293" class="pin data" text-anchor="end">清单 path</text>
+</g>
+<g id="other"><rect x="2515" y="516" width="460" height="163" rx="7" class="node tool"/>
+<text x="2532" y="546" class="name" text-anchor="start">全部项目中没有该名称</text>
+<text x="2532" y="571" class="detail" text-anchor="start">按 URL 和指定 SHA 用 Git 检出，或解压该提交归档</text>
+<text x="2532" y="595" class="detail" text-anchor="start">清单解析失败要先修复，不能按缺项处理</text>
+<path d="M2515 608h460" class="divider"/>
+<circle cx="2515" cy="624" r="3.2" fill="#146876"/>
+<text x="2526" y="629" class="pin data" text-anchor="start">解析成功且确实缺项</text>
+<circle cx="2515" cy="653" r="3.2" fill="#146876"/>
+<text x="2526" y="658" class="pin data" text-anchor="start">URL 与固定提交</text>
+<circle cx="2975" cy="638.5" r="3.2" fill="#146876"/>
+<text x="2964" y="643.5" class="pin data" text-anchor="end">自主选择的目录</text>
+</g>
+<g id="inactive"><rect x="2515" y="360" width="260" height="110" rx="7" class="node result"/>
+<text x="2532" y="390" class="name" text-anchor="start">仅 --all 列出</text>
+<text x="2532" y="415" class="detail" text-anchor="start">先核对项目筛选与默认发现范围</text>
+<path d="M2515 428h260" class="divider"/>
+<circle cx="2515" cy="444" r="3.2" fill="#146876"/>
+<text x="2526" y="449" class="pin data" text-anchor="start">被筛除</text>
+</g>
+<g id="root"><rect x="3070" y="525.5" width="580" height="168" rx="7" class="node file"/>
+<text x="3087" y="555.5" class="name" text-anchor="start">核对实际模块根 R</text>
+<text x="3087" y="580.5" class="detail" text-anchor="start">读 R/zephyr/module.yml 和设备头，核对 Git HEAD 或归档依据</text>
+<path d="M3070 593.5h580" class="divider"/>
+<circle cx="3070" cy="609.5" r="3.2" fill="#146876"/>
+<text x="3081" y="614.5" class="pin data" text-anchor="start">清单 path</text>
+<circle cx="3070" cy="638.5" r="3.2" fill="#146876"/>
+<text x="3081" y="643.5" class="pin data" text-anchor="start">自主选择的目录</text>
+<circle cx="3070" cy="667.5" r="3.2" fill="#146876"/>
+<text x="3081" y="672.5" class="pin data" text-anchor="start">对照版本</text>
+<circle cx="3650" cy="638.5" r="3.2" fill="#146876"/>
+<text x="3639" y="643.5" class="pin data" text-anchor="end">已核对的 R</text>
+</g>
+<g id="next"><rect x="3745" y="530.5" width="420" height="134" rx="7" class="node result"/>
+<text x="3762" y="560.5" class="name" text-anchor="start">交给 zephyr_module.py</text>
+<text x="3762" y="585.5" class="detail" text-anchor="start">活动清单供默认发现，清单外目录显式提供</text>
+<text x="3762" y="609.5" class="detail" text-anchor="start">模块被识别后再按 Kconfig 与 CMake 选择源码</text>
+<path d="M3745 622.5h420" class="divider"/>
+<circle cx="3745" cy="638.5" r="3.2" fill="#146876"/>
+<text x="3756" y="643.5" class="pin data" text-anchor="start">已核对的 R</text>
 </g>
 </g></svg>

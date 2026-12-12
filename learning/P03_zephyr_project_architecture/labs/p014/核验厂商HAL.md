@@ -2,121 +2,142 @@
 
 <a id="section-4-3"></a>
 
-# 取得 HC32 厂商 HAL 并核验来源
+# 在当前工作区取得 HC32 HAL 并确认实际版本
 
-本实验给 UYUP-RPI-A-2.5 的 HC32F4A0PITB 准备厂商库。先在 UCRT64 确认活动清单与已有目录，按条件复用或下载 HAL，最后核对模块入口、器件头和修订。
+从 [GitHub 申请与提交记录](../../P004_HC32与外部源码模块接入.md#hal-origin)得到两个输入。仓库是 [zephyrproject-rtos/hal_xhsc](https://github.com/zephyrproject-rtos/hal_xhsc)，配套移植的 HAL 提交为 `a84e04900616f68097d80cda2e89eaa8af3afadd`。这串 ID 属于 HAL 仓库。只准备 AN386 或做[新模块实验](厂商模块接入实验.md)时无需下载它。
 
-## 查询当前工作区的清单
+本页各块在同一个 Windows UCRT64 终端执行。先进入实验用的 Zephyr 源码根，按 [P02 的环境准备](../../../P02_zephyr_make_project/labs/p008/UCRT64首次构建.md)激活项目 venv。已经使用独立归档、没有 west 工作区的读者可直接去第二节。
 
-CMSIS 已在 P005 下载。现在使用同一 west 工作区核对 HC32 HAL 是否在清单中；以下只读查询不下载、不修改清单：
-
-本块附件：[复制完整命令](../../commands/current/P004_HC32与外部源码模块接入/001-bash.txt)。
+## 先查当前清单和已有检出
 
 ```bash
-# P004 4.3：只读确认当前清单是否声明 hal_xhsc
-# 起点为当前终端 ZEPHYR_BASE 指向的 Zephyr 源码根。
-# Windows UCRT64；P006 工作区与 .venv 已就绪；只读、不下载。
-cd "$ZEPHYR_BASE"
-source .venv/Scripts/activate
-west list --all -f '{name}' | grep -x 'hal_xhsc'
-west list hal_xhsc
-```
-
-CMSIS 的已声明项目已在 P005 核验。这里 HAL 的精确匹配无输出，单项查询报告 unknown project。在整个 `west list --all` 成功的前提下，这证明当前清单缺该项，不是网络故障。若 list 本身失败，先处理工作区或清单解析。独立 HAL 查询原件为 [核对清单是否收录 HAL](../../commands/current/P004_HC32与外部源码模块接入/complete/query-hal-project.txt)。
-
-## 选择源码目录并核验版本
-
-**准备 HC32F4A0 主线时才执行本节；只进行 MPS2 对照构建时跳过这次下载。** 4.2 已确认当前官方清单没有 `hal_xhsc`，因此不能直接写 `west update hal_xhsc`。这与 CMSIS 已有清单项不同。先在 [hal_xhsc 固定提交](../../../../modules/hal/xhsc/) 核对 `hc32_ddl/hc32f4a0/soc/hc32f4a0.h` 和 `drivers/inc/hc32_ll_usart.h`，确认芯片和 API 与本次移植匹配。
-
-首次获取时，将 HAL 克隆到与 Zephyr 源码根同级的 `hal_xhsc` 目录。已有 `hal_xhsc-zephyr` 的读者可直接使用原目录。两者的模块名都由 `zephyr/module.yml` 声明；许可证和 DDL 源码随厂商库提供。
-
-本块附件：[复制完整命令](../../commands/current/P004_HC32与外部源码模块接入/002-bash.txt)。
-
-```bash
-# P004 4.3：没有可复用 HAL 时下载固定修订
-# 起点为当前终端 ZEPHYR_BASE 指向的 Zephyr 源码根。
-# Windows UCRT64；仅准备 HC32 且没有可复用 HAL 根时下载。
-# 已有 hal_xhsc-zephyr 等完整目录时跳过此块，不再克隆第二份。
-cd "$ZEPHYR_BASE"
-test ! -e ../hal_xhsc && \
-  git clone --no-checkout https://github.com/zephyrproject-rtos/hal_xhsc \
-    ../hal_xhsc && \
-  git -C ../hal_xhsc checkout --detach \
-    a84e04900616f68097d80cda2e89eaa8af3afadd
-```
-
-本例采用提交 `a84e04900616f68097d80cda2e89eaa8af3afadd`。Git 副本可用 HEAD 核对修订，源码归档则依据发布记录或摘要核对。下面的文件检查用来确认模块入口和器件支持是否齐全。
-
-已有目录时先核对原来的来源和内容，不删除重下。若是之前按同一固定修订解压的完整 ZIP，可继续复用；它没有 `.git`，应以原下载记录核对基线。下面从同一源码根选择实际 HAL 根：优先使用已经存在的 `../hal_xhsc`，否则使用已有 `../hal_xhsc-zephyr`，把选择存进当前终端的 `HAL_DIR`。两种来源都先检查模块入口，再检查芯片与 DDL 文件；任一 `test` 失败，后续检查就停止，不能把最后的成功提示当成已有结果。
-
-本块附件：[复制完整命令](../../commands/current/P004_HC32与外部源码模块接入/003-bash.txt)。
-
-```bash
-# P004 4.3：选择已有 HAL 根并核对模块入口及器件文件
-# 起点为当前终端 ZEPHYR_BASE 指向的 Zephyr 源码根。
-# Windows UCRT64；从主线源码根选择实际 HAL 根，不创建或移动目录。
-cd "$ZEPHYR_BASE"
-HAL_DIR=../hal_xhsc
-if [ ! -d "$HAL_DIR" ]; then
-  HAL_DIR=../hal_xhsc-zephyr
-fi
-printf '检查实际 HAL 根：%s\n' "$HAL_DIR"
-test -f "$HAL_DIR/zephyr/module.yml" &&
-cat "$HAL_DIR/zephyr/module.yml" &&
-test -f "$HAL_DIR/hc32_ddl/hc32f4a0/soc/hc32f4a0.h" &&
-test -f "$HAL_DIR/hc32_ddl/hc32f4a0/drivers/inc/hc32_ll_usart.h" &&
-printf 'HAL file checks OK\n'
-```
-
-只有最后打印 `HAL file checks OK`，才表示这里列出的三个文件均存在。若入口文件缺失，检查所打印的实际根是否正确；不继续配置应用。有 `.git` 的目录再核对 HEAD，没有 `.git` 则保留原归档来源记录：
-
-本块附件：[复制完整命令](../../commands/current/P004_HC32与外部源码模块接入/004-bash.txt)。
-
-```bash
-# P004 4.3：选择实际 HAL 根并核对 Git 或原归档版本依据
-# 起点为当前终端 ZEPHYR_BASE 指向的 Zephyr 源码根。
-# Windows UCRT64；先选择已有实际 HAL 根，再判断是否有 Git 版本证据。
-cd "$ZEPHYR_BASE"
-HAL_DIR=../hal_xhsc
-if [ ! -d "$HAL_DIR" ]; then
-  HAL_DIR=../hal_xhsc-zephyr
-fi
-if [ -e "$HAL_DIR/.git" ]; then
-  git -C "$HAL_DIR" rev-parse HEAD
-else
-  printf '当前目录无 .git；请依据原归档/导入记录核对版本。\n'
-fi
-```
-
-完成文件核验后，接下来说明这个主线目录交给谁、在哪里引入，以及怎样核对接入结果。
-
-<a id="section-4-3-1"></a>
-
-## 4.3.1　已有目录优先的获取分支
-
-以下命令会先检查两个常用目录。已有任一目录时直接返回，两个目录均不存在时才获取配套修订。它与上一节的首次下载命令任选其一。[HAL 固定修订](https://github.com/zephyrproject-rtos/hal_xhsc/tree/a84e04900616f68097d80cda2e89eaa8af3afadd)
-
-本块附件：[复制完整命令](../../commands/current/P004_HC32与外部源码模块接入/005-bash.txt)。
-
-```bash
-# P004 4.3.1：检查两个常用目录后才下载 HAL 的分支
-# 起点为当前终端 ZEPHYR_BASE 指向的 Zephyr 源码根。
-# 仅HC32分支；尚无本系列配套HAL目录时执行；Windows UCRT64；有网络访问。
-# 已有目录保留原位，版本按原下载记录核对；本块不会覆盖或改名。
+# UCRT64，当前目录是 Zephyr 源码根，west 已可用。先固定后续命令的起点。
+export ZEPHYR_BASE="$(cygpath -am .)"
 (
 set -eu
-cd "$ZEPHYR_BASE/.."
-if test -e hal_xhsc || test -e hal_xhsc-zephyr; then
-  printf '%s\n' '发现已有HAL目录；先核对来源、版本和内容，直接复用真实根。'
-  exit 0
-fi
-git clone --no-checkout https://github.com/zephyrproject-rtos/hal_xhsc hal_xhsc
-git -C hal_xhsc checkout --detach a84e04900616f68097d80cda2e89eaa8af3afadd
-test -f hal_xhsc/zephyr/module.yml
-test -f hal_xhsc/hc32_ddl/hc32f4a0/soc/hc32f4a0.h
+test -f scripts/zephyr_module.py
+# topdir 定位工作区，path 相对工作区根，file 相对清单项目。未单独指定文件名时通常是 west.yml。
+west topdir
+west config manifest.path
+west config manifest.file || printf '%s\n' '请核对 .west/config 中的文件名，默认 west.yml'
+# --all 也列出被筛除的项目。先让两次清单解析成功，再对照项目名和版本。
+all="$(west list --all -f '{name} {revision} {abspath}')"
+active="$(west list -f '{name} {revision} {abspath}')"
+printf '%s\n' "$all" | grep '^hal_xhsc ' || printf '%s\n' '全部项目中未找到 hal_xhsc'
+printf '%s\n' "$active" | grep '^hal_xhsc ' || printf '%s\n' '活动项目中未找到 hal_xhsc'
 )
 ```
 
-完整块为 [当前命令索引](../../commands/current/P004_HC32与外部源码模块接入/README.md)。两种获取方式都不创建板、设备树或驱动。
+[复制查询命令](../../commands/current/P004_HC32与外部源码模块接入/001-bash.txt)。若任一 `west list` 失败，先处理工作区或导入错误。若项目改过名，按 `west list --all -f '{name} {url}'` 的仓库 URL 反查实际名称。接下来只走符合当前状态的一条路线。
 
-[辨认厂商包中的设备头、启动代码与 DDL](../../P004_HC32与外部源码模块接入.md#section-4-4)。
+**两次都找到。** 用 `west list hal_xhsc -f '{url} {revision} {abspath}'` 检查 URL 和版本。若清单固定在本章的 SHA，而且工作区内还没有这份源码，在同一终端运行下面一块。已有检出时跳过更新，直接核对实际 HEAD。
+
+```bash
+# Windows UCRT64，已确认项目活动且 URL 正确。只在缺少目标目录且版本匹配时允许下载。
+(
+set -eu
+cd "$ZEPHYR_BASE"
+test "$(west list hal_xhsc -f '{revision}')" = a84e04900616f68097d80cda2e89eaa8af3afadd
+dest="$(west list hal_xhsc -f '{abspath}')"
+test ! -e "$dest" || { echo '目标已存在，先核对 HEAD 和本地改动。' >&2; exit 1; }
+# west 按当前清单的 URL、revision 和 path 取得这一个项目。
+west update hal_xhsc
+)
+```
+
+**只在全部项目里找到。** 先检查 `west config manifest.group-filter`、项目所属的组和工作区的项目过滤设置。即使磁盘上已有检出，也要确认默认模块记录里是否包含它。
+
+**清单缺项，或工作区修订不适合本例。** 先查是否已有可信副本。若清单写的是 `HEAD`，以实际检出提交为准。需要保留原项目时，可在另一个目录独立取得固定提交，再走[显式完整列表构建](构建HC32问候程序.md)，不用改原清单。
+
+## 取得清单外的固定版本
+
+从 Zephyr 源码根取得一份独立副本，示例放在同级的 `hal_xhsc`。已有合适副本时直接去文件核验。也可以选择下方的[已有目录优先](#section-4-3-1)命令。
+
+```bash
+# Windows UCRT64，在 Zephyr 源码根执行。需要能访问 GitHub，目标目录尚不存在。
+(
+set -eu
+test -f scripts/zephyr_module.py
+test ! -e ../hal_xhsc || { echo '目录已存在，先核对版本。' >&2; exit 1; }
+rev=a84e04900616f68097d80cda2e89eaa8af3afadd
+# --no-checkout 先取仓库对象。-C 切到新仓库，--detach 取固定的 HAL 提交。
+git clone --no-checkout https://github.com/zephyrproject-rtos/hal_xhsc ../hal_xhsc
+git -C ../hal_xhsc checkout --detach "$rev"
+test "$(git -C ../hal_xhsc rev-parse HEAD)" = "$rev"
+)
+```
+
+![Git 只向新目录检出固定 HAL 修订，再核对版本和器件文件](../../assets/p004-fetch-hal.svg)
+
+[复制首次下载命令](../../commands/current/P004_HC32与外部源码模块接入/002-bash.txt)。没有 Git 时，打开[固定提交的源码树](https://github.com/zephyrproject-rtos/hal_xhsc/tree/a84e04900616f68097d80cda2e89eaa8af3afadd)，选择 **Code → Download ZIP**，或使用[同一提交的 ZIP](https://github.com/zephyrproject-rtos/hal_xhsc/archive/a84e04900616f68097d80cda2e89eaa8af3afadd.zip)。解压后可保留长目录名。选择直接包含 `zephyr` 与 `hc32_ddl` 的目录。保留下载 URL、完整提交号与归档摘要，解压目录名不能单独证明版本。
+
+<a id="section-4-3-1"></a>
+
+### 已有目录优先的获取分支
+
+仅当你采用这两种同级目录名之一时使用下面的独立块。它与上面的首次下载命令任选其一，不探测其他位置。工作区已托管 HAL 时，先使用清单给出的路径。
+
+```bash
+# Windows UCRT64，在 Zephyr 源码根执行。已有目录先保留，未找到时才下载固定提交。
+(
+set -eu
+test -f scripts/zephyr_module.py
+if test -e ../hal_xhsc || test -e ../hal_xhsc-zephyr; then
+  echo '发现已有目录，请在下一步核对入口和版本。'
+  exit 0
+fi
+rev=a84e04900616f68097d80cda2e89eaa8af3afadd
+git clone --no-checkout https://github.com/zephyrproject-rtos/hal_xhsc ../hal_xhsc
+git -C ../hal_xhsc checkout --detach "$rev"
+test "$(git -C ../hal_xhsc rev-parse HEAD)" = "$rev"
+)
+```
+
+[复制条件下载命令](../../commands/current/P004_HC32与外部源码模块接入/005-bash.txt)。
+
+## 选定唯一的模块根，核对所需文件和版本
+
+从 Zephyr 源码根执行。提示时粘贴上面查出的 `abspath` 或自己选择的相对目录，例如 `../hal_xhsc`、`../hal_xhsc-zephyr` 或 `../modules/hal/xhsc`。不要把 `zephyr/module.yml` 文件名也粘进去。
+
+```bash
+# Windows UCRT64，Zephyr 源码根。让后续实验沿用同一份已检查的 HAL。
+export ZEPHYR_BASE="$(cygpath -am .)"
+unset HAL_XHSC_DIR
+read -r -p "HAL 根目录（不带引号）> " hal_input
+# 转成传给 Windows CMake 的绝对路径，逐项核对入口、设备头、接口和实现。
+if test -n "$hal_input" && hal_root="$(cygpath -am "$hal_input")" &&
+   test -f "$hal_root/zephyr/module.yml" &&
+   test -f "$hal_root/CMakeLists.txt" &&
+   test -f "$hal_root/hc32_ddl/hc32f4a0/soc/hc32f4a0.h" &&
+   test -f "$hal_root/hc32_ddl/hc32f4a0/drivers/inc/hc32_ll_usart.h" &&
+   test -f "$hal_root/hc32_ddl/hc32f4a0/drivers/src/hc32_ll_usart.c"; then
+  export HAL_XHSC_DIR="$hal_root"
+  cat "$HAL_XHSC_DIR/zephyr/module.yml"
+  printf 'HAL_XHSC_DIR=%s\n' "$HAL_XHSC_DIR"
+else
+  echo '入口或器件文件缺失，请重新选择模块根。' >&2
+fi
+```
+
+[复制文件检查命令](../../commands/current/P004_HC32与外部源码模块接入/003-bash.txt)。确认输出包含 `name: hal_xhsc` 和 `cmake: .`。同一窗口继续检查版本。
+
+```bash
+# Windows UCRT64，已执行文件检查。Git 副本同时核对来源、提交和本地改动。
+(
+set -eu
+cd "${HAL_XHSC_DIR:?请先选定 HAL 根}"
+if test -e .git; then
+  git remote -v
+  git rev-parse HEAD
+  git status --short
+  test "$(git rev-parse HEAD)" = a84e04900616f68097d80cda2e89eaa8af3afadd ||
+    { echo 'HEAD 与示例不同，先判断是否需要独立副本。' >&2; exit 1; }
+else
+  echo '当前根没有 .git，请按下载 URL、归档摘要和来源记录核对。'
+fi
+)
+```
+
+[复制版本检查命令](../../commands/current/P004_HC32与外部源码模块接入/004-bash.txt)。若 HEAD 不符或 `git status --short` 有输出，先确认差异。不要在已有工作副本上直接改写历史或覆盖文件。没有来源记录的归档只能确认文件布局，不能声称已验证提交。
+
+[返回 4.4 辨认设备头、启动代码与 DDL](../../P004_HC32与外部源码模块接入.md#section-4-4) · [比较模块发现记录](检查模块发现.md)
