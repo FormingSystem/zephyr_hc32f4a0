@@ -1,45 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="580" viewBox="0 0 760 580" role="img" aria-labelledby="title desc">
-<title id="title">从 C 输入到目标芯片执行的构建链</title>
-<desc id="desc">从 C 输入到目标芯片执行的构建链。原创教学示意；箭头与颜色含义见图内图例和正文。</desc>
-<defs>
-<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1769aa"/></marker>
-<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7540a0"/></marker>
-<marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#b45b13"/></marker>
-<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#217346"/></marker>
-<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#667080"/></marker>
-</defs>
-<rect width="760" height="100%" fill="#fff"/>
-<g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="16" fill="#243447">
-<rect x="25" y="25" width="220" height="65" rx="8" fill="#e8f2fc" stroke="#1769aa" stroke-width="1.5"/>
-<text x="135.0" y="63.5" text-anchor="middle" font-weight="700">C / 头文件</text>
-<rect x="270" y="25" width="220" height="65" rx="8" fill="#fff0df" stroke="#b45b13" stroke-width="1.5"/>
-<text x="380.0" y="63.5" text-anchor="middle" font-weight="700">预处理 → .i</text>
-<rect x="515" y="25" width="220" height="65" rx="8" fill="#fff0df" stroke="#b45b13" stroke-width="1.5"/>
-<text x="625.0" y="63.5" text-anchor="middle" font-weight="700">编译 → .s</text>
-<rect x="515" y="165" width="220" height="65" rx="8" fill="#fff0df" stroke="#b45b13" stroke-width="1.5"/>
-<text x="625.0" y="203.5" text-anchor="middle" font-weight="700">汇编 → .o</text>
-<rect x="270" y="165" width="220" height="65" rx="8" fill="#fff0df" stroke="#b45b13" stroke-width="1.5"/>
-<text x="380.0" y="203.5" text-anchor="middle" font-weight="700">链接 → ELF</text>
-<rect x="25" y="165" width="220" height="65" rx="8" fill="#e8f5ec" stroke="#217346" stroke-width="1.5"/>
-<text x="135.0" y="203.5" text-anchor="middle" font-weight="700">导出 BIN / HEX</text>
-<polyline points="245,57 270,57" fill="none" stroke="#1769aa" stroke-width="2" marker-end="url(#blue)"/>
-<polyline points="490,57 515,57" fill="none" stroke="#1769aa" stroke-width="2" marker-end="url(#blue)"/>
-<polyline points="625,90 625,165" fill="none" stroke="#b45b13" stroke-width="2" marker-end="url(#orange)"/>
-<polyline points="515,197 490,197" fill="none" stroke="#b45b13" stroke-width="2" marker-end="url(#orange)"/>
-<polyline points="270,197 245,197" fill="none" stroke="#217346" stroke-width="2" marker-end="url(#green)"/>
-<rect x="270" y="315" width="465" height="80" rx="8" fill="#f1eafa" stroke="#7540a0" stroke-width="1.5"/>
-<text x="502.5" y="349.0" text-anchor="middle" font-weight="700">链接输入：各 .o + 启动对象 + 库</text>
-<text x="502.5" y="373.0" text-anchor="middle">布局规则：代码 / 数据 / 向量放在哪里</text>
-<polyline points="380,315 380,230" fill="none" stroke="#7540a0" stroke-width="2" marker-end="url(#purple)"/>
-<rect x="25" y="445" width="710" height="65" rx="8" fill="#e8f5ec" stroke="#217346" stroke-width="1.5"/>
-<text x="380.0" y="483.5" text-anchor="middle" font-weight="700">下载到存储 → 芯片复位 → 读取向量 → 执行启动代码</text>
-<polyline points="135,230 135,445" fill="none" stroke="#217346" stroke-width="2" marker-end="url(#green)"/>
-<line x1="24" y1="553" x2="48" y2="553" stroke="#1769aa"/>
-<text x="54" y="558" text-anchor="start">源码</text>
-<line x1="108" y1="553" x2="132" y2="553" stroke="#b45b13"/>
-<text x="138" y="558" text-anchor="start">转换阶段</text>
-<line x1="224" y1="553" x2="248" y2="553" stroke="#7540a0"/>
-<text x="254" y="558" text-anchor="start">链接依赖</text>
-<line x1="340" y1="553" x2="364" y2="553" stroke="#217346"/>
-<text x="370" y="558" text-anchor="start">交付/执行</text>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2730" height="592" viewBox="0 0 2730 592">
+<title id="title">一份 C 程序怎样得到 ELF 和下载镜像？</title><desc id="desc">沿 main.c 向右看四个翻译阶段。GCC 驱动可连续调用这些工具；用 -E、-S、-c 才在指定阶段停下保留中间文件。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2730" height="592" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">一份 C 程序怎样得到 ELF 和下载镜像？</text>
+<text x="28" y="69" class="intro" text-anchor="start">沿 main.c 向右看四个翻译阶段。GCC 驱动可连续调用这些工具；用 -E、-S、-c 才在指定阶段停下保留中间文件。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-c-pp-0" class="net data" d="M335 110 H430" marker-end="url(#a-data)"/>
+<path id="wire-pp-cc-1" class="net data" d="M670 110 H765" marker-end="url(#a-data)"/>
+<path id="wire-cc-as-2" class="net data" d="M1105 110 H1200" marker-end="url(#a-data)"/>
+<path id="wire-as-ld-3" class="net data" d="M1560 110 H1587 V237 H1655" marker-end="url(#a-data)"/>
+<path id="wire-start-ld-4" class="net data" d="M1560 266 H1655" marker-end="url(#a-data)"/>
+<path id="wire-scr-ld-5" class="net data" d="M1560 422 H1587 V295 H1655" marker-end="url(#a-data)"/>
+<path id="wire-ld-dbg-6" class="net data" d="M1935 266 H2030" marker-end="url(#a-data)"/>
+<path id="wire-ld-oc-7" class="net data" d="M1935 266 H1962 V422 H2035" marker-end="url(#a-data)"/>
+<path id="wire-oc-flash-8" class="net data" d="M2285 422 H2385" marker-end="url(#a-data)"/>
+<circle cx="1962" cy="266" r="4" fill="#146876"/>
+<g id="c"><rect x="25" y="26" width="310" height="110" rx="7" class="node file"/>
+<text x="42" y="56" class="name" text-anchor="start">main.c 与所包含的头文件</text>
+<text x="42" y="81" class="detail" text-anchor="start">宏、声明和 C 语句</text>
+<path d="M25 94h310" class="divider"/>
+<circle cx="335" cy="110" r="3.2" fill="#146876"/>
+<text x="324" y="115" class="pin data" text-anchor="end">源文件与包含路径</text>
+</g>
+<g id="pp"><rect x="430" y="26" width="240" height="110" rx="7" class="node tool"/>
+<text x="447" y="56" class="name" text-anchor="start">预处理　gcc -E</text>
+<text x="447" y="81" class="detail" text-anchor="start">展开 #include 和宏</text>
+<path d="M430 94h240" class="divider"/>
+<circle cx="430" cy="110" r="3.2" fill="#146876"/>
+<text x="441" y="115" class="pin data" text-anchor="start">源文件与包含路径</text>
+<circle cx="670" cy="110" r="3.2" fill="#146876"/>
+<text x="659" y="115" class="pin data" text-anchor="end">main.i</text>
+</g>
+<g id="cc"><rect x="765" y="26" width="340" height="110" rx="7" class="node tool"/>
+<text x="782" y="56" class="name" text-anchor="start">编译　gcc -S</text>
+<text x="782" y="81" class="detail" text-anchor="start">按 Cortex-M 目标与优化选项生成汇编</text>
+<path d="M765 94h340" class="divider"/>
+<circle cx="765" cy="110" r="3.2" fill="#146876"/>
+<text x="776" y="115" class="pin data" text-anchor="start">main.i</text>
+<circle cx="1105" cy="110" r="3.2" fill="#146876"/>
+<text x="1094" y="115" class="pin data" text-anchor="end">main.s</text>
+</g>
+<g id="as"><rect x="1200" y="26" width="360" height="110" rx="7" class="node tool"/>
+<text x="1217" y="56" class="name" text-anchor="start">汇编　as</text>
+<text x="1217" y="81" class="detail" text-anchor="start">编码 Thumb 指令，记录段、符号和重定位</text>
+<path d="M1200 94h360" class="divider"/>
+<circle cx="1200" cy="110" r="3.2" fill="#146876"/>
+<text x="1211" y="115" class="pin data" text-anchor="start">main.s</text>
+<circle cx="1560" cy="110" r="3.2" fill="#146876"/>
+<text x="1549" y="115" class="pin data" text-anchor="end">main.o</text>
+</g>
+<g id="start"><rect x="1240" y="182" width="320" height="110" rx="7" class="node file"/>
+<text x="1257" y="212" class="name" text-anchor="start">startup.o、其他对象与库</text>
+<text x="1257" y="237" class="detail" text-anchor="start">startup.o 对 main 有符号引用</text>
+<path d="M1240 250h320" class="divider"/>
+<circle cx="1560" cy="266" r="3.2" fill="#146876"/>
+<text x="1549" y="271" class="pin data" text-anchor="end">其他链接输入</text>
+</g>
+<g id="scr"><rect x="1360" y="338" width="200" height="110" rx="7" class="node file"/>
+<text x="1377" y="368" class="name" text-anchor="start">链接脚本 .ld</text>
+<text x="1377" y="393" class="detail" text-anchor="start">定义内存区域与段布局</text>
+<path d="M1360 406h200" class="divider"/>
+<circle cx="1560" cy="422" r="3.2" fill="#146876"/>
+<text x="1549" y="427" class="pin data" text-anchor="end">段布局</text>
+</g>
+<g id="ld"><rect x="1655" y="153" width="280" height="168" rx="7" class="node tool"/>
+<text x="1672" y="183" class="name" text-anchor="start">链接　gcc 驱动 ld</text>
+<text x="1672" y="208" class="detail" text-anchor="start">排布段，解析引用，修正调用目标</text>
+<path d="M1655 221h280" class="divider"/>
+<circle cx="1655" cy="237" r="3.2" fill="#146876"/>
+<text x="1666" y="242" class="pin data" text-anchor="start">main.o</text>
+<circle cx="1655" cy="266" r="3.2" fill="#146876"/>
+<text x="1666" y="271" class="pin data" text-anchor="start">其他链接输入</text>
+<circle cx="1655" cy="295" r="3.2" fill="#146876"/>
+<text x="1666" y="300" class="pin data" text-anchor="start">段布局</text>
+<circle cx="1935" cy="266" r="3.2" fill="#146876"/>
+<text x="1924" y="271" class="pin data" text-anchor="end">固件 ELF</text>
+</g>
+<g id="dbg"><rect x="2030" y="182" width="260" height="110" rx="7" class="node tool"/>
+<text x="2047" y="212" class="name" text-anchor="start">调试器或 ELF 加载器</text>
+<text x="2047" y="237" class="detail" text-anchor="start">读取地址、符号或可加载段</text>
+<path d="M2030 250h260" class="divider"/>
+<circle cx="2030" cy="266" r="3.2" fill="#146876"/>
+<text x="2041" y="271" class="pin data" text-anchor="start">固件 ELF</text>
+</g>
+<g id="oc"><rect x="2035" y="338" width="250" height="110" rx="7" class="node tool"/>
+<text x="2052" y="368" class="name" text-anchor="start">objcopy</text>
+<text x="2052" y="393" class="detail" text-anchor="start">按所选格式导出可编程内容</text>
+<path d="M2035 406h250" class="divider"/>
+<circle cx="2035" cy="422" r="3.2" fill="#146876"/>
+<text x="2046" y="427" class="pin data" text-anchor="start">固件 ELF</text>
+<circle cx="2285" cy="422" r="3.2" fill="#146876"/>
+<text x="2274" y="427" class="pin data" text-anchor="end">.hex 或 .bin</text>
+</g>
+<g id="flash"><rect x="2385" y="338" width="320" height="110" rx="7" class="node result"/>
+<text x="2402" y="368" class="name" text-anchor="start">匹配目标的下载工具</text>
+<text x="2402" y="393" class="detail" text-anchor="start">HEX 自带地址；BIN 需另给装载地址</text>
+<path d="M2385 406h320" class="divider"/>
+<circle cx="2385" cy="422" r="3.2" fill="#146876"/>
+<text x="2396" y="427" class="pin data" text-anchor="start">.hex 或 .bin</text>
+</g>
 </g></svg>

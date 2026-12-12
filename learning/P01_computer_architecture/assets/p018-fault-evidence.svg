@@ -1,40 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="455" viewBox="0 0 760 455" role="img" aria-labelledby="title desc">
-<title id="title">故障诊断先确认状态有效再关联可信现场</title>
-<desc id="desc">故障诊断先确认状态有效再关联可信现场。原创教学示意；箭头与颜色含义见图内图例和正文。</desc>
-<defs>
-<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1769aa"/></marker>
-<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7540a0"/></marker>
-<marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#b45b13"/></marker>
-<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#217346"/></marker>
-<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#667080"/></marker>
-</defs>
-<rect width="760" height="100%" fill="#fff"/>
-<g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="16" fill="#243447">
-<rect x="225" y="20" width="310" height="60" rx="8" fill="#f1eafa" stroke="#7540a0" stroke-width="1.5"/>
-<text x="380.0" y="44.0" text-anchor="middle" font-weight="700">CPU 停在处理程序</text>
-<text x="380.0" y="68.0" text-anchor="middle">同一停点不等于同一种原因</text>
-<rect x="20" y="145" width="330" height="80" rx="8" fill="#e8f2fc" stroke="#1769aa" stroke-width="1.5"/>
-<text x="185.0" y="179.0" text-anchor="middle" font-weight="700">① 读异常编号和故障状态</text>
-<text x="185.0" y="203.0" text-anchor="middle">CFSR / HFSR：类型与升级</text>
-<rect x="410" y="145" width="330" height="80" rx="8" fill="#fff0df" stroke="#b45b13" stroke-width="1.5"/>
-<text x="575.0" y="179.0" text-anchor="middle" font-weight="700">② 检查栈与异常帧</text>
-<text x="575.0" y="203.0" text-anchor="middle">栈有效？入栈成功？帧类型？</text>
-<polyline points="300,80 300,110 185,110 185,145" fill="none" stroke="#1769aa" stroke-width="2" marker-end="url(#blue)"/>
-<polyline points="460,80 460,110 575,110 575,145" fill="none" stroke="#b45b13" stroke-width="2" marker-end="url(#orange)"/>
-<rect x="20" y="275" width="330" height="75" rx="8" fill="#e8f2fc" stroke="#1769aa" stroke-width="1.5"/>
-<text x="185.0" y="294.5" text-anchor="middle" font-weight="700">地址有效标志为 1 才用故障地址</text>
-<text x="185.0" y="318.5" text-anchor="middle">MMARVALID → MMFAR</text>
-<text x="185.0" y="342.5" text-anchor="middle">BFARVALID → BFAR</text>
-<rect x="410" y="275" width="330" height="75" rx="8" fill="#fff0df" stroke="#b45b13" stroke-width="1.5"/>
-<text x="575.0" y="306.5" text-anchor="middle" font-weight="700">确认帧可靠才取保存的 PC</text>
-<text x="575.0" y="330.5" text-anchor="middle">用 ELF / 反汇编查对应代码</text>
-<polyline points="185,225 185,275" fill="none" stroke="#1769aa" stroke-width="2" marker-end="url(#blue)"/>
-<polyline points="575,225 575,275" fill="none" stroke="#b45b13" stroke-width="2" marker-end="url(#orange)"/>
-<text x="25" y="392" text-anchor="start">不精确故障：保存的 PC 可能晚于最初出错访问；先保存证据再清状态。</text>
-<line x1="24" y1="428" x2="48" y2="428" stroke="#7540a0"/>
-<text x="54" y="433" text-anchor="start">观察起点</text>
-<line x1="140" y1="428" x2="164" y2="428" stroke="#1769aa"/>
-<text x="170" y="433" text-anchor="start">故障状态证据</text>
-<line x1="288" y1="428" x2="312" y2="428" stroke="#b45b13"/>
-<text x="318" y="433" text-anchor="start">现场可靠性</text>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1665" height="436" viewBox="0 0 1665 436">
+<title id="title">怎样从故障状态追到可信的现场？</title><desc id="desc">先留存证据再清状态。不精确故障的保存 PC 可能晚于最初出错的访问。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="1665" height="436" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">怎样从故障状态追到可信的现场？</text>
+<text x="28" y="69" class="intro" text-anchor="start">先留存证据再清状态。不精确故障的保存 PC 可能晚于最初出错的访问。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-stop-status-0" class="net data" d="M295 124.5 H390" marker-end="url(#a-data)"/>
+<path id="wire-status-addr-1" class="net data" d="M710 110 H805" marker-end="url(#a-data)"/>
+<path id="wire-status-f-2" class="net data" d="M710 139 H737 V266 H910" marker-end="url(#a-data)"/>
+<path id="wire-addr-av-3" class="net data" d="M1255 110 H1350" marker-end="url(#a-data)"/>
+<path id="wire-f-pc-4" class="net data" d="M1150 266 H1350" marker-end="url(#a-data)"/>
+<g id="stop"><rect x="25" y="40.5" width="270" height="110" rx="7" class="node cmd"/>
+<text x="42" y="70.5" class="name" text-anchor="start">CPU 停在异常处理程序</text>
+<text x="42" y="95.5" class="detail" text-anchor="start">先保留当前状态</text>
+<path d="M25 108.5h270" class="divider"/>
+<circle cx="295" cy="124.5" r="3.2" fill="#146876"/>
+<text x="284" y="129.5" class="pin data" text-anchor="end">处理程序停点</text>
+</g>
+<g id="status"><rect x="390" y="26" width="320" height="139" rx="7" class="node tool"/>
+<text x="407" y="56" class="name" text-anchor="start">读取异常编号、CFSR、HFSR</text>
+<text x="407" y="81" class="detail" text-anchor="start">辨认故障类型与是否升级</text>
+<path d="M390 94h320" class="divider"/>
+<circle cx="390" cy="124.5" r="3.2" fill="#146876"/>
+<text x="401" y="129.5" class="pin data" text-anchor="start">处理程序停点</text>
+<circle cx="710" cy="110" r="3.2" fill="#146876"/>
+<text x="699" y="115" class="pin data" text-anchor="end">故障状态位</text>
+<circle cx="710" cy="139" r="3.2" fill="#146876"/>
+<text x="699" y="144" class="pin data" text-anchor="end">入栈状态与现场</text>
+</g>
+<g id="addr"><rect x="805" y="26" width="450" height="110" rx="7" class="node tool"/>
+<text x="822" y="56" class="name" text-anchor="start">检查地址有效位</text>
+<text x="822" y="81" class="detail" text-anchor="start">MMARVALID 判断 MMFAR，BFARVALID 判断 BFAR</text>
+<path d="M805 94h450" class="divider"/>
+<circle cx="805" cy="110" r="3.2" fill="#146876"/>
+<text x="816" y="115" class="pin data" text-anchor="start">故障状态位</text>
+<circle cx="1255" cy="110" r="3.2" fill="#146876"/>
+<text x="1244" y="115" class="pin data" text-anchor="end">有效时读取地址</text>
+</g>
+<g id="f"><rect x="910" y="182" width="240" height="110" rx="7" class="node tool"/>
+<text x="927" y="212" class="name" text-anchor="start">检查异常帧能否使用</text>
+<text x="927" y="237" class="detail" text-anchor="start">核对栈、入栈错误与帧类型</text>
+<path d="M910 250h240" class="divider"/>
+<circle cx="910" cy="266" r="3.2" fill="#146876"/>
+<text x="921" y="271" class="pin data" text-anchor="start">入栈状态与现场</text>
+<circle cx="1150" cy="266" r="3.2" fill="#146876"/>
+<text x="1139" y="271" class="pin data" text-anchor="end">可信的栈帧</text>
+</g>
+<g id="av"><rect x="1350" y="26" width="250" height="110" rx="7" class="node result"/>
+<text x="1367" y="56" class="name" text-anchor="start">有效的故障地址</text>
+<text x="1367" y="81" class="detail" text-anchor="start">结合访问宽度和地址映射定位</text>
+<path d="M1350 94h250" class="divider"/>
+<circle cx="1350" cy="110" r="3.2" fill="#146876"/>
+<text x="1361" y="115" class="pin data" text-anchor="start">有效时读取地址</text>
+</g>
+<g id="pc"><rect x="1350" y="182" width="290" height="110" rx="7" class="node result"/>
+<text x="1367" y="212" class="name" text-anchor="start">保存的 PC → 对应 ELF</text>
+<text x="1367" y="237" class="detail" text-anchor="start">帧可信时才用反汇编解释现场</text>
+<path d="M1350 250h290" class="divider"/>
+<circle cx="1350" cy="266" r="3.2" fill="#146876"/>
+<text x="1361" y="271" class="pin data" text-anchor="start">可信的栈帧</text>
+</g>
 </g></svg>

@@ -1,0 +1,85 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1775" height="650" viewBox="0 0 1775 650">
+<title id="title">由同一份 probe.c 核对预期与实际 Thumb 指令</title><desc id="desc">在练习目录操作。先预测一次加载和一次加法，再比较目标文件反汇编；下一轮只改一个编译条件。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="1775" height="650" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">由同一份 probe.c 核对预期与实际 Thumb 指令</text>
+<text x="28" y="69" class="intro" text-anchor="start">在练习目录操作。先预测一次加载和一次加法，再比较目标文件反汇编；下一轮只改一个编译条件。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-tools-gcc-0" class="net data" d="M455 110 H482 V266 H550" marker-end="url(#a-data)"/>
+<path id="wire-tools-od-1" class="net data" d="M455 139 H477 q5 -9 10 0 H965" marker-end="url(#a-data)"/>
+<path id="wire-flags-gcc-2" class="net data" d="M455 295 H550" marker-end="url(#a-data)"/>
+<path id="wire-src-gcc-3" class="net data" d="M455 451 H482 V324 H550" marker-end="url(#a-data)"/>
+<path id="wire-src-pred-4" class="net data" d="M455 480 H1045" marker-end="url(#a-data)"/>
+<path id="wire-gcc-od-5" class="net data" d="M870 295 H897 V168 H965" marker-end="url(#a-data)"/>
+<path id="wire-od-res-6" class="net data" d="M1355 153.5 H1450" marker-end="url(#a-data)"/>
+<path id="wire-pred-res-7" class="net data" d="M1275 480 H1382 V182.5 H1450" marker-end="url(#a-data)"/>
+<g id="tools"><rect x="95" y="26" width="360" height="139" rx="7" class="node file"/>
+<text x="112" y="56" class="name" text-anchor="start">主机安装的交叉工具</text>
+<text x="112" y="81" class="detail" text-anchor="start">核对 gcc、objdump 的位置、版本与目标</text>
+<path d="M95 94h360" class="divider"/>
+<circle cx="455" cy="110" r="3.2" fill="#146876"/>
+<text x="444" y="115" class="pin data" text-anchor="end">交叉编译器</text>
+<circle cx="455" cy="139" r="3.2" fill="#146876"/>
+<text x="444" y="144" class="pin data" text-anchor="end">反汇编程序</text>
+</g>
+<g id="flags"><rect x="25" y="211" width="430" height="110" rx="7" class="node cmd"/>
+<text x="42" y="241" class="name" text-anchor="start">本次目标与优化选项</text>
+<text x="42" y="266" class="detail" text-anchor="start">-mcpu=cortex-m7、-mthumb、浮点 ABI、-O…</text>
+<path d="M25 279h430" class="divider"/>
+<circle cx="455" cy="295" r="3.2" fill="#146876"/>
+<text x="444" y="300" class="pin data" text-anchor="end">选项</text>
+</g>
+<g id="src"><rect x="235" y="367" width="220" height="139" rx="7" class="node file"/>
+<text x="252" y="397" class="name" text-anchor="start">probe.c</text>
+<text x="252" y="422" class="detail" text-anchor="start">保留本轮使用的探针函数</text>
+<path d="M235 435h220" class="divider"/>
+<circle cx="455" cy="451" r="3.2" fill="#146876"/>
+<text x="444" y="456" class="pin data" text-anchor="end">C 源文件</text>
+<circle cx="455" cy="480" r="3.2" fill="#146876"/>
+<text x="444" y="485" class="pin data" text-anchor="end">源码语义</text>
+</g>
+<g id="pred"><rect x="1045" y="396" width="230" height="110" rx="7" class="node reg"/>
+<text x="1062" y="426" class="name" text-anchor="start">从 C 语义作预测</text>
+<text x="1062" y="451" class="detail" text-anchor="start">记录读宽度和预期算术动作</text>
+<path d="M1045 464h230" class="divider"/>
+<circle cx="1045" cy="480" r="3.2" fill="#146876"/>
+<text x="1056" y="485" class="pin data" text-anchor="start">源码语义</text>
+<circle cx="1275" cy="480" r="3.2" fill="#146876"/>
+<text x="1264" y="485" class="pin data" text-anchor="end">预期访问与计算</text>
+</g>
+<g id="gcc"><rect x="550" y="182" width="320" height="168" rx="7" class="node tool"/>
+<text x="567" y="212" class="name" text-anchor="start">arm-none-eabi-gcc -c</text>
+<text x="567" y="237" class="detail" text-anchor="start">把探针编译成目标文件</text>
+<path d="M550 250h320" class="divider"/>
+<circle cx="550" cy="266" r="3.2" fill="#146876"/>
+<text x="561" y="271" class="pin data" text-anchor="start">交叉编译器</text>
+<circle cx="550" cy="295" r="3.2" fill="#146876"/>
+<text x="561" y="300" class="pin data" text-anchor="start">选项</text>
+<circle cx="550" cy="324" r="3.2" fill="#146876"/>
+<text x="561" y="329" class="pin data" text-anchor="start">C 源文件</text>
+<circle cx="870" cy="295" r="3.2" fill="#146876"/>
+<text x="859" y="300" class="pin data" text-anchor="end">build/probe.o</text>
+</g>
+<g id="od"><rect x="965" y="55" width="390" height="139" rx="7" class="node tool"/>
+<text x="982" y="85" class="name" text-anchor="start">arm-none-eabi-objdump -dr</text>
+<text x="982" y="110" class="detail" text-anchor="start">按目标解码，显示指令和重定位</text>
+<path d="M965 123h390" class="divider"/>
+<circle cx="965" cy="139" r="3.2" fill="#146876"/>
+<text x="976" y="144" class="pin data" text-anchor="start">反汇编程序</text>
+<circle cx="965" cy="168" r="3.2" fill="#146876"/>
+<text x="976" y="173" class="pin data" text-anchor="start">build/probe.o</text>
+<circle cx="1355" cy="153.5" r="3.2" fill="#146876"/>
+<text x="1344" y="158.5" class="pin data" text-anchor="end">反汇编文本</text>
+</g>
+<g id="res"><rect x="1450" y="69.5" width="300" height="139" rx="7" class="node result"/>
+<text x="1467" y="99.5" class="name" text-anchor="start">对照预测与实际指令</text>
+<text x="1467" y="124.5" class="detail" text-anchor="start">下轮只改一个条件，另存输出再比较</text>
+<path d="M1450 137.5h300" class="divider"/>
+<circle cx="1450" cy="153.5" r="3.2" fill="#146876"/>
+<text x="1461" y="158.5" class="pin data" text-anchor="start">反汇编文本</text>
+<circle cx="1450" cy="182.5" r="3.2" fill="#146876"/>
+<text x="1461" y="187.5" class="pin data" text-anchor="start">预期访问与计算</text>
+</g>
+</g></svg>

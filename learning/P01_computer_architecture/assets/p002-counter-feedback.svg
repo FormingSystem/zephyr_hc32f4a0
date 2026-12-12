@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1750" height="570" viewBox="0 0 1750 570" role="img" aria-labelledby="title desc">
+  <title id="title">四位同步计数器　从组合逻辑到时钟沿采样</title>
+  <desc id="desc">加法、使能选择、同步复位、D 寄存器从左到右；下方单独的 Q 反馈线送回加法器和保持端。</desc>
+  <defs>
+    <marker id="arr-data" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#156774"/></marker>
+    <marker id="arr-call" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#76518b"/></marker>
+    <marker id="arr-switch" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#a64216"/></marker>
+    <style>text{font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#203747}.title{font-size:32px;font-weight:700}.framehead{font-size:22px;font-weight:700}.parttitle{font-size:19px;font-weight:700}.source{font-size:16px;font-weight:600}.small,.code,.wirelabel,.calltext,.switchtext,.pintext{font-size:16px}.sub,.note{font-size:15px;fill:#425868}.wirelabel,.calltext,.switchtext{font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.wirelabel{fill:#155c67}.calltext{fill:#744c87}.switchtext{fill:#964019}.code{fill:#154f62}.part,.endbox{stroke-width:1.7}.tool{fill:#f1f7f6;stroke:#3b7776}.cmd{fill:#f5f0f8;stroke:#816a91}.file{fill:#eef5fa;stroke:#7498ac}.runtime,.endbox{fill:#f2f7ef;stroke:#7b976e}.sep{stroke:#bbcecd;stroke-width:1}.frame{stroke-width:1.6}.westframe{fill:#fafcfd;stroke:#8daabb}.directframe{fill:#fbfafc;stroke:#aa96b6}.configframe{fill:#fdfcfe;stroke:#947aa3;stroke-dasharray:9 6}.buildframe{fill:#fbfdfc;stroke:#87aaa1}.wire{fill:none;stroke-width:2.6;stroke-linejoin:round}.wire.data{stroke:#156774}.wire.switch{stroke:#a64216;stroke-width:3}.wire.call{stroke:#76518b;stroke-dasharray:7 5}.dot.data{fill:#156774}.dot.call{fill:#76518b}.dot.switch{fill:#a64216}</style>
+  </defs>
+  <rect width="1750" height="570" fill="white"/>
+  <g id="key">
+    <text x="27" y="42" class="title" text-anchor="start">四位同步计数器　从组合逻辑到时钟沿采样</text>
+    <path d="M1245 34h38" class="wire data" marker-end="url(#arr-data)"/>
+    <text x="1293" y="40" class="small" text-anchor="start">数据值</text>
+    <path d="M1438 34h38" class="wire call" marker-end="url(#arr-call)"/>
+    <text x="1486" y="40" class="small" text-anchor="start">控制输入</text>
+    <circle cx="1620" cy="34" r="4.5" class="dot data"/>
+    <text x="1635" y="40" class="small" text-anchor="start">分支相连</text>
+  </g>
+  <path id="one-in" class="wire data" d="M240 215 H320" marker-end="url(#arr-data)"/>
+  <path id="add-out" class="wire data" d="M555 215 H695" marker-end="url(#arr-data)"/>
+  <path id="en-out" class="wire data" d="M920 215 H1020" marker-end="url(#arr-data)"/>
+  <path id="rst-out" class="wire data" d="M1245 215 H1355" marker-end="url(#arr-data)"/>
+  <path id="view-out" class="wire data" d="M1565 215 H1650" marker-end="url(#arr-data)"/>
+  <path id="clock-in" class="wire call" d="M1237 383 H1305 V309 H1355" marker-end="url(#arr-call)"/>
+  <path id="en-in" class="wire call" d="M600 345 H620 V294 H647 q5 -10 10 0 H695" marker-end="url(#arr-call)"/>
+  <path id="z-in" class="wire data" d="M890 350 H955 V255 H1020" marker-end="url(#arr-data)"/>
+  <path id="r-in" class="wire call" d="M890 402 H985 V294 H1020" marker-end="url(#arr-call)"/>
+  <path id="fb" class="wire switch" d="M1607 215 V472 H274 V260 H320" marker-end="url(#arr-switch)"/>
+  <path id="hold-feedback" class="wire switch" d="M652 472 V255 H695" marker-end="url(#arr-switch)"/>
+  <g id="one">
+    <path d="M35 189h195l10 26 -10 26H35Z" class="part file"/>
+    <text x="47" y="212" class="source" text-anchor="start">常数 0001</text>
+    <text x="47" y="231" class="sub" text-anchor="start">四位无符号加数</text>
+  </g>
+  <g id="add">
+    <rect x="320" y="145" width="235" height="145" rx="5" class="part tool"/>
+    <text x="334" y="171" class="parttitle" text-anchor="start">四位加法器</text>
+    <text x="334" y="192" class="sub" text-anchor="start">只保留和的低四位</text>
+    <path d="M320 201h235" class="sep"/>
+    <text x="333" y="220" class="pintext" text-anchor="start">B = 1</text>
+    <text x="333" y="265" class="pintext" text-anchor="start">A = Q</text>
+    <text x="542" y="220" class="pintext" text-anchor="end">A + B</text>
+  </g>
+  <g id="en">
+    <rect x="695" y="145" width="225" height="170" rx="5" class="part tool"/>
+    <text x="709" y="171" class="parttitle" text-anchor="start">使能选择器</text>
+    <text x="709" y="192" class="sub" text-anchor="start">EN 选择哪一路到 D</text>
+    <path d="M695 201h225" class="sep"/>
+    <text x="708" y="220" class="pintext" text-anchor="start">1  递增</text>
+    <text x="907" y="220" class="pintext" text-anchor="end">候选值</text>
+    <text x="708" y="260" class="pintext" text-anchor="start">0  保持 Q</text>
+    <text x="708" y="299" class="pintext" text-anchor="start">EN</text>
+  </g>
+  <g id="rst">
+    <rect x="1020" y="145" width="225" height="170" rx="5" class="part tool"/>
+    <text x="1034" y="171" class="parttitle" text-anchor="start">同步复位选择器</text>
+    <text x="1034" y="192" class="sub" text-anchor="start">RST = 1 时优先清零</text>
+    <path d="M1020 201h225" class="sep"/>
+    <text x="1033" y="220" class="pintext" text-anchor="start">0  候选值</text>
+    <text x="1232" y="220" class="pintext" text-anchor="end">下一值</text>
+    <text x="1033" y="260" class="pintext" text-anchor="start">1  零</text>
+    <text x="1033" y="299" class="pintext" text-anchor="start">RST</text>
+  </g>
+  <g id="reg">
+    <rect x="1355" y="145" width="210" height="190" rx="5" class="part runtime"/>
+    <text x="1369" y="171" class="parttitle" text-anchor="start">四位寄存器</text>
+    <text x="1369" y="192" class="sub" text-anchor="start">仅在 CLK 上升沿更新</text>
+    <path d="M1355 201h210" class="sep"/>
+    <text x="1368" y="220" class="pintext" text-anchor="start">D[3:0]</text>
+    <text x="1552" y="220" class="pintext" text-anchor="end">Q[3:0]</text>
+    <text x="1368" y="314" class="pintext" text-anchor="start">▷ CLK</text>
+  </g>
+  <g id="disp">
+    <rect x="1650" y="182" width="86" height="66" rx="5" class="endbox"/>
+    <text x="1663" y="205" class="source" text-anchor="start">显示</text>
+    <text x="1663" y="226" class="sub" text-anchor="start">当前 Q</text>
+  </g>
+  <g id="ena">
+    <path d="M410 328h180l10 17 -10 17H410Z" class="part file"/>
+    <text x="422" y="350" class="source" text-anchor="start">EN　计数使能</text>
+  </g>
+  <g id="zeros">
+    <path d="M725 333h155l10 17 -10 17H725Z" class="part file"/>
+    <text x="737" y="355" class="source" text-anchor="start">常数 0000</text>
+  </g>
+  <g id="resets">
+    <path d="M725 385h155l10 17 -10 17H725Z" class="part file"/>
+    <text x="737" y="407" class="source" text-anchor="start">RST　同步复位</text>
+  </g>
+  <g id="clock">
+    <path d="M1030 366h197l10 17 -10 17H1030Z" class="part file"/>
+    <text x="1042" y="388" class="source" text-anchor="start">CLK　时钟</text>
+  </g>
+  <text x="30" y="85" class="wirelabel" text-anchor="start">示例：Q = 3，EN = 1，RST = 0。沿主线得到 D = 4，下一次 CLK 上升沿才把 4 写进 Q。</text>
+  <circle cx="1607" cy="215" r="4.7" class="dot data"/>
+  <circle cx="652" cy="472" r="4.7" class="dot switch"/>
+  <text x="830" y="505" class="switchtext" text-anchor="middle">Q[3:0]　真实的状态反馈：送回加法器 A，同时接到使能选择器的保持端。</text>
+</svg>

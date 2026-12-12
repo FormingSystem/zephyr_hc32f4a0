@@ -18,9 +18,9 @@ domains: [computer-architecture, embedded]
 
 ```mermaid
 %%{init: {"markdownAutoWrap": false, "flowchart": {"wrappingWidth": 280}, "themeVariables": {"fontSize": "16px"}}}%%
-flowchart TB
+flowchart LR
  EVENT["外设事件"] --> REQ["中断请求IRQ n"]
- REQ --> NVIC["NVIC判定是否可接<br/>受"]
+ REQ --> NVIC["NVIC 判定<br/>是否可接受"]
  NVIC --> NUM["异常编号<br/>16加n"]
  BASE["VTOR提供表基址"] --> ADDR["表项地址<br/>基址加4乘异常编号"]
  NUM --> ADDR

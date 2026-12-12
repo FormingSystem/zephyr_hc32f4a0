@@ -1,42 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" role="img" aria-labelledby="title desc">
-<title id="title">按钮、CPU、存储与指示灯之间的数据和指令路径</title>
-<desc id="desc">按钮、CPU、存储与指示灯之间的数据和指令路径。原创教学示意；箭头与颜色含义见图内图例和正文。</desc>
-<defs>
-<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1769aa"/></marker>
-<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7540a0"/></marker>
-<marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#b45b13"/></marker>
-<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#217346"/></marker>
-<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#667080"/></marker>
-</defs>
-<rect width="760" height="100%" fill="#fff"/>
-<g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="16" fill="#243447">
-<rect x="20" y="130" width="140" height="80" rx="8" fill="#e8f2fc" stroke="#1769aa" stroke-width="1.5"/>
-<text x="90.0" y="164.0" text-anchor="middle" font-weight="700">按钮</text>
-<text x="90.0" y="188.0" text-anchor="middle">改变输入电平</text>
-<rect x="220" y="130" width="140" height="80" rx="8" fill="#e8f2fc" stroke="#1769aa" stroke-width="1.5"/>
-<text x="290.0" y="164.0" text-anchor="middle" font-weight="700">GPIO 输入</text>
-<text x="290.0" y="188.0" text-anchor="middle">提供当前状态</text>
-<rect x="420" y="130" width="130" height="80" rx="8" fill="#e8f2fc" stroke="#1769aa" stroke-width="1.5"/>
-<text x="485.0" y="164.0" text-anchor="middle" font-weight="700">CPU</text>
-<text x="485.0" y="188.0" text-anchor="middle">判断并计算</text>
-<rect x="605" y="130" width="135" height="80" rx="8" fill="#e8f5ec" stroke="#217346" stroke-width="1.5"/>
-<text x="672.5" y="164.0" text-anchor="middle" font-weight="700">GPIO 输出</text>
-<text x="672.5" y="188.0" text-anchor="middle">驱动 LED</text>
-<rect x="405" y="20" width="160" height="65" rx="8" fill="#f1eafa" stroke="#7540a0" stroke-width="1.5"/>
-<text x="485.0" y="46.5" text-anchor="middle" font-weight="700">程序存储器</text>
-<text x="485.0" y="70.5" text-anchor="middle">保存指令</text>
-<polyline points="160,170 220,170" fill="none" stroke="#1769aa" stroke-width="2" marker-end="url(#blue)"/>
-<text x="170" y="155" text-anchor="start" fill="#1769aa">电平</text>
-<polyline points="360,170 420,170" fill="none" stroke="#1769aa" stroke-width="2" marker-end="url(#blue)"/>
-<text x="381" y="155" text-anchor="start" fill="#1769aa">读</text>
-<polyline points="550,170 605,170" fill="none" stroke="#217346" stroke-width="2" marker-end="url(#green)"/>
-<text x="566" y="155" text-anchor="start" fill="#217346">写</text>
-<polyline points="485,85 485,130" fill="none" stroke="#7540a0" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#purple)"/>
-<text x="24" y="262" text-anchor="start" font-weight="700">① 读取输入  →  ② 执行程序  →  ③ 输出硬件保持结果</text>
-<line x1="24" y1="323" x2="48" y2="323" stroke="#1769aa"/>
-<text x="54" y="328" text-anchor="start">数据</text>
-<line x1="108" y1="323" x2="132" y2="323" stroke="#7540a0"/>
-<text x="138" y="328" text-anchor="start">指令供给</text>
-<line x1="224" y1="323" x2="248" y2="323" stroke="#217346"/>
-<text x="254" y="328" text-anchor="start">输出</text>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2245" height="592" viewBox="0 0 2245 592">
+<title id="title">从 PC13 的输入电平到 PB0 的输出电流</title><desc id="desc">按下时 PC13 为低。主线显示基本轮询；只有需要识别一次按下的版本才读写上次采样状态。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2245" height="592" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">从 PC13 的输入电平到 PB0 的输出电流</text>
+<text x="28" y="69" class="intro" text-anchor="start">按下时 PC13 为低。主线显示基本轮询；只有需要识别一次按下的版本才读写上次采样状态。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-button-idr-0" class="net data" d="M215 110 H310" marker-end="url(#a-data)"/>
+<path id="wire-idr-cpu-1" class="net data" d="M680 110 H707 V237 H775" marker-end="url(#a-data)"/>
+<path id="wire-prg-cpu-2" class="net data" d="M680 266 H775" marker-end="url(#a-data)"/>
+<path id="wire-old-cpu-3" class="net data" d="M680 422 H707 V295 H775" marker-end="url(#a-data)"/>
+<path id="wire-cpu-new-4" class="net data" d="M1105 251.5 H1200" marker-end="url(#a-data)"/>
+<path id="wire-cpu-bsrr-5" class="net data" d="M1105 280.5 H1132 V407.5 H1200" marker-end="url(#a-data)"/>
+<path id="wire-bsrr-pad-6" class="net data" d="M1560 407.5 H1655" marker-end="url(#a-data)"/>
+<path id="wire-pad-led-7" class="net data" d="M1895 407.5 H1990" marker-end="url(#a-data)"/>
+<g id="button"><rect x="25" y="26" width="190" height="110" rx="7" class="node file"/>
+<text x="42" y="56" class="name" text-anchor="start">按钮与上拉电阻</text>
+<text x="42" y="81" class="detail" text-anchor="start">松开为高，按下接地</text>
+<path d="M25 94h190" class="divider"/>
+<circle cx="215" cy="110" r="3.2" fill="#146876"/>
+<text x="204" y="115" class="pin data" text-anchor="end">PC13 电压</text>
+</g>
+<g id="idr"><rect x="310" y="26" width="370" height="110" rx="7" class="node reg"/>
+<text x="327" y="56" class="name" text-anchor="start">PC13 输入电路 → GPIOC_IDR</text>
+<text x="327" y="81" class="detail" text-anchor="start">采样引脚电平，保存在第 13 位</text>
+<path d="M310 94h370" class="divider"/>
+<circle cx="310" cy="110" r="3.2" fill="#146876"/>
+<text x="321" y="115" class="pin data" text-anchor="start">PC13 电压</text>
+<circle cx="680" cy="110" r="3.2" fill="#146876"/>
+<text x="669" y="115" class="pin data" text-anchor="end">总线读 bit 13</text>
+</g>
+<g id="prg"><rect x="470" y="182" width="210" height="110" rx="7" class="node file"/>
+<text x="487" y="212" class="name" text-anchor="start">Flash 中的指令</text>
+<text x="487" y="237" class="detail" text-anchor="start">主循环的读、判断和写</text>
+<path d="M470 250h210" class="divider"/>
+<circle cx="680" cy="266" r="3.2" fill="#146876"/>
+<text x="669" y="271" class="pin data" text-anchor="end">取指</text>
+</g>
+<g id="old"><rect x="460" y="338" width="220" height="110" rx="7" class="node reg"/>
+<text x="477" y="368" class="name" text-anchor="start">RAM 中的上次采样</text>
+<text x="477" y="393" class="detail" text-anchor="start">识别按下边沿的扩展示例</text>
+<path d="M460 406h220" class="divider"/>
+<circle cx="680" cy="422" r="3.2" fill="#146876"/>
+<text x="669" y="427" class="pin data" text-anchor="end">上次输入</text>
+</g>
+<g id="cpu"><rect x="775" y="129" width="330" height="192" rx="7" class="node tool"/>
+<text x="792" y="159" class="name" text-anchor="start">Cortex-M7 执行轮询</text>
+<text x="792" y="184" class="detail" text-anchor="start">读 IDR，测试 bit 13，选择输出命令</text>
+<text x="792" y="208" class="detail" text-anchor="start">边沿版本还比较旧值，并保存本次采样</text>
+<path d="M775 221h330" class="divider"/>
+<circle cx="775" cy="237" r="3.2" fill="#146876"/>
+<text x="786" y="242" class="pin data" text-anchor="start">总线读 bit 13</text>
+<circle cx="775" cy="266" r="3.2" fill="#146876"/>
+<text x="786" y="271" class="pin data" text-anchor="start">取指</text>
+<circle cx="775" cy="295" r="3.2" fill="#146876"/>
+<text x="786" y="300" class="pin data" text-anchor="start">上次输入</text>
+<circle cx="1105" cy="251.5" r="3.2" fill="#146876"/>
+<text x="1094" y="256.5" class="pin data" text-anchor="end">本次输入</text>
+<circle cx="1105" cy="280.5" r="3.2" fill="#146876"/>
+<text x="1094" y="285.5" class="pin data" text-anchor="end">总线写命令</text>
+</g>
+<g id="new"><rect x="1200" y="167.5" width="200" height="110" rx="7" class="node result"/>
+<text x="1217" y="197.5" class="name" text-anchor="start">RAM 中的新采样</text>
+<text x="1217" y="222.5" class="detail" text-anchor="start">下一轮作为上次状态</text>
+<path d="M1200 235.5h200" class="divider"/>
+<circle cx="1200" cy="251.5" r="3.2" fill="#146876"/>
+<text x="1211" y="256.5" class="pin data" text-anchor="start">本次输入</text>
+</g>
+<g id="bsrr"><rect x="1200" y="323.5" width="360" height="110" rx="7" class="node reg"/>
+<text x="1217" y="353.5" class="name" text-anchor="start">GPIOB_BSRR → 输出锁存</text>
+<text x="1217" y="378.5" class="detail" text-anchor="start">写 bit 0 置高 PB0；写 bit 16 拉低</text>
+<path d="M1200 391.5h360" class="divider"/>
+<circle cx="1200" cy="407.5" r="3.2" fill="#146876"/>
+<text x="1211" y="412.5" class="pin data" text-anchor="start">总线写命令</text>
+<circle cx="1560" cy="407.5" r="3.2" fill="#146876"/>
+<text x="1549" y="412.5" class="pin data" text-anchor="end">输出控制位</text>
+</g>
+<g id="pad"><rect x="1655" y="323.5" width="240" height="110" rx="7" class="node tool"/>
+<text x="1672" y="353.5" class="name" text-anchor="start">PB0 输出级</text>
+<text x="1672" y="378.5" class="detail" text-anchor="start">按输出状态驱动引脚</text>
+<path d="M1655 391.5h240" class="divider"/>
+<circle cx="1655" cy="407.5" r="3.2" fill="#146876"/>
+<text x="1666" y="412.5" class="pin data" text-anchor="start">输出控制位</text>
+<circle cx="1895" cy="407.5" r="3.2" fill="#146876"/>
+<text x="1884" y="412.5" class="pin data" text-anchor="end">引脚电压与电流</text>
+</g>
+<g id="led"><rect x="1990" y="323.5" width="230" height="110" rx="7" class="node result"/>
+<text x="2007" y="353.5" class="name" text-anchor="start">限流电阻与指示灯</text>
+<text x="2007" y="378.5" class="detail" text-anchor="start">亮灭取决于接法与实际电流</text>
+<path d="M1990 391.5h230" class="divider"/>
+<circle cx="1990" cy="407.5" r="3.2" fill="#146876"/>
+<text x="2001" y="412.5" class="pin data" text-anchor="start">引脚电压与电流</text>
+</g>
 </g></svg>

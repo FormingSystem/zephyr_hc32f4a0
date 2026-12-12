@@ -1,49 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="575" viewBox="0 0 760 575" role="img" aria-labelledby="title desc">
-<title id="title">H743 从供电复位选择启动区域到 main</title>
-<desc id="desc">H743 从供电复位选择启动区域到 main。原创教学示意；箭头与颜色含义见图内图例和正文。</desc>
-<defs>
-<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1769aa"/></marker>
-<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7540a0"/></marker>
-<marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#b45b13"/></marker>
-<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#217346"/></marker>
-<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#667080"/></marker>
-</defs>
-<rect width="760" height="100%" fill="#fff"/>
-<g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="16" fill="#243447">
-<rect x="20" y="25" width="300" height="65" rx="8" fill="#e8f2fc" stroke="#1769aa" stroke-width="1.5"/>
-<text x="170.0" y="51.5" text-anchor="middle" font-weight="700">① 供电 / 时钟 / 复位条件</text>
-<text x="170.0" y="75.5" text-anchor="middle">硬件满足释放条件</text>
-<rect x="20" y="135" width="300" height="65" rx="8" fill="#e8f2fc" stroke="#1769aa" stroke-width="1.5"/>
-<text x="170.0" y="161.5" text-anchor="middle" font-weight="700">② BOOT 与选项配置</text>
-<text x="170.0" y="185.5" text-anchor="middle">选择启动向量区域</text>
-<rect x="20" y="265" width="300" height="80" rx="8" fill="#e8f2fc" stroke="#1769aa" stroke-width="1.5"/>
-<text x="170.0" y="299.0" text-anchor="middle" font-weight="700">③ 用户 Flash 向量</text>
-<text x="170.0" y="323.0" text-anchor="middle">读取初始 MSP 与复位入口</text>
-<rect x="430" y="135" width="300" height="65" rx="8" fill="#f1eafa" stroke="#7540a0" stroke-width="1.5"/>
-<text x="580.0" y="161.5" text-anchor="middle" font-weight="700">另一选择：系统 Bootloader</text>
-<text x="580.0" y="185.5" text-anchor="middle">CPU 执行厂商预置程序</text>
-<rect x="430" y="265" width="300" height="80" rx="8" fill="#fff0df" stroke="#b45b13" stroke-width="1.5"/>
-<text x="580.0" y="299.0" text-anchor="middle" font-weight="700">④ Reset_Handler</text>
-<text x="580.0" y="323.0" text-anchor="middle">建立运行期向量定位</text>
-<rect x="430" y="390" width="300" height="65" rx="8" fill="#fff0df" stroke="#b45b13" stroke-width="1.5"/>
-<text x="580.0" y="416.5" text-anchor="middle" font-weight="700">⑤ 初始化 .data / .bss</text>
-<text x="580.0" y="440.5" text-anchor="middle">按链接布局复制 / 清零</text>
-<rect x="430" y="495" width="300" height="50" rx="8" fill="#e8f5ec" stroke="#217346" stroke-width="1.5"/>
-<text x="580.0" y="526.0" text-anchor="middle" font-weight="700">⑥ 调用 main</text>
-<polyline points="170,90 170,135" fill="none" stroke="#1769aa" stroke-width="2" marker-end="url(#blue)"/>
-<polyline points="170,200 170,265" fill="none" stroke="#1769aa" stroke-width="2" marker-end="url(#blue)"/>
-<text x="30" y="237" text-anchor="start" fill="#1769aa">本例选择用户 Flash</text>
-<polyline points="320,167 430,167" fill="none" stroke="#7540a0" stroke-width="2" marker-end="url(#purple)"/>
-<polyline points="320,305 430,305" fill="none" stroke="#1769aa" stroke-width="2" marker-end="url(#blue)"/>
-<polyline points="580,345 580,390" fill="none" stroke="#b45b13" stroke-width="2" marker-end="url(#orange)"/>
-<polyline points="580,455 580,495" fill="none" stroke="#217346" stroke-width="2" marker-end="url(#green)"/>
-<text x="25" y="400" text-anchor="start">Boot ROM 与用户 Flash</text>
-<text x="25" y="425" text-anchor="start">是启动目标选择，</text>
-<text x="25" y="450" text-anchor="start">不是每次必经的两级流程。</text>
-<line x1="24" y1="548" x2="48" y2="548" stroke="#1769aa"/>
-<text x="54" y="553" text-anchor="start">硬件启动</text>
-<line x1="140" y1="548" x2="164" y2="548" stroke="#b45b13"/>
-<text x="170" y="553" text-anchor="start">用户启动代码</text>
-<line x1="288" y1="548" x2="312" y2="548" stroke="#217346"/>
-<text x="318" y="553" text-anchor="start">应用</text>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2195" height="436" viewBox="0 0 2195 436">
+<title id="title">H743 从复位释放到调用 main</title><desc id="desc">沿用户 Flash 支路一直向右读。系统 Bootloader 是启动选择的另一种结果。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2195" height="436" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">H743 从复位释放到调用 main</text>
+<text x="28" y="69" class="intro" text-anchor="start">沿用户 Flash 支路一直向右读。系统 Bootloader 是启动选择的另一种结果。</text>
+<path class="net call" d="M28 93h35" marker-end="url(#a-call)"/><text x="73" y="98" class="key" text-anchor="start">调用或控制</text><path class="net data" d="M185 93h35" marker-end="url(#a-data)"/><text x="230" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-p-sel-0" class="net call" d="M235 124.5 H330" marker-end="url(#a-call)"/>
+<path id="wire-sel-v-1" class="net data" d="M630 110 H725" marker-end="url(#a-data)"/>
+<path id="wire-sel-rom-2" class="net data" d="M630 139 H657 V266 H725" marker-end="url(#a-data)"/>
+<path id="wire-v-r-3" class="net data" d="M1025 110 H1120" marker-end="url(#a-data)"/>
+<path id="wire-r-crt-4" class="net call" d="M1450 110 H1545" marker-end="url(#a-call)"/>
+<path id="wire-crt-main-5" class="net call" d="M1905 110 H2000" marker-end="url(#a-call)"/>
+<g id="p"><rect x="25" y="40.5" width="210" height="110" rx="7" class="node file"/>
+<text x="42" y="70.5" class="name" text-anchor="start">供电、时钟与复位</text>
+<text x="42" y="95.5" class="detail" text-anchor="start">满足硬件释放条件</text>
+<path d="M25 108.5h210" class="divider"/>
+<circle cx="235" cy="124.5" r="3.2" fill="#74468b"/>
+<text x="224" y="129.5" class="pin call" text-anchor="end">复位释放</text>
+</g>
+<g id="sel"><rect x="330" y="26" width="300" height="139" rx="7" class="node tool"/>
+<text x="347" y="56" class="name" text-anchor="start">启动目标选择</text>
+<text x="347" y="81" class="detail" text-anchor="start">按 BOOT 与选项配置确定启动地址</text>
+<path d="M330 94h300" class="divider"/>
+<circle cx="330" cy="124.5" r="3.2" fill="#74468b"/>
+<text x="341" y="129.5" class="pin call" text-anchor="start">复位释放</text>
+<circle cx="630" cy="110" r="3.2" fill="#146876"/>
+<text x="619" y="115" class="pin data" text-anchor="end">选择用户 Flash</text>
+<circle cx="630" cy="139" r="3.2" fill="#146876"/>
+<text x="619" y="144" class="pin data" text-anchor="end">选择系统存储器</text>
+</g>
+<g id="v"><rect x="725" y="26" width="300" height="110" rx="7" class="node reg"/>
+<text x="742" y="56" class="name" text-anchor="start">用户 Flash 向量表</text>
+<text x="742" y="81" class="detail" text-anchor="start">取首字初始 MSP 和次字复位入口</text>
+<path d="M725 94h300" class="divider"/>
+<circle cx="725" cy="110" r="3.2" fill="#146876"/>
+<text x="736" y="115" class="pin data" text-anchor="start">选择用户 Flash</text>
+<circle cx="1025" cy="110" r="3.2" fill="#146876"/>
+<text x="1014" y="115" class="pin data" text-anchor="end">MSP 与复位向量</text>
+</g>
+<g id="rom"><rect x="725" y="182" width="270" height="110" rx="7" class="node result"/>
+<text x="742" y="212" class="name" text-anchor="start">系统存储器入口</text>
+<text x="742" y="237" class="detail" text-anchor="start">执行厂商预置的 Bootloader</text>
+<path d="M725 250h270" class="divider"/>
+<circle cx="725" cy="266" r="3.2" fill="#146876"/>
+<text x="736" y="271" class="pin data" text-anchor="start">选择系统存储器</text>
+</g>
+<g id="r"><rect x="1120" y="26" width="330" height="110" rx="7" class="node tool"/>
+<text x="1137" y="56" class="name" text-anchor="start">Reset_Handler</text>
+<text x="1137" y="81" class="detail" text-anchor="start">执行镜像的启动代码，设置所需系统状态</text>
+<path d="M1120 94h330" class="divider"/>
+<circle cx="1120" cy="110" r="3.2" fill="#146876"/>
+<text x="1131" y="115" class="pin data" text-anchor="start">MSP 与复位向量</text>
+<circle cx="1450" cy="110" r="3.2" fill="#74468b"/>
+<text x="1439" y="115" class="pin call" text-anchor="end">启动或运行库代码</text>
+</g>
+<g id="crt"><rect x="1545" y="26" width="360" height="110" rx="7" class="node tool"/>
+<text x="1562" y="56" class="name" text-anchor="start">C 运行环境</text>
+<text x="1562" y="81" class="detail" text-anchor="start">按链接布局复制 .data 初值、清零 .bss</text>
+<path d="M1545 94h360" class="divider"/>
+<circle cx="1545" cy="110" r="3.2" fill="#74468b"/>
+<text x="1556" y="115" class="pin call" text-anchor="start">启动或运行库代码</text>
+<circle cx="1905" cy="110" r="3.2" fill="#74468b"/>
+<text x="1894" y="115" class="pin call" text-anchor="end">运行环境就绪</text>
+</g>
+<g id="main"><rect x="2000" y="26" width="170" height="110" rx="7" class="node result"/>
+<text x="2017" y="56" class="name" text-anchor="start">应用 main</text>
+<text x="2017" y="81" class="detail" text-anchor="start">开始运行应用逻辑</text>
+<path d="M2000 94h170" class="divider"/>
+<circle cx="2000" cy="110" r="3.2" fill="#74468b"/>
+<text x="2011" y="115" class="pin call" text-anchor="start">运行环境就绪</text>
+</g>
 </g></svg>

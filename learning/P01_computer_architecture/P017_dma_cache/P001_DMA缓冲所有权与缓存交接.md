@@ -18,7 +18,7 @@ CPU 刚在发送缓冲里改了像素，DMA 却可能读到旧画面。CPU 可�
 
 ```mermaid
 %%{init: {"markdownAutoWrap": false, "flowchart": {"wrappingWidth": 280}, "themeVariables": {"fontSize": "16px"}}}%%
-flowchart TB
+flowchart LR
  subgraph CPUOWN["阶段一<br/>CPU拥有发送缓冲"]
   FILL["CPU生成像素"] --> CACHE["D-cache<br/>已修改的缓存行"]
   CACHE -->|"clean：写回修改"| RAM["DMA可达的RAM<br/>发送缓冲区"]
