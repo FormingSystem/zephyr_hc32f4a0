@@ -15,7 +15,7 @@ domains: [zephyr, build]
 动手前准备能构建 `mps2/an386` 的环境、QEMU、自己的 Zephyr fork，以及 [第 2 章 问候程序的三个源文件](../P002_从应用到固件的工程分工.md#first-standalone-app)。下面假设三个文件位于 `workspace/product/app/`，配置将固件命名为 `reader.elf`。
 
 ```mermaid
-flowchart TD
+flowchart LR
     P["zephyr/samples/basic/ 下的示例目录"] --> C["CMakeLists.txt、prj.conf、src/main.c"]
     P --> R["README.rst"]
     P --> T["tests.yaml"]

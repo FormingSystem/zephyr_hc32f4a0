@@ -1,34 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="740" height="334" viewBox="0 0 740 334" role="img" aria-labelledby="title desc">
-  <!-- SPDX-License-Identifier: Apache-2.0 -->
-  <title id="title">芯片与板共同提供 USART1 的信息</title>
-  <desc id="desc">系列设备树给寄存器与兼容串，板覆盖同一个节点的状态、波特率和连线。设备树工具按绑定解释合并节点并生成 C 宏。</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526979"/></marker>
-    <style>
-      text { font-family: "Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size: 16px; fill: #1e3441; }
-      .head { font-size: 18px; font-weight: 700; } .code { font-family: Consolas,"Microsoft YaHei",monospace; }
-      rect { stroke-width: 1.5; } .source { fill: #eff5fb; stroke: #7794aa; } .tool { fill: #f9f4e9; stroke: #a2875e; } .result { fill: #eef6ef; stroke: #7b9b84; }
-      .arrow { fill: none; stroke: #526979; stroke-width: 1.8; marker-end: url(#arrow); }
-    </style>
-  </defs>
-  <rect x="0" y="0" width="740" height="334" fill="#ffffff"/>
-  <path d="M184 127V145H370V161" class="arrow"/>
-  <path d="M556 127V145H370V161" class="arrow"/>
-  <path d="M370 225V250" class="arrow"/>
-  <rect x="15" y="12" width="338" height="115" rx="8" class="source"/>
-  <text x="28" y="39" class="head">芯片系列 · hc32f4a0.dtsi</text>
-  <text x="28" y="65" class="code">usart1: serial@4001cc00</text>
-  <text x="28" y="90" class="code">reg = &lt;0x4001cc00 0x400&gt;;</text>
-  <text x="28" y="114" class="body">初始状态 disabled</text>
-  <rect x="387" y="12" width="338" height="115" rx="8" class="source"/>
-  <text x="400" y="39" class="head">板 DTS · &amp;usart1</text>
-  <text x="400" y="65" class="body">PA9 发送，PA10 接收</text>
-  <text x="400" y="90" class="code">current-speed = &lt;115200&gt;;</text>
-  <text x="400" y="114" class="body">板将状态覆盖为 okay</text>
-  <rect x="85" y="162" width="570" height="63" rx="8" class="tool"/>
-  <text x="98" y="186" class="head">同一节点合并并按 binding 校验</text>
-  <text x="98" y="210" class="body">compatible = "xhsc,hc32-uart" 选出串口属性规则</text>
-  <rect x="42" y="251" width="656" height="73" rx="8" class="result"/>
-  <text x="55" y="278" class="head">zephyr.dts 可同时查到地址、板上波特率与启用状态</text>
-  <text x="55" y="305" class="body">驱动编译时用 DT_INST_REG_ADDR 和 DT_INST_PROP 取得对应值</text>
-</svg>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1895" height="640" viewBox="0 0 1895 640">
+<title id="title">USART1 的地址、板上引脚和波特率怎样进入同一设备实例？</title><desc id="desc">从两份源码向右跟踪同一个节点标签。板的 &amp;usart1 引用芯片系列声明，设备树工具解释合并后的节点。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="1895" height="640" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">USART1 的地址、板上引脚和波特率怎样进入同一设备实例？</text>
+<text x="28" y="69" class="intro" text-anchor="start">从两份源码向右跟踪同一个节点标签。板的 &amp;usart1 引用芯片系列声明，设备树工具解释合并后的节点。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-soc-ed-0" class="net data" d="M465 134 H492 V285 H560" marker-end="url(#a-data)"/>
+<path id="wire-board-ed-1" class="net data" d="M465 314 H560" marker-end="url(#a-data)"/>
+<path id="wire-bind-ed-2" class="net data" d="M465 470 H492 V343 H560" marker-end="url(#a-data)"/>
+<path id="wire-ed-d-3" class="net data" d="M980 299.5 H1075" marker-end="url(#a-data)"/>
+<path id="wire-ed-cc-4" class="net data" d="M980 328.5 H1007 V455.5 H1075" marker-end="url(#a-data)"/>
+<path id="wire-cc-obj-5" class="net data" d="M1495 455.5 H1590" marker-end="url(#a-data)"/>
+<g id="soc"><rect x="25" y="26" width="440" height="134" rx="7" class="node file"/>
+<text x="42" y="56" class="name" text-anchor="start">系列 hc32f4a0.dtsi</text>
+<text x="42" y="81" class="detail" text-anchor="start">usart1: serial@4001cc00</text>
+<text x="42" y="105" class="detail" text-anchor="start">reg = &lt;0x4001cc00 0x400&gt;，初始 disabled</text>
+<path d="M25 118h440" class="divider"/>
+<circle cx="465" cy="134" r="3.2" fill="#146876"/>
+<text x="454" y="139" class="pin data" text-anchor="end">芯片节点</text>
+</g>
+<g id="board"><rect x="105" y="206" width="360" height="134" rx="7" class="node file"/>
+<text x="122" y="236" class="name" text-anchor="start">板 DTS</text>
+<text x="122" y="261" class="detail" text-anchor="start">&amp;usart1 启用节点，选择 PA9 / PA10</text>
+<text x="122" y="285" class="detail" text-anchor="start">current-speed = &lt;115200&gt;</text>
+<path d="M105 298h360" class="divider"/>
+<circle cx="465" cy="314" r="3.2" fill="#146876"/>
+<text x="454" y="319" class="pin data" text-anchor="end">板对同一节点的补充</text>
+</g>
+<g id="bind"><rect x="115" y="386" width="350" height="110" rx="7" class="node file"/>
+<text x="132" y="416" class="name" text-anchor="start">binding YAML</text>
+<text x="132" y="441" class="detail" text-anchor="start">compatible = &quot;xhsc,hc32-uart&quot;</text>
+<path d="M115 454h350" class="divider"/>
+<circle cx="465" cy="470" r="3.2" fill="#146876"/>
+<text x="454" y="475" class="pin data" text-anchor="end">属性规则</text>
+</g>
+<g id="ed"><rect x="560" y="201" width="420" height="168" rx="7" class="node tool"/>
+<text x="577" y="231" class="name" text-anchor="start">DTS 预处理及 Zephyr 设备树工具</text>
+<text x="577" y="256" class="detail" text-anchor="start">展开包含、合并引用，按匹配的绑定解释属性</text>
+<path d="M560 269h420" class="divider"/>
+<circle cx="560" cy="285" r="3.2" fill="#146876"/>
+<text x="571" y="290" class="pin data" text-anchor="start">芯片节点</text>
+<circle cx="560" cy="314" r="3.2" fill="#146876"/>
+<text x="571" y="319" class="pin data" text-anchor="start">板对同一节点的补充</text>
+<circle cx="560" cy="343" r="3.2" fill="#146876"/>
+<text x="571" y="348" class="pin data" text-anchor="start">属性规则</text>
+<circle cx="980" cy="299.5" r="3.2" fill="#146876"/>
+<text x="969" y="304.5" class="pin data" text-anchor="end">最终设备树</text>
+<circle cx="980" cy="328.5" r="3.2" fill="#146876"/>
+<text x="969" y="333.5" class="pin data" text-anchor="end">devicetree_generated.h</text>
+</g>
+<g id="d"><rect x="1075" y="215.5" width="360" height="110" rx="7" class="node result"/>
+<text x="1092" y="245.5" class="name" text-anchor="start">zephyr/zephyr.dts</text>
+<text x="1092" y="270.5" class="detail" text-anchor="start">可在同一节点核对地址、波特率和 status</text>
+<path d="M1075 283.5h360" class="divider"/>
+<circle cx="1075" cy="299.5" r="3.2" fill="#146876"/>
+<text x="1086" y="304.5" class="pin data" text-anchor="start">最终设备树</text>
+</g>
+<g id="cc"><rect x="1075" y="371.5" width="420" height="110" rx="7" class="node tool"/>
+<text x="1092" y="401.5" class="name" text-anchor="start">编译 uart_hc32.c</text>
+<text x="1092" y="426.5" class="detail" text-anchor="start">DT_INST_REG_ADDR 和 DT_INST_PROP 取值</text>
+<path d="M1075 439.5h420" class="divider"/>
+<circle cx="1075" cy="455.5" r="3.2" fill="#146876"/>
+<text x="1086" y="460.5" class="pin data" text-anchor="start">devicetree_generated.h</text>
+<circle cx="1495" cy="455.5" r="3.2" fill="#146876"/>
+<text x="1484" y="460.5" class="pin data" text-anchor="end">编译后的实例配置</text>
+</g>
+<g id="obj"><rect x="1590" y="371.5" width="280" height="110" rx="7" class="node result"/>
+<text x="1607" y="401.5" class="name" text-anchor="start">USART1 实例配置</text>
+<text x="1607" y="426.5" class="detail" text-anchor="start">驱动取得该实例的地址及板上设置</text>
+<path d="M1590 439.5h280" class="divider"/>
+<circle cx="1590" cy="455.5" r="3.2" fill="#146876"/>
+<text x="1601" y="460.5" class="pin data" text-anchor="start">编译后的实例配置</text>
+</g>
+</g></svg>

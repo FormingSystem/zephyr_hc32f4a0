@@ -1,141 +1,170 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="875" viewBox="0 0 1760 875" role="img" aria-labelledby="title desc">
-  <title id="title">同一条 BOARD 输入怎样决定板名和串口？</title>
-  <desc id="desc">Zephyr 板查询从 BOARD 定位 AN386 板目录。Kconfig 和设备树两支分别生成配置宏和硬件宏，应用与驱动的编译产物经链接，在 QEMU 的 UART0 上出现问候。</desc>
-  <defs>
-    <marker id="arr-data" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#156774"/></marker>
-    <marker id="arr-call" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#76518b"/></marker>
-    <marker id="arr-switch" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#a64216"/></marker>
-    <style>text{font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#203747}.title{font-size:32px;font-weight:700}.framehead{font-size:22px;font-weight:700}.parttitle{font-size:19px;font-weight:700}.source{font-size:16px;font-weight:600}.small,.code,.wirelabel,.calltext,.switchtext,.pintext{font-size:16px}.sub,.note{font-size:15px;fill:#425868}.wirelabel,.calltext,.switchtext{font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.wirelabel{fill:#155c67}.calltext{fill:#744c87}.switchtext{fill:#964019}.code{fill:#154f62}.part,.endbox{stroke-width:1.7}.tool{fill:#f1f7f6;stroke:#3b7776}.cmd{fill:#f5f0f8;stroke:#816a91}.file{fill:#eef5fa;stroke:#7498ac}.runtime,.endbox{fill:#f2f7ef;stroke:#7b976e}.sep{stroke:#bbcecd;stroke-width:1}.frame{stroke-width:1.6}.westframe{fill:#fafcfd;stroke:#8daabb}.directframe{fill:#fbfafc;stroke:#aa96b6}.configframe{fill:#fdfcfe;stroke:#947aa3;stroke-dasharray:9 6}.buildframe{fill:#fbfdfc;stroke:#87aaa1}.wire{fill:none;stroke-width:2.6;stroke-linejoin:round}.wire.data{stroke:#156774}.wire.switch{stroke:#a64216;stroke-width:3}.wire.call{stroke:#76518b;stroke-dasharray:7 5}.dot.data{fill:#156774}.dot.call{fill:#76518b}.dot.switch{fill:#a64216}</style>
-  </defs>
-  <rect width="1760" height="875" fill="white"/>
-  <g id="key">
-    <text x="27" y="42" class="title" text-anchor="start">同一条 BOARD 输入怎样决定板名和串口？</text>
-    <path d="M1255 34h38" class="wire data" marker-end="url(#arr-data)"/>
-    <text x="1303" y="40" class="small" text-anchor="start">文件或参数</text>
-    <path d="M1448 34h38" class="wire call" marker-end="url(#arr-call)"/>
-    <text x="1496" y="40" class="small" text-anchor="start">调用工具</text>
-    <circle cx="1630" cy="34" r="4.5" class="dot data"/>
-    <text x="1645" y="40" class="small" text-anchor="start">分支相连</text>
-  </g>
-  <g id="config">
-    <rect x="25" y="78" width="1708" height="415" rx="10" class="frame configframe"/>
-    <text x="45" y="110" class="framehead" text-anchor="start">CMake 配置</text>
-    <text x="280" y="110" class="sub" text-anchor="start">find_package(Zephyr) 加载板发现、Kconfig 和设备树脚本。</text>
-  </g>
-  <g id="build">
-    <rect x="25" y="522" width="1708" height="329" rx="10" class="frame buildframe"/>
-    <text x="45" y="554" class="framehead" text-anchor="start">编译、链接与运行</text>
-    <text x="337" y="554" class="sub" text-anchor="start">Ninja 在主机上调度工具链，QEMU 模拟 AN386 执行镜像。</text>
-  </g>
-  <path id="board" class="wire data" d="M351 191 H411" marker-end="url(#arr-data)"/>
-  <path id="hw-yaml" class="wire data" d="M351 267 H411" marker-end="url(#arr-data)"/>
-  <path id="selected-target" class="wire data" d="M691 229 H787 V189 H962" marker-end="url(#arr-data)"/>
-  <path id="selected-dts" class="wire data" d="M787 229 V375 H962" marker-end="url(#arr-data)"/>
-  <path id="config-fragments" class="wire data" d="M500 345 H736 V266 H782 q5 -10 10 0 H962" marker-end="url(#arr-data)"/>
-  <path id="dts-files" class="wire data" d="M500 441 H962" marker-end="url(#arr-data)"/>
-  <path id="edt" class="wire data" d="M1082 335 V291" marker-end="url(#arr-data)"/>
-  <path id="final-config" class="wire data" d="M1252 187 H1416" marker-end="url(#arr-data)"/>
-  <path id="merged-dts" class="wire data" d="M1252 374 H1359 q5 -10 10 0 H1449" marker-end="url(#arr-data)"/>
-  <path id="macro-app" class="wire data" d="M1252 264 H1364 V568 H1316 q-5 -10 -10 0 H688 V597" marker-end="url(#arr-data)"/>
-  <path id="macro-driver" class="wire data" d="M688 568 H550 V703 H662 V720" marker-end="url(#arr-data)"/>
-  <path id="dt-macros" class="wire data" d="M1252 440 H1311 V704 H980 q-5 -10 -10 0 H840 V720" marker-end="url(#arr-data)"/>
-  <path id="main-read" class="wire data" d="M365 641 H545 q5 -10 10 0 H605" marker-end="url(#arr-data)"/>
-  <path id="driver-read" class="wire data" d="M365 765 H605" marker-end="url(#arr-data)"/>
-  <path id="app-obj" class="wire data" d="M900 636 H1023" marker-end="url(#arr-data)"/>
-  <path id="driver-obj" class="wire data" d="M900 761 H975 V663 H1023" marker-end="url(#arr-data)"/>
-  <path id="elf" class="wire data" d="M1253 647 H1306 q5 -10 10 0 H1446" marker-end="url(#arr-data)"/>
-  <path id="serial" class="wire data" d="M1575 686 V741" marker-end="url(#arr-data)"/>
-  <g id="board-arg">
-    <path d="M48 165h293l10 26 -10 26H48Z" class="part file"/>
-    <text x="60" y="188" class="source" text-anchor="start">BOARD=mps2/an386</text>
-    <text x="60" y="207" class="sub" text-anchor="start">west 转交 -b，直接配置使用 -DBOARD</text>
-  </g>
-  <g id="board-files">
-    <path d="M48 241h293l10 26 -10 26H48Z" class="part file"/>
-    <text x="60" y="264" class="source" text-anchor="start">board.yml、soc.yml</text>
-    <text x="60" y="283" class="sub" text-anchor="start">板名 mps2，支持的 SoC 含 an386</text>
-  </g>
-  <g id="board-query">
-    <rect x="411" y="158" width="280" height="151" rx="5" class="part tool"/>
-    <text x="425" y="184" class="parttitle" text-anchor="start">板与 SoC 查询</text>
-    <text x="425" y="205" class="sub" text-anchor="start">boards.cmake 调用 list_boards.py</text>
-    <text x="427" y="246" class="small" text-anchor="start">校验板名与限定符</text>
-    <text x="427" y="279" class="small" text-anchor="start">定位板目录和配置文件</text>
-  </g>
-  <g id="kconfig-in">
-    <path d="M50 319h440l10 26 -10 26H50Z" class="part file"/>
-    <text x="62" y="342" class="source" text-anchor="start">boards/Kconfig、mps2_an386_defconfig、prj.conf</text>
-    <text x="62" y="361" class="sub" text-anchor="start">板名规则、板级默认值、应用配置请求</text>
-  </g>
-  <g id="dts-in">
-    <path d="M50 415h440l10 26 -10 26H50Z" class="part file"/>
-    <text x="62" y="438" class="source" text-anchor="start">mps2_an386.dts → mps2_base.dtsi、binding YAML</text>
-    <text x="62" y="457" class="sub" text-anchor="start">chosen 中的 zephyr,console 指向 uart0</text>
-  </g>
-  <g id="kconfig">
-    <rect x="962" y="150" width="290" height="141" rx="5" class="part tool"/>
-    <text x="976" y="176" class="parttitle" text-anchor="start">Kconfig  /  kconfig.py</text>
-    <text x="976" y="197" class="sub" text-anchor="start">计算 BOARD_TARGET 等符号</text>
-    <text x="978" y="246" class="small" text-anchor="start">合并板和应用的配置请求</text>
-    <text x="978" y="271" class="small" text-anchor="start">板默认开启 UART_CONSOLE</text>
-  </g>
-  <g id="dt">
-    <rect x="962" y="335" width="290" height="131" rx="5" class="part tool"/>
-    <text x="976" y="361" class="parttitle" text-anchor="start">设备树处理工具</text>
-    <text x="976" y="382" class="sub" text-anchor="start">预处理器与 Zephyr 的 Python 脚本</text>
-    <text x="978" y="426" class="small" text-anchor="start">解析节点、地址、chosen 和绑定</text>
-  </g>
-  <g id="dotconfig">
-    <rect x="1416" y="132" width="296" height="75" rx="5" class="endbox"/>
-    <text x="1429" y="155" class="source" text-anchor="start">zephyr/.config</text>
-    <text x="1429" y="176" class="sub" text-anchor="start">CONFIG_BOARD_TARGET=&quot;mps2/an386&quot;</text>
-  </g>
-  <g id="final-dts">
-    <rect x="1449" y="330" width="258" height="76" rx="5" class="endbox"/>
-    <text x="1462" y="353" class="source" text-anchor="start">zephyr/zephyr.dts</text>
-    <text x="1462" y="374" class="sub" text-anchor="start">核对 chosen 和 uart@40004000</text>
-  </g>
-  <g id="main">
-    <path d="M51 615h304l10 26 -10 26H51Z" class="part file"/>
-    <text x="63" y="638" class="source" text-anchor="start">samples/hello_world/src/main.c</text>
-    <text x="63" y="657" class="sub" text-anchor="start">printf 使用 CONFIG_BOARD_TARGET</text>
-  </g>
-  <g id="uart-src">
-    <path d="M51 739h304l10 26 -10 26H51Z" class="part file"/>
-    <text x="63" y="762" class="source" text-anchor="start">UART 控制台与 CMSDK 驱动源码</text>
-    <text x="63" y="781" class="sub" text-anchor="start">功能开启时编入本例</text>
-  </g>
-  <g id="cc-app">
-    <rect x="605" y="597" width="295" height="81" rx="5" class="part tool"/>
-    <text x="619" y="623" class="parttitle" text-anchor="start">GCC 编译应用</text>
-    <text x="619" y="644" class="sub" text-anchor="start">用 -imacros 读入配置头</text>
-  </g>
-  <g id="cc-driver">
-    <rect x="605" y="720" width="295" height="83" rx="5" class="part tool"/>
-    <text x="619" y="746" class="parttitle" text-anchor="start">GCC 编译控制台及驱动</text>
-    <text x="619" y="767" class="sub" text-anchor="start">硬件宏选择设备，配置宏控制功能</text>
-  </g>
-  <g id="link">
-    <rect x="1023" y="604" width="230" height="80" rx="5" class="part tool"/>
-    <text x="1037" y="630" class="parttitle" text-anchor="start">归档器与链接器</text>
-    <text x="1037" y="651" class="sub" text-anchor="start">合并应用、驱动与内核</text>
-  </g>
-  <g id="qemu">
-    <rect x="1446" y="605" width="261" height="81" rx="5" class="part runtime"/>
-    <text x="1460" y="631" class="parttitle" text-anchor="start">QEMU 模拟 AN386</text>
-    <text x="1460" y="652" class="sub" text-anchor="start">执行 ELF，使用模拟的 UART0</text>
-  </g>
-  <g id="uart">
-    <rect x="1371" y="741" width="337" height="76" rx="5" class="endbox"/>
-    <text x="1384" y="764" class="source" text-anchor="start">模拟串口</text>
-    <text x="1384" y="785" class="sub" text-anchor="start">Hello World! mps2/an386</text>
-  </g>
-  <circle cx="787" cy="229" r="4.7" class="dot data"/>
-  <text x="800" y="178" class="wirelabel" text-anchor="start">板名与限定符</text>
-  <text x="801" y="365" class="wirelabel" text-anchor="start">目标板的 .dts</text>
-  <text x="1094" y="320" class="wirelabel" text-anchor="start">edt.pickle 供 Kconfig 查询</text>
-  <text x="1377" y="276" class="wirelabel" text-anchor="start">autoconf.h</text>
-  <circle cx="688" cy="568" r="4.7" class="dot data"/>
-  <text x="1299" y="485" class="wirelabel" text-anchor="end">devicetree_generated.h</text>
-  <text x="1325" y="636" class="wirelabel" text-anchor="start">zephyr.elf</text>
-</svg>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="3695" height="809" viewBox="0 0 3695 809">
+<title id="title">BOARD 怎样同时决定问候文字和控制台设备？</title><desc id="desc">以 mps2/an386 为例。沿配置支路追板名，沿设备树支路追 UART0；两条支路在同一镜像中会合。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="3695" height="809" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">BOARD 怎样同时决定问候文字和控制台设备？</text>
+<text x="28" y="69" class="intro" text-anchor="start">以 mps2/an386 为例。沿配置支路追板名，沿设备树支路追 UART0；两条支路在同一镜像中会合。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net config" d="M230 93h35" marker-end="url(#a-config)"/><text x="275" y="98" class="key" text-anchor="start">开关求值结果</text>
+<g transform="translate(0 112)">
+<path id="wire-board-sel-0" class="net data" d="M425 345 H452 V472 H520" marker-end="url(#a-data)"/>
+<path id="wire-hw-sel-1" class="net data" d="M425 501 H520" marker-end="url(#a-data)"/>
+<path id="wire-sel-kc-2" class="net data" d="M980 472 H1007 V30 H1582 V110 H1650" marker-end="url(#a-data)"/>
+<path id="wire-cfg-kc-3" class="net data" d="M1555 139 H1650" marker-end="url(#a-data)"/>
+<path id="wire-sel-dt-4" class="net data" d="M980 501 H1120" marker-end="url(#a-data)"/>
+<path id="wire-dt-kc-5" class="net data" d="M1540 472 H1582 V168 H1650" marker-end="url(#a-data)"/>
+<path id="wire-kc-cfgout-6" class="net data" d="M2060 124.5 H2155" marker-end="url(#a-data)"/>
+<path id="wire-dt-dtout-7" class="net data" d="M1540 501 H1582 V480 H1650" marker-end="url(#a-data)"/>
+<path id="wire-kc-ac-8" class="net config" d="M2060 153.5 H2087 V295 H2195" marker-end="url(#a-config)"/>
+<path id="wire-kc-dc-9" class="net config" d="M2060 153.5 H2087 V501 H2155" marker-end="url(#a-config)"/>
+<path id="wire-dt-dc-10" class="net data" d="M1540 530 H2155" marker-end="url(#a-data)"/>
+<path id="wire-ap-ac-11" class="net data" d="M2060 324 H2082 q5 -9 10 0 H2195" marker-end="url(#a-data)"/>
+<path id="wire-driver-dc-12" class="net data" d="M2060 639 H2087 V559 H2155" marker-end="url(#a-data)"/>
+<path id="wire-ac-link-13" class="net data" d="M2415 309.5 H2522 V501 H2590" marker-end="url(#a-data)"/>
+<path id="wire-dc-link-14" class="net data" d="M2495 530 H2590" marker-end="url(#a-data)"/>
+<path id="wire-link-q-15" class="net data" d="M2880 515.5 H2975" marker-end="url(#a-data)"/>
+<path id="wire-q-serial-16" class="net data" d="M3285 515.5 H3380" marker-end="url(#a-data)"/>
+<circle cx="2087" cy="295" r="4" fill="#ae4a19"/>
+<g id="board"><rect x="25" y="261" width="400" height="110" rx="7" class="node cmd"/>
+<text x="42" y="291" class="name" text-anchor="start">BOARD=mps2/an386</text>
+<text x="42" y="316" class="detail" text-anchor="start">west 转交 -b；直接 CMake 使用 -DBOARD</text>
+<path d="M25 329h400" class="divider"/>
+<circle cx="425" cy="345" r="3.2" fill="#146876"/>
+<text x="414" y="350" class="pin data" text-anchor="end">板名与限定符</text>
+</g>
+<g id="hw"><rect x="105" y="417" width="320" height="110" rx="7" class="node file"/>
+<text x="122" y="447" class="name" text-anchor="start">board.yml 与 soc.yml</text>
+<text x="122" y="472" class="detail" text-anchor="start">板名 mps2，限定符 an386</text>
+<path d="M105 485h320" class="divider"/>
+<circle cx="425" cy="501" r="3.2" fill="#146876"/>
+<text x="414" y="506" class="pin data" text-anchor="end">板和 SoC 描述</text>
+</g>
+<g id="sel"><rect x="520" y="388" width="460" height="139" rx="7" class="node tool"/>
+<text x="537" y="418" class="name" text-anchor="start">boards.cmake → list_boards.py</text>
+<text x="537" y="443" class="detail" text-anchor="start">验证目标，定位板目录与文件</text>
+<path d="M520 456h460" class="divider"/>
+<circle cx="520" cy="472" r="3.2" fill="#146876"/>
+<text x="531" y="477" class="pin data" text-anchor="start">板名与限定符</text>
+<circle cx="520" cy="501" r="3.2" fill="#146876"/>
+<text x="531" y="506" class="pin data" text-anchor="start">板和 SoC 描述</text>
+<circle cx="980" cy="472" r="3.2" fill="#146876"/>
+<text x="969" y="477" class="pin data" text-anchor="end">板级配置入口</text>
+<circle cx="980" cy="501" r="3.2" fill="#146876"/>
+<text x="969" y="506" class="pin data" text-anchor="end">mps2_an386.dts</text>
+</g>
+<g id="cfg"><rect x="1075" y="55" width="480" height="110" rx="7" class="node file"/>
+<text x="1092" y="85" class="name" text-anchor="start">板 Kconfig、defconfig 与 prj.conf</text>
+<text x="1092" y="110" class="detail" text-anchor="start">板默认值与应用请求</text>
+<path d="M1075 123h480" class="divider"/>
+<circle cx="1555" cy="139" r="3.2" fill="#146876"/>
+<text x="1544" y="144" class="pin data" text-anchor="end">配置定义及片段</text>
+</g>
+<g id="dt"><rect x="1120" y="364" width="420" height="192" rx="7" class="node tool"/>
+<text x="1137" y="394" class="name" text-anchor="start">设备树处理工具</text>
+<text x="1137" y="419" class="detail" text-anchor="start">预处理器、gen_edt.py、gen_defines.py</text>
+<text x="1137" y="443" class="detail" text-anchor="start">解析 .dts、.dtsi 和 binding YAML</text>
+<path d="M1120 456h420" class="divider"/>
+<circle cx="1120" cy="501" r="3.2" fill="#146876"/>
+<text x="1131" y="506" class="pin data" text-anchor="start">mps2_an386.dts</text>
+<circle cx="1540" cy="472" r="3.2" fill="#146876"/>
+<text x="1529" y="477" class="pin data" text-anchor="end">edt.pickle</text>
+<circle cx="1540" cy="501" r="3.2" fill="#146876"/>
+<text x="1529" y="506" class="pin data" text-anchor="end">展开后的树</text>
+<circle cx="1540" cy="530" r="3.2" fill="#146876"/>
+<text x="1529" y="535" class="pin data" text-anchor="end">devicetree_generated.h</text>
+</g>
+<g id="kc"><rect x="1650" y="26" width="410" height="168" rx="7" class="node tool"/>
+<text x="1667" y="56" class="name" text-anchor="start">kconfig.cmake → kconfig.py</text>
+<text x="1667" y="81" class="detail" text-anchor="start">求出 BOARD_TARGET、UART_CONSOLE 等符号</text>
+<path d="M1650 94h410" class="divider"/>
+<circle cx="1650" cy="110" r="3.2" fill="#146876"/>
+<text x="1661" y="115" class="pin data" text-anchor="start">板级配置入口</text>
+<circle cx="1650" cy="139" r="3.2" fill="#146876"/>
+<text x="1661" y="144" class="pin data" text-anchor="start">配置定义及片段</text>
+<circle cx="1650" cy="168" r="3.2" fill="#146876"/>
+<text x="1661" y="173" class="pin data" text-anchor="start">edt.pickle</text>
+<circle cx="2060" cy="124.5" r="3.2" fill="#146876"/>
+<text x="2049" y="129.5" class="pin data" text-anchor="end">最终符号值</text>
+<circle cx="2060" cy="153.5" r="3.2" fill="#ae4a19"/>
+<text x="2049" y="158.5" class="pin config" text-anchor="end">autoconf.h</text>
+</g>
+<g id="cfgout"><rect x="2155" y="40.5" width="300" height="110" rx="7" class="node result"/>
+<text x="2172" y="70.5" class="name" text-anchor="start">zephyr/.config</text>
+<text x="2172" y="95.5" class="detail" text-anchor="start">可核对 CONFIG_BOARD_TARGET</text>
+<path d="M2155 108.5h300" class="divider"/>
+<circle cx="2155" cy="124.5" r="3.2" fill="#146876"/>
+<text x="2166" y="129.5" class="pin data" text-anchor="start">最终符号值</text>
+</g>
+<g id="dtout"><rect x="1650" y="396" width="310" height="110" rx="7" class="node result"/>
+<text x="1667" y="426" class="name" text-anchor="start">zephyr/zephyr.dts</text>
+<text x="1667" y="451" class="detail" text-anchor="start">查 chosen 与 uart@40004000</text>
+<path d="M1650 464h310" class="divider"/>
+<circle cx="1650" cy="480" r="3.2" fill="#146876"/>
+<text x="1661" y="485" class="pin data" text-anchor="start">展开后的树</text>
+</g>
+<g id="ap"><rect x="1700" y="240" width="360" height="110" rx="7" class="node file"/>
+<text x="1717" y="270" class="name" text-anchor="start">hello_world/src/main.c</text>
+<text x="1717" y="295" class="detail" text-anchor="start">printf 使用 CONFIG_BOARD_TARGET</text>
+<path d="M1700 308h360" class="divider"/>
+<circle cx="2060" cy="324" r="3.2" fill="#146876"/>
+<text x="2049" y="329" class="pin data" text-anchor="end">应用源码</text>
+</g>
+<g id="driver"><rect x="1720" y="555" width="340" height="110" rx="7" class="node file"/>
+<text x="1737" y="585" class="name" text-anchor="start">UART 控制台与 CMSDK 驱动</text>
+<text x="1737" y="610" class="detail" text-anchor="start">设备实例取决于启用的节点和驱动</text>
+<path d="M1720 623h340" class="divider"/>
+<circle cx="2060" cy="639" r="3.2" fill="#146876"/>
+<text x="2049" y="644" class="pin data" text-anchor="end">驱动源码</text>
+</g>
+<g id="ac"><rect x="2195" y="211" width="220" height="139" rx="7" class="node tool"/>
+<text x="2212" y="241" class="name" text-anchor="start">GCC 编译应用</text>
+<text x="2212" y="266" class="detail" text-anchor="start">读取生成配置头</text>
+<path d="M2195 279h220" class="divider"/>
+<circle cx="2195" cy="295" r="3.2" fill="#ae4a19"/>
+<text x="2206" y="300" class="pin config" text-anchor="start">autoconf.h</text>
+<circle cx="2195" cy="324" r="3.2" fill="#146876"/>
+<text x="2206" y="329" class="pin data" text-anchor="start">应用源码</text>
+<circle cx="2415" cy="309.5" r="3.2" fill="#146876"/>
+<text x="2404" y="314.5" class="pin data" text-anchor="end">应用对象</text>
+</g>
+<g id="dc"><rect x="2155" y="417" width="340" height="168" rx="7" class="node tool"/>
+<text x="2172" y="447" class="name" text-anchor="start">GCC 编译已选驱动</text>
+<text x="2172" y="472" class="detail" text-anchor="start">宏展开得到设备实例和地址</text>
+<path d="M2155 485h340" class="divider"/>
+<circle cx="2155" cy="501" r="3.2" fill="#ae4a19"/>
+<text x="2166" y="506" class="pin config" text-anchor="start">autoconf.h</text>
+<circle cx="2155" cy="530" r="3.2" fill="#146876"/>
+<text x="2166" y="535" class="pin data" text-anchor="start">devicetree_generated.h</text>
+<circle cx="2155" cy="559" r="3.2" fill="#146876"/>
+<text x="2166" y="564" class="pin data" text-anchor="start">驱动源码</text>
+<circle cx="2495" cy="530" r="3.2" fill="#146876"/>
+<text x="2484" y="535" class="pin data" text-anchor="end">驱动对象</text>
+</g>
+<g id="link"><rect x="2590" y="417" width="290" height="139" rx="7" class="node tool"/>
+<text x="2607" y="447" class="name" text-anchor="start">归档器与链接器</text>
+<text x="2607" y="472" class="detail" text-anchor="start">连接应用、控制台、驱动和内核</text>
+<path d="M2590 485h290" class="divider"/>
+<circle cx="2590" cy="501" r="3.2" fill="#146876"/>
+<text x="2601" y="506" class="pin data" text-anchor="start">应用对象</text>
+<circle cx="2590" cy="530" r="3.2" fill="#146876"/>
+<text x="2601" y="535" class="pin data" text-anchor="start">驱动对象</text>
+<circle cx="2880" cy="515.5" r="3.2" fill="#146876"/>
+<text x="2869" y="520.5" class="pin data" text-anchor="end">zephyr/zephyr.elf</text>
+</g>
+<g id="q"><rect x="2975" y="431.5" width="310" height="110" rx="7" class="node tool"/>
+<text x="2992" y="461.5" class="name" text-anchor="start">QEMU 模拟 AN386</text>
+<text x="2992" y="486.5" class="detail" text-anchor="start">加载 ELF，经 UART0 输出</text>
+<path d="M2975 499.5h310" class="divider"/>
+<circle cx="2975" cy="515.5" r="3.2" fill="#146876"/>
+<text x="2986" y="520.5" class="pin data" text-anchor="start">zephyr/zephyr.elf</text>
+<circle cx="3285" cy="515.5" r="3.2" fill="#146876"/>
+<text x="3274" y="520.5" class="pin data" text-anchor="end">UART 字节</text>
+</g>
+<g id="serial"><rect x="3380" y="431.5" width="290" height="110" rx="7" class="node result"/>
+<text x="3397" y="461.5" class="name" text-anchor="start">模拟串口</text>
+<text x="3397" y="486.5" class="detail" text-anchor="start">Hello World! mps2/an386</text>
+<path d="M3380 499.5h290" class="divider"/>
+<circle cx="3380" cy="515.5" r="3.2" fill="#146876"/>
+<text x="3391" y="520.5" class="pin data" text-anchor="start">UART 字节</text>
+</g>
+</g></svg>

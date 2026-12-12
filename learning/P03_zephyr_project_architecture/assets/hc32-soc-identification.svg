@@ -1,37 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="740" height="342" viewBox="0 0 740 342" role="img" aria-labelledby="title desc">
-  <!-- SPDX-License-Identifier: Apache-2.0 -->
-  <title id="title">从 HC32 板目标区分型号发现和 CPU 选择</title>
-  <desc id="desc">Python 用板声明引用 soc.yml 的型号。Kconfig 通过板符号的 select 关系选择芯片和 Cortex-M4。两个阶段有各自的证据。</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526979"/></marker>
-    <style>
-      text { font-family: "Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size: 16px; fill: #1e3441; }
-      .head { font-size: 18px; font-weight: 700; } .code { font-family: Consolas,"Microsoft YaHei",monospace; }
-      rect { stroke-width: 1.5; } .source { fill: #eff5fb; stroke: #7794aa; } .tool { fill: #f9f4e9; stroke: #a2875e; } .result { fill: #eef6ef; stroke: #7b9b84; }
-      .arrow { fill: none; stroke: #526979; stroke-width: 1.8; marker-end: url(#arrow); }
-    </style>
-  </defs>
-  <rect x="0" y="0" width="740" height="342" fill="#ffffff"/>
-  <path d="M370 67V82H183V99" class="arrow"/>
-  <path d="M370 82H557V99" class="arrow"/>
-  <path d="M183 193V224" class="arrow"/>
-  <path d="M557 193V224" class="arrow"/>
-  <rect x="85" y="12" width="570" height="55" rx="8" class="source"/>
-  <text x="98" y="46" class="head">本次板目标      uyup_rpi_a/hc32f4a0pitb</text>
-  <rect x="15" y="100" width="338" height="93" rx="8" class="tool"/>
-  <text x="28" y="127" class="head">Python 发现硬件</text>
-  <text x="28" y="153" class="body">soc.yml 登记 hc32f4a0pitb</text>
-  <text x="28" y="177" class="body">board.yml 用同一名字引用它</text>
-  <rect x="387" y="100" width="338" height="93" rx="8" class="tool"/>
-  <text x="400" y="127" class="head">Kconfig 求出软件配置</text>
-  <text x="400" y="153" class="body">板选择 SOC_HC32F4A0PITB</text>
-  <text x="400" y="177" class="body">SoC 的 Kconfig 选择 CPU_CORTEX_M4</text>
-  <rect x="15" y="225" width="338" height="101" rx="8" class="result"/>
-  <text x="28" y="253" class="head">查询命令的输出</text>
-  <text x="28" y="281" class="body">系列 hc32f4a0；族 xhsc</text>
-  <text x="28" y="305" class="body">板限定符 hc32f4a0pitb</text>
-  <rect x="387" y="225" width="338" height="101" rx="8" class="result"/>
-  <text x="400" y="253" class="head">构建目录中的 zephyr/.config</text>
-  <text x="400" y="281" class="code">CONFIG_SOC="hc32f4a0pitb"</text>
-  <text x="400" y="305" class="code">CONFIG_CPU_CORTEX_M4=y</text>
-</svg>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1845" height="489" viewBox="0 0 1845 489">
+<title id="title">硬件发现与配置求值怎样认出同一颗 HC32？</title><desc id="desc">两条支路从同一板目标开始。上游元数据解释芯片名字从哪里来，Kconfig 的选择规则说明最终内核为何是 Cortex-M4。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="1845" height="489" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">硬件发现与配置求值怎样认出同一颗 HC32？</text>
+<text x="28" y="69" class="intro" text-anchor="start">两条支路从同一板目标开始。上游元数据解释芯片名字从哪里来，Kconfig 的选择规则说明最终内核为何是 Cortex-M4。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net config" d="M230 93h35" marker-end="url(#a-config)"/><text x="275" y="98" class="key" text-anchor="start">开关求值结果</text>
+<g transform="translate(0 112)">
+<path id="wire-b-py-0" class="net data" d="M475 110 H575" marker-end="url(#a-data)"/>
+<path id="wire-meta-py-1" class="net data" d="M475 266 H502 V139 H575" marker-end="url(#a-data)"/>
+<path id="wire-py-out-2" class="net data" d="M855 110 H955" marker-end="url(#a-data)"/>
+<path id="wire-py-kc-3" class="net data" d="M855 139 H887 V290 H1021.6666666666666" marker-end="url(#a-data)"/>
+<path id="wire-k-kc-4" class="net data" d="M860 319 H1021.6666666666666" marker-end="url(#a-data)"/>
+<path id="wire-kc-out2-5" class="net config" d="M1281.6666666666665 304.5 H1510" marker-end="url(#a-config)"/>
+<g id="b"><rect x="25" y="26" width="450" height="110" rx="7" class="node cmd"/>
+<text x="42" y="56" class="name" text-anchor="start">BOARD=uyup_rpi_a/hc32f4a0pitb</text>
+<text x="42" y="81" class="detail" text-anchor="start">板名及 SoC 限定符</text>
+<path d="M25 94h450" class="divider"/>
+<circle cx="475" cy="110" r="3.2" fill="#146876"/>
+<text x="464" y="115" class="pin data" text-anchor="end">目标名</text>
+</g>
+<g id="meta"><rect x="35" y="182" width="440" height="110" rx="7" class="node file"/>
+<text x="52" y="212" class="name" text-anchor="start">板 board.yml 与 SoC 的 soc.yml</text>
+<text x="52" y="237" class="detail" text-anchor="start">登记型号及其系列、族，板按名称引用 SoC</text>
+<path d="M35 250h440" class="divider"/>
+<circle cx="475" cy="266" r="3.2" fill="#146876"/>
+<text x="464" y="271" class="pin data" text-anchor="end">硬件元数据</text>
+</g>
+<g id="py"><rect x="575" y="26" width="280" height="139" rx="7" class="node tool"/>
+<text x="592" y="56" class="name" text-anchor="start">硬件查询脚本</text>
+<text x="592" y="81" class="detail" text-anchor="start">按名匹配板、SoC 及可用限定符</text>
+<path d="M575 94h280" class="divider"/>
+<circle cx="575" cy="110" r="3.2" fill="#146876"/>
+<text x="586" y="115" class="pin data" text-anchor="start">目标名</text>
+<circle cx="575" cy="139" r="3.2" fill="#146876"/>
+<text x="586" y="144" class="pin data" text-anchor="start">硬件元数据</text>
+<circle cx="855" cy="110" r="3.2" fill="#146876"/>
+<text x="844" y="115" class="pin data" text-anchor="end">名字与归属</text>
+<circle cx="855" cy="139" r="3.2" fill="#146876"/>
+<text x="844" y="144" class="pin data" text-anchor="end">选定的目标</text>
+</g>
+<g id="out"><rect x="955" y="26" width="460" height="110" rx="7" class="node result"/>
+<text x="972" y="56" class="name" text-anchor="start">板与 SoC 查询结果</text>
+<text x="972" y="81" class="detail" text-anchor="start">限定符 hc32f4a0pitb；系列 hc32f4a0、族 xhsc</text>
+<path d="M955 94h460" class="divider"/>
+<circle cx="955" cy="110" r="3.2" fill="#146876"/>
+<text x="966" y="115" class="pin data" text-anchor="start">名字与归属</text>
+</g>
+<g id="k"><rect x="570" y="211" width="290" height="134" rx="7" class="node file"/>
+<text x="587" y="241" class="name" text-anchor="start">板与 SoC 的 Kconfig</text>
+<text x="587" y="266" class="detail" text-anchor="start">板选择 SOC_HC32F4A0PITB</text>
+<text x="587" y="290" class="detail" text-anchor="start">SoC 选择 CPU_CORTEX_M4</text>
+<path d="M570 303h290" class="divider"/>
+<circle cx="860" cy="319" r="3.2" fill="#146876"/>
+<text x="849" y="324" class="pin data" text-anchor="end">配置定义</text>
+</g>
+<g id="kc"><rect x="1021.6666666666666" y="206" width="260" height="139" rx="7" class="node tool"/>
+<text x="1038.6666666666665" y="236" class="name" text-anchor="start">Kconfig 求值</text>
+<text x="1038.6666666666665" y="261" class="detail" text-anchor="start">计算本次板目标对应的软件符号</text>
+<path d="M1021.6666666666666 274h260" class="divider"/>
+<circle cx="1021.6666666666666" cy="290" r="3.2" fill="#146876"/>
+<text x="1032.6666666666665" y="295" class="pin data" text-anchor="start">选定的目标</text>
+<circle cx="1021.6666666666666" cy="319" r="3.2" fill="#146876"/>
+<text x="1032.6666666666665" y="324" class="pin data" text-anchor="start">配置定义</text>
+<circle cx="1281.6666666666665" cy="304.5" r="3.2" fill="#ae4a19"/>
+<text x="1270.6666666666665" y="309.5" class="pin config" text-anchor="end">最终符号值</text>
+</g>
+<g id="out2"><rect x="1510" y="196.5" width="310" height="134" rx="7" class="node result"/>
+<text x="1527" y="226.5" class="name" text-anchor="start">zephyr/.config</text>
+<text x="1527" y="251.5" class="detail" text-anchor="start">CONFIG_SOC=&quot;hc32f4a0pitb&quot;</text>
+<text x="1527" y="275.5" class="detail" text-anchor="start">CONFIG_CPU_CORTEX_M4=y</text>
+<path d="M1510 288.5h310" class="divider"/>
+<circle cx="1510" cy="304.5" r="3.2" fill="#ae4a19"/>
+<text x="1521" y="309.5" class="pin config" text-anchor="start">最终符号值</text>
+</g>
+</g></svg>

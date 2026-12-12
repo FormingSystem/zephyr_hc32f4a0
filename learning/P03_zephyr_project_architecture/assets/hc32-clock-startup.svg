@@ -1,45 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="740" height="300" viewBox="0 0 740 300" role="img" aria-labelledby="title desc">
-  <!-- SPDX-License-Identifier: Apache-2.0 -->
-  <title id="title">12 MHz 在配置、链接和复位以后的含义</title>
-  <desc id="desc">Kconfig 提供软件时基，CMake 引入启动代码和链接片段，链接器放置配置字。上电后代码等待晶振稳定，切换并核对总线频率。</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526979"/></marker>
-    <style>
-      text { font-family: "Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size: 16px; fill: #1e3441; }
-      .head { font-size: 18px; font-weight: 700; } .code { font-family: Consolas,"Microsoft YaHei",monospace; }
-      rect { stroke-width: 1.5; } .source { fill: #eff5fb; stroke: #7794aa; } .tool { fill: #f9f4e9; stroke: #a2875e; } .result { fill: #eef6ef; stroke: #7b9b84; }
-      .arrow { fill: none; stroke: #526979; stroke-width: 1.8; marker-end: url(#arrow); }
-    </style>
-  </defs>
-  <rect x="0" y="0" width="740" height="300" fill="#ffffff"/>
-  <path d="M219 98H259" class="arrow"/>
-  <path d="M484 98H523" class="arrow"/>
-  <path d="M220 238H259" class="arrow"/>
-  <path d="M484 238H523" class="arrow"/>
-  <rect x="14" y="51" width="205" height="92" rx="8" class="source"/>
-  <text x="27" y="77" class="head">Kconfig.defconfig</text>
-  <text x="27" y="104" class="body">系统时基默认值</text>
-  <text x="27" y="128" class="code">12000000 Hz</text>
-  <rect x="261" y="51" width="223" height="92" rx="8" class="tool"/>
-  <text x="274" y="77" class="head">编译时 · soc.c</text>
-  <text x="274" y="104" class="body">BUILD_ASSERT 核对</text>
-  <text x="274" y="128" class="body">内核与 DDL 的频率常量</text>
-  <rect x="525" y="51" width="201" height="92" rx="8" class="result"/>
-  <text x="538" y="77" class="head">链接时 · icg.ld</text>
-  <text x="538" y="104" class="body">配置字固定在</text>
-  <text x="538" y="128" class="code">Flash 0x400</text>
-  <rect x="14" y="191" width="205" height="92" rx="8" class="source"/>
-  <text x="27" y="217" class="head">早期初始化钩子</text>
-  <text x="27" y="244" class="code">soc_early_init_hook</text>
-  <text x="27" y="268" class="body">CPU 执行时钟初始化</text>
-  <rect x="261" y="191" width="223" height="92" rx="8" class="tool"/>
-  <text x="274" y="217" class="head">晶振稳定后切换</text>
-  <text x="274" y="244" class="code">CLK_SetSysClockSrc</text>
-  <text x="274" y="268" class="body">选择外部 XTAL</text>
-  <rect x="525" y="191" width="201" height="92" rx="8" class="result"/>
-  <text x="538" y="217" class="head">核对运行时频率</text>
-  <text x="538" y="244" class="body">读取 HCLK 并检查</text>
-  <text x="538" y="268" class="body">是否为 12 MHz</text>
-  <text x="15" y="31" class="head">生成镜像时</text>
-  <text x="15" y="171" class="head">复位运行时</text>
-</svg>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2940" height="465" viewBox="0 0 2940 465">
+<title id="title">从 12 MHz 配置到真正切换 HC32 时钟</title><desc id="desc">以本章 HC32F4A0PITB 的外部晶振为例。编译时核对常量，链接时固定配置字位置，复位执行后才有可检查的 HCLK。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2940" height="465" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">从 12 MHz 配置到真正切换 HC32 时钟</text>
+<text x="28" y="69" class="intro" text-anchor="start">以本章 HC32F4A0PITB 的外部晶振为例。编译时核对常量，链接时固定配置字位置，复位执行后才有可检查的 HCLK。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
+<g transform="translate(0 112)">
+<path id="wire-k-cc-0" class="net data" d="M375 110 H470" marker-end="url(#a-data)"/>
+<path id="wire-c-cc-1" class="net data" d="M375 266 H402 V139 H470" marker-end="url(#a-data)"/>
+<path id="wire-cc-ld-2" class="net data" d="M860 124.5 H955" marker-end="url(#a-data)"/>
+<path id="wire-s-ld-3" class="net data" d="M860 295 H887 V153.5 H955" marker-end="url(#a-data)"/>
+<path id="wire-ld-elf-4" class="net data" d="M1275 139 H1370" marker-end="url(#a-data)"/>
+<path id="wire-elf-boot-5" class="net call" d="M1680 139 H1775" marker-end="url(#a-call)"/>
+<path id="wire-boot-sw-6" class="net call" d="M2115 139 H2210" marker-end="url(#a-call)"/>
+<path id="wire-sw-out-7" class="net call" d="M2510 139 H2605" marker-end="url(#a-call)"/>
+<g id="k"><rect x="95" y="26" width="280" height="110" rx="7" class="node file"/>
+<text x="112" y="56" class="name" text-anchor="start">Kconfig.defconfig</text>
+<text x="112" y="81" class="detail" text-anchor="start">系统时基默认 12000000 Hz</text>
+<path d="M95 94h280" class="divider"/>
+<circle cx="375" cy="110" r="3.2" fill="#146876"/>
+<text x="364" y="115" class="pin data" text-anchor="end">生成的配置宏</text>
+</g>
+<g id="c"><rect x="25" y="182" width="350" height="110" rx="7" class="node file"/>
+<text x="42" y="212" class="name" text-anchor="start">soc.c 与厂商设备头</text>
+<text x="42" y="237" class="detail" text-anchor="start">HC32_BOOT_CLOCK_HZ、XTAL_VALUE</text>
+<path d="M25 250h350" class="divider"/>
+<circle cx="375" cy="266" r="3.2" fill="#146876"/>
+<text x="364" y="271" class="pin data" text-anchor="end">常量与实现</text>
+</g>
+<g id="cc"><rect x="470" y="26" width="390" height="139" rx="7" class="node tool"/>
+<text x="487" y="56" class="name" text-anchor="start">编译 soc.c</text>
+<text x="487" y="81" class="detail" text-anchor="start">BUILD_ASSERT 核对内核与 DDL 的时钟常量</text>
+<path d="M470 94h390" class="divider"/>
+<circle cx="470" cy="110" r="3.2" fill="#146876"/>
+<text x="481" y="115" class="pin data" text-anchor="start">生成的配置宏</text>
+<circle cx="470" cy="139" r="3.2" fill="#146876"/>
+<text x="481" y="144" class="pin data" text-anchor="start">常量与实现</text>
+<circle cx="860" cy="124.5" r="3.2" fill="#146876"/>
+<text x="849" y="129.5" class="pin data" text-anchor="end">SoC 目标文件</text>
+</g>
+<g id="s"><rect x="490" y="211" width="370" height="110" rx="7" class="node file"/>
+<text x="507" y="241" class="name" text-anchor="start">icg.ld 与芯片配置字</text>
+<text x="507" y="266" class="detail" text-anchor="start">链接片段保留 .icg_sec 并断言位置和长度</text>
+<path d="M490 279h370" class="divider"/>
+<circle cx="860" cy="295" r="3.2" fill="#146876"/>
+<text x="849" y="300" class="pin data" text-anchor="end">放置规则与数据</text>
+</g>
+<g id="ld"><rect x="955" y="40.5" width="320" height="139" rx="7" class="node tool"/>
+<text x="972" y="70.5" class="name" text-anchor="start">链接器</text>
+<text x="972" y="95.5" class="detail" text-anchor="start">把 24 个配置字放到 Flash 0x400</text>
+<path d="M955 108.5h320" class="divider"/>
+<circle cx="955" cy="124.5" r="3.2" fill="#146876"/>
+<text x="966" y="129.5" class="pin data" text-anchor="start">SoC 目标文件</text>
+<circle cx="955" cy="153.5" r="3.2" fill="#146876"/>
+<text x="966" y="158.5" class="pin data" text-anchor="start">放置规则与数据</text>
+<circle cx="1275" cy="139" r="3.2" fill="#146876"/>
+<text x="1264" y="144" class="pin data" text-anchor="end">地址与代码</text>
+</g>
+<g id="elf"><rect x="1370" y="55" width="310" height="110" rx="7" class="node file"/>
+<text x="1387" y="85" class="name" text-anchor="start">芯片启动镜像</text>
+<text x="1387" y="110" class="detail" text-anchor="start">可用 ELF / map 核对 ICG 位置</text>
+<path d="M1370 123h310" class="divider"/>
+<circle cx="1370" cy="139" r="3.2" fill="#146876"/>
+<text x="1381" y="144" class="pin data" text-anchor="start">地址与代码</text>
+<circle cx="1680" cy="139" r="3.2" fill="#74468b"/>
+<text x="1669" y="144" class="pin call" text-anchor="end">复位后执行</text>
+</g>
+<g id="boot"><rect x="1775" y="55" width="340" height="110" rx="7" class="node tool"/>
+<text x="1792" y="85" class="name" text-anchor="start">soc_early_init_hook()</text>
+<text x="1792" y="110" class="detail" text-anchor="start">装载镜像并复位后，启动代码调用此钩子</text>
+<path d="M1775 123h340" class="divider"/>
+<circle cx="1775" cy="139" r="3.2" fill="#74468b"/>
+<text x="1786" y="144" class="pin call" text-anchor="start">复位后执行</text>
+<circle cx="2115" cy="139" r="3.2" fill="#74468b"/>
+<text x="2104" y="144" class="pin call" text-anchor="end">稳定后切换</text>
+</g>
+<g id="sw"><rect x="2210" y="55" width="300" height="110" rx="7" class="node tool"/>
+<text x="2227" y="85" class="name" text-anchor="start">CLK_SetSysClockSrc</text>
+<text x="2227" y="110" class="detail" text-anchor="start">等外部 XTAL 稳定，再切到 XTAL</text>
+<path d="M2210 123h300" class="divider"/>
+<circle cx="2210" cy="139" r="3.2" fill="#74468b"/>
+<text x="2221" y="144" class="pin call" text-anchor="start">稳定后切换</text>
+<circle cx="2510" cy="139" r="3.2" fill="#74468b"/>
+<text x="2499" y="144" class="pin call" text-anchor="end">检查当前时钟配置</text>
+</g>
+<g id="out"><rect x="2605" y="55" width="310" height="110" rx="7" class="node result"/>
+<text x="2622" y="85" class="name" text-anchor="start">CLK_GetBusClockFreq</text>
+<text x="2622" y="110" class="detail" text-anchor="start">核对 HCLK 是否等于 12 MHz</text>
+<path d="M2605 123h310" class="divider"/>
+<circle cx="2605" cy="139" r="3.2" fill="#74468b"/>
+<text x="2616" y="144" class="pin call" text-anchor="start">检查当前时钟配置</text>
+</g>
+</g></svg>

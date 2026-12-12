@@ -13,7 +13,7 @@ domains: [zephyr, build]
 你拿到一份 `product/app`，现场还有两份按清单修订准备的源码归档。要复现同一个问候程序，首先得确定本次 CMake 会打开磁盘上的哪一份 Zephyr，以及编译时 Cortex-M 的头文件来自哪里。这个实验沿用 `p03_hello` 的三个应用文件和 [product/zephyr/module.yml](downstream-workspace.md#product-files)。如果从本页开始，可以先按[产品仓库实验](downstream-workspace.md)摆好这些文件；下载依赖的步骤由手中的归档代替。开始前准备好匹配的 Python 依赖、CMake、Ninja、设备树编译器和 SDK。
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["product/app/CMakeLists.txt"] --> F["find_package 载入 Zephyr"]
     Z["Zephyr 归档内的 ZephyrConfig.cmake"] -->|Zephyr_DIR| F
     M["product/ 和 cmsis_6/ 模块根"] -->|ZEPHYR_MODULES| C["配置 mps2/an386"]

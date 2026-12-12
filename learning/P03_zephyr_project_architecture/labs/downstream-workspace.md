@@ -15,7 +15,7 @@ domains: [zephyr, build]
 先准备 [P02 的 west、Python 环境、SDK 和构建工具](../../P02_zephyr_make_project/大纲.md)。
 
 ```mermaid
-flowchart TD
+flowchart LR
     P["product/ · 自己提交的仓库"] --> W["west.yml 固定 Zephyr 修订"]
     P --> A["app/ 保存问候程序"]
     W --> U["west update 取回 zephyr/ 和 modules/"]

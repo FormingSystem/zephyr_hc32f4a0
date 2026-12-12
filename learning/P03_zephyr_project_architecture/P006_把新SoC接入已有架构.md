@@ -81,7 +81,7 @@ build:
 
 ![同一板目标怎样经过硬件发现和 Kconfig 选择 Cortex-M4](assets/hc32-soc-identification.svg)
 
-图左侧给出芯片和板如何按名字相认。图右侧从板的 Kconfig 一直追到内核。两条路的输入分别写给 Python 查询脚本和 Kconfig，放错任意一侧，即使还能列出板名，也可能得不到预期的 CPU 配置。
+沿 `soc.yml` 和 `board.yml` 向右，可以核对芯片和板如何按名字相认。沿板与 SoC 的 Kconfig 向右，可以核对内核符号的选择。两条路的输入分别写给 Python 查询脚本和 Kconfig，放错任意一侧，即使还能列出板名，也可能得不到预期的 CPU 配置。
 
 1. **登记名字。** 在 [soc.yml](../board/labs/hc32_port/soc/xhsc/hc32f4a0/soc.yml) 中写芯片名称。只有一颗独立 SoC 时可用顶层 `socs` 列表。此模块已经建立族和系列，登记内容如下。
 
@@ -121,7 +121,7 @@ config SOC_HC32F4A0PITB
 
 ![系列设备树与板覆盖如何合并出一个可用的 USART1 节点](assets/hc32-usart1-merge.svg)
 
-现在回到开头的 `0x4001cc00`。这次准备写的是串口驱动将来要访问的地址，能从芯片手册里查到。仅凭这一页手册，你能断言板上哪两个引脚接到了调试串口吗？图左边的系列设备树先写下芯片共同的事实；图右边那份板文件，得等核对 PCB 的接线后才能填写。
+现在回到开头的 `0x4001cc00`。这次准备写的是串口驱动将来要访问的地址，能从芯片手册里查到。仅凭这一页手册，你能断言板上哪两个引脚接到了调试串口吗？从系列设备树的输入端读到的是芯片共同的事实；板 DTS 的输入端还需要 PCB 的接线信息。
 
 ```dts
 /* hc32f4a0.dtsi */
@@ -141,9 +141,9 @@ usart1: serial@4001cc00 {
 
 先读图左支、第一段代码中的 `reg`。按此节点所在总线的写法，`0x4001cc00` 是寄存器窗口的起点，后面的 `0x400` 是窗口长度。后续几块板如果都使用这颗芯片，即使有的板没把串口引出来，这组寄存器依然在原处。因此[系列设备树](../board/labs/hc32_port/dts/arm/xhsc/hc32f4a0.dtsi)可以一次写好它的地址和兼容类型，并先把节点标为 `disabled`，留给各块板决定是否使用。
 
-接着看第二段 `&usart1` 开头的几行。`&` 引用左边 `usart1:` 标出的那个节点，因此板文件只写接线带来的差异，这里用 `okay` 表示启用，用 `115200` 指定波特率。打开[完整板 DTS](../board/labs/hc32_port/boards/uyup/uyup_rpi_a/uyup_rpi_a_hc32f4a0pitb.dts)，`tx-port = <&gpioa>` 配合 `tx-pin = <9>` 给出 PA9，接收方向同理得到 PA10。最后在 `chosen` 中能读到 `zephyr,console = &usart1`。这时才能把“芯片有 USART1”接到“这块板用 USART1 打印问候语”。
+接着看第二段 `&usart1` 开头的几行。`&` 引用系列文件中 `usart1:` 标出的那个节点，因此板文件只写接线带来的差异，这里用 `okay` 表示启用，用 `115200` 指定波特率。打开[完整板 DTS](../board/labs/hc32_port/boards/uyup/uyup_rpi_a/uyup_rpi_a_hc32f4a0pitb.dts)，`tx-port = <&gpioa>` 配合 `tx-pin = <9>` 给出 PA9，接收方向同理得到 PA10。最后在 `chosen` 中能读到 `zephyr,console = &usart1`。这时才能把“芯片有 USART1”接到“这块板用 USART1 打印问候语”。
 
-这两个文件分开放，构建系统靠什么合到一起？从板 DTS 开头找 `#include <xhsc/hc32f4a0pitb.dtsi>`，打开这份型号 `.dtsi`，再沿它的 `#include <xhsc/hc32f4a0.dtsi>` 找到左边的串口。型号文件还把本型号的主 SRAM 定在 `0x1ffe0000`，容量为 512 KiB。板通过 `zephyr,sram = &sram0` 选择它作系统 RAM，链接时才在这个范围里安排数据段和栈。
+这两个文件分开放，构建系统靠什么合到一起？从板 DTS 开头找 `#include <xhsc/hc32f4a0pitb.dtsi>`，打开这份型号 `.dtsi`，再沿它的 `#include <xhsc/hc32f4a0.dtsi>` 找到系列文件中的串口。型号文件还把本型号的主 SRAM 定在 `0x1ffe0000`，容量为 512 KiB。板通过 `zephyr,sram = &sram0` 选择它作系统 RAM，链接时才在这个范围里安排数据段和栈。
 
 假设组装自己的模块时漏放了 `hc32f4a0pitb.dtsi`。前一节查询 `hc32f4a0pitb` 仍会得到结果，因为查询器读的是 `soc.yml`；等 CMake 配置走到设备树预处理，才会报告找不到板文件包含的 `xhsc/hc32f4a0pitb.dtsi`。这是两个可以同时成立的观察。先核对模块的 `dts/arm/xhsc/` 里有没有这个确切文件名，再查 `dts_root` 指向哪里。把包含链接通后，在新构建目录的 `zephyr/zephyr.dts` 中找 `serial@4001cc00`；同一个节点应既有系列给的 `reg`，也有板写的启用状态和波特率。波特率有时显示成十六进制 `0x1c200`，换回十进制正是 115200。
 
@@ -155,7 +155,7 @@ usart1: serial@4001cc00 {
 
 ![构建阶段检查时基并放置配置字，复位后由 SoC 代码切换晶振](assets/hc32-clock-startup.svg)
 
-图上排发生在生成镜像期间。图下排始于芯片复位后调用 `soc_early_init_hook()`，此时操作的是板上的时钟控制器。沿两排分别查验，才知道哪个结果可从 ELF 读取，哪个需要实际运行。
+从左边的常量与 `icg.ld` 向右读到 ELF，可以核对镜像中配置字的位置。继续往右，芯片复位后才执行 `soc_early_init_hook()`，等待外部晶振稳定并切换时钟。末端的 HCLK 检查读取运行时的时钟配置。
 
 在本例中，`soc.h` 提供厂商设备头入口。[芯片 CMakeLists.txt](../board/labs/hc32_port/soc/xhsc/hc32f4a0/CMakeLists.txt) 把设备头路径交给编译器，把 `soc.c`、`reset_hook.S` 和使用到的厂商源码列入构建，选用已有的 Cortex-M 链接脚本，并接入芯片专用的 `icg.ld` 片段。
 

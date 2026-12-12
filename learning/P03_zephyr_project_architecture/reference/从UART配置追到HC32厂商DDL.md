@@ -5,7 +5,7 @@
 第 6 章在编译清单里找到了 `uart_hc32.c`，但打开它会发现发送函数又调用了 `USART_WriteData`。这个符号由谁提供？打开那次 HC32 构建的 `zephyr_modules.txt`，先找到适配模块和厂商 HAL 各自的真实目录。自己组装模块的读者会看到 `my_hc32_port`，使用配套快照的读者会看到 `hc32_port`。拿着这两个目录，可以沿一次发送找出哪部分代码由板的移植者维护，哪部分来自厂商。
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["板上的 USART1 已启用"] --> B["Kconfig 求值<br/>CONFIG_UART_HC32=y"]
     B --> C["模块 CMake 选入 uart_hc32.c"]
     D["SoC CMake 选入 hc32_ll_usart.c"] --> G["编译得到 USART_WriteData 实现"]

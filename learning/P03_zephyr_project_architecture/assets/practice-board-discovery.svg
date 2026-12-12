@@ -1,35 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="740" height="316" viewBox="0 0 740 316" role="img" aria-labelledby="title desc">
-  <!-- SPDX-License-Identifier: Apache-2.0 -->
-  <title id="title">从板搜索根和目标名找到练习板</title>
-  <desc id="desc">BOARD_ROOT 的父目录下递归查找 board.yml。目标的板名与 SoC 名必须匹配，Python 查询返回所在目录与限定符。</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526979"/></marker>
-    <style>
-      text { font-family: "Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size: 16px; fill: #1e3441; }
-      .head { font-size: 18px; font-weight: 700; } .code { font-family: Consolas,"Microsoft YaHei",monospace; }
-      rect { stroke-width: 1.5; } .source { fill: #eff5fb; stroke: #7794aa; } .tool { fill: #f9f4e9; stroke: #a2875e; } .result { fill: #eef6ef; stroke: #7b9b84; }
-      .arrow { fill: none; stroke: #526979; stroke-width: 1.8; marker-end: url(#arrow); }
-    </style>
-  </defs>
-  <rect x="0" y="0" width="740" height="316" fill="#ffffff"/>
-  <path d="M183 103V143" class="arrow"/>
-  <path d="M557 103V143" class="arrow"/>
-  <path d="M184 219V239H370V258" class="arrow"/>
-  <path d="M556 219V239H370V258" class="arrow"/>
-  <rect x="15" y="12" width="338" height="91" rx="8" class="source"/>
-  <text x="28" y="39" class="head">查找范围</text>
-  <text x="28" y="65" class="code">BOARD_ROOT = new-board</text>
-  <text x="28" y="89" class="body">从 new-board/boards/ 开始查找</text>
-  <rect x="387" y="12" width="338" height="91" rx="8" class="source"/>
-  <text x="400" y="39" class="head">本次请求</text>
-  <text x="400" y="65" class="code">BOARD = practice_mps2/an386</text>
-  <text x="400" y="89" class="body">斜杠两侧是板名和 SoC 限定符</text>
-  <rect x="15" y="144" width="338" height="75" rx="8" class="tool"/>
-  <text x="28" y="172" class="body">list_boards.py 找到 board.yml</text>
-  <text x="28" y="198" class="code">boards/others/practice_mps2/</text>
-  <rect x="387" y="144" width="338" height="75" rx="8" class="tool"/>
-  <text x="400" y="172" class="body">比对 board.yml 与已知 SoC</text>
-  <text x="400" y="198" class="body">name: practice_mps2；SoC: an386</text>
-  <rect x="58" y="259" width="624" height="46" rx="8" class="result"/>
-  <text x="71" y="288" class="body">查询结果     DIR → 练习板目录     ·     QUALIFIERS → an386</text>
-</svg>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1630" height="592" viewBox="0 0 1630 592">
+<title id="title">给定板根和目标名，如何定位 practice_mps2/an386？</title><desc id="desc">从两项独立输入向右读：一项限定可以去哪里找，一项指定需要匹配哪个板及 SoC。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="1630" height="592" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">给定板根和目标名，如何定位 practice_mps2/an386？</text>
+<text x="28" y="69" class="intro" text-anchor="start">从两项独立输入向右读：一项限定可以去哪里找，一项指定需要匹配哪个板及 SoC。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-r-py-0" class="net data" d="M585 110 H612 V237 H680" marker-end="url(#a-data)"/>
+<path id="wire-b-py-1" class="net data" d="M585 266 H680" marker-end="url(#a-data)"/>
+<path id="wire-y-py-2" class="net data" d="M585 422 H612 V295 H680" marker-end="url(#a-data)"/>
+<path id="wire-py-out-3" class="net data" d="M1100 266 H1195" marker-end="url(#a-data)"/>
+<g id="r"><rect x="235" y="26" width="350" height="110" rx="7" class="node cmd"/>
+<text x="252" y="56" class="name" text-anchor="start">BOARD_ROOT = new-board</text>
+<text x="252" y="81" class="detail" text-anchor="start">本次额外的板搜索根</text>
+<path d="M235 94h350" class="divider"/>
+<circle cx="585" cy="110" r="3.2" fill="#146876"/>
+<text x="574" y="115" class="pin data" text-anchor="end">候选搜索根</text>
+</g>
+<g id="b"><rect x="165" y="182" width="420" height="110" rx="7" class="node cmd"/>
+<text x="182" y="212" class="name" text-anchor="start">BOARD = practice_mps2/an386</text>
+<text x="182" y="237" class="detail" text-anchor="start">板名 practice_mps2、SoC 限定符 an386</text>
+<path d="M165 250h420" class="divider"/>
+<circle cx="585" cy="266" r="3.2" fill="#146876"/>
+<text x="574" y="271" class="pin data" text-anchor="end">请求的目标</text>
+</g>
+<g id="y"><rect x="25" y="338" width="560" height="110" rx="7" class="node file"/>
+<text x="42" y="368" class="name" text-anchor="start">boards/others/practice_mps2/board.yml</text>
+<text x="42" y="393" class="detail" text-anchor="start">相对 new-board/，声明板及支持的 SoC</text>
+<path d="M25 406h560" class="divider"/>
+<circle cx="585" cy="422" r="3.2" fill="#146876"/>
+<text x="574" y="427" class="pin data" text-anchor="end">板名与 SoC 声明</text>
+</g>
+<g id="py"><rect x="680" y="129" width="420" height="192" rx="7" class="node tool"/>
+<text x="697" y="159" class="name" text-anchor="start">CMake 板查询与 list_boards.py</text>
+<text x="697" y="184" class="detail" text-anchor="start">从板根的 boards/ 查找声明</text>
+<text x="697" y="208" class="detail" text-anchor="start">对照已知 SoC，解析目标及可用限定符</text>
+<path d="M680 221h420" class="divider"/>
+<circle cx="680" cy="237" r="3.2" fill="#146876"/>
+<text x="691" y="242" class="pin data" text-anchor="start">候选搜索根</text>
+<circle cx="680" cy="266" r="3.2" fill="#146876"/>
+<text x="691" y="271" class="pin data" text-anchor="start">请求的目标</text>
+<circle cx="680" cy="295" r="3.2" fill="#146876"/>
+<text x="691" y="300" class="pin data" text-anchor="start">板名与 SoC 声明</text>
+<circle cx="1100" cy="266" r="3.2" fill="#146876"/>
+<text x="1089" y="271" class="pin data" text-anchor="end">目录及限定符</text>
+</g>
+<g id="out"><rect x="1195" y="182" width="410" height="110" rx="7" class="node result"/>
+<text x="1212" y="212" class="name" text-anchor="start">本次板查询结果</text>
+<text x="1212" y="237" class="detail" text-anchor="start">DIR 指向练习板目录；QUALIFIERS 含 an386</text>
+<path d="M1195 250h410" class="divider"/>
+<circle cx="1195" cy="266" r="3.2" fill="#146876"/>
+<text x="1206" y="271" class="pin data" text-anchor="start">目录及限定符</text>
+</g>
+</g></svg>

@@ -18,7 +18,7 @@ domains: [zephyr, cmake, devicetree, kconfig]
 
 ![用板搜索根和完整目标定位练习板的 board.yml](assets/practice-board-discovery.svg)
 
-`BOARD_ROOT` 给出查找起点，`BOARD` 给出要匹配的名字。沿图左路，脚本在 `new-board/boards/` 下搜索 `board.yml`。沿右路，目标 `practice_mps2/an386` 要求声明同时包含下面的板名和芯片名。在已激活项目 Python 环境的 Zephyr 源码根，以 `build/learning-tools/p003/new-board/` 作为自己的板根。先只新建 `boards/others/practice_mps2/board.yml`，内容如下。
+`BOARD_ROOT` 给出查找起点，`BOARD` 给出要匹配的名字。沿 `BOARD_ROOT` 的连线，脚本在 `new-board/boards/` 下搜索 `board.yml`。沿 `BOARD` 的连线，目标 `practice_mps2/an386` 要求声明同时包含下面的板名和芯片名。在已激活项目 Python 环境的 Zephyr 源码根，以 `build/learning-tools/p003/new-board/` 作为自己的板根。先只新建 `boards/others/practice_mps2/board.yml`，内容如下。
 
 ```yaml
 board:
@@ -43,7 +43,7 @@ python scripts/list_boards.py --board-root build/learning-tools/p003/new-board \
 ## 5.2 登记板名、选中芯片、描述接线
 
 ```mermaid
-flowchart TB
+flowchart LR
     meta["board.yml · 板名与 SoC"] -->|list_boards.py 查询| choice["CMake 取得板目录及已选目标"]
     choice --> rules["Kconfig.practice_mps2"]
     choice --> tree["practice_mps2_an386.dts"]
@@ -51,7 +51,7 @@ flowchart TB
     tree -->|预处理和设备树解析| hard["zephyr.dts · 控制台指向 uart0"]
 ```
 
-图中同一块板要交给两套工具。上方的查询已经通过，下面两条分支还没有自己的输入。可以趁板目录里只有 `board.yml` 时做一次配置，观察系统最先停在哪里。
+从左边的板声明向右追，板名查询已经通过，Kconfig 和设备树两条分支还需要各自的输入。可以趁板目录里只有 `board.yml` 时做一次配置，观察系统最先停在哪里。
 
 ### 5.2.1 观察只有板声明时的首次配置
 

@@ -213,7 +213,7 @@ DEVICE_DT_INST_DEFINE(n, uart_cmsdk_apb_init, NULL,
 
 ![标准 API 怎样进入本实例的寄存器实现](../assets/mps2-uart-driver-dispatch.svg)
 
-图例与读图：浅蓝节点表示文件或软件对象，深灰箭头的具体关系由线旁文字标明；先沿设备树生成关系找到设备实例，再沿 API 调用和操作表找到 CMSDK 实现。基地址来自实例配置，寄存器偏移来自所选外设实现；两者相加才定位本实例的硬件。
+**读图**　先沿设备树生成关系找到 UART0 实例，再向右沿 API 调用到 CMSDK 实现。基地址来自实例配置，寄存器偏移来自所选外设实现。
 
 现在回到问候程序的输出。`drivers/console/uart_console.c` 使用 `DEVICE_DT_GET(DT_CHOSEN(zephyr_console))` 取得 chosen 节点对应的设备指针；该指针关联前面生成的 UART 实例。控制台再调用标准接口 `uart_poll_out(dev, c)`。当前 `include/zephyr/drivers/uart/uart_internal.h` 中，实际分派只有一个关键动作：
 

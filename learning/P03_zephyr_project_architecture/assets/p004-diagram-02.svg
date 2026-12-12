@@ -1,54 +1,82 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc"
-     width="744" height="510" viewBox="0 0 744 510">
-  <title id="title">HC32 构建中的模块发现、配置求值与驱动选源</title>
-  <desc id="desc">CMake 启动 Python 模块发现脚本。west 工作区和额外路径提供候选目录，Python 读取模块声明并写出 Kconfig 和 CMake 入口。Kconfig 的求值结果和 CMake 的模块入口共同决定串口驱动是否进入构建。</desc>
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0L8 4L0 8Z" fill="#3e536d"/>
-    </marker>
-    <style>
-      text { font: 17px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #18334e; text-anchor: middle }
-      .head { font-weight: 650 }
-      .action { fill: #e9f3fc; stroke: #7b9fc1 }
-      .input { fill: #fff7e7; stroke: #ba995c }
-      .result { fill: #e9f6ee; stroke: #79a58d }
-      .arrow { fill: none; stroke: #3e536d; stroke-width: 1.8; stroke-linejoin: round; marker-end: url(#arrow) }
-    </style>
-  </defs>
-  <rect width="744" height="510" fill="white"/>
-  <g stroke-width="1.4">
-    <rect class="action" x="187" y="10" width="370" height="62" rx="8"/>
-    <rect class="input" x="12" y="95" width="299" height="74" rx="8"/>
-    <rect class="input" x="433" y="95" width="299" height="74" rx="8"/>
-    <rect class="action" x="150" y="201" width="444" height="68" rx="8"/>
-    <rect class="input" x="12" y="306" width="338" height="72" rx="8"/>
-    <rect class="input" x="394" y="306" width="338" height="72" rx="8"/>
-    <rect class="result" x="114" y="423" width="516" height="73" rx="8"/>
-  </g>
-  <g class="arrow">
-    <path d="M372 72V199"/>
-    <path d="M161 169V184H237V199"/>
-    <path d="M583 169V184H507V199"/>
-    <path d="M280 269V286H181V304"/>
-    <path d="M464 269V286H563V304"/>
-    <path d="M181 378V400H239V421"/>
-    <path d="M563 378V400H505V421"/>
-  </g>
-  <g>
-    <text class="head" x="372" y="34">应用执行 find_package(Zephyr)</text>
-    <text x="372" y="58">CMake 加载模块规则并启动 Python</text>
-    <text class="head" x="161" y="123">west 工作区提供候选项目</text>
-    <text x="161" y="150">其中有 CMSIS 模块的本地目录</text>
-    <text class="head" x="583" y="123">EXTRA_ZEPHYR_MODULES</text>
-    <text x="583" y="150">追加 hal_xhsc 和 hc32_port 目录</text>
-    <text class="head" x="372" y="228">zephyr_module.py 读取各模块的 module.yml</text>
-    <text x="372" y="254">为 Kconfig 和 CMake 分别写出入口</text>
-    <text class="head" x="181" y="334">Kconfig/Kconfig.modules</text>
-    <text x="181" y="360">Kconfig 读模块规则并求出 UART_HC32</text>
-    <text class="head" x="563" y="334">zephyr_modules.txt</text>
-    <text x="563" y="360">CMake 按记录找到模块的构建入口</text>
-    <text class="head" x="372" y="451">CMake 读取 hc32_port/CMakeLists.txt</text>
-    <text x="372" y="480">CONFIG_UART_HC32=y 时加入 uart_hc32.c</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2350" height="592" viewBox="0 0 2350 592">
+<title id="title">hal_xhsc 与 hc32_port 怎样接入同一次构建？</title><desc id="desc">从候选根向右追到模块清单。CMake 入口和 Kconfig 入口在不同工具中读取，最后在驱动选源处会合。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2350" height="592" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">hal_xhsc 与 hc32_port 怎样接入同一次构建？</text>
+<text x="28" y="69" class="intro" text-anchor="start">从候选根向右追到模块清单。CMake 入口和 Kconfig 入口在不同工具中读取，最后在驱动选源处会合。</text>
+<path class="net call" d="M28 93h35" marker-end="url(#a-call)"/><text x="73" y="98" class="key" text-anchor="start">调用或控制</text><path class="net data" d="M185 93h35" marker-end="url(#a-data)"/><text x="230" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net config" d="M387 93h35" marker-end="url(#a-config)"/><text x="432" y="98" class="key" text-anchor="start">开关求值结果</text>
+<g transform="translate(0 112)">
+<path id="wire-cfg-py-0" class="net call" d="M405 110 H432 V237 H500" marker-end="url(#a-call)"/>
+<path id="wire-ws-py-1" class="net data" d="M405 266 H500" marker-end="url(#a-data)"/>
+<path id="wire-extra-py-2" class="net data" d="M405 422 H432 V295 H500" marker-end="url(#a-data)"/>
+<path id="wire-py-k-3" class="net data" d="M940 251.5 H1035" marker-end="url(#a-data)"/>
+<path id="wire-py-cm-4" class="net data" d="M940 280.5 H967 V301.5 H1492 V222.5 H1560" marker-end="url(#a-data)"/>
+<path id="wire-k-cm-5" class="net config" d="M1465 251.5 H1487 q5 -9 10 0 H1560" marker-end="url(#a-config)"/>
+<path id="wire-cm-out-6" class="net data" d="M1980 237 H2075" marker-end="url(#a-data)"/>
+<g id="cfg"><rect x="25" y="26" width="380" height="110" rx="7" class="node cmd"/>
+<text x="42" y="56" class="name" text-anchor="start">应用 find_package(Zephyr)</text>
+<text x="42" y="81" class="detail" text-anchor="start">CMake 执行 zephyr_module.cmake</text>
+<path d="M25 94h380" class="divider"/>
+<circle cx="405" cy="110" r="3.2" fill="#74468b"/>
+<text x="394" y="115" class="pin call" text-anchor="end">启动发现脚本</text>
+</g>
+<g id="ws"><rect x="165" y="182" width="240" height="110" rx="7" class="node file"/>
+<text x="182" y="212" class="name" text-anchor="start">west 活动项目</text>
+<text x="182" y="237" class="detail" text-anchor="start">包括 CMSIS 项目的本地根</text>
+<path d="M165 250h240" class="divider"/>
+<circle cx="405" cy="266" r="3.2" fill="#146876"/>
+<text x="394" y="271" class="pin data" text-anchor="end">默认项目根</text>
+</g>
+<g id="extra"><rect x="25" y="338" width="380" height="110" rx="7" class="node cmd"/>
+<text x="42" y="368" class="name" text-anchor="start">EXTRA_ZEPHYR_MODULES</text>
+<text x="42" y="393" class="detail" text-anchor="start">显式追加 hal_xhsc 与 hc32_port 的根</text>
+<path d="M25 406h380" class="divider"/>
+<circle cx="405" cy="422" r="3.2" fill="#146876"/>
+<text x="394" y="427" class="pin data" text-anchor="end">两个追加根</text>
+</g>
+<g id="py"><rect x="500" y="153" width="440" height="168" rx="7" class="node tool"/>
+<text x="517" y="183" class="name" text-anchor="start">scripts/zephyr_module.py</text>
+<text x="517" y="208" class="detail" text-anchor="start">在各候选根查约定的 zephyr/module.yml 等入口</text>
+<path d="M500 221h440" class="divider"/>
+<circle cx="500" cy="237" r="3.2" fill="#74468b"/>
+<text x="511" y="242" class="pin call" text-anchor="start">启动发现脚本</text>
+<circle cx="500" cy="266" r="3.2" fill="#146876"/>
+<text x="511" y="271" class="pin data" text-anchor="start">默认项目根</text>
+<circle cx="500" cy="295" r="3.2" fill="#146876"/>
+<text x="511" y="300" class="pin data" text-anchor="start">两个追加根</text>
+<circle cx="940" cy="251.5" r="3.2" fill="#146876"/>
+<text x="929" y="256.5" class="pin data" text-anchor="end">Kconfig/Kconfig.modules</text>
+<circle cx="940" cy="280.5" r="3.2" fill="#146876"/>
+<text x="929" y="285.5" class="pin data" text-anchor="end">zephyr_modules.txt</text>
+</g>
+<g id="k"><rect x="1035" y="143.5" width="430" height="134" rx="7" class="node tool"/>
+<text x="1052" y="173.5" class="name" text-anchor="start">kconfig.py</text>
+<text x="1052" y="198.5" class="detail" text-anchor="start">沿 Kconfig.modules 载入模块符号</text>
+<text x="1052" y="222.5" class="detail" text-anchor="start">用板与应用配置求出 UART_HC32</text>
+<path d="M1035 235.5h430" class="divider"/>
+<circle cx="1035" cy="251.5" r="3.2" fill="#146876"/>
+<text x="1046" y="256.5" class="pin data" text-anchor="start">Kconfig/Kconfig.modules</text>
+<circle cx="1465" cy="251.5" r="3.2" fill="#ae4a19"/>
+<text x="1454" y="256.5" class="pin config" text-anchor="end">zephyr/.config</text>
+</g>
+<g id="cm"><rect x="1560" y="114.5" width="420" height="163" rx="7" class="node tool"/>
+<text x="1577" y="144.5" class="name" text-anchor="start">CMake 执行模块构建脚本</text>
+<text x="1577" y="169.5" class="detail" text-anchor="start">按模块记录加载 hc32_port/CMakeLists.txt</text>
+<text x="1577" y="193.5" class="detail" text-anchor="start">依据 CONFIG_UART_HC32 选择实现</text>
+<path d="M1560 206.5h420" class="divider"/>
+<circle cx="1560" cy="222.5" r="3.2" fill="#146876"/>
+<text x="1571" y="227.5" class="pin data" text-anchor="start">zephyr_modules.txt</text>
+<circle cx="1560" cy="251.5" r="3.2" fill="#ae4a19"/>
+<text x="1571" y="256.5" class="pin config" text-anchor="start">zephyr/.config</text>
+<circle cx="1980" cy="237" r="3.2" fill="#146876"/>
+<text x="1969" y="242" class="pin data" text-anchor="end">选源生成的规则</text>
+</g>
+<g id="out"><rect x="2075" y="153" width="250" height="110" rx="7" class="node result"/>
+<text x="2092" y="183" class="name" text-anchor="start">驱动编译命令</text>
+<text x="2092" y="208" class="detail" text-anchor="start">开启时包含 uart_hc32.c</text>
+<path d="M2075 221h250" class="divider"/>
+<circle cx="2075" cy="237" r="3.2" fill="#146876"/>
+<text x="2086" y="242" class="pin data" text-anchor="start">选源生成的规则</text>
+</g>
+</g></svg>
