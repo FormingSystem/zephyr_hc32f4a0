@@ -20,10 +20,10 @@ domains: [zephyr, hardware, build]
 
 ## 准备源码根与基准固件
 
-本实验面向 Windows 的 UCRT64 Bash，假设有一份可构建 AN386 的 Zephyr `25c8f4a2`、源码根内的 Windows `.venv`、已注册的 Arm SDK 和 west 工作区中的 CMSIS_6。新开终端时，将下面第一行换成本机实际含 `VERSION` 的源码根，确认最后打印的是这份源码的 Windows 绝对路径。
+本实验面向 Windows 的 UCRT64 Bash，假设有一份可构建 AN386 的 Zephyr `25c8f4a2`、源码根内的 Windows `.venv`、已注册的 Arm SDK 和 west 工作区中的 CMSIS_6。新开终端时，先进入含 `VERSION` 的 Zephyr 源码根，确认最后打印的是这份源码的 Windows 绝对路径。
 
 ```bash
-cd /g/zephyr_practice/zephyr-main &&
+# Windows UCRT64，在 Zephyr 源码根核对目录后再激活项目环境。
 test -f VERSION && test -f scripts/list_boards.py &&
 source .venv/Scripts/activate &&
 export ZEPHYR_BASE="$(cygpath -am .)" && printf '%s\n' "$ZEPHYR_BASE"
@@ -124,6 +124,11 @@ EOF
 
 ```bash
 cd "${ZEPHYR_BASE:?请先准备源码根}" &&  # Windows UCRT64；源码根；已按本页准备源码根和 venv；SDK 已注册，使用新构建目录。
+# -S 选择 hello_world，-B 保存本次缓存，-G Ninja 生成构建规则。BOARD 选择 practice_mps2/an386。
+# BOARD_ROOT 指向含 boards 的 new-board，板查询从这里找到 boards/others/practice_mps2/board.yml。
+# Zephyr_DIR 指向 ZephyrConfig.cmake 所在目录。ZEPHYR_BASE 固定源码根。Python3_EXECUTABLE 让 CMake 选择项目 venv。
+# EXTRA_ZEPHYR_MODULES 和旧变量 ZEPHYR_EXTRA_MODULES 都传空值，保留工作区默认模块发现。
+# CMAKE_EXPORT_COMPILE_COMMANDS=ON 导出 compile_commands.json，可查 main.c 用的编译器和头文件路径。
 cmake -S samples/hello_world -B build/learning-tools/p003/build-practice-sdk-auto -G Ninja \
   -DBOARD=practice_mps2/an386 \
   "-DBOARD_ROOT=$ZEPHYR_BASE/build/learning-tools/p003/new-board" \
@@ -134,18 +139,7 @@ cmake -S samples/hello_world -B build/learning-tools/p003/build-practice-sdk-aut
   -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 ```
 
-<!-- parameter-lines:start -->
-| 命令行号（含注释） | 参数 | 读取者与作用 |
-| --- | --- | --- |
-| 2 | `-S`、`-B`、`-G` | CMake 选择入口目录；普通构建为应用，sysbuild 为 share/sysbuild；CMake 把缓存、规则与产物写入所选构建目录；CMake 选择规则生成器，本例为 Ninja |
-| 3 | `-DBOARD=` | Zephyr 选择板、SoC 及适用的核目标 |
-| 4 | `-DBOARD_ROOT=` | 把含 boards 子目录的根加入板定义搜索 |
-| 5 | `-DZephyr_DIR=` | CMake 定位 Zephyr 包入口 |
-| 6 | `-DZEPHYR_BASE=` | Zephyr 使用指定源码根 |
-| 7 | `-DEXTRA_ZEPHYR_MODULES=`、`-DZEPHYR_EXTRA_MODULES=` | Zephyr 在默认发现之外追加模块；兼容旧变量的残留清理；本行传空值，不是新增模块接口 |
-| 8 | `-DPython3_EXECUTABLE=` | 固定 CMake Python3 查找所用解释器 |
-| 9 | `-DCMAKE_EXPORT_COMPILE_COMMANDS=` | CMake 导出 compile_commands.json 供核对编译命令 |
-<!-- parameter-lines:end -->
+![树外练习板与已有 AN386，从参数追到构建规则和编译数据库](../assets/p005-practice-sdk.svg)
 
 ```bash
 cd "${ZEPHYR_BASE:?请先准备源码根}" &&  # Windows UCRT64；Zephyr 源码根；根 .venv 已激活。

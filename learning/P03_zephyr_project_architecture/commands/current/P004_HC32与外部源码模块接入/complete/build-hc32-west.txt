@@ -17,6 +17,9 @@ fi
 HC32_PORT_DIR="$ZEPHYR_BASE/build/learning-tools/p003/hc32_port"
 test -f "$HC32_PORT_DIR/zephyr/module.yml"
 test -f "$HAL_XHSC_DIR/hc32_ddl/hc32f4a0/soc/hc32f4a0.h"
+# -b 给出 uyup_rpi_a/hc32f4a0pitb，west 将应用交给 -S，-d 交给 -B，-- 后的 -D 转交给 CMake。
+# EXTRA_ZEPHYR_MODULES 追加 HAL 与 hc32_port，CMSIS_6 仍由工作区提供。
+# CMAKE_EXPORT_COMPILE_COMMANDS=ON 导出 compile_commands.json，可查 main.c 用的编译器和头文件路径。随后在同一目录执行构建。
 west build -b uyup_rpi_a/hc32f4a0pitb samples/hello_world \
   -d build/learning-tools/p006/hello_world-hc32 \
   -- "-DEXTRA_ZEPHYR_MODULES=$HAL_XHSC_DIR;$HC32_PORT_DIR" \

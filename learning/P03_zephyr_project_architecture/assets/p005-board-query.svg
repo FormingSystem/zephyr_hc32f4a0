@@ -1,0 +1,82 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2990" height="477" viewBox="0 0 2990 477">
+<title id="title">只有 board.yml 时，怎样单独验证板名与限定符？</title><desc id="desc">在 Zephyr 源码根启动 Python。查询只读板与 SoC 元数据，尚未调用 CMake，也不编译固件。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2990" height="477" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">只有 board.yml 时，怎样单独验证板名与限定符？</text>
+<text x="28" y="69" class="intro" text-anchor="start">在 Zephyr 源码根启动 Python。查询只读板与 SoC 元数据，尚未调用 CMake，也不编译固件。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-c-root-0" class="net data" d="M565 110 H660" marker-end="url(#a-data)"/>
+<path id="wire-c-soc-1" class="net data" d="M565 139 H624 V266 H1415" marker-end="url(#a-data)"/>
+<path id="wire-c-pick-2" class="net data" d="M565 168 H608 V316 H1942 V208 H1953 q5 -9 10 0 H2010" marker-end="url(#a-data)"/>
+<path id="wire-c-out-3" class="net data" d="M565 197 H592 V332 H2377 V208 H2445" marker-end="url(#a-data)"/>
+<path id="wire-root-f-4" class="net data" d="M1260 110 H1355" marker-end="url(#a-data)"/>
+<path id="wire-f-pick-5" class="net data" d="M1915 110 H1958 V237 H2010" marker-end="url(#a-data)"/>
+<path id="wire-soc-pick-6" class="net data" d="M1855 266 H1937 q5 -9 10 0 H2010" marker-end="url(#a-data)"/>
+<path id="wire-pick-out-7" class="net data" d="M2350 237 H2372 q5 -9 10 0 H2445" marker-end="url(#a-data)"/>
+<g id="c"><rect x="25" y="26" width="540" height="197" rx="7" class="node cmd"/>
+<text x="42" y="56" class="name" text-anchor="start">python scripts/list_boards.py</text>
+<text x="42" y="81" class="detail" text-anchor="start">从四个参数追到终端输出</text>
+<path d="M25 94h540" class="divider"/>
+<circle cx="565" cy="110" r="3.2" fill="#146876"/>
+<text x="554" y="115" class="pin data" text-anchor="end">--board-root build/learning-tools/p003/new-board</text>
+<circle cx="565" cy="139" r="3.2" fill="#146876"/>
+<text x="554" y="144" class="pin data" text-anchor="end">--soc-root .</text>
+<circle cx="565" cy="168" r="3.2" fill="#146876"/>
+<text x="554" y="173" class="pin data" text-anchor="end">--board practice_mps2</text>
+<circle cx="565" cy="197" r="3.2" fill="#146876"/>
+<text x="554" y="202" class="pin data" text-anchor="end">--cmakeformat '{NAME};{DIR};{QUALIFIERS}'</text>
+</g>
+<g id="root"><rect x="660" y="26" width="600" height="110" rx="7" class="node tool"/>
+<text x="677" y="56" class="name" text-anchor="start">板搜索根</text>
+<text x="677" y="81" class="detail" text-anchor="start">在指定根的 boards 下搜索板定义</text>
+<path d="M660 94h600" class="divider"/>
+<circle cx="660" cy="110" r="3.2" fill="#146876"/>
+<text x="671" y="115" class="pin data" text-anchor="start">--board-root build/learning-tools/p003/new-board</text>
+<circle cx="1260" cy="110" r="3.2" fill="#146876"/>
+<text x="1249" y="115" class="pin data" text-anchor="end">找到定义</text>
+</g>
+<g id="soc"><rect x="1415" y="182" width="440" height="110" rx="7" class="node tool"/>
+<text x="1432" y="212" class="name" text-anchor="start">SoC 搜索根为当前目录</text>
+<text x="1432" y="237" class="detail" text-anchor="start">读取源码树中 soc/arm/soc.yml 的 AN386 定义</text>
+<path d="M1415 250h440" class="divider"/>
+<circle cx="1415" cy="266" r="3.2" fill="#146876"/>
+<text x="1426" y="271" class="pin data" text-anchor="start">--soc-root .</text>
+<circle cx="1855" cy="266" r="3.2" fill="#146876"/>
+<text x="1844" y="271" class="pin data" text-anchor="end">an386</text>
+</g>
+<g id="f"><rect x="1355" y="26" width="560" height="110" rx="7" class="node file"/>
+<text x="1372" y="56" class="name" text-anchor="start">boards/others/practice_mps2/board.yml</text>
+<text x="1372" y="81" class="detail" text-anchor="start">board.name 为 practice_mps2，socs 中列出 an386</text>
+<path d="M1355 94h560" class="divider"/>
+<circle cx="1355" cy="110" r="3.2" fill="#146876"/>
+<text x="1366" y="115" class="pin data" text-anchor="start">找到定义</text>
+<circle cx="1915" cy="110" r="3.2" fill="#146876"/>
+<text x="1904" y="115" class="pin data" text-anchor="end">名称、所在目录与 socs</text>
+</g>
+<g id="pick"><rect x="2010" y="124" width="340" height="168" rx="7" class="node tool"/>
+<text x="2027" y="154" class="name" text-anchor="start">list_boards.py 匹配板名</text>
+<text x="2027" y="179" class="detail" text-anchor="start">按 SoC 元数据列出可用限定符</text>
+<path d="M2010 192h340" class="divider"/>
+<circle cx="2010" cy="208" r="3.2" fill="#146876"/>
+<text x="2021" y="213" class="pin data" text-anchor="start">--board practice_mps2</text>
+<circle cx="2010" cy="237" r="3.2" fill="#146876"/>
+<text x="2021" y="242" class="pin data" text-anchor="start">名称、所在目录与 socs</text>
+<circle cx="2010" cy="266" r="3.2" fill="#146876"/>
+<text x="2021" y="271" class="pin data" text-anchor="start">an386</text>
+<circle cx="2350" cy="237" r="3.2" fill="#146876"/>
+<text x="2339" y="242" class="pin data" text-anchor="end">三个字段</text>
+</g>
+<g id="out"><rect x="2445" y="76" width="520" height="187" rx="7" class="node result"/>
+<text x="2462" y="106" class="name" text-anchor="start">按模板打印 NAME、DIR、QUALIFIERS</text>
+<text x="2462" y="131" class="detail" text-anchor="start">NAME;practice_mps2</text>
+<text x="2462" y="155" class="detail" text-anchor="start">DIR 指向 new-board/boards/others/practice_mps2</text>
+<text x="2462" y="179" class="detail" text-anchor="start">QUALIFIERS;an386</text>
+<path d="M2445 192h520" class="divider"/>
+<circle cx="2445" cy="208" r="3.2" fill="#146876"/>
+<text x="2456" y="213" class="pin data" text-anchor="start">--cmakeformat '{NAME};{DIR};{QUALIFIERS}'</text>
+<circle cx="2445" cy="237" r="3.2" fill="#146876"/>
+<text x="2456" y="242" class="pin data" text-anchor="start">三个字段</text>
+</g>
+</g></svg>

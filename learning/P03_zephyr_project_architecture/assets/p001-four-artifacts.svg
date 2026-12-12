@@ -54,7 +54,7 @@
 </g>
 <g id="disk"><rect x="795" y="26" width="410" height="163" rx="7" class="node file"/>
 <text x="812" y="56" class="name" text-anchor="start">本地源码</text>
-<text x="812" y="81" class="detail" text-anchor="start">zephyr-main/samples/hello_world</text>
+<text x="812" y="81" class="detail" text-anchor="start">samples/hello_world</text>
 <text x="812" y="105" class="detail" text-anchor="start">boards/、cmake/、modules/hal/cmsis_6</text>
 <path d="M795 118h410" class="divider"/>
 <circle cx="795" cy="134" r="3.2" fill="#146876"/>

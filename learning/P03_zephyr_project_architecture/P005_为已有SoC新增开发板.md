@@ -32,9 +32,13 @@ board:
 斜杠左侧的 `practice_mps2` 来自 `board.name`。右侧的 `an386` 列在 `socs` 下，它对应的系统已经由上游登记。在源码根执行下面的只读查询，让板脚本同时看到自己的板根和上游 SoC 定义。[Arm 的 SoC 登记表](../../zephyr/soc/arm/soc.yml)
 
 ```bash
+# UCRT64，Zephyr 源码根。--board-root 指向含 boards 的根，--soc-root . 使用上游的 SoC 定义。
+# --board 只匹配板名，--cmakeformat 依次输出名称、目录和可用限定符。
 python scripts/list_boards.py --board-root build/learning-tools/p003/new-board \
   --soc-root . --board practice_mps2 --cmakeformat '{NAME};{DIR};{QUALIFIERS}'
 ```
+
+![直接调用 list_boards.py 的四个参数与返回字段](assets/p005-board-query.svg)
 
 输出中应有 `NAME;practice_mps2`，`DIR` 指向刚建的目录，末尾是 `QUALIFIERS;an386`。到这里，新板登记成功了。再看一眼刚写下的 YAML。能从中找到 Cortex-M4 的软件配置，或是 UART0 的寄存器地址吗？
 
@@ -125,7 +129,7 @@ new-board/                                  ← BOARD_ROOT 指到这一层
 现在回到最初那次未完成的配置。预期会改变两件事：日志里的 `Found BOARD.dts` 应从 `stub.dts` 变成新板自己的文件，`ARCH not defined` 也应随着 AN386 的软件配置被选中而消失。至于应用，仍用同一份 `samples/hello_world`。在已激活项目 Python、能构建官方 AN386 的 UCRT64 环境中执行：
 
 ```bash
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 out=build/learning-tools/p003/practice-full
 west build -b practice_mps2/an386 -d "$out" samples/hello_world -- \
   "-DBOARD_ROOT=$(cygpath -am build/learning-tools/p003/new-board)"

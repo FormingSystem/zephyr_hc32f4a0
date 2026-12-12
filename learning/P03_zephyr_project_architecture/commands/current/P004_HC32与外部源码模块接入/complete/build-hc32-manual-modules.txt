@@ -17,6 +17,9 @@ fi
 HC32_PORT_DIR="$ZEPHYR_BASE/build/learning-tools/p003/hc32_port"
 test -f "$HC32_PORT_DIR/zephyr/module.yml"
 test -f "$HAL_XHSC_DIR/hc32_ddl/hc32f4a0/soc/hc32f4a0.h"
+# -S 选择 hello_world，-B 保存本次缓存，-G Ninja 生成构建规则。BOARD 选择 uyup_rpi_a/hc32f4a0pitb。
+# ZEPHYR_MODULES 完整列出 cmsis_6、HAL 和 hc32_port 三个根，分号列表保持为一个实参。
+# CMAKE_EXPORT_COMPILE_COMMANDS=ON 导出 compile_commands.json，可查 main.c 用的编译器和头文件路径。随后在同一目录执行构建。
 cmake -S samples/hello_world -G Ninja \
   -B build/learning-tools/p006/hello_world-hc32-manual \
   -DBOARD=uyup_rpi_a/hc32f4a0pitb \
