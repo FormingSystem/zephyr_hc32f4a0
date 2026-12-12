@@ -1,0 +1,227 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="5584" height="1025" viewBox="0 0 5584 1025">
+<title id="title">同一次 CMake 配置中，谁提供 acme_scale.c，谁决定编译它？</title><desc id="desc">UCRT64 在 Zephyr 根执行。demo 指向教材 labs/p014/vendor，out 为 build/learning-tools/p004/vendor。保留默认工作区的 CMSIS_6。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="5584" height="1025" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">同一次 CMake 配置中，谁提供 acme_scale.c，谁决定编译它？</text>
+<text x="28" y="69" class="intro" text-anchor="start">UCRT64 在 Zephyr 根执行。demo 指向教材 labs/p014/vendor，out 为 build/learning-tools/p004/vendor。保留默认工作区的 CMSIS_6。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text><path class="net config" d="M387 93h35" marker-end="url(#a-config)"/><text x="432" y="98" class="key" text-anchor="start">开关求值结果</text>
+<g transform="translate(0 112)">
+<path id="wire-c-a-0" class="net data" d="M495 350.5 H517 q5 -9 10 0 H533 q5 -9 10 0 H549 q5 -9 10 0 H570 V716 H701" marker-end="url(#a-data)"/>
+<path id="wire-c-o-1" class="net data" d="M495 379.5 H522 V110 H597" marker-end="url(#a-data)"/>
+<path id="wire-c-o-2" class="net data" d="M495 408.5 H538 V139 H597" marker-end="url(#a-data)"/>
+<path id="wire-c-b-3" class="net data" d="M495 437.5 H538 V809.5 H1146 V680.5 H1284" marker-end="url(#a-data)"/>
+<path id="wire-c-r-4" class="net data" d="M495 466.5 H533 q5 -9 10 0 H554 V257.5 H1213" marker-end="url(#a-data)"/>
+<path id="wire-c-e-5" class="net data" d="M495 495.5 H533 q5 -9 10 0 H565 q5 -9 10 0 H1109 q5 -9 10 0 H1189" marker-end="url(#a-data)"/>
+<path id="wire-c-db-6" class="net data" d="M495 524.5 H522 V825.5 H4501 q5 -9 10 0 H4574" marker-end="url(#a-data)"/>
+<path id="wire-a-r-7" class="net call" d="M1061 672.5 H1114 V286.5 H1213" marker-end="url(#a-call)"/>
+<path id="wire-a-e-8" class="net call" d="M1061 701.5 H1130 V524.5 H1189" marker-end="url(#a-call)"/>
+<path id="wire-ws-r-9" class="net data" d="M1087 366.5 H1109 q5 -9 10 0 H1130 V315.5 H1213" marker-end="url(#a-data)"/>
+<path id="wire-r-p-10" class="net data" d="M1793 272 H1924" marker-end="url(#a-data)"/>
+<path id="wire-r-q-11" class="net data" d="M1793 301 H1872 V620.5 H2024" marker-end="url(#a-data)"/>
+<path id="wire-p-cm-12" class="net data" d="M2574 272 H2702.3333333333335" marker-end="url(#a-data)"/>
+<path id="wire-e-cm-13" class="net data" d="M1829 495.5 H1867 q5 -9 10 0 H2601 V301 H2702.3333333333335" marker-end="url(#a-data)"/>
+<path id="wire-e-kc-14" class="net data" d="M1829 524.5 H1856 V511.5 H1867 q5 -9 10 0 H2669" marker-end="url(#a-data)"/>
+<path id="wire-q-kc-15" class="net data" d="M2474 620.5 H2601 V540.5 H2669" marker-end="url(#a-data)"/>
+<path id="wire-b-kc-16" class="net data" d="M1734 680.5 H2617 V569.5 H2669" marker-end="url(#a-data)"/>
+<path id="wire-a-kc-17" class="net data" d="M1061 730.5 H1141 q5 -9 10 0 H2633 V598.5 H2669" marker-end="url(#a-data)"/>
+<path id="wire-cm-g-18" class="net data" d="M3262.3333333333335 286.5 H3424" marker-end="url(#a-data)"/>
+<path id="wire-kc-g-19" class="net config" d="M3329 555 H3356 V315.5 H3424" marker-end="url(#a-config)"/>
+<path id="wire-o-gen-20" class="net data" d="M1087 124.5 H4139" marker-end="url(#a-data)"/>
+<path id="wire-g-gen-21" class="net data" d="M4044 301 H4071 V153.5 H4139" marker-end="url(#a-data)"/>
+<path id="wire-a-gen-22" class="net data" d="M1061 759.5 H1141 q5 -9 10 0 H1162 V746.5 H4087 V182.5 H4139" marker-end="url(#a-data)"/>
+<path id="wire-gen-db-23" class="net data" d="M4479 139 H4506 V854.5 H4574" marker-end="url(#a-data)"/>
+<path id="wire-gen-n-24" class="net data" d="M4479 168 H4501 q5 -9 10 0 H4574" marker-end="url(#a-data)"/>
+<path id="wire-n-elf-25" class="net data" d="M5074 168 H5169" marker-end="url(#a-data)"/>
+<g id="c"><rect x="25" y="266.5" width="470" height="284" rx="7" class="node cmd"/>
+<text x="42" y="296.5" class="name" text-anchor="start">cmake</text>
+<text x="42" y="321.5" class="detail" text-anchor="start">终端展开 $demo 与 $out，分别传入两个独立的根</text>
+<path d="M25 334.5h470" class="divider"/>
+<circle cx="495" cy="350.5" r="3.2" fill="#146876"/>
+<text x="484" y="355.5" class="pin data" text-anchor="end">-S &quot;$demo/app&quot;</text>
+<circle cx="495" cy="379.5" r="3.2" fill="#146876"/>
+<text x="484" y="384.5" class="pin data" text-anchor="end">-B &quot;$out&quot;</text>
+<circle cx="495" cy="408.5" r="3.2" fill="#146876"/>
+<text x="484" y="413.5" class="pin data" text-anchor="end">-G Ninja</text>
+<circle cx="495" cy="437.5" r="3.2" fill="#146876"/>
+<text x="484" y="442.5" class="pin data" text-anchor="end">-DBOARD=mps2/an386</text>
+<circle cx="495" cy="466.5" r="3.2" fill="#146876"/>
+<text x="484" y="471.5" class="pin data" text-anchor="end">&quot;-DEXTRA_ZEPHYR_MODULES=$demo/vendor-lib&quot;</text>
+<circle cx="495" cy="495.5" r="3.2" fill="#146876"/>
+<text x="484" y="500.5" class="pin data" text-anchor="end">&quot;-DMODULE_EXT_ROOT=$demo/integration&quot;</text>
+<circle cx="495" cy="524.5" r="3.2" fill="#146876"/>
+<text x="484" y="529.5" class="pin data" text-anchor="end">-DCMAKE_EXPORT_COMPILE_COMMANDS=ON</text>
+</g>
+<g id="a"><rect x="701" y="564.5" width="360" height="221" rx="7" class="node file"/>
+<text x="718" y="594.5" class="name" text-anchor="start">app/CMakeLists.txt</text>
+<text x="718" y="619.5" class="detail" text-anchor="start">find_package(Zephyr) 加载模块规则</text>
+<text x="718" y="643.5" class="detail" text-anchor="start">target_sources 登记 src/main.c</text>
+<path d="M701 656.5h360" class="divider"/>
+<circle cx="701" cy="716" r="3.2" fill="#146876"/>
+<text x="712" y="721" class="pin data" text-anchor="start">-S &quot;$demo/app&quot;</text>
+<circle cx="1061" cy="672.5" r="3.2" fill="#74468b"/>
+<text x="1050" y="677.5" class="pin call" text-anchor="end">启动脚本</text>
+<circle cx="1061" cy="701.5" r="3.2" fill="#74468b"/>
+<text x="1050" y="706.5" class="pin call" text-anchor="end">载入入口映射</text>
+<circle cx="1061" cy="730.5" r="3.2" fill="#146876"/>
+<text x="1050" y="735.5" class="pin data" text-anchor="end">prj.conf</text>
+<circle cx="1061" cy="759.5" r="3.2" fill="#146876"/>
+<text x="1050" y="764.5" class="pin data" text-anchor="end">应用源文件</text>
+</g>
+<g id="b"><rect x="1284" y="596.5" width="450" height="110" rx="7" class="node tool"/>
+<text x="1301" y="626.5" class="name" text-anchor="start">boards.cmake</text>
+<text x="1301" y="651.5" class="detail" text-anchor="start">查 boards/arm/mps2/board.yml，匹配 an386</text>
+<path d="M1284 664.5h450" class="divider"/>
+<circle cx="1284" cy="680.5" r="3.2" fill="#146876"/>
+<text x="1295" y="685.5" class="pin data" text-anchor="start">-DBOARD=mps2/an386</text>
+<circle cx="1734" cy="680.5" r="3.2" fill="#146876"/>
+<text x="1723" y="685.5" class="pin data" text-anchor="end">板默认值</text>
+</g>
+<g id="o"><rect x="597" y="26" width="490" height="139" rx="7" class="node file"/>
+<text x="614" y="56" class="name" text-anchor="start">build/learning-tools/p004/vendor</text>
+<text x="614" y="81" class="detail" text-anchor="start">独立缓存与 Ninja 规则</text>
+<path d="M597 94h490" class="divider"/>
+<circle cx="597" cy="110" r="3.2" fill="#146876"/>
+<text x="608" y="115" class="pin data" text-anchor="start">-B &quot;$out&quot;</text>
+<circle cx="597" cy="139" r="3.2" fill="#146876"/>
+<text x="608" y="144" class="pin data" text-anchor="start">-G Ninja</text>
+<circle cx="1087" cy="124.5" r="3.2" fill="#146876"/>
+<text x="1076" y="129.5" class="pin data" text-anchor="end">输出位置</text>
+</g>
+<g id="ws"><rect x="727" y="282.5" width="360" height="110" rx="7" class="node file"/>
+<text x="744" y="312.5" class="name" text-anchor="start">已有 west 工作区</text>
+<text x="744" y="337.5" class="detail" text-anchor="start">Manifest API 提供 CMSIS_6 项目根</text>
+<path d="M727 350.5h360" class="divider"/>
+<circle cx="1087" cy="366.5" r="3.2" fill="#146876"/>
+<text x="1076" y="371.5" class="pin data" text-anchor="end">基础候选</text>
+</g>
+<g id="r"><rect x="1213" y="149.5" width="580" height="192" rx="7" class="node tool"/>
+<text x="1230" y="179.5" class="name" text-anchor="start">zephyr_module.py 检查 vendor-lib</text>
+<text x="1230" y="204.5" class="detail" text-anchor="start">只探测该根下固定位置，命中 zephyr/module.yml</text>
+<text x="1230" y="228.5" class="detail" text-anchor="start">name: acme_scale，两个外置标志为 true</text>
+<path d="M1213 241.5h580" class="divider"/>
+<circle cx="1213" cy="257.5" r="3.2" fill="#146876"/>
+<text x="1224" y="262.5" class="pin data" text-anchor="start">&quot;-DEXTRA_ZEPHYR_MODULES=$demo/vendor-lib&quot;</text>
+<circle cx="1213" cy="286.5" r="3.2" fill="#74468b"/>
+<text x="1224" y="291.5" class="pin call" text-anchor="start">启动脚本</text>
+<circle cx="1213" cy="315.5" r="3.2" fill="#146876"/>
+<text x="1224" y="320.5" class="pin data" text-anchor="start">基础候选</text>
+<circle cx="1793" cy="272" r="3.2" fill="#146876"/>
+<text x="1782" y="277" class="pin data" text-anchor="end">cmake-ext</text>
+<circle cx="1793" cy="301" r="3.2" fill="#146876"/>
+<text x="1782" y="306" class="pin data" text-anchor="end">kconfig-ext</text>
+</g>
+<g id="e"><rect x="1189" y="387.5" width="640" height="163" rx="7" class="node tool"/>
+<text x="1206" y="417.5" class="name" text-anchor="start">CMake 载入 integration/modules/modules.cmake</text>
+<text x="1206" y="442.5" class="detail" text-anchor="start">CMAKE_CURRENT_LIST_DIR 指向 integration/modules</text>
+<text x="1206" y="466.5" class="detail" text-anchor="start">把 ACME_SCALE 的两个入口映射到 acme_scale 子目录</text>
+<path d="M1189 479.5h640" class="divider"/>
+<circle cx="1189" cy="495.5" r="3.2" fill="#146876"/>
+<text x="1200" y="500.5" class="pin data" text-anchor="start">&quot;-DMODULE_EXT_ROOT=$demo/integration&quot;</text>
+<circle cx="1189" cy="524.5" r="3.2" fill="#74468b"/>
+<text x="1200" y="529.5" class="pin call" text-anchor="start">载入入口映射</text>
+<circle cx="1829" cy="495.5" r="3.2" fill="#146876"/>
+<text x="1818" y="500.5" class="pin data" text-anchor="end">CMAKE_DIR</text>
+<circle cx="1829" cy="524.5" r="3.2" fill="#146876"/>
+<text x="1818" y="529.5" class="pin data" text-anchor="end">KCONFIG</text>
+</g>
+<g id="p"><rect x="1924" y="188" width="650" height="110" rx="7" class="node file"/>
+<text x="1941" y="218" class="name" text-anchor="start">zephyr_modules.txt</text>
+<text x="1941" y="243" class="detail" text-anchor="start">源码根为 vendor-lib，第三字段为 ${ZEPHYR_ACME_SCALE_CMAKE_DIR}</text>
+<path d="M1924 256h650" class="divider"/>
+<circle cx="1924" cy="272" r="3.2" fill="#146876"/>
+<text x="1935" y="277" class="pin data" text-anchor="start">cmake-ext</text>
+<circle cx="2574" cy="272" r="3.2" fill="#146876"/>
+<text x="2563" y="277" class="pin data" text-anchor="end">根与变量引用</text>
+</g>
+<g id="q"><rect x="2024" y="536.5" width="450" height="110" rx="7" class="node file"/>
+<text x="2041" y="566.5" class="name" text-anchor="start">Kconfig/Kconfig.modules</text>
+<text x="2041" y="591.5" class="detail" text-anchor="start">osource &quot;$(ZEPHYR_ACME_SCALE_KCONFIG)&quot;</text>
+<path d="M2024 604.5h450" class="divider"/>
+<circle cx="2024" cy="620.5" r="3.2" fill="#146876"/>
+<text x="2035" y="625.5" class="pin data" text-anchor="start">kconfig-ext</text>
+<circle cx="2474" cy="620.5" r="3.2" fill="#146876"/>
+<text x="2463" y="625.5" class="pin data" text-anchor="end">配置入口引用</text>
+</g>
+<g id="kc"><rect x="2669" y="403.5" width="660" height="221" rx="7" class="node tool"/>
+<text x="2686" y="433.5" class="name" text-anchor="start">Kconfiglib</text>
+<text x="2686" y="458.5" class="detail" text-anchor="start">integration/modules/acme_scale/Kconfig 声明 bool ACME_SCALE</text>
+<text x="2686" y="482.5" class="detail" text-anchor="start">app/prj.conf 请求 y，zephyr/.config 中值为 y</text>
+<path d="M2669 495.5h660" class="divider"/>
+<circle cx="2669" cy="511.5" r="3.2" fill="#146876"/>
+<text x="2680" y="516.5" class="pin data" text-anchor="start">KCONFIG</text>
+<circle cx="2669" cy="540.5" r="3.2" fill="#146876"/>
+<text x="2680" y="545.5" class="pin data" text-anchor="start">配置入口引用</text>
+<circle cx="2669" cy="569.5" r="3.2" fill="#146876"/>
+<text x="2680" y="574.5" class="pin data" text-anchor="start">板默认值</text>
+<circle cx="2669" cy="598.5" r="3.2" fill="#146876"/>
+<text x="2680" y="603.5" class="pin data" text-anchor="start">prj.conf</text>
+<circle cx="3329" cy="555" r="3.2" fill="#ae4a19"/>
+<text x="3318" y="560" class="pin config" text-anchor="end">ACME_SCALE=y</text>
+</g>
+<g id="cm"><rect x="2702.3333333333335" y="164" width="560" height="163" rx="7" class="node tool"/>
+<text x="2719.3333333333335" y="194" class="name" text-anchor="start">Zephyr 顶层 add_subdirectory</text>
+<text x="2719.3333333333335" y="219" class="detail" text-anchor="start">进入 integration/modules/acme_scale/CMakeLists.txt</text>
+<text x="2719.3333333333335" y="243" class="detail" text-anchor="start">ZEPHYR_CURRENT_MODULE_DIR 指向 vendor-lib</text>
+<path d="M2702.3333333333335 256h560" class="divider"/>
+<circle cx="2702.3333333333335" cy="272" r="3.2" fill="#146876"/>
+<text x="2713.3333333333335" y="277" class="pin data" text-anchor="start">根与变量引用</text>
+<circle cx="2702.3333333333335" cy="301" r="3.2" fill="#146876"/>
+<text x="2713.3333333333335" y="306" class="pin data" text-anchor="start">CMAKE_DIR</text>
+<circle cx="3262.3333333333335" cy="286.5" r="3.2" fill="#146876"/>
+<text x="3251.3333333333335" y="291.5" class="pin data" text-anchor="end">当前模块根</text>
+</g>
+<g id="g"><rect x="3424" y="178.5" width="620" height="163" rx="7" class="node tool"/>
+<text x="3441" y="208.5" class="name" text-anchor="start">if(CONFIG_ACME_SCALE) 成立</text>
+<text x="3441" y="233.5" class="detail" text-anchor="start">zephyr_library_named(acme_scale) 创建库</text>
+<text x="3441" y="257.5" class="detail" text-anchor="start">加入 vendor-lib/src/acme_scale.c，公开 vendor-lib/include</text>
+<path d="M3424 270.5h620" class="divider"/>
+<circle cx="3424" cy="286.5" r="3.2" fill="#146876"/>
+<text x="3435" y="291.5" class="pin data" text-anchor="start">当前模块根</text>
+<circle cx="3424" cy="315.5" r="3.2" fill="#ae4a19"/>
+<text x="3435" y="320.5" class="pin config" text-anchor="start">ACME_SCALE=y</text>
+<circle cx="4044" cy="301" r="3.2" fill="#146876"/>
+<text x="4033" y="306" class="pin data" text-anchor="end">库和头文件</text>
+</g>
+<g id="gen"><rect x="4139" y="40.5" width="340" height="168" rx="7" class="node tool"/>
+<text x="4156" y="70.5" class="name" text-anchor="start">CMake 生成 build.ninja</text>
+<text x="4156" y="95.5" class="detail" text-anchor="start">登记库与应用的编译、归档和链接规则</text>
+<path d="M4139 108.5h340" class="divider"/>
+<circle cx="4139" cy="124.5" r="3.2" fill="#146876"/>
+<text x="4150" y="129.5" class="pin data" text-anchor="start">输出位置</text>
+<circle cx="4139" cy="153.5" r="3.2" fill="#146876"/>
+<text x="4150" y="158.5" class="pin data" text-anchor="start">库和头文件</text>
+<circle cx="4139" cy="182.5" r="3.2" fill="#146876"/>
+<text x="4150" y="187.5" class="pin data" text-anchor="start">应用源文件</text>
+<circle cx="4479" cy="139" r="3.2" fill="#146876"/>
+<text x="4468" y="144" class="pin data" text-anchor="end">编译命令</text>
+<circle cx="4479" cy="168" r="3.2" fill="#146876"/>
+<text x="4468" y="173" class="pin data" text-anchor="end">执行已生成规则</text>
+</g>
+<g id="db"><rect x="4574" y="741.5" width="400" height="139" rx="7" class="node result"/>
+<text x="4591" y="771.5" class="name" text-anchor="start">compile_commands.json</text>
+<text x="4591" y="796.5" class="detail" text-anchor="start">查 acme_scale.c 和 main.c 两条编译记录</text>
+<path d="M4574 809.5h400" class="divider"/>
+<circle cx="4574" cy="825.5" r="3.2" fill="#146876"/>
+<text x="4585" y="830.5" class="pin data" text-anchor="start">-DCMAKE_EXPORT_COMPILE_COMMANDS=ON</text>
+<circle cx="4574" cy="854.5" r="3.2" fill="#146876"/>
+<text x="4585" y="859.5" class="pin data" text-anchor="start">编译命令</text>
+</g>
+<g id="n"><rect x="4574" y="84" width="500" height="110" rx="7" class="node cmd"/>
+<text x="4591" y="114" class="name" text-anchor="start">cmake --build &quot;$out&quot; --parallel 4</text>
+<text x="4591" y="139" class="detail" text-anchor="start">Ninja 调用编译器与链接器，至多四项并行</text>
+<path d="M4574 152h500" class="divider"/>
+<circle cx="4574" cy="168" r="3.2" fill="#146876"/>
+<text x="4585" y="173" class="pin data" text-anchor="start">执行已生成规则</text>
+<circle cx="5074" cy="168" r="3.2" fill="#146876"/>
+<text x="5063" y="173" class="pin data" text-anchor="end">链接结果</text>
+</g>
+<g id="elf"><rect x="5169" y="60" width="390" height="134" rx="7" class="node result"/>
+<text x="5186" y="90" class="name" text-anchor="start">zephyr/zephyr.elf</text>
+<text x="5186" y="115" class="detail" text-anchor="start">main 中的 acme_scale(21) 由库提供定义</text>
+<text x="5186" y="139" class="detail" text-anchor="start">核对链接，尚未执行程序</text>
+<path d="M5169 152h390" class="divider"/>
+<circle cx="5169" cy="168" r="3.2" fill="#146876"/>
+<text x="5180" y="173" class="pin data" text-anchor="start">链接结果</text>
+</g>
+</g></svg>

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+name: acme_scale
+build:
+  cmake-ext: true
+  kconfig-ext: true

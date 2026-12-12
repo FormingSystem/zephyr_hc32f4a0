@@ -1,0 +1,26 @@
+# Windows UCRT64，Zephyr 源码根。圆括号让检查失败时只退出本段。
+(
+set -eu
+test -f scripts/zephyr_module.py
+export ZEPHYR_BASE="$(cygpath -am .)"
+read -r -p "教材中 vendor 目录的路径> " vendor_path
+test -n "$vendor_path"
+demo="$(cygpath -am "$vendor_path")"
+test -f "$demo/vendor-lib/zephyr/module.yml"
+test -f "$demo/integration/modules/modules.cmake"
+out=build/learning-tools/p004/vendor
+# -S 选择验证应用，-B 独立保存本次结果，-G Ninja 写入构建规则。BOARD 沿用 AN386。
+# EXTRA_ZEPHYR_MODULES 提供源码根。MODULE_EXT_ROOT 给出含 modules/ 的规则根，二者都不能多进一层。
+# 导出编译数据库，核对库的实现确实被选入。配置成功后才在同一目录启动构建。
+cmake -S "$demo/app" -B "$out" -G Ninja -DBOARD=mps2/an386 \
+  "-DEXTRA_ZEPHYR_MODULES=$demo/vendor-lib" \
+  "-DMODULE_EXT_ROOT=$demo/integration" \
+  -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+cmake --build "$out" --parallel 4
+# 依次核对源码根、外置入口引用、最终配置、实际选源和链接结果。
+grep -F '"acme_scale":' "$out/zephyr_modules.txt"
+grep -F 'ZEPHYR_ACME_SCALE_KCONFIG' "$out/Kconfig/Kconfig.modules"
+grep -x 'CONFIG_ACME_SCALE=y' "$out/zephyr/.config"
+grep -F 'acme_scale.c' "$out/compile_commands.json"
+test -s "$out/zephyr/zephyr.elf"
+)
