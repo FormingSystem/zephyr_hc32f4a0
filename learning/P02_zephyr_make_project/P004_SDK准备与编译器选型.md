@@ -178,7 +178,7 @@ cat SDK_VERSION
 
 ![zephyr-main 怎样发现 SDK](assets/p005-diagram-03.svg)
 
-**图例**　蓝框为查找和读取动作，橙色判断框区分显式 SDK 根与自动搜索，绿色是成功加载工具链规则，灰箭头标出分支。
+**读图**　从应用的 find_package(Zephyr) 向右读。显式 SDK 根和自动发现候选分别接到 SDK 包查找，再由匹配的配置文件加载目标工具链。
 
 <span style="color:var(--typora-code-color-b54708, #b54708)">找到目录后还要满足包版本约束</span>，不能把存在一个 cmake 文件夹当成必然兼容。
 

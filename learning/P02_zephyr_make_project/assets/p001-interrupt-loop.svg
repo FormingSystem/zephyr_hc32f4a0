@@ -1,2 +1,91 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="324" viewBox="0 0 800 324" role="img" aria-labelledby="title desc"><title id="title">阶段二：中断保存事件，主循环不再忙等显示</title><desc id="desc">阶段二：中断保存事件，主循环不再忙等显示</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#66788a"/></marker></defs><rect width="800" height="324" fill="white"/><g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#243447"><text x="20" y="28" font-size="16" text-anchor="start" font-weight="600"><tspan x="20" dy="0">阶段二 · 接收及时，业务处理仍按主循环推进</tspan></text><rect x="20" y="60" width="210" height="76" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="125" y="92.5" font-size="16" text-anchor="middle"><tspan x="125" dy="0">鼠标 / 键盘报告</tspan><tspan x="125" dy="23">显示传输完成</tspan></text><rect x="295" y="60" width="210" height="76" rx="7" fill="#e6f3ec" stroke="#66788a"/><text x="400" y="92.5" font-size="16" text-anchor="middle"><tspan x="400" dy="0">短 ISR</tspan><tspan x="400" dy="23">保存报告或完成状态</tspan></text><rect x="570" y="60" width="210" height="76" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="675" y="92.5" font-size="16" text-anchor="middle"><tspan x="675" dy="0">内存事件队列</tspan><tspan x="675" dy="23">等待业务代码读取</tspan></text><path d="M230 98 H295" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M505 98 H570" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="570" y="204" width="210" height="76" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="675" y="236.5" font-size="16" text-anchor="middle"><tspan x="675" dy="0">主循环取事件</tspan><tspan x="675" dy="23">处理输入 / 提交显示</tspan></text><rect x="295" y="204" width="210" height="76" rx="7" fill="#fff1d8" stroke="#66788a"/><text x="400" y="236.5" font-size="16" text-anchor="middle"><tspan x="400" dy="0">连续计算曲线</tspan><tspan x="400" dy="23">暂时不检查队列</tspan></text><rect x="20" y="204" width="210" height="76" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="125" y="236.5" font-size="16" text-anchor="middle"><tspan x="125" dy="0">计算结束</tspan><tspan x="125" dy="23">回到事件处理</tspan></text><path d="M675 136 V204" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M570 242 H505" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M295 242 H230" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M125 280 V297 H675 V280" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><text x="20" y="177" font-size="16" text-anchor="start"><tspan x="20" dy="0">显示传输由 DMA / SPI 继续执行，主循环不必陪它等。</tspan></text><text x="20" y="320" font-size="16" text-anchor="start"><tspan x="20" dy="0">ISR 返回后仍续算曲线；有中断通知，并不意味着已经完成输入业务处理。</tspan></text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1940" height="550" viewBox="0 0 1940 550" role="img" aria-labelledby="title desc">
+  <title id="title">输入中断先入队，主循环取得事件后才处理</title>
+  <desc id="desc">输入与完成中断可以打断主循环。两类事件分别保存报告和完成状态，主循环在一轮计算结束后才回来处理。</desc>
+  <defs>
+    <marker id="arr-data" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#156774"/></marker>
+    <marker id="arr-call" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#76518b"/></marker>
+    <marker id="arr-switch" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#a64216"/></marker>
+    <style>text{font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#203747}.title{font-size:32px;font-weight:700}.framehead{font-size:22px;font-weight:700}.parttitle{font-size:19px;font-weight:700}.source{font-size:16px;font-weight:600}.small,.code,.wirelabel,.calltext,.switchtext,.pintext{font-size:16px}.sub,.note{font-size:15px;fill:#425868}.wirelabel,.calltext,.switchtext{font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.wirelabel{fill:#155c67}.calltext{fill:#744c87}.switchtext{fill:#964019}.code{fill:#154f62}.part,.endbox{stroke-width:1.7}.tool{fill:#f1f7f6;stroke:#3b7776}.cmd{fill:#f5f0f8;stroke:#816a91}.file{fill:#eef5fa;stroke:#7498ac}.runtime,.endbox{fill:#f2f7ef;stroke:#7b976e}.sep{stroke:#bbcecd;stroke-width:1}.frame{stroke-width:1.6}.westframe{fill:#fafcfd;stroke:#8daabb}.directframe{fill:#fbfafc;stroke:#aa96b6}.configframe{fill:#fdfcfe;stroke:#947aa3;stroke-dasharray:9 6}.buildframe{fill:#fbfdfc;stroke:#87aaa1}.wire{fill:none;stroke-width:2.6;stroke-linejoin:round}.wire.data{stroke:#156774}.wire.switch{stroke:#a64216;stroke-width:3}.wire.call{stroke:#76518b;stroke-dasharray:7 5}.dot.data{fill:#156774}.dot.call{fill:#76518b}.dot.switch{fill:#a64216}</style>
+  </defs>
+  <rect width="1940" height="550" fill="white"/>
+  <g id="key">
+    <text x="27" y="42" class="title" text-anchor="start">输入中断先入队，主循环取得事件后才处理</text>
+    <path d="M1435 34h38" class="wire data" marker-end="url(#arr-data)"/>
+    <text x="1483" y="40" class="small" text-anchor="start">事件或数据</text>
+    <path d="M1628 34h38" class="wire call" marker-end="url(#arr-call)"/>
+    <text x="1676" y="40" class="small" text-anchor="start">控制流</text>
+    <circle cx="1810" cy="34" r="4.5" class="dot data"/>
+    <text x="1825" y="40" class="small" text-anchor="start">分支相连</text>
+  </g>
+  <path id="ei" class="wire call" d="M250 180 H350" marker-end="url(#arr-call)"/>
+  <path id="ed" class="wire call" d="M250 347 H350" marker-end="url(#arr-call)"/>
+  <path id="iq" class="wire data" d="M585 180 H705" marker-end="url(#arr-data)"/>
+  <path id="df" class="wire data" d="M585 347 H705" marker-end="url(#arr-data)"/>
+  <path id="qi" class="wire data" d="M960 180 H1115" marker-end="url(#arr-data)"/>
+  <path id="fl" class="wire data" d="M960 347 H1025 q5 -10 10 0 H1115" marker-end="url(#arr-data)"/>
+  <path id="progress" class="wire call" d="M1410 230 H1540" marker-end="url(#arr-call)"/>
+  <path id="real-loop" class="wire switch" d="M1840 230 H1895 V468 H1030 V270 H1115" marker-end="url(#arr-switch)"/>
+  <g id="r">
+    <path d="M40 154h200l10 26 -10 26H40Z" class="part file"/>
+    <text x="52" y="177" class="source" text-anchor="start">鼠标或键盘报告</text>
+    <text x="52" y="196" class="sub" text-anchor="start">控制器接收完成</text>
+  </g>
+  <g id="d">
+    <path d="M40 321h200l10 26 -10 26H40Z" class="part file"/>
+    <text x="52" y="344" class="source" text-anchor="start">DMA / SPI 完成</text>
+    <text x="52" y="363" class="sub" text-anchor="start">已提交的显示传输结束</text>
+  </g>
+  <g id="isri">
+    <rect x="350" y="110" width="235" height="125" rx="5" class="part tool"/>
+    <text x="364" y="136" class="parttitle" text-anchor="start">输入 ISR</text>
+    <text x="364" y="157" class="sub" text-anchor="start">取得控制器报告</text>
+    <path d="M350 166h235" class="sep"/>
+    <text x="363" y="185" class="pintext" text-anchor="start">中断</text>
+    <text x="572" y="185" class="pintext" text-anchor="end">报告</text>
+  </g>
+  <g id="isrd">
+    <rect x="350" y="277" width="235" height="125" rx="5" class="part tool"/>
+    <text x="364" y="303" class="parttitle" text-anchor="start">显示完成 ISR</text>
+    <text x="364" y="324" class="sub" text-anchor="start">确认传输完成</text>
+    <path d="M350 333h235" class="sep"/>
+    <text x="363" y="352" class="pintext" text-anchor="start">中断</text>
+    <text x="572" y="352" class="pintext" text-anchor="end">完成事件</text>
+  </g>
+  <g id="q">
+    <rect x="705" y="110" width="255" height="125" rx="5" class="part file"/>
+    <text x="719" y="136" class="parttitle" text-anchor="start">内存事件队列</text>
+    <text x="719" y="157" class="sub" text-anchor="start">等待主循环取走</text>
+    <path d="M705 166h255" class="sep"/>
+    <text x="718" y="185" class="pintext" text-anchor="start">入队</text>
+    <text x="947" y="185" class="pintext" text-anchor="end">报告</text>
+  </g>
+  <g id="flag">
+    <rect x="705" y="277" width="255" height="125" rx="5" class="part file"/>
+    <text x="719" y="303" class="parttitle" text-anchor="start">完成状态</text>
+    <text x="719" y="324" class="sub" text-anchor="start">记录完成，供主循环查询</text>
+    <path d="M705 333h255" class="sep"/>
+    <text x="718" y="352" class="pintext" text-anchor="start">置位</text>
+    <text x="947" y="352" class="pintext" text-anchor="end">标志</text>
+  </g>
+  <g id="loop">
+    <rect x="1115" y="118" width="295" height="275" rx="5" class="part tool"/>
+    <text x="1129" y="144" class="parttitle" text-anchor="start">主循环取事件并处理</text>
+    <text x="1129" y="165" class="sub" text-anchor="start">读取已有报告与完成状态</text>
+    <path d="M1115 174h295" class="sep"/>
+    <text x="1128" y="185" class="pintext" text-anchor="start">读取队列</text>
+    <text x="1128" y="275" class="pintext" text-anchor="start">开始下一轮</text>
+    <text x="1128" y="352" class="pintext" text-anchor="start">读取完成标志</text>
+    <text x="1397" y="235" class="pintext" text-anchor="end">提交显示并继续</text>
+  </g>
+  <g id="calc">
+    <rect x="1540" y="160" width="300" height="146" rx="5" class="part tool"/>
+    <text x="1554" y="186" class="parttitle" text-anchor="start">主循环继续计算曲线</text>
+    <text x="1554" y="207" class="sub" text-anchor="start">中断返回后仍续算到本轮结束</text>
+    <path d="M1540 216h300" class="sep"/>
+    <text x="1553" y="235" class="pintext" text-anchor="start">进入计算</text>
+    <text x="1827" y="235" class="pintext" text-anchor="end">本轮完成</text>
+  </g>
+  <text x="28" y="83" class="wirelabel" text-anchor="start">从左端的设备事件向右读到各自的交接位置，再沿主循环看长计算何时让出 CPU。</text>
+  <text x="1465" y="507" class="switchtext" text-anchor="middle">本轮计算完成 → 再次取事件。硬件 DMA / SPI 可以独立传输。</text>
+</svg>

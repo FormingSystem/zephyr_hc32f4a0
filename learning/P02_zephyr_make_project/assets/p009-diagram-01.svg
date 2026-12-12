@@ -1,2 +1,129 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="210" viewBox="0 0 800 210" role="img" aria-labelledby="title desc"><title id="title">p009-diagram-01</title><desc id="desc">p009-diagram-01</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#66788a"/></marker></defs><rect width="800" height="210" fill="white"/><g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#243447"><rect x="20" y="20" width="240" height="60" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="140" y="56" font-size="16" text-anchor="middle"><tspan x="140" dy="0">① 认识 west 核心</tspan></text><rect x="280" y="20" width="240" height="60" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="400" y="56" font-size="16" text-anchor="middle"><tspan x="400" dy="0">② 工作区找到清单</tspan></text><path d="M260 50 H280" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="540" y="20" width="240" height="60" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="660" y="56" font-size="16" text-anchor="middle"><tspan x="660" dy="0">③ 按清单下载源码</tspan></text><path d="M520 50 H540" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="540" y="130" width="240" height="60" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="660" y="166" font-size="16" text-anchor="middle"><tspan x="660" dy="0">④ Zephyr 提供扩展命令</tspan></text><path d="M660 80 V130" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="280" y="130" width="240" height="60" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="400" y="166" font-size="16" text-anchor="middle"><tspan x="400" dy="0">⑤ west 调用 CMake 和后端</tspan></text><path d="M540 160 H520" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="20" y="130" width="240" height="60" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="140" y="166" font-size="16" text-anchor="middle"><tspan x="140" dy="0">⑥ 复用缓存并定位失败阶段</tspan></text><path d="M280 160 H260" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="3030" height="650" viewBox="0 0 3030 650">
+<title id="title">west 怎样找到工作区、取得源码并启动构建？</title><desc id="desc">west update 和 west build 是两个命令。前者在需要时访问远端，已有完整依赖的本地构建可以断网执行。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="3030" height="650" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">west 怎样找到工作区、取得源码并启动构建？</text>
+<text x="28" y="69" class="intro" text-anchor="start">west update 和 west build 是两个命令。前者在需要时访问远端，已有完整依赖的本地构建可以断网执行。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
+<g transform="translate(0 112)">
+<path id="wire-cfg-man-0" class="net data" d="M355 124.5 H450" marker-end="url(#a-data)"/>
+<path id="wire-man-git-1" class="net data" d="M740 110 H1435" marker-end="url(#a-data)"/>
+<path id="wire-man-ext-2" class="net data" d="M740 139 H767 V266 H835" marker-end="url(#a-data)"/>
+<path id="wire-ext-build-3" class="net data" d="M1335 266 H1430" marker-end="url(#a-data)"/>
+<path id="wire-cmd-build-4" class="net data" d="M1335 422 H1362 V295 H1430" marker-end="url(#a-data)"/>
+<path id="wire-git-cm-5" class="net data" d="M1755 110 H1787 V237 H1855" marker-end="url(#a-data)"/>
+<path id="wire-build-cm-6" class="net call" d="M1760 266 H1855" marker-end="url(#a-call)"/>
+<path id="wire-direct-cm-7" class="net call" d="M1760 451 H1782 q5 -9 10 0 H1803 V266 H1855" marker-end="url(#a-call)"/>
+<path id="wire-build-go-8" class="net call" d="M1760 295 H1787 V480 H1945" marker-end="url(#a-call)"/>
+<path id="wire-direct-go-9" class="net call" d="M1760 480 H1945" marker-end="url(#a-call)"/>
+<path id="wire-cm-nj-10" class="net data" d="M2265 251.5 H2360" marker-end="url(#a-data)"/>
+<path id="wire-go-nj-11" class="net call" d="M2175 480 H2292 V280.5 H2360" marker-end="url(#a-call)"/>
+<path id="wire-nj-end-12" class="net data" d="M2630 266 H2725" marker-end="url(#a-data)"/>
+<circle cx="1803" cy="266" r="4" fill="#74468b"/>
+<circle cx="1787" cy="480" r="4" fill="#74468b"/>
+<g id="cfg"><rect x="25" y="40.5" width="330" height="110" rx="7" class="node file"/>
+<text x="42" y="70.5" class="name" text-anchor="start">.west/config</text>
+<text x="42" y="95.5" class="detail" text-anchor="start">manifest.path、manifest.file</text>
+<path d="M25 108.5h330" class="divider"/>
+<circle cx="355" cy="124.5" r="3.2" fill="#146876"/>
+<text x="344" y="129.5" class="pin data" text-anchor="end">活动清单入口</text>
+</g>
+<g id="man"><rect x="450" y="26" width="290" height="139" rx="7" class="node tool"/>
+<text x="467" y="56" class="name" text-anchor="start">west.manifest</text>
+<text x="467" y="81" class="detail" text-anchor="start">解析活动 west.yml 与导入清单</text>
+<path d="M450 94h290" class="divider"/>
+<circle cx="450" cy="124.5" r="3.2" fill="#146876"/>
+<text x="461" y="129.5" class="pin data" text-anchor="start">活动清单入口</text>
+<circle cx="740" cy="110" r="3.2" fill="#146876"/>
+<text x="729" y="115" class="pin data" text-anchor="end">项目清单</text>
+<circle cx="740" cy="139" r="3.2" fill="#146876"/>
+<text x="729" y="144" class="pin data" text-anchor="end">扩展描述文件路径</text>
+</g>
+<g id="git"><rect x="1435" y="26" width="320" height="110" rx="7" class="node cmd"/>
+<text x="1452" y="56" class="name" text-anchor="start">west update → Git</text>
+<text x="1452" y="81" class="detail" text-anchor="start">按 URL、修订和 path 取得本地项目</text>
+<path d="M1435 94h320" class="divider"/>
+<circle cx="1435" cy="110" r="3.2" fill="#146876"/>
+<text x="1446" y="115" class="pin data" text-anchor="start">项目清单</text>
+<circle cx="1755" cy="110" r="3.2" fill="#146876"/>
+<text x="1744" y="115" class="pin data" text-anchor="end">已检出的项目目录</text>
+</g>
+<g id="ext"><rect x="835" y="158" width="500" height="134" rx="7" class="node file"/>
+<text x="852" y="188" class="name" text-anchor="start">Zephyr 的 west 扩展声明</text>
+<text x="852" y="213" class="detail" text-anchor="start">west-commands 指向 scripts/west-commands.yml</text>
+<text x="852" y="237" class="detail" text-anchor="start">其中 build 映射到 build.py</text>
+<path d="M835 250h500" class="divider"/>
+<circle cx="835" cy="266" r="3.2" fill="#146876"/>
+<text x="846" y="271" class="pin data" text-anchor="start">扩展描述文件路径</text>
+<circle cx="1335" cy="266" r="3.2" fill="#146876"/>
+<text x="1324" y="271" class="pin data" text-anchor="end">命令名与实现类</text>
+</g>
+<g id="cmd"><rect x="945" y="338" width="390" height="110" rx="7" class="node cmd"/>
+<text x="962" y="368" class="name" text-anchor="start">west build</text>
+<text x="962" y="393" class="detail" text-anchor="start">传入应用、-b、-d 及 -- 后的 CMake 参数</text>
+<path d="M945 406h390" class="divider"/>
+<circle cx="1335" cy="422" r="3.2" fill="#146876"/>
+<text x="1324" y="427" class="pin data" text-anchor="end">命令行</text>
+</g>
+<g id="build"><rect x="1430" y="182" width="330" height="139" rx="7" class="node tool"/>
+<text x="1447" y="212" class="name" text-anchor="start">build.py 的 Build 命令</text>
+<text x="1447" y="237" class="detail" text-anchor="start">解释 west 参数，组织配置和执行</text>
+<path d="M1430 250h330" class="divider"/>
+<circle cx="1430" cy="266" r="3.2" fill="#146876"/>
+<text x="1441" y="271" class="pin data" text-anchor="start">命令名与实现类</text>
+<circle cx="1430" cy="295" r="3.2" fill="#146876"/>
+<text x="1441" y="300" class="pin data" text-anchor="start">命令行</text>
+<circle cx="1760" cy="266" r="3.2" fill="#74468b"/>
+<text x="1749" y="271" class="pin call" text-anchor="end">配置调用</text>
+<circle cx="1760" cy="295" r="3.2" fill="#74468b"/>
+<text x="1749" y="300" class="pin call" text-anchor="end">执行构建</text>
+</g>
+<g id="direct"><rect x="1430" y="367" width="330" height="139" rx="7" class="node cmd"/>
+<text x="1447" y="397" class="name" text-anchor="start">直接调用 CMake 的归档路线</text>
+<text x="1447" y="422" class="detail" text-anchor="start">调用者给出本地源码、模块根与 SDK</text>
+<path d="M1430 435h330" class="divider"/>
+<circle cx="1760" cy="451" r="3.2" fill="#74468b"/>
+<text x="1749" y="456" class="pin call" text-anchor="end">配置调用</text>
+<circle cx="1760" cy="480" r="3.2" fill="#74468b"/>
+<text x="1749" y="485" class="pin call" text-anchor="end">执行构建</text>
+</g>
+<g id="cm"><rect x="1855" y="153" width="410" height="139" rx="7" class="node tool"/>
+<text x="1872" y="183" class="name" text-anchor="start">CMake 配置与生成</text>
+<text x="1872" y="208" class="detail" text-anchor="start">执行应用 CMakeLists.txt 与 Zephyr 规则</text>
+<path d="M1855 221h410" class="divider"/>
+<circle cx="1855" cy="237" r="3.2" fill="#146876"/>
+<text x="1866" y="242" class="pin data" text-anchor="start">已检出的项目目录</text>
+<circle cx="1855" cy="266" r="3.2" fill="#74468b"/>
+<text x="1866" y="271" class="pin call" text-anchor="start">配置调用</text>
+<circle cx="2265" cy="251.5" r="3.2" fill="#146876"/>
+<text x="2254" y="256.5" class="pin data" text-anchor="end">build.ninja</text>
+</g>
+<g id="go"><rect x="1945" y="396" width="230" height="110" rx="7" class="node tool"/>
+<text x="1962" y="426" class="name" text-anchor="start">cmake --build</text>
+<text x="1962" y="451" class="detail" text-anchor="start">选择同一次配置的构建目录</text>
+<path d="M1945 464h230" class="divider"/>
+<circle cx="1945" cy="480" r="3.2" fill="#74468b"/>
+<text x="1956" y="485" class="pin call" text-anchor="start">执行构建</text>
+<circle cx="2175" cy="480" r="3.2" fill="#74468b"/>
+<text x="2164" y="485" class="pin call" text-anchor="end">启动后端</text>
+</g>
+<g id="nj"><rect x="2360" y="167.5" width="270" height="139" rx="7" class="node tool"/>
+<text x="2377" y="197.5" class="name" text-anchor="start">Ninja → 目标工具链</text>
+<text x="2377" y="222.5" class="detail" text-anchor="start">读规则并调度编译、归档与链接</text>
+<path d="M2360 235.5h270" class="divider"/>
+<circle cx="2360" cy="251.5" r="3.2" fill="#146876"/>
+<text x="2371" y="256.5" class="pin data" text-anchor="start">build.ninja</text>
+<circle cx="2360" cy="280.5" r="3.2" fill="#74468b"/>
+<text x="2371" y="285.5" class="pin call" text-anchor="start">启动后端</text>
+<circle cx="2630" cy="266" r="3.2" fill="#146876"/>
+<text x="2619" y="271" class="pin data" text-anchor="end">链接结果</text>
+</g>
+<g id="end"><rect x="2725" y="182" width="280" height="110" rx="7" class="node result"/>
+<text x="2742" y="212" class="name" text-anchor="start">zephyr/zephyr.elf</text>
+<text x="2742" y="237" class="detail" text-anchor="start">独立构建目录中的固件</text>
+<path d="M2725 250h280" class="divider"/>
+<circle cx="2725" cy="266" r="3.2" fill="#146876"/>
+<text x="2736" y="271" class="pin data" text-anchor="start">链接结果</text>
+</g>
+</g></svg>

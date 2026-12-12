@@ -285,7 +285,7 @@ test -d hosttools/sysroots && printf 'Linux SDK 主机工具已展开。\n'
 
 ![GNU 与 Minimal 的接入关系](assets/p003-linux-diagram-02.svg)
 
-**图例**　蓝框表示两种取得工具链的路线及后续选择，绿框是共同 SDK 根，灰箭头表示汇入与后续使用。
+**读图**　沿实际安装包向右读到同一个 SDK 根。CMake 使用它提供的工具链规则，再依据所选板目标选择 ARM 编译器和参数。
 
 完整包与 Minimal 二选一；两者最终都要把同一个 SDK 根交给工程。
 

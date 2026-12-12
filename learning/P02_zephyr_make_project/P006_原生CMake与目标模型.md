@@ -29,9 +29,9 @@ CMake 执行项目的 `CMakeLists.txt` 和 `.cmake` 文件，建立目标及依�
 
 下面的图展开本章 Windows Ninja 实验。Linux 可以用 Make 完成同类构建，下一章提供完整 Zephyr 对照实验。需要区分的是：CMake 的“生成器”决定规则格式，Make/Ninja 是执行规则的程序，而 GCC 等编译器处理源语言。Linux 内核的 Kbuild 直接提供 Makefile/Kbuild 规则，不经过这里的 CMake 生成阶段；后续遇到 `make menuconfig` 时，要先确认命令正在读取哪个工程的规则。
 
-![先认识三种工作，而不是背三条命令](assets/p007-diagram-01.svg)
+![原生 CMake 生成规则，Ninja 调用编译器与链接器](assets/p007-diagram-01.svg)
 
-**图例**　蓝框分别表示源文件、配置工具、生成规则和执行工具，灰箭头表示处理先后。
+**读图**　实线传递项目声明、规则或编译产物，虚线表示调用。配置并生成 out/build.ninja 后，cmake --build out 才启动 Ninja 执行任务。
 
 CMake 建模和生成规则之后，<span style="color:var(--typora-code-color-175cd3, #175cd3)">Ninja 才按规则调用编译器</span>；my_app.exe 属于本章主机实验。
 
@@ -247,7 +247,7 @@ target_link_libraries(my_app PRIVATE arithmetic)
 
 ![静态库的公开使用要求怎样传递给应用目标](assets/p007-diagram-03.svg)
 
-**图例**　浅蓝节点表示文件或软件对象，深灰箭头的具体关系由线旁文字标明。
+**读图**　沿公开 include/ 可以走到两条编译命令，沿 src/add.c 则走到库的目标文件和归档器。最终链接时，库才为 main 的调用提供 add 的定义。
 
 先跟踪 arithmetic 的 PUBLIC 头文件要求怎样交给使用它的 my_app，再看静态库产物怎样参加最终链接。PRIVATE 源文件不会因此复制进调用方的源文件列表。
 

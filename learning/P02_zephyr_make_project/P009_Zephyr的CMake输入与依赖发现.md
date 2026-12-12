@@ -36,7 +36,7 @@ target_sources(app PRIVATE src/main.c)
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 22, "rankSpacing": 32, "wrappingWidth": 270}, "themeVariables": {"fontSize": "16px"}}}%%
-flowchart TD
+flowchart LR
     A["samples/hello_world/CMakeLists.txt"]
     A -->|"target_sources(app …)"| B["应用源码 src/main.c"]
     A -->|"find_package(Zephyr …)"| C["Zephyr 构建脚本"]
@@ -207,7 +207,7 @@ C 源码用的同名宏则由 Kconfig 写入生成的 `autoconf.h`。这解释�
 
 ![设备树输入怎样成为编译信息](assets/p011-diagram-01.svg)
 
-**图例**　蓝框与蓝箭头给出硬件描述、配置和选源关系，绿框是驱动编译结果。
+**读图**　沿 uart0 的硬件描述向右可找到设备树生成头，沿配置定义和片段可找到 .config 与选源脚本。开启 UART_CMSDK_APB 时两条支路汇入同一个驱动编译动作。
 
 分别追踪“源文件是否加入”与“实例使用哪些地址”，不能把两者合成一个开关。
 
@@ -221,6 +221,8 @@ MPS2 另外也有 [Arm Keil 独立 BSP Pack](https://www.keil.arm.com/packs/v2m-
 <a id="section-9-1-6"></a>
 
 ### 9.1.6 对照配置结果和编译任务
+
+要从固件中的设备对象反查它的来源，可以打开[设备树与配置产物的并行通路](assets/p011-diagram-02.svg)。沿驱动编译的输入往回看，`.config` 解释源码是否入选，硬件生成头解释这份源码为哪些节点建立实例。
 
 打开同一输出目录，在 `zephyr/zephyr.dts` 中核对控制台节点的 `compatible` 和 `status`，在 `zephyr/.config` 中查 `CONFIG_UART_CMSDK_APB=y`，然后在 `compile_commands.json` 中找 `uart_cmsdk_apb.c`。
 

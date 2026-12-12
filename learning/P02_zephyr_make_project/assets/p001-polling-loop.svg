@@ -1,2 +1,68 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300" role="img" aria-labelledby="title desc"><title id="title">阶段一：主循环逐项处理，显示忙等挡住输入</title><desc id="desc">阶段一：主循环逐项处理，显示忙等挡住输入</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#66788a"/></marker></defs><rect width="800" height="300" fill="white"/><g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#243447"><text x="20" y="28" font-size="18" text-anchor="start" font-weight="600"><tspan x="20" dy="0">阶段一 · 单条执行流程</tspan></text><rect x="20" y="60" width="200" height="66" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="120" y="87.5" font-size="16" text-anchor="middle"><tspan x="120" dy="0">① 查鼠标状态</tspan><tspan x="120" dy="23">有报告才读取</tspan></text><rect x="300" y="60" width="200" height="66" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="400" y="87.5" font-size="16" text-anchor="middle"><tspan x="400" dy="0">② 查键盘状态</tspan><tspan x="400" dy="23">有报告才读取</tspan></text><rect x="580" y="60" width="200" height="66" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="680" y="87.5" font-size="16" text-anchor="middle"><tspan x="680" dy="0">③ 准备像素</tspan><tspan x="680" dy="23">启动 DMA / SPI</tspan></text><rect x="580" y="190" width="200" height="66" rx="7" fill="#fbe9e7" stroke="#66788a"/><text x="680" y="217.5" font-size="16" text-anchor="middle"><tspan x="680" dy="0">④ 循环查完成状态</tspan><tspan x="680" dy="23">CPU 忙等</tspan></text><rect x="300" y="190" width="200" height="66" rx="7" fill="#fff1d8" stroke="#66788a"/><text x="400" y="217.5" font-size="16" text-anchor="middle"><tspan x="400" dy="0">⑤ 计算曲线</tspan><tspan x="400" dy="23">连续占用 CPU</tspan></text><rect x="20" y="190" width="200" height="66" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="120" y="217.5" font-size="16" text-anchor="middle"><tspan x="120" dy="0">⑥ 回到本轮起点</tspan><tspan x="120" dy="23">再次检查输入</tspan></text><path d="M220 93 H300" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M500 93 H580" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M680 126 V190" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M580 223 H500" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M300 223 H220" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M120 190 V126" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><text x="20" y="286" font-size="16" text-anchor="start"><tspan x="20" dy="0">④ 等待硬件，⑤ 执行计算：主循环在这两段期间都不能再次处理输入。</tspan></text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1940" height="418" viewBox="0 0 1940 418" role="img" aria-labelledby="title desc">
+  <title id="title">轮询主循环：单颗 CPU 的一轮检查</title>
+  <desc id="desc">① 至 ⑤ 沿主线从左到右执行。底部回线是下一轮，④ 反复读状态时无法检查输入。</desc>
+  <defs>
+    <marker id="arr-data" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#156774"/></marker>
+    <marker id="arr-call" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#76518b"/></marker>
+    <marker id="arr-switch" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#a64216"/></marker>
+    <style>text{font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#203747}.title{font-size:32px;font-weight:700}.framehead{font-size:22px;font-weight:700}.parttitle{font-size:19px;font-weight:700}.source{font-size:16px;font-weight:600}.small,.code,.wirelabel,.calltext,.switchtext,.pintext{font-size:16px}.sub,.note{font-size:15px;fill:#425868}.wirelabel,.calltext,.switchtext{font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.wirelabel{fill:#155c67}.calltext{fill:#744c87}.switchtext{fill:#964019}.code{fill:#154f62}.part,.endbox{stroke-width:1.7}.tool{fill:#f1f7f6;stroke:#3b7776}.cmd{fill:#f5f0f8;stroke:#816a91}.file{fill:#eef5fa;stroke:#7498ac}.runtime,.endbox{fill:#f2f7ef;stroke:#7b976e}.sep{stroke:#bbcecd;stroke-width:1}.frame{stroke-width:1.6}.westframe{fill:#fafcfd;stroke:#8daabb}.directframe{fill:#fbfafc;stroke:#aa96b6}.configframe{fill:#fdfcfe;stroke:#947aa3;stroke-dasharray:9 6}.buildframe{fill:#fbfdfc;stroke:#87aaa1}.wire{fill:none;stroke-width:2.6;stroke-linejoin:round}.wire.data{stroke:#156774}.wire.switch{stroke:#a64216;stroke-width:3}.wire.call{stroke:#76518b;stroke-dasharray:7 5}.dot.data{fill:#156774}.dot.call{fill:#76518b}.dot.switch{fill:#a64216}</style>
+  </defs>
+  <rect width="1940" height="418" fill="white"/>
+  <g id="key">
+    <text x="27" y="42" class="title" text-anchor="start">轮询主循环：单颗 CPU 的一轮检查</text>
+    <path d="M1435 34h38" class="wire data" marker-end="url(#arr-data)"/>
+    <text x="1483" y="40" class="small" text-anchor="start">事件或数据</text>
+    <path d="M1628 34h38" class="wire call" marker-end="url(#arr-call)"/>
+    <text x="1676" y="40" class="small" text-anchor="start">控制流</text>
+    <circle cx="1810" cy="34" r="4.5" class="dot data"/>
+    <text x="1825" y="40" class="small" text-anchor="start">分支相连</text>
+  </g>
+  <path id="next1" class="wire call" d="M329 225 H435" marker-end="url(#arr-call)"/>
+  <path id="next2" class="wire call" d="M709 225 H815" marker-end="url(#arr-call)"/>
+  <path id="next3" class="wire call" d="M1089 225 H1195" marker-end="url(#arr-call)"/>
+  <path id="next4" class="wire call" d="M1469 225 H1575" marker-end="url(#arr-call)"/>
+  <path id="real-loop" class="wire switch" d="M1849 225 H1890 V345 H26 V225 H55" marker-end="url(#arr-switch)"/>
+  <g id="step0">
+    <rect x="55" y="140" width="274" height="116" rx="5" class="part tool"/>
+    <text x="69" y="166" class="parttitle" text-anchor="start">① 检查鼠标</text>
+    <text x="69" y="187" class="sub" text-anchor="start">查询状态，有报告才读取</text>
+    <path d="M55 196h274" class="sep"/>
+    <text x="68" y="230" class="pintext" text-anchor="start">新一轮</text>
+    <text x="316" y="230" class="pintext" text-anchor="end">继续</text>
+  </g>
+  <g id="step1">
+    <rect x="435" y="140" width="274" height="116" rx="5" class="part tool"/>
+    <text x="449" y="166" class="parttitle" text-anchor="start">② 检查键盘</text>
+    <text x="449" y="187" class="sub" text-anchor="start">查询状态，有报告才读取</text>
+    <path d="M435 196h274" class="sep"/>
+    <text x="448" y="230" class="pintext" text-anchor="start">进入</text>
+    <text x="696" y="230" class="pintext" text-anchor="end">继续</text>
+  </g>
+  <g id="step2">
+    <rect x="815" y="140" width="274" height="116" rx="5" class="part tool"/>
+    <text x="829" y="166" class="parttitle" text-anchor="start">③ 启动显示</text>
+    <text x="829" y="187" class="sub" text-anchor="start">准备像素，启动 DMA / SPI</text>
+    <path d="M815 196h274" class="sep"/>
+    <text x="828" y="230" class="pintext" text-anchor="start">进入</text>
+    <text x="1076" y="230" class="pintext" text-anchor="end">继续</text>
+  </g>
+  <g id="step3">
+    <rect x="1195" y="140" width="274" height="116" rx="5" class="part cmd"/>
+    <text x="1209" y="166" class="parttitle" text-anchor="start">④ 等传输完成</text>
+    <text x="1209" y="187" class="sub" text-anchor="start">CPU 循环读硬件完成标志</text>
+    <path d="M1195 196h274" class="sep"/>
+    <text x="1208" y="230" class="pintext" text-anchor="start">进入</text>
+    <text x="1456" y="230" class="pintext" text-anchor="end">标志已置位</text>
+  </g>
+  <g id="step4">
+    <rect x="1575" y="140" width="274" height="116" rx="5" class="part tool"/>
+    <text x="1589" y="166" class="parttitle" text-anchor="start">⑤ 计算曲线</text>
+    <text x="1589" y="187" class="sub" text-anchor="start">CPU 连续计算，不检查输入</text>
+    <path d="M1575 196h274" class="sep"/>
+    <text x="1588" y="230" class="pintext" text-anchor="start">进入</text>
+    <text x="1836" y="230" class="pintext" text-anchor="end">继续</text>
+  </g>
+  <text x="30" y="84" class="wirelabel" text-anchor="start">从鼠标、键盘到显示与曲线计算，虚线按 CPU 执行次序读；底部标出下一轮何时才能开始。</text>
+  <text x="945" y="380" class="switchtext" text-anchor="middle">本轮完成 → 开始下一轮输入检查。④ 占用 CPU 等待硬件，⑤ 在 CPU 上执行计算。</text>
+</svg>

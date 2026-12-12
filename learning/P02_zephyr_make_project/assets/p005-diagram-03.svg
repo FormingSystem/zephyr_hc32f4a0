@@ -1,2 +1,75 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="514" viewBox="0 0 800 514" role="img" aria-labelledby="title desc"><title id="title">zephyr-main 怎样发现 SDK</title><desc id="desc">SDK 查找先建立请求，再决定搜索路径</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#66788a"/></marker></defs><rect width="800" height="514" fill="white"/><g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#243447"><rect x="20" y="20" width="230" height="84" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="135" y="56.5" font-size="16" text-anchor="middle"><tspan x="135" dy="0">应用原有 CMakeLists.txt</tspan><tspan x="135" dy="23">find_package Zephyr</tspan></text><rect x="285" y="20" width="230" height="84" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="400" y="68" font-size="16" text-anchor="middle"><tspan x="400" dy="0">加载 Zephyr 构建脚本</tspan></text><rect x="550" y="20" width="230" height="84" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="665" y="56.5" font-size="16" text-anchor="middle"><tspan x="665" dy="0">FindHostTools 请求</tspan><tspan x="665" dy="23">Zephyr-sdk 包</tspan></text><rect x="550" y="160" width="230" height="72" rx="7" fill="#fff1d8" stroke="#66788a"/><text x="665" y="190.5" font-size="16" text-anchor="middle"><tspan x="665" dy="0">是否显式指定</tspan><tspan x="665" dy="23">SDK 根</tspan></text><rect x="20" y="160" width="230" height="72" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="135" y="190.5" font-size="16" text-anchor="middle"><tspan x="135" dy="0">只在给定位置</tspan><tspan x="135" dy="23">查找兼容 SDK</tspan></text><rect x="550" y="310" width="230" height="72" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="665" y="340.5" font-size="16" text-anchor="middle"><tspan x="665" dy="0">用户包记录</tspan><tspan x="665" dy="23">与 CMake 搜索位置</tspan></text><rect x="20" y="310" width="420" height="72" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="230" y="340.5" font-size="16" text-anchor="middle"><tspan x="230" dy="0">读取 SDK/cmake/</tspan><tspan x="230" dy="23">Zephyr-sdkConfig.cmake</tspan></text><rect x="20" y="444" width="420" height="50" rx="7" fill="#e6f3ec" stroke="#66788a"/><text x="230" y="475" font-size="16" text-anchor="middle"><tspan x="230" dy="0">加载 SDK 的工具链规则</tspan></text><path d="M250 62 H285" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M515 62 H550" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M665 104 V160" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M550 196 H250" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><text x="400" y="187" font-size="16" text-anchor="middle"><tspan x="400" dy="0">是</tspan></text><path d="M665 232 V310" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><text x="680" y="276" font-size="16" text-anchor="start"><tspan x="680" dy="0">否</tspan></text><path d="M135 232 V310" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M550 346 H440" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M230 382 V444" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2000" height="592" viewBox="0 0 2000 592">
+<title id="title">工程怎样找到已安装的 Zephyr SDK？</title><desc id="desc">先从应用进入 Zephyr 构建脚本，再查 SDK 包。直接给根和按包搜索路径查找是可选的定位方式。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2000" height="592" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">工程怎样找到已安装的 Zephyr SDK？</text>
+<text x="28" y="69" class="intro" text-anchor="start">先从应用进入 Zephyr 构建脚本，再查 SDK 包。直接给根和按包搜索路径查找是可选的定位方式。</text>
+<path class="net call" d="M28 93h35" marker-end="url(#a-call)"/><text x="73" y="98" class="key" text-anchor="start">调用或控制</text><path class="net data" d="M185 93h35" marker-end="url(#a-data)"/><text x="230" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-app-z-0" class="net call" d="M315 110 H410" marker-end="url(#a-call)"/>
+<path id="wire-z-find-1" class="net call" d="M820 110 H847 V237 H915" marker-end="url(#a-call)"/>
+<path id="wire-p-find-2" class="net data" d="M820 266 H915" marker-end="url(#a-data)"/>
+<path id="wire-r-find-3" class="net data" d="M820 422 H847 V295 H915" marker-end="url(#a-data)"/>
+<path id="wire-find-sdk-4" class="net data" d="M1215 266 H1310" marker-end="url(#a-data)"/>
+<path id="wire-sdk-out-5" class="net data" d="M1660 266 H1755" marker-end="url(#a-data)"/>
+<g id="app"><rect x="25" y="26" width="290" height="110" rx="7" class="node file"/>
+<text x="42" y="56" class="name" text-anchor="start">应用 CMakeLists.txt</text>
+<text x="42" y="81" class="detail" text-anchor="start">find_package(Zephyr)</text>
+<path d="M25 94h290" class="divider"/>
+<circle cx="315" cy="110" r="3.2" fill="#74468b"/>
+<text x="304" y="115" class="pin call" text-anchor="end">加载 Zephyr</text>
+</g>
+<g id="z"><rect x="410" y="26" width="410" height="110" rx="7" class="node tool"/>
+<text x="427" y="56" class="name" text-anchor="start">Zephyr 的 CMake 脚本</text>
+<text x="427" y="81" class="detail" text-anchor="start">FindHostTools 请求兼容的 Zephyr-sdk 包</text>
+<path d="M410 94h410" class="divider"/>
+<circle cx="410" cy="110" r="3.2" fill="#74468b"/>
+<text x="421" y="115" class="pin call" text-anchor="start">加载 Zephyr</text>
+<circle cx="820" cy="110" r="3.2" fill="#74468b"/>
+<text x="809" y="115" class="pin call" text-anchor="end">查找 SDK</text>
+</g>
+<g id="p"><rect x="540" y="182" width="280" height="110" rx="7" class="node cmd"/>
+<text x="557" y="212" class="name" text-anchor="start">显式 SDK 根</text>
+<text x="557" y="237" class="detail" text-anchor="start">ZEPHYR_SDK_INSTALL_DIR</text>
+<path d="M540 250h280" class="divider"/>
+<circle cx="820" cy="266" r="3.2" fill="#146876"/>
+<text x="809" y="271" class="pin data" text-anchor="end">显式根</text>
+</g>
+<g id="r"><rect x="510" y="338" width="310" height="110" rx="7" class="node file"/>
+<text x="527" y="368" class="name" text-anchor="start">包注册与 CMake 搜索位置</text>
+<text x="527" y="393" class="detail" text-anchor="start">使用自动发现时的候选</text>
+<path d="M510 406h310" class="divider"/>
+<circle cx="820" cy="422" r="3.2" fill="#146876"/>
+<text x="809" y="427" class="pin data" text-anchor="end">自动发现候选</text>
+</g>
+<g id="find"><rect x="915" y="153" width="300" height="168" rx="7" class="node tool"/>
+<text x="932" y="183" class="name" text-anchor="start">CMake 包查找</text>
+<text x="932" y="208" class="detail" text-anchor="start">按本次定位方式检查版本和配置文件</text>
+<path d="M915 221h300" class="divider"/>
+<circle cx="915" cy="237" r="3.2" fill="#74468b"/>
+<text x="926" y="242" class="pin call" text-anchor="start">查找 SDK</text>
+<circle cx="915" cy="266" r="3.2" fill="#146876"/>
+<text x="926" y="271" class="pin data" text-anchor="start">显式根</text>
+<circle cx="915" cy="295" r="3.2" fill="#146876"/>
+<text x="926" y="300" class="pin data" text-anchor="start">自动发现候选</text>
+<circle cx="1215" cy="266" r="3.2" fill="#146876"/>
+<text x="1204" y="271" class="pin data" text-anchor="end">匹配的配置文件</text>
+</g>
+<g id="sdk"><rect x="1310" y="182" width="350" height="110" rx="7" class="node tool"/>
+<text x="1327" y="212" class="name" text-anchor="start">Zephyr-sdkConfig.cmake</text>
+<text x="1327" y="237" class="detail" text-anchor="start">载入 SDK 和目标工具链规则</text>
+<path d="M1310 250h350" class="divider"/>
+<circle cx="1310" cy="266" r="3.2" fill="#146876"/>
+<text x="1321" y="271" class="pin data" text-anchor="start">匹配的配置文件</text>
+<circle cx="1660" cy="266" r="3.2" fill="#146876"/>
+<text x="1649" y="271" class="pin data" text-anchor="end">已选择的工具链</text>
+</g>
+<g id="out"><rect x="1755" y="182" width="220" height="110" rx="7" class="node result"/>
+<text x="1772" y="212" class="name" text-anchor="start">编译器与相关工具</text>
+<text x="1772" y="237" class="detail" text-anchor="start">从编译命令核对实际路径</text>
+<path d="M1755 250h220" class="divider"/>
+<circle cx="1755" cy="266" r="3.2" fill="#146876"/>
+<text x="1766" y="271" class="pin data" text-anchor="start">已选择的工具链</text>
+</g>
+</g></svg>

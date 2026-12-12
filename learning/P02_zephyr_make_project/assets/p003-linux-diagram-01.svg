@@ -1,2 +1,80 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc"><title id="title">p003-linux-diagram-01</title><desc id="desc">p003-linux-diagram-01</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#66788a"/></marker></defs><rect width="800" height="320" fill="white"/><g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#243447"><rect x="20" y="20" width="240" height="60" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="140" y="56" font-size="16" text-anchor="middle"><tspan x="140" dy="0">① 识别系统和依据</tspan></text><rect x="280" y="20" width="240" height="60" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="400" y="56" font-size="16" text-anchor="middle"><tspan x="400" dy="0">② 主机依赖与版本补齐</tspan></text><path d="M260 50 H280" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="540" y="20" width="240" height="60" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="660" y="56" font-size="16" text-anchor="middle"><tspan x="660" dy="0">③ Linux venv</tspan></text><path d="M520 50 H540" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="540" y="130" width="240" height="60" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="660" y="166" font-size="16" text-anchor="middle"><tspan x="660" dy="0">④ 官方源码与模块</tspan></text><path d="M660 80 V130" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="280" y="130" width="240" height="60" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="400" y="166" font-size="16" text-anchor="middle"><tspan x="400" dy="0">⑤ Python 依赖与 SDK</tspan></text><path d="M540 160 H520" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="20" y="130" width="240" height="60" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="140" y="166" font-size="16" text-anchor="middle"><tspan x="140" dy="0">⑥ 环境验收</tspan></text><path d="M280 160 H260" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="20" y="240" width="240" height="60" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="140" y="276" font-size="16" text-anchor="middle"><tspan x="140" dy="0">后续 CMake 与 west 原理</tspan></text><path d="M140 190 V240" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2130" height="574" viewBox="0 0 2130 574">
+<title id="title">Linux 主机怎样准备到第一次构建？</title><desc id="desc">沿所选发行版和 SDK 路线向右读。源码、Python 依赖与交叉工具在核验处汇合。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2130" height="574" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">Linux 主机怎样准备到第一次构建？</text>
+<text x="28" y="69" class="intro" text-anchor="start">沿所选发行版和 SDK 路线向右读。源码、Python 依赖与交叉工具在核验处汇合。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-os-pk-0" class="net data" d="M305 110 H400" marker-end="url(#a-data)"/>
+<path id="wire-pk-venv-1" class="net data" d="M790 110 H885" marker-end="url(#a-data)"/>
+<path id="wire-venv-pip-2" class="net data" d="M1135 110 H1230" marker-end="url(#a-data)"/>
+<path id="wire-src-pip-3" class="net data" d="M1135 266 H1162 V139 H1230" marker-end="url(#a-data)"/>
+<path id="wire-pip-ok-4" class="net data" d="M1610 124.5 H1637 V266 H1705" marker-end="url(#a-data)"/>
+<path id="wire-src-ok-5" class="net data" d="M1135 295 H1705" marker-end="url(#a-data)"/>
+<path id="wire-sdk-ok-6" class="net data" d="M1610 404 H1637 V324 H1705" marker-end="url(#a-data)"/>
+<g id="os"><rect x="25" y="26" width="280" height="110" rx="7" class="node file"/>
+<text x="42" y="56" class="name" text-anchor="start">系统与版本</text>
+<text x="42" y="81" class="detail" text-anchor="start">/etc/os-release、主机架构</text>
+<path d="M25 94h280" class="divider"/>
+<circle cx="305" cy="110" r="3.2" fill="#146876"/>
+<text x="294" y="115" class="pin data" text-anchor="end">发行版与架构</text>
+</g>
+<g id="pk"><rect x="400" y="26" width="390" height="110" rx="7" class="node tool"/>
+<text x="417" y="56" class="name" text-anchor="start">系统包管理器</text>
+<text x="417" y="81" class="detail" text-anchor="start">安装 Git、CMake、Ninja、Python 等依赖</text>
+<path d="M400 94h390" class="divider"/>
+<circle cx="400" cy="110" r="3.2" fill="#146876"/>
+<text x="411" y="115" class="pin data" text-anchor="start">发行版与架构</text>
+<circle cx="790" cy="110" r="3.2" fill="#146876"/>
+<text x="779" y="115" class="pin data" text-anchor="end">主机 Python</text>
+</g>
+<g id="venv"><rect x="885" y="26" width="250" height="110" rx="7" class="node tool"/>
+<text x="902" y="56" class="name" text-anchor="start">python3 -m venv</text>
+<text x="902" y="81" class="detail" text-anchor="start">创建工程虚拟环境</text>
+<path d="M885 94h250" class="divider"/>
+<circle cx="885" cy="110" r="3.2" fill="#146876"/>
+<text x="896" y="115" class="pin data" text-anchor="start">主机 Python</text>
+<circle cx="1135" cy="110" r="3.2" fill="#146876"/>
+<text x="1124" y="115" class="pin data" text-anchor="end">工程解释器</text>
+</g>
+<g id="src"><rect x="885" y="182" width="250" height="139" rx="7" class="node file"/>
+<text x="902" y="212" class="name" text-anchor="start">Zephyr 源码与模块</text>
+<text x="902" y="237" class="detail" text-anchor="start">按清单检出或解包匹配归档</text>
+<path d="M885 250h250" class="divider"/>
+<circle cx="1135" cy="266" r="3.2" fill="#146876"/>
+<text x="1124" y="271" class="pin data" text-anchor="end">requirements 文件</text>
+<circle cx="1135" cy="295" r="3.2" fill="#146876"/>
+<text x="1124" y="300" class="pin data" text-anchor="end">可用源码</text>
+</g>
+<g id="pip"><rect x="1230" y="26" width="380" height="139" rx="7" class="node tool"/>
+<text x="1247" y="56" class="name" text-anchor="start">虚拟环境内的 pip</text>
+<text x="1247" y="81" class="detail" text-anchor="start">按当前源码的 requirements 安装依赖</text>
+<path d="M1230 94h380" class="divider"/>
+<circle cx="1230" cy="110" r="3.2" fill="#146876"/>
+<text x="1241" y="115" class="pin data" text-anchor="start">工程解释器</text>
+<circle cx="1230" cy="139" r="3.2" fill="#146876"/>
+<text x="1241" y="144" class="pin data" text-anchor="start">requirements 文件</text>
+<circle cx="1610" cy="124.5" r="3.2" fill="#146876"/>
+<text x="1599" y="129.5" class="pin data" text-anchor="end">已安装 Python 依赖</text>
+</g>
+<g id="sdk"><rect x="1290" y="320" width="320" height="110" rx="7" class="node file"/>
+<text x="1307" y="350" class="name" text-anchor="start">匹配主机与目标的 SDK</text>
+<text x="1307" y="375" class="detail" text-anchor="start">完整 GNU 或 Minimal 加目标工具</text>
+<path d="M1290 388h320" class="divider"/>
+<circle cx="1610" cy="404" r="3.2" fill="#146876"/>
+<text x="1599" y="409" class="pin data" text-anchor="end">目标工具链</text>
+</g>
+<g id="ok"><rect x="1705" y="182" width="400" height="168" rx="7" class="node result"/>
+<text x="1722" y="212" class="name" text-anchor="start">核验本地构建输入</text>
+<text x="1722" y="237" class="detail" text-anchor="start">检查工具版本、Python 路径、模块目录及 SDK</text>
+<path d="M1705 250h400" class="divider"/>
+<circle cx="1705" cy="266" r="3.2" fill="#146876"/>
+<text x="1716" y="271" class="pin data" text-anchor="start">已安装 Python 依赖</text>
+<circle cx="1705" cy="295" r="3.2" fill="#146876"/>
+<text x="1716" y="300" class="pin data" text-anchor="start">可用源码</text>
+<circle cx="1705" cy="324" r="3.2" fill="#146876"/>
+<text x="1716" y="329" class="pin data" text-anchor="start">目标工具链</text>
+</g>
+</g></svg>

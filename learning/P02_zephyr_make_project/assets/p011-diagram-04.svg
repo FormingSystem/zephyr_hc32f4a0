@@ -1,2 +1,87 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="226" viewBox="0 0 800 226" role="img" aria-labelledby="title desc"><title id="title">派生变量究竟是谁建立的</title><desc id="desc">派生变量究竟是谁建立的</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#66788a"/></marker></defs><rect width="800" height="226" fill="white"/><g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#243447"><rect x="20" y="20" width="240" height="68" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="140" y="48.5" font-size="16" text-anchor="middle"><tspan x="140" dy="0">CMake：west 候选与显式追加</tspan><tspan x="140" dy="23">路径</tspan></text><rect x="280" y="20" width="240" height="68" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="400" y="48.5" font-size="16" text-anchor="middle"><tspan x="400" dy="0">zephyr_module.py：读取模块</tspan><tspan x="400" dy="23">元数据</tspan></text><path d="M260 54 H280" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="540" y="20" width="240" height="68" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="660" y="48.5" font-size="16" text-anchor="middle"><tspan x="660" dy="0">生成 zephyr_modules.txt</tspan><tspan x="660" dy="23">与 Kconfig 接入记录</tspan></text><path d="M520 54 H540" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="540" y="138" width="240" height="68" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="660" y="166.5" font-size="16" text-anchor="middle"><tspan x="660" dy="0">zephyr_module.cmake：设置</tspan><tspan x="660" dy="23">模块目录变量</tspan></text><path d="M660 88 V138" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="280" y="138" width="240" height="68" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="400" y="166.5" font-size="16" text-anchor="middle"><tspan x="400" dy="0">根 CMakeLists：</tspan><tspan x="400" dy="23">add_subdirectory 加载入口</tspan></text><path d="M540 172 H520" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="20" y="138" width="240" height="68" rx="7" fill="#eaf2fc" stroke="#66788a"/><text x="140" y="166.5" font-size="16" text-anchor="middle"><tspan x="140" dy="0">模块脚本：加入头文件、源码</tspan><tspan x="140" dy="23">和库</tspan></text><path d="M280 172 H260" fill="none" stroke="#66788a" stroke-width="1.5" marker-end="url(#arrow)"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2280" height="592" viewBox="0 0 2280 592">
+<title id="title">谁把 cmsis_6 的模块根变成 CMake 变量？</title><desc id="desc">左侧给出两种候选来源。跟着 zephyr_modules.txt 走到 CMake；生成的 Kconfig 入口由另一位读取者消费。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2280" height="592" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">谁把 cmsis_6 的模块根变成 CMake 变量？</text>
+<text x="28" y="69" class="intro" text-anchor="start">左侧给出两种候选来源。跟着 zephyr_modules.txt 走到 CMake；生成的 Kconfig 入口由另一位读取者消费。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
+<g transform="translate(0 112)">
+<path id="wire-a-py-0" class="net data" d="M780 110 H807 V237 H875" marker-end="url(#a-data)"/>
+<path id="wire-b-cm-1" class="net data" d="M265 266 H415" marker-end="url(#a-data)"/>
+<path id="wire-cm-py-2" class="net call" d="M725 266 H875" marker-end="url(#a-call)"/>
+<path id="wire-y-py-3" class="net data" d="M780 422 H807 V295 H875" marker-end="url(#a-data)"/>
+<path id="wire-py-vars-4" class="net data" d="M1285 251.5 H1380" marker-end="url(#a-data)"/>
+<path id="wire-py-k-5" class="net data" d="M1285 280.5 H1312 V407.5 H1380" marker-end="url(#a-data)"/>
+<path id="wire-vars-cc-6" class="net data" d="M1790 251.5 H1885" marker-end="url(#a-data)"/>
+<g id="a"><rect x="360" y="26" width="420" height="110" rx="7" class="node file"/>
+<text x="377" y="56" class="name" text-anchor="start">west 清单活动项目</text>
+<text x="377" y="81" class="detail" text-anchor="start">默认候选；可用 EXTRA_ZEPHYR_MODULES 追加</text>
+<path d="M360 94h420" class="divider"/>
+<circle cx="780" cy="110" r="3.2" fill="#146876"/>
+<text x="769" y="115" class="pin data" text-anchor="end">默认活动项目根</text>
+</g>
+<g id="b"><rect x="25" y="182" width="240" height="110" rx="7" class="node cmd"/>
+<text x="42" y="212" class="name" text-anchor="start">ZEPHYR_MODULES</text>
+<text x="42" y="237" class="detail" text-anchor="start">直接指定完整的模块根列表</text>
+<path d="M25 250h240" class="divider"/>
+<circle cx="265" cy="266" r="3.2" fill="#146876"/>
+<text x="254" y="271" class="pin data" text-anchor="end">显式模块列表</text>
+</g>
+<g id="cm"><rect x="415" y="182" width="310" height="110" rx="7" class="node tool"/>
+<text x="432" y="212" class="name" text-anchor="start">zephyr_module.cmake</text>
+<text x="432" y="237" class="detail" text-anchor="start">组织参数，启动 Python 模块发现</text>
+<path d="M415 250h310" class="divider"/>
+<circle cx="415" cy="266" r="3.2" fill="#146876"/>
+<text x="426" y="271" class="pin data" text-anchor="start">显式模块列表</text>
+<circle cx="725" cy="266" r="3.2" fill="#74468b"/>
+<text x="714" y="271" class="pin call" text-anchor="end">参数与调用</text>
+</g>
+<g id="py"><rect x="875" y="129" width="410" height="192" rx="7" class="node tool"/>
+<text x="892" y="159" class="name" text-anchor="start">zephyr_module.py</text>
+<text x="892" y="184" class="detail" text-anchor="start">逐根探测 zephyr/module.yml 或 .yaml</text>
+<text x="892" y="208" class="detail" text-anchor="start">cmsis_6 使用外置 CMake 和 Kconfig 入口</text>
+<path d="M875 221h410" class="divider"/>
+<circle cx="875" cy="237" r="3.2" fill="#146876"/>
+<text x="886" y="242" class="pin data" text-anchor="start">默认活动项目根</text>
+<circle cx="875" cy="266" r="3.2" fill="#74468b"/>
+<text x="886" y="271" class="pin call" text-anchor="start">参数与调用</text>
+<circle cx="875" cy="295" r="3.2" fill="#146876"/>
+<text x="886" y="300" class="pin data" text-anchor="start">模块声明</text>
+<circle cx="1285" cy="251.5" r="3.2" fill="#146876"/>
+<text x="1274" y="256.5" class="pin data" text-anchor="end">zephyr_modules.txt</text>
+<circle cx="1285" cy="280.5" r="3.2" fill="#146876"/>
+<text x="1274" y="285.5" class="pin data" text-anchor="end">Kconfig/Kconfig.modules</text>
+</g>
+<g id="y"><rect x="390" y="338" width="390" height="110" rx="7" class="node file"/>
+<text x="407" y="368" class="name" text-anchor="start">cmsis_6/zephyr/module.yml</text>
+<text x="407" y="393" class="detail" text-anchor="start">cmake-ext、kconfig-ext 为 true</text>
+<path d="M390 406h390" class="divider"/>
+<circle cx="780" cy="422" r="3.2" fill="#146876"/>
+<text x="769" y="427" class="pin data" text-anchor="end">模块声明</text>
+</g>
+<g id="vars"><rect x="1380" y="143.5" width="410" height="134" rx="7" class="node tool"/>
+<text x="1397" y="173.5" class="name" text-anchor="start">CMake 读模块记录与外置入口映射</text>
+<text x="1397" y="198.5" class="detail" text-anchor="start">建立 ZEPHYR_CMSIS_6_MODULE_DIR 等变量</text>
+<text x="1397" y="222.5" class="detail" text-anchor="start">add_subdirectory() 进入对应 CMake 目录</text>
+<path d="M1380 235.5h410" class="divider"/>
+<circle cx="1380" cy="251.5" r="3.2" fill="#146876"/>
+<text x="1391" y="256.5" class="pin data" text-anchor="start">zephyr_modules.txt</text>
+<circle cx="1790" cy="251.5" r="3.2" fill="#146876"/>
+<text x="1779" y="256.5" class="pin data" text-anchor="end">模块脚本登记的 -I</text>
+</g>
+<g id="k"><rect x="1380" y="323.5" width="390" height="110" rx="7" class="node tool"/>
+<text x="1397" y="353.5" class="name" text-anchor="start">Kconfig 处理器</text>
+<text x="1397" y="378.5" class="detail" text-anchor="start">按 Kconfig.modules 载入外置 Kconfig</text>
+<path d="M1380 391.5h390" class="divider"/>
+<circle cx="1380" cy="407.5" r="3.2" fill="#146876"/>
+<text x="1391" y="412.5" class="pin data" text-anchor="start">Kconfig/Kconfig.modules</text>
+</g>
+<g id="cc"><rect x="1885" y="167.5" width="370" height="110" rx="7" class="node result"/>
+<text x="1902" y="197.5" class="name" text-anchor="start">Arm 编译命令</text>
+<text x="1902" y="222.5" class="detail" text-anchor="start">来自模块源码根的 CMSIS/Core/Include</text>
+<path d="M1885 235.5h370" class="divider"/>
+<circle cx="1885" cy="251.5" r="3.2" fill="#146876"/>
+<text x="1896" y="256.5" class="pin data" text-anchor="start">模块脚本登记的 -I</text>
+</g>
+</g></svg>

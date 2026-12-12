@@ -22,7 +22,7 @@ domains: [zephyr, cmake, tools]
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 22, "rankSpacing": 32, "wrappingWidth": 270}, "themeVariables": {"fontSize": "16px"}}}%%
-flowchart TD
+flowchart LR
     A["配置 hello_world"]
     A -->|"写入"| B["CMakeCache.txt<br/>应用、板、SDK"]
     B -->|"下次配置时读取"| A
