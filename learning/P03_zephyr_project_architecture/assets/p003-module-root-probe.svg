@@ -1,78 +1,83 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="3450" height="513" viewBox="0 0 3450 513">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="3560" height="849" viewBox="0 0 3560 849">
 <title id="title">给出哪个根，才能找到 app_greeting？</title><desc id="desc">选 A 或 B，再沿中间的候选根 R 向右读。错误分支演示把父目录作为显式追加根的结果。</desc>
 <defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
-<rect width="3450" height="513" fill="white"/>
+<rect width="3560" height="849" fill="white"/>
 <text x="26" y="40" class="title" text-anchor="start">给出哪个根，才能找到 app_greeting？</text>
 <text x="28" y="69" class="intro" text-anchor="start">选 A 或 B，再沿中间的候选根 R 向右读。错误分支演示把父目录作为显式追加根的结果。</text>
 <path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
 <g transform="translate(0 112)">
-<path id="wire-ws-mix-0" class="net data" d="M385 134 H503.3333333333333" marker-end="url(#a-data)"/>
-<path id="wire-ext-mix-1" class="net data" d="M385 290 H412 V163 H503.3333333333333" marker-end="url(#a-data)"/>
-<path id="wire-mix-pick-2" class="net data" d="M833.3333333333333 148.5 H975" marker-end="url(#a-data)"/>
-<path id="wire-full-pick-3" class="net data" d="M880 319 H907 V177.5 H975" marker-end="url(#a-data)"/>
-<path id="wire-pick-check-4" class="net data" d="M1225 163 H1320" marker-end="url(#a-data)"/>
-<path id="wire-check-read-5" class="net data" d="M1890 148.5 H1985" marker-end="url(#a-data)"/>
-<path id="wire-check-bad-6" class="net data" d="M1890 177.5 H1917 V343 H1985" marker-end="url(#a-data)"/>
-<path id="wire-read-cm-7" class="net data" d="M2355 134 H2450" marker-end="url(#a-data)"/>
-<path id="wire-read-kc-8" class="net data" d="M2355 163 H2382 V290 H2470" marker-end="url(#a-data)"/>
-<path id="wire-cm-c-9" class="net call" d="M2910 134 H3005" marker-end="url(#a-call)"/>
-<path id="wire-kc-k-10" class="net data" d="M2890 290 H3005" marker-end="url(#a-data)"/>
-<g id="ws"><rect x="195" y="50" width="190" height="110" rx="7" class="node file"/>
-<text x="212" y="80" class="name" text-anchor="start">A　west 清单</text>
-<text x="212" y="105" class="detail" text-anchor="start">活动项目已检出</text>
-<path d="M195 118h190" class="divider"/>
-<circle cx="385" cy="134" r="3.2" fill="#146876"/>
-<text x="374" y="139" class="pin data" text-anchor="end">默认根</text>
+<path id="wire-ws-mix-0" class="net data" d="M385 148.5 H503.3333333333333" marker-end="url(#a-data)"/>
+<path id="wire-ext-mix-1" class="net data" d="M385 304.5 H412 V177.5 H503.3333333333333" marker-end="url(#a-data)"/>
+<path id="wire-mix-pick-2" class="net data" d="M833.3333333333333 163 H975" marker-end="url(#a-data)"/>
+<path id="wire-full-pick-3" class="net data" d="M880 333.5 H907 V192 H975" marker-end="url(#a-data)"/>
+<path id="wire-pick-check-4" class="net data" d="M1225 177.5 H1320" marker-end="url(#a-data)"/>
+<path id="wire-check-read-5" class="net data" d="M1890 148.5 H2045" marker-end="url(#a-data)"/>
+<path id="wire-check-bad-6" class="net data" d="M1890 177.5 H1933 V343 H1985" marker-end="url(#a-data)"/>
+<path id="wire-read-cm-7" class="net data" d="M2415 134 H2550" marker-end="url(#a-data)"/>
+<path id="wire-read-kc-8" class="net data" d="M2415 163 H2472 V290 H2570" marker-end="url(#a-data)"/>
+<path id="wire-cm-c-9" class="net call" d="M3010 134 H3115" marker-end="url(#a-call)"/>
+<path id="wire-kc-k-10" class="net data" d="M2990 290 H3115" marker-end="url(#a-data)"/>
+<path id="wire-check-ignore-11" class="net data" d="M1890 206.5 H1917 V523 H1985" marker-end="url(#a-data)"/>
+<path id="wire-ignore-diag-12" class="net data" d="M2445 523 H2540" marker-end="url(#a-data)"/>
+<path id="wire-conf-diag-13" class="net data" d="M2445 679 H2472 V552 H2540" marker-end="url(#a-data)"/>
+<g id="ws"><rect x="195" y="64.5" width="190" height="110" rx="7" class="node file"/>
+<text x="212" y="94.5" class="name" text-anchor="start">A　west 清单</text>
+<text x="212" y="119.5" class="detail" text-anchor="start">活动项目已检出</text>
+<path d="M195 132.5h190" class="divider"/>
+<circle cx="385" cy="148.5" r="3.2" fill="#146876"/>
+<text x="374" y="153.5" class="pin data" text-anchor="end">默认根</text>
 </g>
-<g id="ext"><rect x="25" y="206" width="360" height="110" rx="7" class="node cmd"/>
-<text x="42" y="236" class="name" text-anchor="start">A　EXTRA_ZEPHYR_MODULES</text>
-<text x="42" y="261" class="detail" text-anchor="start">追加 …/components/app_greeting</text>
-<path d="M25 274h360" class="divider"/>
-<circle cx="385" cy="290" r="3.2" fill="#146876"/>
-<text x="374" y="295" class="pin data" text-anchor="end">追加根</text>
+<g id="ext"><rect x="25" y="220.5" width="360" height="110" rx="7" class="node cmd"/>
+<text x="42" y="250.5" class="name" text-anchor="start">A　EXTRA_ZEPHYR_MODULES</text>
+<text x="42" y="275.5" class="detail" text-anchor="start">追加 …/components/app_greeting</text>
+<path d="M25 288.5h360" class="divider"/>
+<circle cx="385" cy="304.5" r="3.2" fill="#146876"/>
+<text x="374" y="309.5" class="pin data" text-anchor="end">追加根</text>
 </g>
-<g id="mix"><rect x="503.3333333333333" y="26" width="330" height="163" rx="7" class="node tool"/>
-<text x="520.3333333333333" y="56" class="name" text-anchor="start">默认项目与追加根</text>
-<text x="520.3333333333333" y="81" class="detail" text-anchor="start">A 由清单接口列出项目路径</text>
-<text x="520.3333333333333" y="105" class="detail" text-anchor="start">zephyr_module.cmake 转交追加项</text>
-<path d="M503.3333333333333 118h330" class="divider"/>
-<circle cx="503.3333333333333" cy="134" r="3.2" fill="#146876"/>
-<text x="514.3333333333333" y="139" class="pin data" text-anchor="start">默认根</text>
-<circle cx="503.3333333333333" cy="163" r="3.2" fill="#146876"/>
-<text x="514.3333333333333" y="168" class="pin data" text-anchor="start">追加根</text>
-<circle cx="833.3333333333333" cy="148.5" r="3.2" fill="#146876"/>
-<text x="822.3333333333333" y="153.5" class="pin data" text-anchor="end">A 候选根</text>
+<g id="mix"><rect x="503.3333333333333" y="40.5" width="330" height="163" rx="7" class="node tool"/>
+<text x="520.3333333333333" y="70.5" class="name" text-anchor="start">默认项目与追加根</text>
+<text x="520.3333333333333" y="95.5" class="detail" text-anchor="start">A 由清单接口列出项目路径</text>
+<text x="520.3333333333333" y="119.5" class="detail" text-anchor="start">zephyr_module.cmake 转交追加项</text>
+<path d="M503.3333333333333 132.5h330" class="divider"/>
+<circle cx="503.3333333333333" cy="148.5" r="3.2" fill="#146876"/>
+<text x="514.3333333333333" y="153.5" class="pin data" text-anchor="start">默认根</text>
+<circle cx="503.3333333333333" cy="177.5" r="3.2" fill="#146876"/>
+<text x="514.3333333333333" y="182.5" class="pin data" text-anchor="start">追加根</text>
+<circle cx="833.3333333333333" cy="163" r="3.2" fill="#146876"/>
+<text x="822.3333333333333" y="168" class="pin data" text-anchor="end">A 候选根</text>
 </g>
-<g id="full"><rect x="480" y="235" width="400" height="110" rx="7" class="node cmd"/>
-<text x="497" y="265" class="name" text-anchor="start">B　ZEPHYR_MODULES</text>
-<text x="497" y="290" class="detail" text-anchor="start">显式列出 cmsis_6 根和 app_greeting 根</text>
-<path d="M480 303h400" class="divider"/>
-<circle cx="880" cy="319" r="3.2" fill="#146876"/>
-<text x="869" y="324" class="pin data" text-anchor="end">B 完整根列表</text>
+<g id="full"><rect x="480" y="249.5" width="400" height="110" rx="7" class="node cmd"/>
+<text x="497" y="279.5" class="name" text-anchor="start">B　ZEPHYR_MODULES</text>
+<text x="497" y="304.5" class="detail" text-anchor="start">显式列出 cmsis_6 根和 app_greeting 根</text>
+<path d="M480 317.5h400" class="divider"/>
+<circle cx="880" cy="333.5" r="3.2" fill="#146876"/>
+<text x="869" y="338.5" class="pin data" text-anchor="end">B 完整根列表</text>
 </g>
-<g id="pick"><rect x="975" y="64.5" width="250" height="139" rx="7" class="node tool"/>
-<text x="992" y="94.5" class="name" text-anchor="start">parse_modules()</text>
-<text x="992" y="119.5" class="detail" text-anchor="start">从本次候选列表逐个取根 R</text>
-<path d="M975 132.5h250" class="divider"/>
-<circle cx="975" cy="148.5" r="3.2" fill="#146876"/>
-<text x="986" y="153.5" class="pin data" text-anchor="start">A 候选根</text>
-<circle cx="975" cy="177.5" r="3.2" fill="#146876"/>
-<text x="986" y="182.5" class="pin data" text-anchor="start">B 完整根列表</text>
-<circle cx="1225" cy="163" r="3.2" fill="#146876"/>
-<text x="1214" y="168" class="pin data" text-anchor="end">R</text>
+<g id="pick"><rect x="975" y="79" width="250" height="139" rx="7" class="node tool"/>
+<text x="992" y="109" class="name" text-anchor="start">parse_modules()</text>
+<text x="992" y="134" class="detail" text-anchor="start">从本次候选列表逐个取根 R</text>
+<path d="M975 147h250" class="divider"/>
+<circle cx="975" cy="163" r="3.2" fill="#146876"/>
+<text x="986" y="168" class="pin data" text-anchor="start">A 候选根</text>
+<circle cx="975" cy="192" r="3.2" fill="#146876"/>
+<text x="986" y="197" class="pin data" text-anchor="start">B 完整根列表</text>
+<circle cx="1225" cy="177.5" r="3.2" fill="#146876"/>
+<text x="1214" y="182.5" class="pin data" text-anchor="end">R</text>
 </g>
-<g id="check"><rect x="1320" y="40.5" width="570" height="163" rx="7" class="node tool"/>
+<g id="check"><rect x="1320" y="40.5" width="570" height="192" rx="7" class="node tool"/>
 <text x="1337" y="70.5" class="name" text-anchor="start">process_module(R)</text>
 <text x="1337" y="95.5" class="detail" text-anchor="start">先查 R/zephyr/module.yml、module.yaml</text>
 <text x="1337" y="119.5" class="detail" text-anchor="start">兼容入口要求 zephyr/ 下同时有 CMakeLists.txt 和 Kconfig</text>
 <path d="M1320 132.5h570" class="divider"/>
-<circle cx="1320" cy="163" r="3.2" fill="#146876"/>
-<text x="1331" y="168" class="pin data" text-anchor="start">R</text>
+<circle cx="1320" cy="177.5" r="3.2" fill="#146876"/>
+<text x="1331" y="182.5" class="pin data" text-anchor="start">R</text>
 <circle cx="1890" cy="148.5" r="3.2" fill="#146876"/>
 <text x="1879" y="153.5" class="pin data" text-anchor="end">命中声明</text>
 <circle cx="1890" cy="177.5" r="3.2" fill="#146876"/>
 <text x="1879" y="182.5" class="pin data" text-anchor="end">追加根缺入口</text>
+<circle cx="1890" cy="206.5" r="3.2" fill="#146876"/>
+<text x="1879" y="211.5" class="pin data" text-anchor="end">普通候选无入口</text>
 </g>
 <g id="bad"><rect x="1985" y="235" width="360" height="134" rx="7" class="node result"/>
 <text x="2002" y="265" class="name" text-anchor="start">显式追加根无效</text>
@@ -82,48 +87,75 @@
 <circle cx="1985" cy="343" r="3.2" fill="#146876"/>
 <text x="1996" y="348" class="pin data" text-anchor="start">追加根缺入口</text>
 </g>
-<g id="read"><rect x="1985" y="26" width="370" height="163" rx="7" class="node tool"/>
-<text x="2002" y="56" class="name" text-anchor="start">zephyr_module.py 解析声明</text>
-<text x="2002" y="81" class="detail" text-anchor="start">正确根 …/components/app_greeting</text>
-<text x="2002" y="105" class="detail" text-anchor="start">路径相对模块根；只查约定位置</text>
-<path d="M1985 118h370" class="divider"/>
-<circle cx="1985" cy="148.5" r="3.2" fill="#146876"/>
-<text x="1996" y="153.5" class="pin data" text-anchor="start">命中声明</text>
-<circle cx="2355" cy="134" r="3.2" fill="#146876"/>
-<text x="2344" y="139" class="pin data" text-anchor="end">build.cmake → 记录</text>
-<circle cx="2355" cy="163" r="3.2" fill="#146876"/>
-<text x="2344" y="168" class="pin data" text-anchor="end">build.kconfig → 入口</text>
+<g id="read"><rect x="2045" y="26" width="370" height="163" rx="7" class="node tool"/>
+<text x="2062" y="56" class="name" text-anchor="start">zephyr_module.py 解析声明</text>
+<text x="2062" y="81" class="detail" text-anchor="start">正确根 …/components/app_greeting</text>
+<text x="2062" y="105" class="detail" text-anchor="start">路径相对模块根；只查约定位置</text>
+<path d="M2045 118h370" class="divider"/>
+<circle cx="2045" cy="148.5" r="3.2" fill="#146876"/>
+<text x="2056" y="153.5" class="pin data" text-anchor="start">命中声明</text>
+<circle cx="2415" cy="134" r="3.2" fill="#146876"/>
+<text x="2404" y="139" class="pin data" text-anchor="end">build.cmake → 记录</text>
+<circle cx="2415" cy="163" r="3.2" fill="#146876"/>
+<text x="2404" y="168" class="pin data" text-anchor="end">build.kconfig → 入口</text>
 </g>
-<g id="cm"><rect x="2450" y="50" width="460" height="110" rx="7" class="node tool"/>
-<text x="2467" y="80" class="name" text-anchor="start">CMake 读取 zephyr_modules.txt</text>
-<text x="2467" y="105" class="detail" text-anchor="start">取得根和 CMake 入口后执行 add_subdirectory()</text>
-<path d="M2450 118h460" class="divider"/>
-<circle cx="2450" cy="134" r="3.2" fill="#146876"/>
-<text x="2461" y="139" class="pin data" text-anchor="start">build.cmake → 记录</text>
-<circle cx="2910" cy="134" r="3.2" fill="#74468b"/>
-<text x="2899" y="139" class="pin call" text-anchor="end">执行模块脚本</text>
+<g id="cm"><rect x="2550" y="50" width="460" height="110" rx="7" class="node tool"/>
+<text x="2567" y="80" class="name" text-anchor="start">CMake 读取 zephyr_modules.txt</text>
+<text x="2567" y="105" class="detail" text-anchor="start">取得根和 CMake 入口后执行 add_subdirectory()</text>
+<path d="M2550 118h460" class="divider"/>
+<circle cx="2550" cy="134" r="3.2" fill="#146876"/>
+<text x="2561" y="139" class="pin data" text-anchor="start">build.cmake → 记录</text>
+<circle cx="3010" cy="134" r="3.2" fill="#74468b"/>
+<text x="2999" y="139" class="pin call" text-anchor="end">执行模块脚本</text>
 </g>
-<g id="kc"><rect x="2470" y="206" width="420" height="110" rx="7" class="node tool"/>
-<text x="2487" y="236" class="name" text-anchor="start">Kconfig 载入 Kconfig.modules</text>
-<text x="2487" y="261" class="detail" text-anchor="start">沿生成的 osource 载入模块 Kconfig</text>
-<path d="M2470 274h420" class="divider"/>
-<circle cx="2470" cy="290" r="3.2" fill="#146876"/>
-<text x="2481" y="295" class="pin data" text-anchor="start">build.kconfig → 入口</text>
-<circle cx="2890" cy="290" r="3.2" fill="#146876"/>
-<text x="2879" y="295" class="pin data" text-anchor="end">载入符号定义</text>
+<g id="kc"><rect x="2570" y="206" width="420" height="110" rx="7" class="node tool"/>
+<text x="2587" y="236" class="name" text-anchor="start">Kconfig 载入 Kconfig.modules</text>
+<text x="2587" y="261" class="detail" text-anchor="start">沿生成的 osource 载入模块 Kconfig</text>
+<path d="M2570 274h420" class="divider"/>
+<circle cx="2570" cy="290" r="3.2" fill="#146876"/>
+<text x="2581" y="295" class="pin data" text-anchor="start">build.kconfig → 入口</text>
+<circle cx="2990" cy="290" r="3.2" fill="#146876"/>
+<text x="2979" y="295" class="pin data" text-anchor="end">载入符号定义</text>
 </g>
-<g id="c"><rect x="3005" y="50" width="420" height="110" rx="7" class="node result"/>
-<text x="3022" y="80" class="name" text-anchor="start">app_greeting/CMakeLists.txt</text>
-<text x="3022" y="105" class="detail" text-anchor="start">可按配置登记 greeting.c</text>
-<path d="M3005 118h420" class="divider"/>
-<circle cx="3005" cy="134" r="3.2" fill="#74468b"/>
-<text x="3016" y="139" class="pin call" text-anchor="start">执行模块脚本</text>
+<g id="c"><rect x="3115" y="50" width="420" height="110" rx="7" class="node result"/>
+<text x="3132" y="80" class="name" text-anchor="start">app_greeting/CMakeLists.txt</text>
+<text x="3132" y="105" class="detail" text-anchor="start">可按配置登记 greeting.c</text>
+<path d="M3115 118h420" class="divider"/>
+<circle cx="3115" cy="134" r="3.2" fill="#74468b"/>
+<text x="3126" y="139" class="pin call" text-anchor="start">执行模块脚本</text>
 </g>
-<g id="k"><rect x="3005" y="206" width="320" height="110" rx="7" class="node result"/>
-<text x="3022" y="236" class="name" text-anchor="start">app_greeting/Kconfig</text>
-<text x="3022" y="261" class="detail" text-anchor="start">提供 APP_GREETING 的定义</text>
-<path d="M3005 274h320" class="divider"/>
-<circle cx="3005" cy="290" r="3.2" fill="#146876"/>
-<text x="3016" y="295" class="pin data" text-anchor="start">载入符号定义</text>
+<g id="k"><rect x="3115" y="206" width="320" height="110" rx="7" class="node result"/>
+<text x="3132" y="236" class="name" text-anchor="start">app_greeting/Kconfig</text>
+<text x="3132" y="261" class="detail" text-anchor="start">提供 APP_GREETING 的定义</text>
+<path d="M3115 274h320" class="divider"/>
+<circle cx="3115" cy="290" r="3.2" fill="#146876"/>
+<text x="3126" y="295" class="pin data" text-anchor="start">载入符号定义</text>
+</g>
+<g id="ignore"><rect x="1985" y="415" width="460" height="134" rx="7" class="node file"/>
+<text x="2002" y="445" class="name" text-anchor="start">完整列表中的普通根无固定入口</text>
+<text x="2002" y="470" class="detail" text-anchor="start">若 --modules 列 …/components，脚本忽略这个根</text>
+<text x="2002" y="494" class="detail" text-anchor="start">结果文件没有 app_greeting，不会下降一级寻找</text>
+<path d="M1985 507h460" class="divider"/>
+<circle cx="1985" cy="523" r="3.2" fill="#146876"/>
+<text x="1996" y="528" class="pin data" text-anchor="start">普通候选无入口</text>
+<circle cx="2445" cy="523" r="3.2" fill="#146876"/>
+<text x="2434" y="528" class="pin data" text-anchor="end">未引入符号定义</text>
+</g>
+<g id="conf"><rect x="2135" y="595" width="310" height="110" rx="7" class="node file"/>
+<text x="2152" y="625" class="name" text-anchor="start">示例应用的 prj.conf</text>
+<text x="2152" y="650" class="detail" text-anchor="start">请求 CONFIG_APP_GREETING=y</text>
+<path d="M2135 663h310" class="divider"/>
+<circle cx="2445" cy="679" r="3.2" fill="#146876"/>
+<text x="2434" y="684" class="pin data" text-anchor="end">仍请求启用符号</text>
+</g>
+<g id="diag"><rect x="2540" y="415" width="480" height="163" rx="7" class="node result"/>
+<text x="2557" y="445" class="name" text-anchor="start">本例终止于 Kconfig 求值</text>
+<text x="2557" y="470" class="detail" text-anchor="start">报 undefined symbol APP_GREETING</text>
+<text x="2557" y="494" class="detail" text-anchor="start">核对模块记录，修正为 …/components/app_greeting</text>
+<path d="M2540 507h480" class="divider"/>
+<circle cx="2540" cy="523" r="3.2" fill="#146876"/>
+<text x="2551" y="528" class="pin data" text-anchor="start">未引入符号定义</text>
+<circle cx="2540" cy="552" r="3.2" fill="#146876"/>
+<text x="2551" y="557" class="pin data" text-anchor="start">仍请求启用符号</text>
 </g>
 </g></svg>

@@ -48,7 +48,7 @@ cd /g/zephyr_practice/zephyr-main
 
 ![模块中的三个点如何分别找到板、SoC 和设备树](assets/hc32-module-roots.svg)
 
-图中的 `.` 都指向 `hc32_port/`。先顺着一次实际配置往下走。在本章的独立组装实验里，`-DZEPHYR_MODULES=...` 显式列出三个模块根：CMSIS_6、厂商 HAL、自己组装的移植模块。Zephyr 的 CMake 规则从这些根发现模块，读取各自的 `zephyr/module.yml`。这时移植模块才能告诉脚本去哪里找自己的板和芯片。使用 west 清单发现模块的工作区同样要经过模块发现；已经在清单中的模块不必再手列一遍。
+图中的 `.` 都指向 `hc32_port/`。先顺着一次实际配置往下走。在本章的独立组装实验里，`-DZEPHYR_MODULES=...` 显式列出三个模块根：CMSIS_6、厂商 HAL、自己组装的移植模块。`zephyr_module.cmake` 把这些根交给 Python 脚本 `zephyr_module.py`。脚本在每个候选根下探测固定的模块入口，解析声明，把三条路径写入 `zephyr_settings.txt`。CMake 再把它们分别加入板、SoC 和设备树的搜索根。这时移植模块才能告诉脚本去哪里找自己的板和芯片。使用 west 清单发现模块的工作区同样要经过模块发现；已经在清单中的模块不必再手列一遍。
 
 Zephyr 硬件模型 v2 允许一个目录描述多颗 SoC。SoC 名称在参与发现的各根目录中应唯一。向 Zephyr 上游贡献时，目录在 `soc/<厂商>/` 下，厂商名须登记在 `dts/bindings/vendor-prefixes.txt`。放在自己的仓库时，官方允许自定 `soc/` 下的布局。新建支持时应优先沿用同厂同系列已有组织方式。
 

@@ -1,0 +1,135 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="5180" height="643" viewBox="0 0 5180 643">
+<title id="title">同一次 USART1 发送，适配驱动与厂商 DDL 在何处相接？</title><desc id="desc">先追两份 .c 各自由谁选入、谁编译，再读链接器怎样补齐调用目标。运行端的寄存器基址来自所选设备实例。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="5180" height="643" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">同一次 USART1 发送，适配驱动与厂商 DDL 在何处相接？</text>
+<text x="28" y="69" class="intro" text-anchor="start">先追两份 .c 各自由谁选入、谁编译，再读链接器怎样补齐调用目标。运行端的寄存器基址来自所选设备实例。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net config" d="M230 93h35" marker-end="url(#a-config)"/><text x="275" y="98" class="key" text-anchor="start">开关求值结果</text><path class="net call" d="M402 93h35" marker-end="url(#a-call)"/><text x="447" y="98" class="key" text-anchor="start">调用或控制</text>
+<g transform="translate(0 112)">
+<path id="wire-dt-ed-0" class="net data" d="M505 169.5 H600" marker-end="url(#a-data)"/>
+<path id="wire-ed-kc-1" class="net data" d="M1010 155 H1037 V134 H1105" marker-end="url(#a-data)"/>
+<path id="wire-kc-adapter-2" class="net config" d="M1745 134 H1772 V155 H1840" marker-end="url(#a-config)"/>
+<path id="wire-ed-adapter-3" class="net data" d="M1010 184 H1840" marker-end="url(#a-data)"/>
+<path id="wire-cs-lib-4" class="net data" d="M1745 293 H1772 V444 H1910" marker-end="url(#a-data)"/>
+<path id="wire-hd-lib-5" class="net config" d="M1745 473 H1910" marker-end="url(#a-config)"/>
+<path id="wire-adapter-link-6" class="net data" d="M2490 169.5 H2517 V429.5 H2585" marker-end="url(#a-data)"/>
+<path id="wire-lib-link-7" class="net data" d="M2350 458.5 H2585" marker-end="url(#a-data)"/>
+<path id="wire-link-run-8" class="net data" d="M2965 444 H3060" marker-end="url(#a-data)"/>
+<path id="wire-run-a-9" class="net call" d="M3520 444 H3615" marker-end="url(#a-call)"/>
+<path id="wire-a-l-10" class="net call" d="M4145 444 H4240" marker-end="url(#a-call)"/>
+<path id="wire-l-reg-11" class="net data" d="M4670 444 H4765" marker-end="url(#a-data)"/>
+<g id="dt"><rect x="25" y="85.5" width="480" height="110" rx="7" class="node file"/>
+<text x="42" y="115.5" class="name" text-anchor="start">HC32 芯片 DTSI 与 UYUP 板 DTS</text>
+<text x="42" y="140.5" class="detail" text-anchor="start">serial@4001cc00；板启用 usart1 并设为 console</text>
+<path d="M25 153.5h480" class="divider"/>
+<circle cx="505" cy="169.5" r="3.2" fill="#146876"/>
+<text x="494" y="174.5" class="pin data" text-anchor="end">节点、chosen、reg</text>
+</g>
+<g id="ed"><rect x="600" y="71" width="410" height="139" rx="7" class="node tool"/>
+<text x="617" y="101" class="name" text-anchor="start">EDT 与生成头</text>
+<text x="617" y="126" class="detail" text-anchor="start">由硬件描述和 binding 生成有效实例与 reg 宏</text>
+<path d="M600 139h410" class="divider"/>
+<circle cx="600" cy="169.5" r="3.2" fill="#146876"/>
+<text x="611" y="174.5" class="pin data" text-anchor="start">节点、chosen、reg</text>
+<circle cx="1010" cy="155" r="3.2" fill="#146876"/>
+<text x="999" y="160" class="pin data" text-anchor="end">可用实例</text>
+<circle cx="1010" cy="184" r="3.2" fill="#146876"/>
+<text x="999" y="189" class="pin data" text-anchor="end">生成的设备树宏</text>
+</g>
+<g id="kc"><rect x="1105" y="26" width="640" height="134" rx="7" class="node tool"/>
+<text x="1122" y="56" class="name" text-anchor="start">Kconfig 与模块 drivers/serial/CMakeLists.txt</text>
+<text x="1122" y="81" class="detail" text-anchor="start">串口选项及节点条件满足后，CONFIG_UART_HC32=y</text>
+<text x="1122" y="105" class="detail" text-anchor="start">CMake 据此登记 uart_hc32.c</text>
+<path d="M1105 118h640" class="divider"/>
+<circle cx="1105" cy="134" r="3.2" fill="#146876"/>
+<text x="1116" y="139" class="pin data" text-anchor="start">可用实例</text>
+<circle cx="1745" cy="134" r="3.2" fill="#ae4a19"/>
+<text x="1734" y="139" class="pin config" text-anchor="end">适配选源</text>
+</g>
+<g id="cs"><rect x="1365" y="209" width="380" height="110" rx="7" class="node file"/>
+<text x="1382" y="239" class="name" text-anchor="start">模块的 SoC CMakeLists.txt</text>
+<text x="1382" y="264" class="detail" text-anchor="start">在厂商 HAL 根下选入 hc32_ll_usart.c</text>
+<path d="M1365 277h380" class="divider"/>
+<circle cx="1745" cy="293" r="3.2" fill="#146876"/>
+<text x="1734" y="298" class="pin data" text-anchor="end">DDL 文件路径</text>
+</g>
+<g id="hd"><rect x="1445" y="365" width="300" height="134" rx="7" class="node file"/>
+<text x="1462" y="395" class="name" text-anchor="start">自有 hc32_ll_conf.h</text>
+<text x="1462" y="420" class="detail" text-anchor="start">编译参数 -include 强制预包含</text>
+<text x="1462" y="444" class="detail" text-anchor="start">LL_USART_ENABLE = DDL_ON</text>
+<path d="M1445 457h300" class="divider"/>
+<circle cx="1745" cy="473" r="3.2" fill="#ae4a19"/>
+<text x="1734" y="478" class="pin config" text-anchor="end">预处理开关</text>
+</g>
+<g id="adapter"><rect x="1840" y="47" width="650" height="163" rx="7" class="node tool"/>
+<text x="1857" y="77" class="name" text-anchor="start">编译 uart_hc32.c</text>
+<text x="1857" y="102" class="detail" text-anchor="start">设备实例配置保存 regs；API 的 .poll_out 绑定 uart_hc32_poll_out</text>
+<text x="1857" y="126" class="detail" text-anchor="start">该函数引用外部 USART_GetStatus、USART_WriteData</text>
+<path d="M1840 139h650" class="divider"/>
+<circle cx="1840" cy="155" r="3.2" fill="#ae4a19"/>
+<text x="1851" y="160" class="pin config" text-anchor="start">适配选源</text>
+<circle cx="1840" cy="184" r="3.2" fill="#146876"/>
+<text x="1851" y="189" class="pin data" text-anchor="start">生成的设备树宏</text>
+<circle cx="2490" cy="169.5" r="3.2" fill="#146876"/>
+<text x="2479" y="174.5" class="pin data" text-anchor="end">引用与设备实例</text>
+</g>
+<g id="lib"><rect x="1910" y="336" width="440" height="163" rx="7" class="node tool"/>
+<text x="1927" y="366" class="name" text-anchor="start">编译 hc32_ll_usart.c</text>
+<text x="1927" y="391" class="detail" text-anchor="start">预处理器按 LL_USART_ENABLE 保留 USART 实现</text>
+<text x="1927" y="415" class="detail" text-anchor="start">编译得到定义 USART_WriteData 的目标文件</text>
+<path d="M1910 428h440" class="divider"/>
+<circle cx="1910" cy="444" r="3.2" fill="#146876"/>
+<text x="1921" y="449" class="pin data" text-anchor="start">DDL 文件路径</text>
+<circle cx="1910" cy="473" r="3.2" fill="#ae4a19"/>
+<text x="1921" y="478" class="pin config" text-anchor="start">预处理开关</text>
+<circle cx="2350" cy="458.5" r="3.2" fill="#146876"/>
+<text x="2339" y="463.5" class="pin data" text-anchor="end">厂商符号定义</text>
+</g>
+<g id="link"><rect x="2585" y="321.5" width="380" height="163" rx="7" class="node tool"/>
+<text x="2602" y="351.5" class="name" text-anchor="start">链接器解析引用</text>
+<text x="2602" y="376.5" class="detail" text-anchor="start">把适配对象的未定义符号接到 DDL 对象的定义</text>
+<text x="2602" y="400.5" class="detail" text-anchor="start">从最终 ELF 和 map 可查到归属</text>
+<path d="M2585 413.5h380" class="divider"/>
+<circle cx="2585" cy="429.5" r="3.2" fill="#146876"/>
+<text x="2596" y="434.5" class="pin data" text-anchor="start">引用与设备实例</text>
+<circle cx="2585" cy="458.5" r="3.2" fill="#146876"/>
+<text x="2596" y="463.5" class="pin data" text-anchor="start">厂商符号定义</text>
+<circle cx="2965" cy="444" r="3.2" fill="#146876"/>
+<text x="2954" y="449" class="pin data" text-anchor="end">已链接镜像</text>
+</g>
+<g id="run"><rect x="3060" y="360" width="460" height="110" rx="7" class="node tool"/>
+<text x="3077" y="390" class="name" text-anchor="start">启动并选择控制台设备</text>
+<text x="3077" y="415" class="detail" text-anchor="start">已就绪的 usart1 的 dev 被交给 uart_poll_out</text>
+<path d="M3060 428h460" class="divider"/>
+<circle cx="3060" cy="444" r="3.2" fill="#146876"/>
+<text x="3071" y="449" class="pin data" text-anchor="start">已链接镜像</text>
+<circle cx="3520" cy="444" r="3.2" fill="#74468b"/>
+<text x="3509" y="449" class="pin call" text-anchor="end">设备与字符</text>
+</g>
+<g id="a"><rect x="3615" y="360" width="530" height="110" rx="7" class="node tool"/>
+<text x="3632" y="390" class="name" text-anchor="start">uart_hc32_poll_out(dev, value)</text>
+<text x="3632" y="415" class="detail" text-anchor="start">从 dev-&gt;config 取 regs，检查 USART_FLAG_TX_EMPTY</text>
+<path d="M3615 428h530" class="divider"/>
+<circle cx="3615" cy="444" r="3.2" fill="#74468b"/>
+<text x="3626" y="449" class="pin call" text-anchor="start">设备与字符</text>
+<circle cx="4145" cy="444" r="3.2" fill="#74468b"/>
+<text x="4134" y="449" class="pin call" text-anchor="end">regs、value</text>
+</g>
+<g id="l"><rect x="4240" y="360" width="430" height="110" rx="7" class="node tool"/>
+<text x="4257" y="390" class="name" text-anchor="start">USART_WriteData(regs, value)</text>
+<text x="4257" y="415" class="detail" text-anchor="start">WRITE_REG16(USARTx-&gt;TDR, u16Data)</text>
+<path d="M4240 428h430" class="divider"/>
+<circle cx="4240" cy="444" r="3.2" fill="#74468b"/>
+<text x="4251" y="449" class="pin call" text-anchor="start">regs、value</text>
+<circle cx="4670" cy="444" r="3.2" fill="#146876"/>
+<text x="4659" y="449" class="pin data" text-anchor="end">寄存器写操作</text>
+</g>
+<g id="reg"><rect x="4765" y="360" width="390" height="110" rx="7" class="node result"/>
+<text x="4782" y="390" class="name" text-anchor="start">USART1 的 TDR 接收发送值</text>
+<text x="4782" y="415" class="detail" text-anchor="start">寄存器组基址 0x4001CC00，TDR 是组内成员</text>
+<path d="M4765 428h390" class="divider"/>
+<circle cx="4765" cy="444" r="3.2" fill="#146876"/>
+<text x="4776" y="449" class="pin data" text-anchor="start">寄存器写操作</text>
+</g>
+</g></svg>

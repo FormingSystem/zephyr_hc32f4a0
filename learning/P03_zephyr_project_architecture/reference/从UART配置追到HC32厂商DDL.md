@@ -4,17 +4,9 @@
 
 第 6 章在编译清单里找到了 `uart_hc32.c`，但打开它会发现发送函数又调用了 `USART_WriteData`。这个符号由谁提供？打开那次 HC32 构建的 `zephyr_modules.txt`，先找到适配模块和厂商 HAL 各自的真实目录。自己组装模块的读者会看到 `my_hc32_port`，使用配套快照的读者会看到 `hc32_port`。拿着这两个目录，可以沿一次发送找出哪部分代码由板的移植者维护，哪部分来自厂商。
 
-```mermaid
-flowchart LR
-    A["板上的 USART1 已启用"] --> B["Kconfig 求值<br/>CONFIG_UART_HC32=y"]
-    B --> C["模块 CMake 选入 uart_hc32.c"]
-    D["SoC CMake 选入 hc32_ll_usart.c"] --> G["编译得到 USART_WriteData 实现"]
-    E["厂商配置头启用 LL_USART_ENABLE"] --> G
-    C --> F["链接后调用 uart_hc32_poll_out"]
-    F --> G
-```
+![HC32 适配对象与厂商 USART 实现分别编译、链接并在运行时操作 TDR](../assets/hc32-uart-ddl-call.svg)
 
-在编译数据库中可以分别找到适配驱动与厂商实现。先看左支是谁选中 Zephyr 的驱动文件，再看右支是谁提供发送函数；两条线在一次真实调用中会合。
+在编译数据库中可以分别找到适配驱动与厂商实现。先看两条编译路径怎样交汇到链接器：一份目标文件引用发送函数，另一份定义它。沿镜像继续向右，运行时传入的设备指针再决定哪组 TDR 接到这个字符。
 
 ## 查找适配驱动的 Kconfig 和 CMake 入口
 

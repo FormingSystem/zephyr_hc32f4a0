@@ -1,0 +1,122 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="3685" height="499" viewBox="0 0 3685 499">
+<title id="title">同一驱动编译一次，还能从 UART0 换到 UART1 吗？</title><desc id="desc">对照 default/ 和 uart1/。共同输入在左端分叉，两份构建产物分别留在自己的目录内。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="3685" height="499" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">同一驱动编译一次，还能从 UART0 换到 UART1 吗？</text>
+<text x="28" y="69" class="intro" text-anchor="start">对照 default/ 和 uart1/。共同输入在左端分叉，两份构建产物分别留在自己的目录内。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
+<g transform="translate(0 112)">
+<path id="wire-in-def-0" class="net data" d="M595 134 H705" marker-end="url(#a-data)"/>
+<path id="wire-in-alt-1" class="net data" d="M595 134 H622 V299.5 H690" marker-end="url(#a-data)"/>
+<path id="wire-ov-alt-2" class="net data" d="M595 328.5 H690" marker-end="url(#a-data)"/>
+<path id="wire-def-dk-3" class="net call" d="M1065 134 H1175" marker-end="url(#a-call)"/>
+<path id="wire-alt-ak-4" class="net call" d="M1080 314 H1175" marker-end="url(#a-call)"/>
+<path id="wire-dk-dr-5" class="net data" d="M1635 134 H1730" marker-end="url(#a-data)"/>
+<path id="wire-ak-ar-6" class="net data" d="M1635 314 H1730" marker-end="url(#a-data)"/>
+<path id="wire-dr-n-7" class="net data" d="M2340 134 H2435" marker-end="url(#a-data)"/>
+<path id="wire-ar-n-8" class="net data" d="M2340 314 H2367 V163 H2435" marker-end="url(#a-data)"/>
+<path id="wire-n-q0-9" class="net data" d="M2895 134 H2990" marker-end="url(#a-data)"/>
+<path id="wire-n-q1-10" class="net data" d="M2895 163 H2922 V290 H2990" marker-end="url(#a-data)"/>
+<circle cx="622" cy="134" r="4" fill="#146876"/>
+<g id="in"><rect x="25" y="26" width="570" height="134" rx="7" class="node file"/>
+<text x="42" y="56" class="name" text-anchor="start">同一组共同输入</text>
+<text x="42" y="81" class="detail" text-anchor="start">p03_hello 的 CMakeLists.txt、src/main.c 和 prj.conf</text>
+<text x="42" y="105" class="detail" text-anchor="start">mps2/an386 的板 DTS、两个启用的 UART 节点与同一套 SDK</text>
+<path d="M25 118h570" class="divider"/>
+<circle cx="595" cy="134" r="3.2" fill="#146876"/>
+<text x="584" y="139" class="pin data" text-anchor="end">应用、板与配置</text>
+</g>
+<g id="def"><rect x="705" y="50" width="360" height="110" rx="7" class="node cmd"/>
+<text x="722" y="80" class="name" text-anchor="start">默认配置，构建目录 default/</text>
+<text x="722" y="105" class="detail" text-anchor="start">保留板默认 chosen → uart0</text>
+<path d="M705 118h360" class="divider"/>
+<circle cx="705" cy="134" r="3.2" fill="#146876"/>
+<text x="716" y="139" class="pin data" text-anchor="start">应用、板与配置</text>
+<circle cx="1065" cy="134" r="3.2" fill="#74468b"/>
+<text x="1054" y="139" class="pin call" text-anchor="end">第一次配置</text>
+</g>
+<g id="ov"><rect x="55" y="244.5" width="540" height="110" rx="7" class="node file"/>
+<text x="72" y="274.5" class="name" text-anchor="start">console-uart1.overlay</text>
+<text x="72" y="299.5" class="detail" text-anchor="start">只写 / { chosen { zephyr,console = &amp;uart1; }; };</text>
+<path d="M55 312.5h540" class="divider"/>
+<circle cx="595" cy="328.5" r="3.2" fill="#146876"/>
+<text x="584" y="333.5" class="pin data" text-anchor="end">覆盖内容</text>
+</g>
+<g id="alt"><rect x="690" y="215.5" width="390" height="139" rx="7" class="node cmd"/>
+<text x="707" y="245.5" class="name" text-anchor="start">覆盖配置，构建目录 uart1/</text>
+<text x="707" y="270.5" class="detail" text-anchor="start">通过 EXTRA_DTC_OVERLAY_FILE 追加文件</text>
+<path d="M690 283.5h390" class="divider"/>
+<circle cx="690" cy="299.5" r="3.2" fill="#146876"/>
+<text x="701" y="304.5" class="pin data" text-anchor="start">应用、板与配置</text>
+<circle cx="690" cy="328.5" r="3.2" fill="#146876"/>
+<text x="701" y="333.5" class="pin data" text-anchor="start">覆盖内容</text>
+<circle cx="1080" cy="314" r="3.2" fill="#74468b"/>
+<text x="1069" y="319" class="pin call" text-anchor="end">第二次配置</text>
+</g>
+<g id="dk"><rect x="1175" y="50" width="460" height="110" rx="7" class="node tool"/>
+<text x="1192" y="80" class="name" text-anchor="start">默认目录内的 EDT、Kconfig 与 CMake</text>
+<text x="1192" y="105" class="detail" text-anchor="start">记录硬件选择、求值符号、生成编译规则</text>
+<path d="M1175 118h460" class="divider"/>
+<circle cx="1175" cy="134" r="3.2" fill="#74468b"/>
+<text x="1186" y="139" class="pin call" text-anchor="start">第一次配置</text>
+<circle cx="1635" cy="134" r="3.2" fill="#146876"/>
+<text x="1624" y="139" class="pin data" text-anchor="end">默认构建记录</text>
+</g>
+<g id="ak"><rect x="1175" y="230" width="460" height="110" rx="7" class="node tool"/>
+<text x="1192" y="260" class="name" text-anchor="start">覆盖目录内的 EDT、Kconfig 与 CMake</text>
+<text x="1192" y="285" class="detail" text-anchor="start">同一组工具对第二次输入求值</text>
+<path d="M1175 298h460" class="divider"/>
+<circle cx="1175" cy="314" r="3.2" fill="#74468b"/>
+<text x="1186" y="319" class="pin call" text-anchor="start">第二次配置</text>
+<circle cx="1635" cy="314" r="3.2" fill="#146876"/>
+<text x="1624" y="319" class="pin data" text-anchor="end">覆盖构建记录</text>
+</g>
+<g id="dr"><rect x="1730" y="26" width="610" height="134" rx="7" class="node file"/>
+<text x="1747" y="56" class="name" text-anchor="start">default/zephyr/ 及编译清单</text>
+<text x="1747" y="81" class="detail" text-anchor="start">zephyr.dts 与生成头的 chosen → uart@40004000</text>
+<text x="1747" y="105" class="detail" text-anchor="start">.config：CONFIG_UART_CMSDK_APB=y，选入 uart_cmsdk_apb.c</text>
+<path d="M1730 118h610" class="divider"/>
+<circle cx="1730" cy="134" r="3.2" fill="#146876"/>
+<text x="1741" y="139" class="pin data" text-anchor="start">默认构建记录</text>
+<circle cx="2340" cy="134" r="3.2" fill="#146876"/>
+<text x="2329" y="139" class="pin data" text-anchor="end">默认规则与生成头</text>
+</g>
+<g id="ar"><rect x="1730" y="206" width="610" height="134" rx="7" class="node file"/>
+<text x="1747" y="236" class="name" text-anchor="start">uart1/zephyr/ 及编译清单</text>
+<text x="1747" y="261" class="detail" text-anchor="start">zephyr.dts 与生成头的 chosen → uart@40005000</text>
+<text x="1747" y="285" class="detail" text-anchor="start">.config：CONFIG_UART_CMSDK_APB=y，选入 uart_cmsdk_apb.c</text>
+<path d="M1730 298h610" class="divider"/>
+<circle cx="1730" cy="314" r="3.2" fill="#146876"/>
+<text x="1741" y="319" class="pin data" text-anchor="start">覆盖构建记录</text>
+<circle cx="2340" cy="314" r="3.2" fill="#146876"/>
+<text x="2329" y="319" class="pin data" text-anchor="end">覆盖规则与生成头</text>
+</g>
+<g id="n"><rect x="2435" y="50" width="460" height="139" rx="7" class="node tool"/>
+<text x="2452" y="80" class="name" text-anchor="start">各自执行 cmake --build</text>
+<text x="2452" y="105" class="detail" text-anchor="start">两次都编入 CMSDK 驱动，链接到各自的 reader.elf</text>
+<path d="M2435 118h460" class="divider"/>
+<circle cx="2435" cy="134" r="3.2" fill="#146876"/>
+<text x="2446" y="139" class="pin data" text-anchor="start">默认规则与生成头</text>
+<circle cx="2435" cy="163" r="3.2" fill="#146876"/>
+<text x="2446" y="168" class="pin data" text-anchor="start">覆盖规则与生成头</text>
+<circle cx="2895" cy="134" r="3.2" fill="#146876"/>
+<text x="2884" y="139" class="pin data" text-anchor="end">默认目录的 ELF</text>
+<circle cx="2895" cy="163" r="3.2" fill="#146876"/>
+<text x="2884" y="168" class="pin data" text-anchor="end">覆盖目录的 ELF</text>
+</g>
+<g id="q0"><rect x="2990" y="50" width="670" height="110" rx="7" class="node result"/>
+<text x="3007" y="80" class="name" text-anchor="start">QEMU 加载 default/zephyr/reader.elf</text>
+<text x="3007" y="105" class="detail" text-anchor="start">-serial stdio，终端从 UART0 看到 P03 application on mps2/an386</text>
+<path d="M2990 118h670" class="divider"/>
+<circle cx="2990" cy="134" r="3.2" fill="#146876"/>
+<text x="3001" y="139" class="pin data" text-anchor="start">默认目录的 ELF</text>
+</g>
+<g id="q1"><rect x="2990" y="206" width="540" height="110" rx="7" class="node result"/>
+<text x="3007" y="236" class="name" text-anchor="start">QEMU 加载 uart1/zephyr/reader.elf</text>
+<text x="3007" y="261" class="detail" text-anchor="start">-serial null -serial stdio，同一行文字从 UART1 出来</text>
+<path d="M2990 274h540" class="divider"/>
+<circle cx="2990" cy="290" r="3.2" fill="#146876"/>
+<text x="3001" y="295" class="pin data" text-anchor="start">覆盖目录的 ELF</text>
+</g>
+</g></svg>

@@ -1,42 +1,153 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="362" viewBox="0 0 800 362" role="img" aria-labelledby="title desc">
-  <title id="title">一个适配模块怎样提供板、SoC 和设备树搜索根</title>
-  <desc id="desc">hc32_port 工作副本 · 三个点号均相对于模块根。三个字段都写 .，构建系统却分别在模块根下查找 boards/、soc/ 和 dts/。第四步加入的驱动实现通过模块构建规则选入。</desc>
-  <rect width="800" height="362" fill="#ffffff"/>
-  <path d="M400 86 V103 M137.333 103 H662.667" fill="none" stroke="#6c808a" stroke-width="2"/>
-  <path d="M137.333 103 V124" fill="none" stroke="#6c808a" stroke-width="2"/>
-  <path d="M137.333 170 V187" fill="none" stroke="#25618b" stroke-width="2"/>
-  <path d="M137.333 233 V250" fill="none" stroke="#25618b" stroke-width="2"/>
-  <path d="M400 103 V124" fill="none" stroke="#6c808a" stroke-width="2"/>
-  <path d="M400 170 V187" fill="none" stroke="#705197" stroke-width="2"/>
-  <path d="M400 233 V250" fill="none" stroke="#705197" stroke-width="2"/>
-  <path d="M662.667 103 V124" fill="none" stroke="#6c808a" stroke-width="2"/>
-  <path d="M662.667 170 V187" fill="none" stroke="#207767" stroke-width="2"/>
-  <path d="M662.667 257 V274" fill="none" stroke="#207767" stroke-width="2"/>
-  <g text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-  <rect x="14" y="12" width="772" height="74" rx="8" fill="#edf3f6" stroke="#37586a" stroke-width="1.5"/>
-  <text x="400" y="37" font-size="16" font-weight="400" fill="#435f70">hc32_port 工作副本 · 三个点号均相对于模块根</text>
-  <text x="400" y="64" font-size="17" font-weight="700" fill="#172d3e">hc32_port/zephyr/module.yml  ·  build.settings</text>
-  <rect x="14" y="124" width="246.667" height="46" rx="8" fill="#e9f4fb" stroke="#25618b" stroke-width="1.5"/>
-  <text x="137.333" y="152" font-size="17" font-weight="700" fill="#25618b">board_root: .</text>
-  <rect x="14" y="187" width="246.667" height="46" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="137.333" y="215" font-size="16" font-weight="400" fill="#182e3d">boards/uyup/uyup_rpi_a</text>
-  <rect x="14" y="250" width="246.667" height="70" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="137.333" y="278" font-size="16" font-weight="400" fill="#182e3d">登记板目标，提供板 DTS 和默</text>
-  <text x="137.333" y="302" font-size="16" font-weight="400" fill="#182e3d">认配置</text>
-  <rect x="276.667" y="124" width="246.667" height="46" rx="8" fill="#f4eff9" stroke="#705197" stroke-width="1.5"/>
-  <text x="400" y="152" font-size="17" font-weight="700" fill="#705197">soc_root: .</text>
-  <rect x="276.667" y="187" width="246.667" height="46" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="400" y="215" font-size="16" font-weight="400" fill="#182e3d">soc/xhsc/hc32f4a0</text>
-  <rect x="276.667" y="250" width="246.667" height="70" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="400" y="278" font-size="16" font-weight="400" fill="#182e3d">登记 SoC 并接入芯片初始化、</text>
-  <text x="400" y="302" font-size="16" font-weight="400" fill="#182e3d">时钟和选源规则</text>
-  <rect x="539.333" y="124" width="246.667" height="46" rx="8" fill="#e9f6f2" stroke="#207767" stroke-width="1.5"/>
-  <text x="662.667" y="152" font-size="17" font-weight="700" fill="#207767">dts_root: .</text>
-  <rect x="539.333" y="187" width="246.667" height="70" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="662.667" y="215" font-size="16" font-weight="400" fill="#182e3d">dts/arm/xhsc 与</text>
-  <text x="662.667" y="239" font-size="16" font-weight="400" fill="#182e3d">dts/bindings</text>
-  <rect x="539.333" y="274" width="246.667" height="70" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="662.667" y="302" font-size="16" font-weight="400" fill="#182e3d">芯片 .dtsi 描述片上外设，绑定</text>
-  <text x="662.667" y="326" font-size="16" font-weight="400" fill="#182e3d">文件解释设备树属性</text>
-  </g>
-</svg>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="3462" height="889" viewBox="0 0 3462 889">
+<title id="title">hc32_port 的三个点从哪里展开，分别把谁带进工程？</title><desc id="desc">R 是适配模块本身的根目录。找到模块、展开相对根、在根下匹配板和芯片，是三个不同的动作。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="3462" height="889" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">hc32_port 的三个点从哪里展开，分别把谁带进工程？</text>
+<text x="28" y="69" class="intro" text-anchor="start">R 是适配模块本身的根目录。找到模块、展开相对根、在根下匹配板和芯片，是三个不同的动作。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-w-cm-0" class="net data" d="M525 134 H552 V261 H620" marker-end="url(#a-data)"/>
+<path id="wire-off-cm-1" class="net data" d="M525 290 H620" marker-end="url(#a-data)"/>
+<path id="wire-y-cm-2" class="net data" d="M525 470 H552 V319 H620" marker-end="url(#a-data)"/>
+<path id="wire-cm-set-3" class="net data" d="M1200 290 H1325" marker-end="url(#a-data)"/>
+<path id="wire-set-board-4" class="net data" d="M1775 261 H1812 V452 H1880" marker-end="url(#a-data)"/>
+<path id="wire-set-soc-5" class="net data" d="M1775 290 H1807 q5 -9 10 0 H2435 V408.5 H2479.5" marker-end="url(#a-data)"/>
+<path id="wire-set-dts-6" class="net data" d="M1775 319 H1807 q5 -9 10 0 H2419 V646.5 H2462" marker-end="url(#a-data)"/>
+<path id="wire-br-board-7" class="net data" d="M1785 481 H1880" marker-end="url(#a-data)"/>
+<path id="wire-files-board-8" class="net data" d="M1785 661 H1812 V510 H1880" marker-end="url(#a-data)"/>
+<path id="wire-files-soc-9" class="net data" d="M1785 690 H2382 q5 -9 10 0 H2403 V437.5 H2414 q5 -9 10 0 H2479.5" marker-end="url(#a-data)"/>
+<path id="wire-files-dts-10" class="net data" d="M1785 719 H2419 V675.5 H2462" marker-end="url(#a-data)"/>
+<path id="wire-board-soc-11" class="net data" d="M2360 466.5 H2398 q5 -9 10 0 H2414 q5 -9 10 0 H2479.5" marker-end="url(#a-data)"/>
+<path id="wire-board-dts-12" class="net data" d="M2360 495.5 H2387 V704.5 H2414 q5 -9 10 0 H2462" marker-end="url(#a-data)"/>
+<path id="wire-soc-k-13" class="net data" d="M2909.5 437.5 H3057" marker-end="url(#a-data)"/>
+<path id="wire-dts-hw-14" class="net data" d="M2962 675.5 H3057" marker-end="url(#a-data)"/>
+<g id="w"><rect x="55" y="26" width="470" height="134" rx="7" class="node file"/>
+<text x="72" y="56" class="name" text-anchor="start">活动 west 项目或显式指定的位置</text>
+<text x="72" y="81" class="detail" text-anchor="start">清单项目路径可提供 R；应用也可在 find_package 前</text>
+<text x="72" y="105" class="detail" text-anchor="start">以 EXTRA_ZEPHYR_MODULES 追加独立工作副本的 R</text>
+<path d="M55 118h470" class="divider"/>
+<circle cx="525" cy="134" r="3.2" fill="#146876"/>
+<text x="514" y="139" class="pin data" text-anchor="end">候选 R</text>
+</g>
+<g id="off"><rect x="25" y="206" width="500" height="110" rx="7" class="node cmd"/>
+<text x="42" y="236" class="name" text-anchor="start">归档路线的 cmake -DZEPHYR_MODULES=…</text>
+<text x="42" y="261" class="detail" text-anchor="start">列全本次模块根，包括 R、HAL 与所需 CMSIS</text>
+<path d="M25 274h500" class="divider"/>
+<circle cx="525" cy="290" r="3.2" fill="#146876"/>
+<text x="514" y="295" class="pin data" text-anchor="end">显式根列表</text>
+</g>
+<g id="cm"><rect x="620" y="153" width="580" height="192" rx="7" class="node tool"/>
+<text x="637" y="183" class="name" text-anchor="start">zephyr_module.cmake → zephyr_module.py</text>
+<text x="637" y="208" class="detail" text-anchor="start">对候选 R 固定探测 R/zephyr/module.yml 或 .yaml</text>
+<text x="637" y="232" class="detail" text-anchor="start">找到后读 build.settings，按 R 展开相对路径</text>
+<path d="M620 245h580" class="divider"/>
+<circle cx="620" cy="261" r="3.2" fill="#146876"/>
+<text x="631" y="266" class="pin data" text-anchor="start">候选 R</text>
+<circle cx="620" cy="290" r="3.2" fill="#146876"/>
+<text x="631" y="295" class="pin data" text-anchor="start">显式根列表</text>
+<circle cx="620" cy="319" r="3.2" fill="#146876"/>
+<text x="631" y="324" class="pin data" text-anchor="start">固定位置的元数据</text>
+<circle cx="1200" cy="290" r="3.2" fill="#146876"/>
+<text x="1189" y="295" class="pin data" text-anchor="end">绝对根与类别</text>
+</g>
+<g id="y"><rect x="75" y="362" width="450" height="134" rx="7" class="node file"/>
+<text x="92" y="392" class="name" text-anchor="start">R/zephyr/module.yml</text>
+<text x="92" y="417" class="detail" text-anchor="start">board_root: .、soc_root: .、dts_root: .</text>
+<text x="92" y="441" class="detail" text-anchor="start">三个点号都相对 R</text>
+<path d="M75 454h450" class="divider"/>
+<circle cx="525" cy="470" r="3.2" fill="#146876"/>
+<text x="514" y="475" class="pin data" text-anchor="end">固定位置的元数据</text>
+</g>
+<g id="set"><rect x="1325" y="177" width="450" height="168" rx="7" class="node file"/>
+<text x="1342" y="207" class="name" text-anchor="start">构建目录中的 zephyr_settings.txt</text>
+<text x="1342" y="232" class="detail" text-anchor="start">三条搜索根记录交回 CMake</text>
+<path d="M1325 245h450" class="divider"/>
+<circle cx="1325" cy="290" r="3.2" fill="#146876"/>
+<text x="1336" y="295" class="pin data" text-anchor="start">绝对根与类别</text>
+<circle cx="1775" cy="261" r="3.2" fill="#146876"/>
+<text x="1764" y="266" class="pin data" text-anchor="end">BOARD_ROOT</text>
+<circle cx="1775" cy="290" r="3.2" fill="#146876"/>
+<text x="1764" y="295" class="pin data" text-anchor="end">SOC_ROOT</text>
+<circle cx="1775" cy="319" r="3.2" fill="#146876"/>
+<text x="1764" y="324" class="pin data" text-anchor="end">DTS_ROOT</text>
+</g>
+<g id="board"><rect x="1880" y="344" width="480" height="192" rx="7" class="node tool"/>
+<text x="1897" y="374" class="name" text-anchor="start">boards.cmake 与板查询脚本</text>
+<text x="1897" y="399" class="detail" text-anchor="start">在 BOARD_ROOT 的 boards/ 下按 board.yml 匹配</text>
+<text x="1897" y="423" class="detail" text-anchor="start">uyup_rpi_a/hc32f4a0pitb，取得板目录和板 DTS</text>
+<path d="M1880 436h480" class="divider"/>
+<circle cx="1880" cy="452" r="3.2" fill="#146876"/>
+<text x="1891" y="457" class="pin data" text-anchor="start">BOARD_ROOT</text>
+<circle cx="1880" cy="481" r="3.2" fill="#146876"/>
+<text x="1891" y="486" class="pin data" text-anchor="start">完整目标</text>
+<circle cx="1880" cy="510" r="3.2" fill="#146876"/>
+<text x="1891" y="515" class="pin data" text-anchor="start">板元数据</text>
+<circle cx="2360" cy="466.5" r="3.2" fill="#146876"/>
+<text x="2349" y="471.5" class="pin data" text-anchor="end">选中的 SoC</text>
+<circle cx="2360" cy="495.5" r="3.2" fill="#146876"/>
+<text x="2349" y="500.5" class="pin data" text-anchor="end">板的 DTS</text>
+</g>
+<g id="soc"><rect x="2479.5" y="300.5" width="430" height="192" rx="7" class="node tool"/>
+<text x="2496.5" y="330.5" class="name" text-anchor="start">SoC 查询与 Kconfig</text>
+<text x="2496.5" y="355.5" class="detail" text-anchor="start">在 SOC_ROOT 的 soc/ 下由 soc.yml 登记芯片</text>
+<text x="2496.5" y="379.5" class="detail" text-anchor="start">选中 soc/xhsc/hc32f4a0 的配置与接入规则</text>
+<path d="M2479.5 392.5h430" class="divider"/>
+<circle cx="2479.5" cy="408.5" r="3.2" fill="#146876"/>
+<text x="2490.5" y="413.5" class="pin data" text-anchor="start">SOC_ROOT</text>
+<circle cx="2479.5" cy="437.5" r="3.2" fill="#146876"/>
+<text x="2490.5" y="442.5" class="pin data" text-anchor="start">SoC 元数据与规则</text>
+<circle cx="2479.5" cy="466.5" r="3.2" fill="#146876"/>
+<text x="2490.5" y="471.5" class="pin data" text-anchor="start">选中的 SoC</text>
+<circle cx="2909.5" cy="437.5" r="3.2" fill="#146876"/>
+<text x="2898.5" y="442.5" class="pin data" text-anchor="end">芯片与内核配置</text>
+</g>
+<g id="dts"><rect x="2462" y="538.5" width="500" height="192" rx="7" class="node tool"/>
+<text x="2479" y="568.5" class="name" text-anchor="start">dts.cmake、预处理器与 gen_edt.py</text>
+<text x="2479" y="593.5" class="detail" text-anchor="start">将 DTS_ROOT 下 dts/arm 和 dts/bindings 纳入搜索</text>
+<text x="2479" y="617.5" class="detail" text-anchor="start">解析板 DTS 引用的 xhsc 芯片 DTSI 及 compatible</text>
+<path d="M2462 630.5h500" class="divider"/>
+<circle cx="2462" cy="646.5" r="3.2" fill="#146876"/>
+<text x="2473" y="651.5" class="pin data" text-anchor="start">DTS_ROOT</text>
+<circle cx="2462" cy="675.5" r="3.2" fill="#146876"/>
+<text x="2473" y="680.5" class="pin data" text-anchor="start">DTSI 与 binding</text>
+<circle cx="2462" cy="704.5" r="3.2" fill="#146876"/>
+<text x="2473" y="709.5" class="pin data" text-anchor="start">板的 DTS</text>
+<circle cx="2962" cy="675.5" r="3.2" fill="#146876"/>
+<text x="2951" y="680.5" class="pin data" text-anchor="end">合并树与节点模型</text>
+</g>
+<g id="files"><rect x="1295" y="553" width="490" height="192" rx="7" class="node file"/>
+<text x="1312" y="583" class="name" text-anchor="start">模块内的板、芯片与绑定文件</text>
+<text x="1312" y="608" class="detail" text-anchor="start">boards/uyup/uyup_rpi_a/、soc/xhsc/hc32f4a0/</text>
+<text x="1312" y="632" class="detail" text-anchor="start">dts/arm/xhsc/ 与 dts/bindings/</text>
+<path d="M1295 645h490" class="divider"/>
+<circle cx="1785" cy="661" r="3.2" fill="#146876"/>
+<text x="1774" y="666" class="pin data" text-anchor="end">板元数据</text>
+<circle cx="1785" cy="690" r="3.2" fill="#146876"/>
+<text x="1774" y="695" class="pin data" text-anchor="end">SoC 元数据与规则</text>
+<circle cx="1785" cy="719" r="3.2" fill="#146876"/>
+<text x="1774" y="724" class="pin data" text-anchor="end">DTSI 与 binding</text>
+</g>
+<g id="br"><rect x="1305" y="397" width="480" height="110" rx="7" class="node cmd"/>
+<text x="1322" y="427" class="name" text-anchor="start">-DBOARD=uyup_rpi_a/hc32f4a0pitb</text>
+<text x="1322" y="452" class="detail" text-anchor="start">同次配置给出板名和 SoC 限定符</text>
+<path d="M1305 465h480" class="divider"/>
+<circle cx="1785" cy="481" r="3.2" fill="#146876"/>
+<text x="1774" y="486" class="pin data" text-anchor="end">完整目标</text>
+</g>
+<g id="k"><rect x="3057" y="353.5" width="360" height="110" rx="7" class="node result"/>
+<text x="3074" y="383.5" class="name" text-anchor="start">zephyr/.config</text>
+<text x="3074" y="408.5" class="detail" text-anchor="start">核对 SoC 选择、Cortex-M4 与所选驱动</text>
+<path d="M3057 421.5h360" class="divider"/>
+<circle cx="3057" cy="437.5" r="3.2" fill="#146876"/>
+<text x="3068" y="442.5" class="pin data" text-anchor="start">芯片与内核配置</text>
+</g>
+<g id="hw"><rect x="3057" y="567.5" width="380" height="134" rx="7" class="node result"/>
+<text x="3074" y="597.5" class="name" text-anchor="start">zephyr/zephyr.dts 与生成头</text>
+<text x="3074" y="622.5" class="detail" text-anchor="start">核对 usart1 节点、地址和 chosen</text>
+<text x="3074" y="646.5" class="detail" text-anchor="start">编译器使用生成的节点宏</text>
+<path d="M3057 659.5h380" class="divider"/>
+<circle cx="3057" cy="675.5" r="3.2" fill="#146876"/>
+<text x="3068" y="680.5" class="pin data" text-anchor="start">合并树与节点模型</text>
+</g>
+</g></svg>

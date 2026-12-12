@@ -1,0 +1,177 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="5775" height="698" viewBox="0 0 5775 698">
+<title id="title">一行 zephyr,console 怎样把同一个字符送到另一个 UART？</title><desc id="desc">以 P03 的 p03_hello 和 mps2/an386 为例。沿两套地址跟踪硬件选择，沿 CONFIG_UART_CMSDK_APB 跟踪驱动选源，在编译和运行两个位置找它们的交点。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="5775" height="698" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">一行 zephyr,console 怎样把同一个字符送到另一个 UART？</text>
+<text x="28" y="69" class="intro" text-anchor="start">以 P03 的 p03_hello 和 mps2/an386 为例。沿两套地址跟踪硬件选择，沿 CONFIG_UART_CMSDK_APB 跟踪驱动选源，在编译和运行两个位置找它们的交点。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net config" d="M230 93h35" marker-end="url(#a-config)"/><text x="275" y="98" class="key" text-anchor="start">开关求值结果</text><path class="net call" d="M402 93h35" marker-end="url(#a-call)"/><text x="447" y="98" class="key" text-anchor="start">调用或控制</text>
+<g transform="translate(0 112)">
+<path id="wire-board-dt-0" class="net data" d="M575 134 H670" marker-end="url(#a-data)"/>
+<path id="wire-ov-dt-1" class="net data" d="M575 314 H602 V163 H670" marker-end="url(#a-data)"/>
+<path id="wire-dt-hd-2" class="net data" d="M1230 134 H1772 V513.5 H1953.3333333333333" marker-end="url(#a-data)"/>
+<path id="wire-dt-kc-3" class="net data" d="M1230 163 H1257 V290 H1325" marker-end="url(#a-data)"/>
+<path id="wire-cf-kc-4" class="net data" d="M1230 319 H1325" marker-end="url(#a-data)"/>
+<path id="wire-kc-cm-5" class="net config" d="M1745 304.5 H1767 q5 -9 10 0 H1840" marker-end="url(#a-config)"/>
+<path id="wire-cm-drv-6" class="net data" d="M2410 290 H2505" marker-end="url(#a-data)"/>
+<path id="wire-hd-drv-7" class="net data" d="M2353.333333333333 499 H2453 V319 H2505" marker-end="url(#a-data)"/>
+<path id="wire-cm-ctrl-8" class="net data" d="M2410 319 H2437 V409 H2448 q5 -9 10 0 H2469 V499 H2518.3333333333335" marker-end="url(#a-data)"/>
+<path id="wire-hd-ctrl-9" class="net data" d="M2353.333333333333 528 H2518.3333333333335" marker-end="url(#a-data)"/>
+<path id="wire-drv-ln-10" class="net data" d="M3015 304.5 H3110" marker-end="url(#a-data)"/>
+<path id="wire-ctrl-ln-11" class="net data" d="M2988.3333333333335 513.5 H3042 V333.5 H3110" marker-end="url(#a-data)"/>
+<path id="wire-ln-boot-12" class="net data" d="M3490 319 H3585" marker-end="url(#a-data)"/>
+<path id="wire-boot-app-13" class="net data" d="M4055 319 H4150" marker-end="url(#a-data)"/>
+<path id="wire-app-io-14" class="net call" d="M4610 319 H4705" marker-end="url(#a-call)"/>
+<path id="wire-io-r0-15" class="net data" d="M5145 304.5 H5240" marker-end="url(#a-data)"/>
+<path id="wire-io-r1-16" class="net data" d="M5145 333.5 H5172 V460.5 H5240" marker-end="url(#a-data)"/>
+<g id="board"><rect x="25" y="26" width="550" height="134" rx="7" class="node file"/>
+<text x="42" y="56" class="name" text-anchor="start">mps2_an386.dts → mps2_base.dtsi</text>
+<text x="42" y="81" class="detail" text-anchor="start">两个寄存器组 uart0 = 0x40004000，uart1 = 0x40005000</text>
+<text x="42" y="105" class="detail" text-anchor="start">板默认 chosen { zephyr,console = &amp;uart0; }</text>
+<path d="M25 118h550" class="divider"/>
+<circle cx="575" cy="134" r="3.2" fill="#146876"/>
+<text x="564" y="139" class="pin data" text-anchor="end">基础硬件描述</text>
+</g>
+<g id="ov"><rect x="115" y="206" width="460" height="134" rx="7" class="node file"/>
+<text x="132" y="236" class="name" text-anchor="start">本次可选的 console-uart1.overlay</text>
+<text x="132" y="261" class="detail" text-anchor="start">通过 -DEXTRA_DTC_OVERLAY_FILE 追加到板输入</text>
+<text x="132" y="285" class="detail" text-anchor="start">只重写 zephyr,console = &amp;uart1</text>
+<path d="M115 298h460" class="divider"/>
+<circle cx="575" cy="314" r="3.2" fill="#146876"/>
+<text x="564" y="319" class="pin data" text-anchor="end">追加覆盖</text>
+</g>
+<g id="dt"><rect x="670" y="50" width="560" height="139" rx="7" class="node tool"/>
+<text x="687" y="80" class="name" text-anchor="start">dts.cmake → 预处理器、gen_edt.py</text>
+<text x="687" y="105" class="detail" text-anchor="start">展开包含与覆盖并匹配 binding，写 zephyr.dts、edt.pickle</text>
+<path d="M670 118h560" class="divider"/>
+<circle cx="670" cy="134" r="3.2" fill="#146876"/>
+<text x="681" y="139" class="pin data" text-anchor="start">基础硬件描述</text>
+<circle cx="670" cy="163" r="3.2" fill="#146876"/>
+<text x="681" y="168" class="pin data" text-anchor="start">追加覆盖</text>
+<circle cx="1230" cy="134" r="3.2" fill="#146876"/>
+<text x="1219" y="139" class="pin data" text-anchor="end">edt.pickle</text>
+<circle cx="1230" cy="163" r="3.2" fill="#146876"/>
+<text x="1219" y="168" class="pin data" text-anchor="end">可用 compatible 实例</text>
+</g>
+<g id="hd"><rect x="1953.3333333333333" y="391" width="400" height="163" rx="7" class="node tool"/>
+<text x="1970.3333333333333" y="421" class="name" text-anchor="start">gen_defines.py</text>
+<text x="1970.3333333333333" y="446" class="detail" text-anchor="start">从 EDT 生成 devicetree_generated.h</text>
+<text x="1970.3333333333333" y="470" class="detail" text-anchor="start">同时提供两个实例的地址宏与本次 chosen 宏</text>
+<path d="M1953.3333333333333 483h400" class="divider"/>
+<circle cx="1953.3333333333333" cy="513.5" r="3.2" fill="#146876"/>
+<text x="1964.3333333333333" y="518.5" class="pin data" text-anchor="start">edt.pickle</text>
+<circle cx="2353.333333333333" cy="499" r="3.2" fill="#146876"/>
+<text x="2342.333333333333" y="504" class="pin data" text-anchor="end">启用实例的 reg</text>
+<circle cx="2353.333333333333" cy="528" r="3.2" fill="#146876"/>
+<text x="2342.333333333333" y="533" class="pin data" text-anchor="end">DT_CHOSEN_zephyr_console</text>
+</g>
+<g id="cf"><rect x="720" y="235" width="510" height="110" rx="7" class="node file"/>
+<text x="737" y="265" class="name" text-anchor="start">板 defconfig、驱动 Kconfig、prj.conf</text>
+<text x="737" y="290" class="detail" text-anchor="start">板启用串口与控制台，应用请求镜像名 reader</text>
+<path d="M720 303h510" class="divider"/>
+<circle cx="1230" cy="319" r="3.2" fill="#146876"/>
+<text x="1219" y="324" class="pin data" text-anchor="end">定义、默认值与请求</text>
+</g>
+<g id="kc"><rect x="1325" y="182" width="420" height="163" rx="7" class="node tool"/>
+<text x="1342" y="212" class="name" text-anchor="start">kconfig.py / Kconfiglib</text>
+<text x="1342" y="237" class="detail" text-anchor="start">检查有效节点与串口配置依赖</text>
+<text x="1342" y="261" class="detail" text-anchor="start">写 CONFIG_UART_CMSDK_APB=y 和编译配置头</text>
+<path d="M1325 274h420" class="divider"/>
+<circle cx="1325" cy="290" r="3.2" fill="#146876"/>
+<text x="1336" y="295" class="pin data" text-anchor="start">可用 compatible 实例</text>
+<circle cx="1325" cy="319" r="3.2" fill="#146876"/>
+<text x="1336" y="324" class="pin data" text-anchor="start">定义、默认值与请求</text>
+<circle cx="1745" cy="304.5" r="3.2" fill="#ae4a19"/>
+<text x="1734" y="309.5" class="pin config" text-anchor="end">zephyr/.config</text>
+</g>
+<g id="cm"><rect x="1840" y="182" width="570" height="163" rx="7" class="node tool"/>
+<text x="1857" y="212" class="name" text-anchor="start">CMake 选源并生成 Ninja 规则</text>
+<text x="1857" y="237" class="detail" text-anchor="start">drivers/serial/CMakeLists.txt 选择 uart_cmsdk_apb.c</text>
+<text x="1857" y="261" class="detail" text-anchor="start">控制台使用 uart_console.c，应用源为 src/main.c</text>
+<path d="M1840 274h570" class="divider"/>
+<circle cx="1840" cy="304.5" r="3.2" fill="#ae4a19"/>
+<text x="1851" y="309.5" class="pin config" text-anchor="start">zephyr/.config</text>
+<circle cx="2410" cy="290" r="3.2" fill="#146876"/>
+<text x="2399" y="295" class="pin data" text-anchor="end">驱动编译任务</text>
+<circle cx="2410" cy="319" r="3.2" fill="#146876"/>
+<text x="2399" y="324" class="pin data" text-anchor="end">控制台编译任务</text>
+</g>
+<g id="drv"><rect x="2505" y="182" width="510" height="163" rx="7" class="node tool"/>
+<text x="2522" y="212" class="name" text-anchor="start">C 编译器展开驱动的实例宏</text>
+<text x="2522" y="237" class="detail" text-anchor="start">DT_INST_FOREACH_STATUS_OKAY(CMSDK_UART_INIT)</text>
+<text x="2522" y="261" class="detail" text-anchor="start">为启用的实例各建立配置和设备对象，两者共享操作表</text>
+<path d="M2505 274h510" class="divider"/>
+<circle cx="2505" cy="290" r="3.2" fill="#146876"/>
+<text x="2516" y="295" class="pin data" text-anchor="start">驱动编译任务</text>
+<circle cx="2505" cy="319" r="3.2" fill="#146876"/>
+<text x="2516" y="324" class="pin data" text-anchor="start">启用实例的 reg</text>
+<circle cx="3015" cy="304.5" r="3.2" fill="#146876"/>
+<text x="3004" y="309.5" class="pin data" text-anchor="end">实例与操作表</text>
+</g>
+<g id="ctrl"><rect x="2518.3333333333335" y="391" width="470" height="163" rx="7" class="node tool"/>
+<text x="2535.3333333333335" y="421" class="name" text-anchor="start">C 编译器展开控制台的 chosen 引用</text>
+<text x="2535.3333333333335" y="446" class="detail" text-anchor="start">DEVICE_DT_GET(DT_CHOSEN(zephyr_console))</text>
+<text x="2535.3333333333335" y="470" class="detail" text-anchor="start">uart_console_dev 指向本次选中的设备</text>
+<path d="M2518.3333333333335 483h470" class="divider"/>
+<circle cx="2518.3333333333335" cy="499" r="3.2" fill="#146876"/>
+<text x="2529.3333333333335" y="504" class="pin data" text-anchor="start">控制台编译任务</text>
+<circle cx="2518.3333333333335" cy="528" r="3.2" fill="#146876"/>
+<text x="2529.3333333333335" y="533" class="pin data" text-anchor="start">DT_CHOSEN_zephyr_console</text>
+<circle cx="2988.3333333333335" cy="513.5" r="3.2" fill="#146876"/>
+<text x="2977.3333333333335" y="518.5" class="pin data" text-anchor="end">控制台设备引用</text>
+</g>
+<g id="ln"><rect x="3110" y="220.5" width="380" height="139" rx="7" class="node tool"/>
+<text x="3127" y="250.5" class="name" text-anchor="start">链接器 → reader.elf</text>
+<text x="3127" y="275.5" class="detail" text-anchor="start">链接驱动对象、设备初始化记录、控制台及应用</text>
+<path d="M3110 288.5h380" class="divider"/>
+<circle cx="3110" cy="304.5" r="3.2" fill="#146876"/>
+<text x="3121" y="309.5" class="pin data" text-anchor="start">实例与操作表</text>
+<circle cx="3110" cy="333.5" r="3.2" fill="#146876"/>
+<text x="3121" y="338.5" class="pin data" text-anchor="start">控制台设备引用</text>
+<circle cx="3490" cy="319" r="3.2" fill="#146876"/>
+<text x="3479" y="324" class="pin data" text-anchor="end">镜像与初始化记录</text>
+</g>
+<g id="boot"><rect x="3585" y="235" width="470" height="110" rx="7" class="node tool"/>
+<text x="3602" y="265" class="name" text-anchor="start">启动代码与 uart_console_init</text>
+<text x="3602" y="290" class="detail" text-anchor="start">初始化登记的实例；device_is_ready 后安装输出钩子</text>
+<path d="M3585 303h470" class="divider"/>
+<circle cx="3585" cy="319" r="3.2" fill="#146876"/>
+<text x="3596" y="324" class="pin data" text-anchor="start">镜像与初始化记录</text>
+<circle cx="4055" cy="319" r="3.2" fill="#146876"/>
+<text x="4044" y="324" class="pin data" text-anchor="end">输出钩子就绪</text>
+</g>
+<g id="app"><rect x="4150" y="235" width="460" height="110" rx="7" class="node tool"/>
+<text x="4167" y="265" class="name" text-anchor="start">运行 p03_hello → UART 控制台</text>
+<text x="4167" y="290" class="detail" text-anchor="start">printf 的字符 P 交给 uart_poll_out(dev, c)</text>
+<path d="M4150 303h460" class="divider"/>
+<circle cx="4150" cy="319" r="3.2" fill="#146876"/>
+<text x="4161" y="324" class="pin data" text-anchor="start">输出钩子就绪</text>
+<circle cx="4610" cy="319" r="3.2" fill="#74468b"/>
+<text x="4599" y="324" class="pin call" text-anchor="end">设备指针与字符</text>
+</g>
+<g id="io"><rect x="4705" y="220.5" width="440" height="139" rx="7" class="node tool"/>
+<text x="4722" y="250.5" class="name" text-anchor="start">uart_cmsdk_apb_poll_out</text>
+<text x="4722" y="275.5" class="detail" text-anchor="start">从该 dev 的配置取寄存器基址，等待可写并写 data</text>
+<path d="M4705 288.5h440" class="divider"/>
+<circle cx="4705" cy="319" r="3.2" fill="#74468b"/>
+<text x="4716" y="324" class="pin call" text-anchor="start">设备指针与字符</text>
+<circle cx="5145" cy="304.5" r="3.2" fill="#146876"/>
+<text x="5134" y="309.5" class="pin data" text-anchor="end">默认设备的写操作</text>
+<circle cx="5145" cy="333.5" r="3.2" fill="#146876"/>
+<text x="5134" y="338.5" class="pin data" text-anchor="end">覆盖设备的写操作</text>
+</g>
+<g id="r0"><rect x="5240" y="220.5" width="390" height="110" rx="7" class="node result"/>
+<text x="5257" y="250.5" class="name" text-anchor="start">默认构建的 QEMU 串口 0</text>
+<text x="5257" y="275.5" class="detail" text-anchor="start">UART0：0x40004000，第一路串口接 stdio</text>
+<path d="M5240 288.5h390" class="divider"/>
+<circle cx="5240" cy="304.5" r="3.2" fill="#146876"/>
+<text x="5251" y="309.5" class="pin data" text-anchor="start">默认设备的写操作</text>
+</g>
+<g id="r1"><rect x="5240" y="376.5" width="510" height="110" rx="7" class="node result"/>
+<text x="5257" y="406.5" class="name" text-anchor="start">覆盖构建的 QEMU 串口 1</text>
+<text x="5257" y="431.5" class="detail" text-anchor="start">UART1：0x40005000，-serial null -serial stdio</text>
+<path d="M5240 444.5h510" class="divider"/>
+<circle cx="5240" cy="460.5" r="3.2" fill="#146876"/>
+<text x="5251" y="465.5" class="pin data" text-anchor="start">覆盖设备的写操作</text>
+</g>
+</g></svg>

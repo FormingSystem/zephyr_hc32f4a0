@@ -1,0 +1,190 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="4672" height="996" viewBox="0 0 4672 996">
+<title id="title">同为 YAML、同在工程目录，哪些文件实际会被谁打开？</title><desc id="desc">从改动的文件沿线到读取者及其下游。每种格式都先给出被定位的条件，扩展名本身不会登记工程输入。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="4672" height="996" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">同为 YAML、同在工程目录，哪些文件实际会被谁打开？</text>
+<text x="28" y="69" class="intro" text-anchor="start">从改动的文件沿线到读取者及其下游。每种格式都先给出被定位的条件，扩展名本身不会登记工程输入。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net config" d="M230 93h35" marker-end="url(#a-config)"/><text x="275" y="98" class="key" text-anchor="start">开关求值结果</text>
+<g transform="translate(0 112)">
+<path id="wire-ws-west-0" class="net data" d="M495 470.5 H645" marker-end="url(#a-data)"/>
+<path id="wire-west-probe-1" class="net data" d="M1055 470.5 H1137 V597.5 H1239.2857142857142" marker-end="url(#a-data)"/>
+<path id="wire-root-probe-2" class="net data" d="M1110 626.5 H1239.2857142857142" marker-end="url(#a-data)"/>
+<path id="wire-mod-probe-3" class="net data" d="M1110 806.5 H1137 V655.5 H1239.2857142857142" marker-end="url(#a-data)"/>
+<path id="wire-probe-b-4" class="net data" d="M1649.2857142857142 583 H1702 V215 H1713 q5 -9 10 0 H1729 q5 -9 10 0 H1852" marker-end="url(#a-data)"/>
+<path id="wire-br-b-5" class="net data" d="M1675 826 H1750 V244 H1852" marker-end="url(#a-data)"/>
+<path id="wire-b-dt-6" class="net data" d="M2312 215 H2414 V533 H2482" marker-end="url(#a-data)"/>
+<path id="wire-d-dt-7" class="net data" d="M2387 562 H2482" marker-end="url(#a-data)"/>
+<path id="wire-probe-dt-8" class="net data" d="M1649.2857142857142 612 H1713 q5 -9 10 0 H1729 q5 -9 10 0 H1745 q5 -9 10 0 H2414 V591 H2482" marker-end="url(#a-data)"/>
+<path id="wire-probe-k-9" class="net data" d="M1649.2857142857142 641 H1718 V106 H1729 q5 -9 10 0 H3075 V295 H3127" marker-end="url(#a-data)"/>
+<path id="wire-b-k-10" class="net data" d="M2312 244 H2409 q5 -9 10 0 H3059 V324 H3127" marker-end="url(#a-data)"/>
+<path id="wire-c-k-11" class="net data" d="M3032 353 H3127" marker-end="url(#a-data)"/>
+<path id="wire-dt-k-12" class="net data" d="M3032 547.5 H3059 V382 H3127" marker-end="url(#a-data)"/>
+<path id="wire-probe-cm-13" class="net data" d="M1649.2857142857142 670 H1734 V30 H3644 V110 H3712" marker-end="url(#a-data)"/>
+<path id="wire-ce-cm-14" class="net data" d="M3617 139 H3712" marker-end="url(#a-data)"/>
+<path id="wire-k-cm-15" class="net config" d="M3617 324 H3644 V168 H3712" marker-end="url(#a-config)"/>
+<path id="wire-cm-n-16" class="net data" d="M4172 139 H4199 V565.5 H4267" marker-end="url(#a-data)"/>
+<path id="wire-dt-n-17" class="net data" d="M3032 576.5 H3639 q5 -9 10 0 H4199 V594.5 H4267" marker-end="url(#a-data)"/>
+<path id="wire-k-n-18" class="net config" d="M3617 353 H3644 V623.5 H4267" marker-end="url(#a-config)"/>
+<path id="wire-src-n-19" class="net data" d="M4172 732.5 H4199 V652.5 H4267" marker-end="url(#a-data)"/>
+<g id="ws"><rect x="25" y="386.5" width="470" height="110" rx="7" class="node file"/>
+<text x="42" y="416.5" class="name" text-anchor="start">.west/config → 清单仓库/west.yml</text>
+<text x="42" y="441.5" class="detail" text-anchor="start">manifest.path 定位活动清单仓库</text>
+<path d="M25 454.5h470" class="divider"/>
+<circle cx="495" cy="470.5" r="3.2" fill="#146876"/>
+<text x="484" y="475.5" class="pin data" text-anchor="end">活动清单</text>
+</g>
+<g id="west"><rect x="645" y="362.5" width="410" height="134" rx="7" class="node tool"/>
+<text x="662" y="392.5" class="name" text-anchor="start">west 清单解析器与 west update</text>
+<text x="662" y="417.5" class="detail" text-anchor="start">解析项目、导入与修订，Git 检出文件</text>
+<text x="662" y="441.5" class="detail" text-anchor="start">west build 扩展随后可启动本地 CMake</text>
+<path d="M645 454.5h410" class="divider"/>
+<circle cx="645" cy="470.5" r="3.2" fill="#146876"/>
+<text x="656" y="475.5" class="pin data" text-anchor="start">活动清单</text>
+<circle cx="1055" cy="470.5" r="3.2" fill="#146876"/>
+<text x="1044" y="475.5" class="pin data" text-anchor="end">活动项目根</text>
+</g>
+<g id="root"><rect x="590" y="542.5" width="520" height="110" rx="7" class="node cmd"/>
+<text x="607" y="572.5" class="name" text-anchor="start">应用或命令传入一个模块根 R</text>
+<text x="607" y="597.5" class="detail" text-anchor="start">EXTRA_ZEPHYR_MODULES 追加，ZEPHYR_MODULES 给全表</text>
+<path d="M590 610.5h520" class="divider"/>
+<circle cx="1110" cy="626.5" r="3.2" fill="#146876"/>
+<text x="1099" y="631.5" class="pin data" text-anchor="end">显式候选根</text>
+</g>
+<g id="mod"><rect x="680" y="698.5" width="430" height="134" rx="7" class="node file"/>
+<text x="697" y="728.5" class="name" text-anchor="start">R/zephyr/module.yml 或 .yaml</text>
+<text x="697" y="753.5" class="detail" text-anchor="start">build.cmake、kconfig 是相对 R 的入口</text>
+<text x="697" y="777.5" class="detail" text-anchor="start">build.settings 可向板、SoC 和设备树提供根</text>
+<path d="M680 790.5h430" class="divider"/>
+<circle cx="1110" cy="806.5" r="3.2" fill="#146876"/>
+<text x="1099" y="811.5" class="pin data" text-anchor="end">根下的模块描述</text>
+</g>
+<g id="probe"><rect x="1239.2857142857142" y="475" width="410" height="221" rx="7" class="node tool"/>
+<text x="1256.2857142857142" y="505" class="name" text-anchor="start">CMake 调用 zephyr_module.py</text>
+<text x="1256.2857142857142" y="530" class="detail" text-anchor="start">逐个候选根探测固定入口，读模块描述</text>
+<text x="1256.2857142857142" y="554" class="detail" text-anchor="start">未找到描述时再检查 zephyr/ 下的兼容双文件</text>
+<path d="M1239.2857142857142 567h410" class="divider"/>
+<circle cx="1239.2857142857142" cy="597.5" r="3.2" fill="#146876"/>
+<text x="1250.2857142857142" y="602.5" class="pin data" text-anchor="start">活动项目根</text>
+<circle cx="1239.2857142857142" cy="626.5" r="3.2" fill="#146876"/>
+<text x="1250.2857142857142" y="631.5" class="pin data" text-anchor="start">显式候选根</text>
+<circle cx="1239.2857142857142" cy="655.5" r="3.2" fill="#146876"/>
+<text x="1250.2857142857142" y="660.5" class="pin data" text-anchor="start">根下的模块描述</text>
+<circle cx="1649.2857142857142" cy="583" r="3.2" fill="#146876"/>
+<text x="1638.2857142857142" y="588" class="pin data" text-anchor="end">板与 SoC 根</text>
+<circle cx="1649.2857142857142" cy="612" r="3.2" fill="#146876"/>
+<text x="1638.2857142857142" y="617" class="pin data" text-anchor="end">DTS_ROOT</text>
+<circle cx="1649.2857142857142" cy="641" r="3.2" fill="#146876"/>
+<text x="1638.2857142857142" y="646" class="pin data" text-anchor="end">模块 Kconfig 入口</text>
+<circle cx="1649.2857142857142" cy="670" r="3.2" fill="#146876"/>
+<text x="1638.2857142857142" y="675" class="pin data" text-anchor="end">模块 CMake 入口</text>
+</g>
+<g id="ce"><rect x="3237" y="55" width="380" height="110" rx="7" class="node file"/>
+<text x="3254" y="85" class="name" text-anchor="start">应用或模块的 CMakeLists.txt</text>
+<text x="3254" y="110" class="detail" text-anchor="start">应用由 -S 指定，模块入口来自发现记录</text>
+<path d="M3237 123h380" class="divider"/>
+<circle cx="3617" cy="139" r="3.2" fill="#146876"/>
+<text x="3606" y="144" class="pin data" text-anchor="end">构建脚本</text>
+</g>
+<g id="br"><rect x="1205" y="742" width="470" height="110" rx="7" class="node file"/>
+<text x="1222" y="772" class="name" text-anchor="start">已登记硬件根中的 board.yml、soc.yml</text>
+<text x="1222" y="797" class="detail" text-anchor="start">boards/ 和 soc/ 的元数据登记板名与芯片名</text>
+<path d="M1205 810h470" class="divider"/>
+<circle cx="1675" cy="826" r="3.2" fill="#146876"/>
+<text x="1664" y="831" class="pin data" text-anchor="end">硬件元数据</text>
+</g>
+<g id="b"><rect x="1852" y="131" width="460" height="139" rx="7" class="node tool"/>
+<text x="1869" y="161" class="name" text-anchor="start">boards.cmake、list_boards.py 等</text>
+<text x="1869" y="186" class="detail" text-anchor="start">按 BOARD 匹配完整目标，得到板、SoC 目录</text>
+<path d="M1852 199h460" class="divider"/>
+<circle cx="1852" cy="215" r="3.2" fill="#146876"/>
+<text x="1863" y="220" class="pin data" text-anchor="start">板与 SoC 根</text>
+<circle cx="1852" cy="244" r="3.2" fill="#146876"/>
+<text x="1863" y="249" class="pin data" text-anchor="start">硬件元数据</text>
+<circle cx="2312" cy="215" r="3.2" fill="#146876"/>
+<text x="2301" y="220" class="pin data" text-anchor="end">板 DTS 的入口</text>
+<circle cx="2312" cy="244" r="3.2" fill="#146876"/>
+<text x="2301" y="249" class="pin data" text-anchor="end">板与芯片配置</text>
+</g>
+<g id="d"><rect x="1777" y="478" width="610" height="110" rx="7" class="node file"/>
+<text x="1794" y="508" class="name" text-anchor="start">板 .dts、包含的 .dtsi、overlay、binding YAML</text>
+<text x="1794" y="533" class="detail" text-anchor="start">板目标定位 DTS，DTS_ROOT 提供包含与 binding 搜索位置</text>
+<path d="M1777 546h610" class="divider"/>
+<circle cx="2387" cy="562" r="3.2" fill="#146876"/>
+<text x="2376" y="567" class="pin data" text-anchor="end">源树、覆盖与绑定</text>
+</g>
+<g id="dt"><rect x="2482" y="425" width="550" height="192" rx="7" class="node tool"/>
+<text x="2499" y="455" class="name" text-anchor="start">预处理器 + gen_edt.py / gen_defines.py</text>
+<text x="2499" y="480" class="detail" text-anchor="start">展开输入，按 compatible 匹配 binding</text>
+<text x="2499" y="504" class="detail" text-anchor="start">写 zephyr.dts、edt.pickle 与节点 C 宏</text>
+<path d="M2482 517h550" class="divider"/>
+<circle cx="2482" cy="533" r="3.2" fill="#146876"/>
+<text x="2493" y="538" class="pin data" text-anchor="start">板 DTS 的入口</text>
+<circle cx="2482" cy="562" r="3.2" fill="#146876"/>
+<text x="2493" y="567" class="pin data" text-anchor="start">源树、覆盖与绑定</text>
+<circle cx="2482" cy="591" r="3.2" fill="#146876"/>
+<text x="2493" y="596" class="pin data" text-anchor="start">DTS_ROOT</text>
+<circle cx="3032" cy="547.5" r="3.2" fill="#146876"/>
+<text x="3021" y="552.5" class="pin data" text-anchor="end">edt.pickle</text>
+<circle cx="3032" cy="576.5" r="3.2" fill="#146876"/>
+<text x="3021" y="581.5" class="pin data" text-anchor="end">节点生成头</text>
+</g>
+<g id="c"><rect x="2522" y="269" width="510" height="110" rx="7" class="node file"/>
+<text x="2539" y="299" class="name" text-anchor="start">Kconfig、板 defconfig、应用 prj.conf</text>
+<text x="2539" y="324" class="detail" text-anchor="start">符号定义从入口展开，配置片段给具体请求</text>
+<path d="M2522 337h510" class="divider"/>
+<circle cx="3032" cy="353" r="3.2" fill="#146876"/>
+<text x="3021" y="358" class="pin data" text-anchor="end">定义与请求</text>
+</g>
+<g id="k"><rect x="3127" y="211" width="490" height="197" rx="7" class="node tool"/>
+<text x="3144" y="241" class="name" text-anchor="start">kconfig.py / Kconfiglib</text>
+<text x="3144" y="266" class="detail" text-anchor="start">求值依赖和片段，写 zephyr/.config 与 autoconf.h</text>
+<path d="M3127 279h490" class="divider"/>
+<circle cx="3127" cy="295" r="3.2" fill="#146876"/>
+<text x="3138" y="300" class="pin data" text-anchor="start">模块 Kconfig 入口</text>
+<circle cx="3127" cy="324" r="3.2" fill="#146876"/>
+<text x="3138" y="329" class="pin data" text-anchor="start">板与芯片配置</text>
+<circle cx="3127" cy="353" r="3.2" fill="#146876"/>
+<text x="3138" y="358" class="pin data" text-anchor="start">定义与请求</text>
+<circle cx="3127" cy="382" r="3.2" fill="#146876"/>
+<text x="3138" y="387" class="pin data" text-anchor="start">edt.pickle</text>
+<circle cx="3617" cy="324" r="3.2" fill="#ae4a19"/>
+<text x="3606" y="329" class="pin config" text-anchor="end">.config</text>
+<circle cx="3617" cy="353" r="3.2" fill="#ae4a19"/>
+<text x="3606" y="358" class="pin config" text-anchor="end">autoconf.h</text>
+</g>
+<g id="cm"><rect x="3712" y="26" width="460" height="168" rx="7" class="node tool"/>
+<text x="3729" y="56" class="name" text-anchor="start">CMake 配置并生成构建规则</text>
+<text x="3729" y="81" class="detail" text-anchor="start">读 CMakeLists 和求值后的 CONFIG_*，按条件选源</text>
+<path d="M3712 94h460" class="divider"/>
+<circle cx="3712" cy="110" r="3.2" fill="#146876"/>
+<text x="3723" y="115" class="pin data" text-anchor="start">模块 CMake 入口</text>
+<circle cx="3712" cy="139" r="3.2" fill="#146876"/>
+<text x="3723" y="144" class="pin data" text-anchor="start">构建脚本</text>
+<circle cx="3712" cy="168" r="3.2" fill="#ae4a19"/>
+<text x="3723" y="173" class="pin config" text-anchor="start">.config</text>
+<circle cx="4172" cy="139" r="3.2" fill="#146876"/>
+<text x="4161" y="144" class="pin data" text-anchor="end">build.ninja</text>
+</g>
+<g id="src"><rect x="3782" y="648.5" width="390" height="110" rx="7" class="node file"/>
+<text x="3799" y="678.5" class="name" text-anchor="start">src/main.c、驱动 .c、模块 .c</text>
+<text x="3799" y="703.5" class="detail" text-anchor="start">进入目标源列表的文件才有本次编译命令</text>
+<path d="M3782 716.5h390" class="divider"/>
+<circle cx="4172" cy="732.5" r="3.2" fill="#146876"/>
+<text x="4161" y="737.5" class="pin data" text-anchor="end">已选源文件</text>
+</g>
+<g id="n"><rect x="4267" y="457.5" width="380" height="221" rx="7" class="node tool"/>
+<text x="4284" y="487.5" class="name" text-anchor="start">Ninja 调编译器、归档器和链接器</text>
+<text x="4284" y="512.5" class="detail" text-anchor="start">编译器读取已选源文件与生成头</text>
+<text x="4284" y="536.5" class="detail" text-anchor="start">ELF 及 map 可核对运行代码和地址</text>
+<path d="M4267 549.5h380" class="divider"/>
+<circle cx="4267" cy="565.5" r="3.2" fill="#146876"/>
+<text x="4278" y="570.5" class="pin data" text-anchor="start">build.ninja</text>
+<circle cx="4267" cy="594.5" r="3.2" fill="#146876"/>
+<text x="4278" y="599.5" class="pin data" text-anchor="start">节点生成头</text>
+<circle cx="4267" cy="623.5" r="3.2" fill="#ae4a19"/>
+<text x="4278" y="628.5" class="pin config" text-anchor="start">autoconf.h</text>
+<circle cx="4267" cy="652.5" r="3.2" fill="#146876"/>
+<text x="4278" y="657.5" class="pin data" text-anchor="start">已选源文件</text>
+</g>
+</g></svg>

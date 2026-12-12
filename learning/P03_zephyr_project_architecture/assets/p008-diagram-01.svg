@@ -1,43 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="362" viewBox="0 0 800 362" role="img" aria-labelledby="title desc">
-  <title id="title">固定 hello_world，三次选板各需补哪些支持</title>
-  <desc id="desc">三次配置均以 samples/hello_world 为应用。三个分支固定同一份 main.c。从官方板换到练习板，可以只补板级声明；换到 HC32 时，还要为新的片上外设接入 SoC 支持、驱动和厂商库。</desc>
-  <rect width="800" height="362" fill="#ffffff"/>
-  <path d="M400 86 V103 M137.333 103 H662.667" fill="none" stroke="#6c808a" stroke-width="2"/>
-  <path d="M137.333 103 V124" fill="none" stroke="#6c808a" stroke-width="2"/>
-  <path d="M137.333 170 V187" fill="none" stroke="#25618b" stroke-width="2"/>
-  <path d="M137.333 233 V250" fill="none" stroke="#25618b" stroke-width="2"/>
-  <path d="M400 103 V124" fill="none" stroke="#6c808a" stroke-width="2"/>
-  <path d="M400 170 V187" fill="none" stroke="#705197" stroke-width="2"/>
-  <path d="M400 233 V250" fill="none" stroke="#705197" stroke-width="2"/>
-  <path d="M662.667 103 V124" fill="none" stroke="#6c808a" stroke-width="2"/>
-  <path d="M662.667 170 V187" fill="none" stroke="#207767" stroke-width="2"/>
-  <path d="M662.667 257 V274" fill="none" stroke="#207767" stroke-width="2"/>
-  <g text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-  <rect x="14" y="12" width="772" height="74" rx="8" fill="#edf3f6" stroke="#37586a" stroke-width="1.5"/>
-  <text x="400" y="37" font-size="16" font-weight="400" fill="#435f70">三次配置均以 samples/hello_world 为应用</text>
-  <text x="400" y="64" font-size="17" font-weight="700" fill="#172d3e">samples/hello_world/src/main.c</text>
-  <rect x="14" y="124" width="246.667" height="46" rx="8" fill="#e9f4fb" stroke="#25618b" stroke-width="1.5"/>
-  <text x="137.333" y="152" font-size="17" font-weight="700" fill="#25618b">mps2/an386</text>
-  <rect x="14" y="187" width="246.667" height="46" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="137.333" y="215" font-size="16" font-weight="400" fill="#182e3d">Zephyr 自带板与 SoC 支持</text>
-  <rect x="14" y="250" width="246.667" height="70" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="137.333" y="278" font-size="16" font-weight="400" fill="#182e3d">使用已有 CMSDK UART，生</text>
-  <text x="137.333" y="302" font-size="16" font-weight="400" fill="#182e3d">成基准固件</text>
-  <rect x="276.667" y="124" width="246.667" height="46" rx="8" fill="#f4eff9" stroke="#705197" stroke-width="1.5"/>
-  <text x="400" y="152" font-size="17" font-weight="700" fill="#705197">practice_mps2/an386</text>
-  <rect x="276.667" y="187" width="246.667" height="46" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="400" y="215" font-size="16" font-weight="400" fill="#182e3d">新增练习板目录</text>
-  <rect x="276.667" y="250" width="246.667" height="94" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="400" y="278" font-size="16" font-weight="400" fill="#182e3d">复用 AN386 SoC 与串口驱</text>
-  <text x="400" y="302" font-size="16" font-weight="400" fill="#182e3d">动，检查板名改变而 SoC 保持</text>
-  <text x="400" y="326" font-size="16" font-weight="400" fill="#182e3d">an386</text>
-  <rect x="539.333" y="124" width="246.667" height="46" rx="8" fill="#e9f6f2" stroke="#207767" stroke-width="1.5"/>
-  <text x="662.667" y="152" font-size="17" font-weight="700" fill="#207767">uyup_rpi_a/hc32f4a0pitb</text>
-  <rect x="539.333" y="187" width="246.667" height="70" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="662.667" y="215" font-size="16" font-weight="400" fill="#182e3d">添加 HC32 板、SoC、驱动和</text>
-  <text x="662.667" y="239" font-size="16" font-weight="400" fill="#182e3d">厂商 HAL</text>
-  <rect x="539.333" y="274" width="246.667" height="70" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="662.667" y="302" font-size="16" font-weight="400" fill="#182e3d">同一应用生成使用 HC32</text>
-  <text x="662.667" y="326" font-size="16" font-weight="400" fill="#182e3d">USART 的固件</text>
-  </g>
-</svg>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2405" height="820" viewBox="0 0 2405 820">
+<title id="title">同一份 hello_world 选三块板，配置证据和固件各自流向哪里？</title><desc id="desc">三次单独配置，三份独立输出。先找目标由谁登记，再选具体的 .config、zephyr.dts 与编译记录互相核对。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2405" height="820" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">同一份 hello_world 选三块板，配置证据和固件各自流向哪里？</text>
+<text x="28" y="69" class="intro" text-anchor="start">三次单独配置，三份独立输出。先找目标由谁登记，再选具体的 .config、zephyr.dts 与编译记录互相核对。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-base-f-0" class="net data" d="M505 134 H655" marker-end="url(#a-data)"/>
+<path id="wire-alt-p-1" class="net data" d="M505 314 H600" marker-end="url(#a-data)"/>
+<path id="wire-hc-h-2" class="net data" d="M505 494 H675" marker-end="url(#a-data)"/>
+<path id="wire-f-g-3" class="net data" d="M1105 134 H1187 V285 H1255" marker-end="url(#a-data)"/>
+<path id="wire-p-g-4" class="net data" d="M1160 314 H1255" marker-end="url(#a-data)"/>
+<path id="wire-h-g-5" class="net data" d="M1085 494 H1187 V343 H1255" marker-end="url(#a-data)"/>
+<path id="wire-app-g-6" class="net data" d="M1160 650 H1203 V372 H1255" marker-end="url(#a-data)"/>
+<path id="wire-g-ev-7" class="net data" d="M1665 299.5 H1760" marker-end="url(#a-data)"/>
+<path id="wire-g-m-8" class="net data" d="M1665 328.5 H1708 V455.5 H1760" marker-end="url(#a-data)"/>
+<path id="wire-g-hw-9" class="net data" d="M1665 357.5 H1692 V611.5 H1760" marker-end="url(#a-data)"/>
+<g id="app"><rect x="670" y="566" width="490" height="110" rx="7" class="node file"/>
+<text x="687" y="596" class="name" text-anchor="start">samples/hello_world/</text>
+<text x="687" y="621" class="detail" text-anchor="start">同一份 CMakeLists.txt、prj.conf 和 src/main.c</text>
+<path d="M670 634h490" class="divider"/>
+<circle cx="1160" cy="650" r="3.2" fill="#146876"/>
+<text x="1149" y="655" class="pin data" text-anchor="end">应用源与规则</text>
+</g>
+<g id="base"><rect x="165" y="50" width="340" height="110" rx="7" class="node cmd"/>
+<text x="182" y="80" class="name" text-anchor="start">-DBOARD=mps2/an386</text>
+<text x="182" y="105" class="detail" text-anchor="start">Zephyr 自带板、SoC 与 CMSDK 驱动</text>
+<path d="M165 118h340" class="divider"/>
+<circle cx="505" cy="134" r="3.2" fill="#146876"/>
+<text x="494" y="139" class="pin data" text-anchor="end">官方目标</text>
+</g>
+<g id="alt"><rect x="85" y="206" width="420" height="134" rx="7" class="node cmd"/>
+<text x="102" y="236" class="name" text-anchor="start">-DBOARD=practice_mps2/an386</text>
+<text x="102" y="261" class="detail" text-anchor="start">BOARD_ROOT 指向内含 boards/ 的练习工程根</text>
+<text x="102" y="285" class="detail" text-anchor="start">增加板目录，复用已有 AN386 与驱动</text>
+<path d="M85 298h420" class="divider"/>
+<circle cx="505" cy="314" r="3.2" fill="#146876"/>
+<text x="494" y="319" class="pin data" text-anchor="end">树外板根与目标</text>
+</g>
+<g id="hc"><rect x="25" y="386" width="480" height="134" rx="7" class="node cmd"/>
+<text x="42" y="416" class="name" text-anchor="start">-DBOARD=uyup_rpi_a/hc32f4a0pitb</text>
+<text x="42" y="441" class="detail" text-anchor="start">CMSIS、厂商 HAL 和适配模块根需能被发现</text>
+<text x="42" y="465" class="detail" text-anchor="start">适配模块贡献板、SoC、DTS 和驱动规则</text>
+<path d="M25 478h480" class="divider"/>
+<circle cx="505" cy="494" r="3.2" fill="#146876"/>
+<text x="494" y="499" class="pin data" text-anchor="end">模块根与目标</text>
+</g>
+<g id="f"><rect x="655" y="26" width="450" height="134" rx="7" class="node tool"/>
+<text x="672" y="56" class="name" text-anchor="start">官方板配置：CMake、EDT 与 Kconfig</text>
+<text x="672" y="81" class="detail" text-anchor="start">读 mps2 的板文件和 AN386 SoC 规则</text>
+<text x="672" y="105" class="detail" text-anchor="start">检查板目标、芯片和 uart0 chosen</text>
+<path d="M655 118h450" class="divider"/>
+<circle cx="655" cy="134" r="3.2" fill="#146876"/>
+<text x="666" y="139" class="pin data" text-anchor="start">官方目标</text>
+<circle cx="1105" cy="134" r="3.2" fill="#146876"/>
+<text x="1094" y="139" class="pin data" text-anchor="end">基准板构建输入</text>
+</g>
+<g id="p"><rect x="600" y="206" width="560" height="134" rx="7" class="node tool"/>
+<text x="617" y="236" class="name" text-anchor="start">练习板配置：同一组工具</text>
+<text x="617" y="261" class="detail" text-anchor="start">读练习板 board.yml、DTS、defconfig 与原 SoC 规则</text>
+<text x="617" y="285" class="detail" text-anchor="start">检查 practice_mps2/an386、SOC_AN386 和这块板的 chosen</text>
+<path d="M600 298h560" class="divider"/>
+<circle cx="600" cy="314" r="3.2" fill="#146876"/>
+<text x="611" y="319" class="pin data" text-anchor="start">树外板根与目标</text>
+<circle cx="1160" cy="314" r="3.2" fill="#146876"/>
+<text x="1149" y="319" class="pin data" text-anchor="end">练习板构建输入</text>
+</g>
+<g id="h"><rect x="675" y="386" width="410" height="134" rx="7" class="node tool"/>
+<text x="692" y="416" class="name" text-anchor="start">HC32 配置：同一组工具</text>
+<text x="692" y="441" class="detail" text-anchor="start">读模块的板与 SoC 声明、芯片 DTSI 和驱动选源</text>
+<text x="692" y="465" class="detail" text-anchor="start">检查实装芯片、usart1 和板级引脚</text>
+<path d="M675 478h410" class="divider"/>
+<circle cx="675" cy="494" r="3.2" fill="#146876"/>
+<text x="686" y="499" class="pin data" text-anchor="start">模块根与目标</text>
+<circle cx="1085" cy="494" r="3.2" fill="#146876"/>
+<text x="1074" y="499" class="pin data" text-anchor="end">HC32 构建输入</text>
+</g>
+<g id="g"><rect x="1255" y="177" width="410" height="221" rx="7" class="node tool"/>
+<text x="1272" y="207" class="name" text-anchor="start">分别生成规则并执行后端</text>
+<text x="1272" y="232" class="detail" text-anchor="start">同一应用的 main.c 在各自配置下编译</text>
+<text x="1272" y="256" class="detail" text-anchor="start">编译选择的驱动、启动代码与内核，按各自布局链接</text>
+<path d="M1255 269h410" class="divider"/>
+<circle cx="1255" cy="285" r="3.2" fill="#146876"/>
+<text x="1266" y="290" class="pin data" text-anchor="start">基准板构建输入</text>
+<circle cx="1255" cy="314" r="3.2" fill="#146876"/>
+<text x="1266" y="319" class="pin data" text-anchor="start">练习板构建输入</text>
+<circle cx="1255" cy="343" r="3.2" fill="#146876"/>
+<text x="1266" y="348" class="pin data" text-anchor="start">HC32 构建输入</text>
+<circle cx="1255" cy="372" r="3.2" fill="#146876"/>
+<text x="1266" y="377" class="pin data" text-anchor="start">应用源与规则</text>
+<circle cx="1665" cy="299.5" r="3.2" fill="#146876"/>
+<text x="1654" y="304.5" class="pin data" text-anchor="end">独立的三套构建结果</text>
+<circle cx="1665" cy="328.5" r="3.2" fill="#146876"/>
+<text x="1654" y="333.5" class="pin data" text-anchor="end">对应 AN386 固件</text>
+<circle cx="1665" cy="357.5" r="3.2" fill="#146876"/>
+<text x="1654" y="362.5" class="pin data" text-anchor="end">对应 HC32 固件</text>
+</g>
+<g id="ev"><rect x="1760" y="191.5" width="620" height="134" rx="7" class="node result"/>
+<text x="1777" y="221.5" class="name" text-anchor="start">三个目录可逐项对照</text>
+<text x="1777" y="246.5" class="detail" text-anchor="start">.config 查 BOARD_TARGET 与 SOC，zephyr.dts 查 chosen、reg</text>
+<text x="1777" y="270.5" class="detail" text-anchor="start">compile_commands.json 查驱动 .c，map 与 ELF 查链接产物</text>
+<path d="M1760 283.5h620" class="divider"/>
+<circle cx="1760" cy="299.5" r="3.2" fill="#146876"/>
+<text x="1771" y="304.5" class="pin data" text-anchor="start">独立的三套构建结果</text>
+</g>
+<g id="m"><rect x="1760" y="371.5" width="470" height="110" rx="7" class="node result"/>
+<text x="1777" y="401.5" class="name" text-anchor="start">AN386 基准及复用同 SoC 的练习板</text>
+<text x="1777" y="426.5" class="detail" text-anchor="start">按各自接线核对串口；官方基准使用 QEMU mps2-an386</text>
+<path d="M1760 439.5h470" class="divider"/>
+<circle cx="1760" cy="455.5" r="3.2" fill="#146876"/>
+<text x="1771" y="460.5" class="pin data" text-anchor="start">对应 AN386 固件</text>
+</g>
+<g id="hw"><rect x="1760" y="527.5" width="420" height="110" rx="7" class="node result"/>
+<text x="1777" y="557.5" class="name" text-anchor="start">HC32F4A0PITB 固件</text>
+<text x="1777" y="582.5" class="detail" text-anchor="start">按 UYUP 板的烧录、时钟和引脚条件核对启动与串口</text>
+<path d="M1760 595.5h420" class="divider"/>
+<circle cx="1760" cy="611.5" r="3.2" fill="#146876"/>
+<text x="1771" y="616.5" class="pin data" text-anchor="start">对应 HC32 固件</text>
+</g>
+</g></svg>
