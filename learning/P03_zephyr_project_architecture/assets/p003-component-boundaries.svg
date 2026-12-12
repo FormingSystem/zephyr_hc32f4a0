@@ -1,183 +1,329 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1096" viewBox="0 0 800 1096" role="img" aria-labelledby="title desc">
-  <title id="title">问候组件从 west build 到 QEMU 串口的工具与文件流向</title>
-  <desc id="desc">west build 先调用 CMake 配置，再通过 cmake --build 启动 Ninja。配置规则发现模块、解析设备树、合并 Kconfig 配置并选择源码。Ninja 调用工具链编译、归档和链接。每行从左向右列出输入、工具、产物及其使用者。组件开关同时影响 CMake 选源和编译器处理应用调用，两个版本的 ELF 分别交给 QEMU 运行。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="2380" height="1615" viewBox="0 0 2380 1615" role="img" aria-labelledby="title desc">
+  <title id="title">Zephyr 问候组件构建原理图：west 工作区与归档直接 CMake 两条入口</title>
+  <desc id="desc">A 路由 west 的清单接口读取 west.yml，west update 可准备源码，west build 把命令行变为 CMake 调用。B 路由终端向 CMake 显式传入本地模块根。两路共用模块 YAML 解析器、Kconfig、设备树处理、CMake 生成规则与 Ninja 调度的编译、归档和链接工具。橙线从 Kconfig 分别把 .config 送给 CMake，把 autoconf.h 送给编译器，最后从 ELF 追到 QEMU 串口。</desc>
   <defs>
-    <marker id="flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M0 0 8 4 0 8Z" fill="#216166"/>
-    </marker>
-    <marker id="call" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M0 0 8 4 0 8Z" fill="#664d81"/>
-    </marker>
-    <style>
-      text { font: 16px "Segoe UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #213548 }
-      .title { font-size: 22px; font-weight: 700 }
-      .strong { font-weight: 700 }
-      .file { fill: #174f76; font-weight: 600 }
-      .reader { fill: #315c50 }
-      .muted { fill: #425768 }
-      .tool { fill: #f3eef8; stroke: #9b83ac; stroke-width: 1.25 }
-      .tool-name { fill: #523966; font-weight: 700 }
-      .band { fill: #203f52 }
-      .band-title { fill: white; font-size: 18px; font-weight: 700 }
-      .band-note { fill: #f0f5f7 }
-      .rule { stroke: #d9e1e5 }
-      .flow, .call { fill: none; stroke-width: 1.8; stroke-linejoin: round }
-      .flow { stroke: #216166; marker-end: url(#flow) }
-      .call { stroke: #664d81; stroke-dasharray: 5 4; marker-end: url(#call) }
-    </style>
+    <marker id="arr-data" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#156774"/></marker>
+    <marker id="arr-call" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#76518b"/></marker>
+    <marker id="arr-switch" viewBox="0 0 8 8" refX="7.8" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#a64216"/></marker>
+    <style>text{font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#203747}.title{font-size:32px;font-weight:700}.framehead{font-size:22px;font-weight:700}.parttitle{font-size:19px;font-weight:700}.source{font-size:16px;font-weight:600}.small,.code,.wirelabel,.calltext,.switchtext,.pintext{font-size:16px}.sub,.note{font-size:15px;fill:#425868}.wirelabel,.calltext,.switchtext{font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.wirelabel{fill:#155c67}.calltext{fill:#744c87}.switchtext{fill:#964019}.code{fill:#154f62}.part,.endbox{stroke-width:1.7}.tool{fill:#f1f7f6;stroke:#3b7776}.cmd{fill:#f5f0f8;stroke:#816a91}.file{fill:#eef5fa;stroke:#7498ac}.runtime,.endbox{fill:#f2f7ef;stroke:#7b976e}.sep{stroke:#bbcecd;stroke-width:1}.frame{stroke-width:1.6}.westframe{fill:#fafcfd;stroke:#8daabb}.directframe{fill:#fbfafc;stroke:#aa96b6}.configframe{fill:#fdfcfe;stroke:#947aa3;stroke-dasharray:9 6}.buildframe{fill:#fbfdfc;stroke:#87aaa1}.wire{fill:none;stroke-width:2.6;stroke-linejoin:round}.wire.data{stroke:#156774}.wire.switch{stroke:#a64216;stroke-width:3}.wire.call{stroke:#76518b;stroke-dasharray:7 5}.dot.data{fill:#156774}.dot.call{fill:#76518b}.dot.switch{fill:#a64216}</style>
   </defs>
-  <rect width="800" height="1096" fill="white"/>
-  <g id="entry">
-    <text x="20" y="33" class="title">问候组件怎样进入 Zephyr 固件？</text>
-    <text x="20" y="60" class="muted">应用 component_hello　 ·　 -b mps2/an386　 ·　 -d 构建目录　 ·　 追加模块 app_greeting</text>
-    <rect x="20" y="91" width="146" height="55" rx="7" class="tool"/>
-    <text x="93" y="125" class="tool-name" text-anchor="middle">west build</text>
-    <path d="M166 118 H187 V92 H210" class="call"/>
-    <path d="M187 118 V146 H210" class="call"/>
-    <rect x="213" y="73" width="174" height="38" rx="6" class="tool"/>
-    <text x="300" y="98" class="tool-name" text-anchor="middle">① cmake 配置</text>
-    <text x="404" y="87" class="strong">读取应用 CMakeLists.txt</text>
-    <text x="404" y="109" class="muted">由 find_package(Zephyr) 加载 Zephyr 构建规则</text>
-    <rect x="213" y="127" width="174" height="38" rx="6" class="tool"/>
-    <text x="300" y="152" class="tool-name" text-anchor="middle">② cmake --build</text>
-    <text x="404" y="152" class="strong">启动 Ninja，由 Ninja 按依赖调度工具链</text>
+  <rect width="2380" height="1615" fill="white"/>
+  <g id="key">
+    <text x="31" y="51" class="title" text-anchor="start">app_greeting 从工作区或归档进入同一套 Zephyr 构建系统</text>
+    <path d="M1200 42h42" class="wire data" marker-end="url(#arr-data)"/>
+    <text x="1254" y="47" class="small" text-anchor="start">文件或参数</text>
+    <path d="M1400 42h42" class="wire switch" marker-end="url(#arr-switch)"/>
+    <text x="1454" y="47" class="small" text-anchor="start">配置结果</text>
+    <path d="M1585 42h42" class="wire call" marker-end="url(#arr-call)"/>
+    <text x="1639" y="47" class="small" text-anchor="start">启动或调度</text>
+    <path d="M1792 42h45m-23 0v15" class="wire data"/><circle cx="1814" cy="42" r="4.7" class="dot data"/>
+    <text x="1848" y="47" class="small" text-anchor="start">相连</text>
+    <path d="M1962 28v30M1939 44h18q5 -10 10 0h19" class="wire data"/>
+    <text x="2000" y="47" class="small" text-anchor="start">跨线，各自通过</text>
   </g>
-  <g id="configure">
-    <rect x="12" y="183" width="776" height="38" rx="5" class="band"/>
-    <text x="24" y="208" class="band-title">① 配置与生成</text>
-    <text x="168" y="208" class="band-note">CMake 执行 Zephyr 规则，调用 Python 脚本，生成构建目录中的文件</text>
+  <g id="workspace-route">
+    <rect x="28" y="85" width="1302" height="354" rx="10" class="frame westframe"/>
+    <text x="48" y="117" class="framehead" text-anchor="start">A　west 工作区</text>
+    <text x="322" y="117" class="sub" text-anchor="start">依赖准备与应用构建是两次独立操作</text>
   </g>
-  <g id="columns">
-    <text x="24" y="248" class="strong">输入来自哪里</text>
-    <text x="289" y="248" class="strong">读取者与动作</text>
-    <text x="531" y="248" class="strong">输出文件及其使用者</text>
+  <g id="archive-route">
+    <rect x="1356" y="85" width="970" height="354" rx="10" class="frame directframe"/>
+    <text x="1376" y="117" class="framehead" text-anchor="start">B　直接调用 CMake</text>
+    <text x="1685" y="117" class="sub" text-anchor="start">归档已解包，应用、模块、SDK 和 Python 依赖都在本地</text>
   </g>
-  <g id="module-discovery">
-    <path d="M20 258 H780" class="rule"/>
-    <text x="24" y="291">west 工作区项目与追加模块根</text>
-    <text x="24" y="313" class="file">EXTRA_ZEPHYR_MODULES</text>
-    <text x="24" y="335" class="file">模块内的 zephyr/module.yml</text>
-    <path d="M244 308 H269" class="flow"/>
-    <rect x="272" y="270" width="224" height="76" rx="7" class="tool"/>
-    <text x="384" y="291" class="tool-name" text-anchor="middle">zephyr_module.py</text>
-    <text x="384" y="313" text-anchor="middle">zephyr_module.cmake 调用</text>
-    <text x="384" y="335" text-anchor="middle">解析模块名与两个入口</text>
-    <path d="M496 308 H508 V285 H525" class="flow"/>
-    <path d="M508 308 V331 H525" class="flow"/>
-    <text x="533" y="279" class="file">zephyr_modules.txt</text>
-    <text x="533" y="301" class="reader">CMake 据此找到模块 CMakeLists.txt</text>
-    <text x="533" y="325" class="file">Kconfig/Kconfig.modules</text>
-    <text x="533" y="347" class="reader">Kconfig 据此载入模块符号定义</text>
+  <g id="config-scope">
+    <rect x="28" y="482" width="2274" height="567" rx="10" class="frame configframe"/>
+    <text x="48" y="514" class="framehead" text-anchor="start">配置与生成　/　CMake</text>
+    <text x="360" y="514" class="sub" text-anchor="start">find_package(Zephyr) 加载脚本，CMake 调用框内工具。</text>
+  </g>
+  <g id="backend-scope">
+    <rect x="28" y="1068" width="2274" height="513" rx="10" class="frame buildframe"/>
+    <text x="48" y="1100" class="framehead" text-anchor="start">执行构建　/　Ninja 与工具链</text>
+    <text x="418" y="1100" class="sub" text-anchor="start">Ninja 按依赖调度工具，问候组件支路仅在开启时有产物。</text>
+  </g>
+  <path id="manifest-locator" class="wire data" d="M292 184 H370" marker-end="url(#arr-data)"/>
+  <path id="manifest-content" class="wire data" d="M292 243 H370" marker-end="url(#arr-data)"/>
+  <path id="manifest-to-update" class="wire data" d="M648 181 H918" marker-end="url(#arr-data)"/>
+  <path id="checkout" class="wire data" d="M1084 182 H1116" marker-end="url(#arr-data)"/>
+  <path id="west-build-args" class="wire data" d="M317 356 H370" marker-end="url(#arr-data)"/>
+  <path id="a-config-call" class="wire call" d="M648 336 H747 q5 -10 10 0 H965 V538 H757 q-5 -10 -10 0 H413 V576" marker-end="url(#arr-call)"/>
+  <path id="a-build-call" class="wire call" d="M648 391 H747 q5 -10 10 0 H866 V463 H960 q5 -10 10 0 H1495 q5 -10 10 0 H2333 q5 -10 10 0 H2356 V1105 H2343 q-5 -10 -10 0 H2256" marker-end="url(#arr-call)"/>
+  <path id="workspace-projects" class="wire data" d="M648 249 H752 V612 H820" marker-end="url(#arr-data)"/>
+  <path id="b-config-call" class="wire call" d="M1500 317 V551 H757 q-5 -10 -10 0 H548 V576" marker-end="url(#arr-call)"/>
+  <path id="b-build-call" class="wire call" d="M2300 359 H2338 V1135 H2256" marker-end="url(#arr-call)"/>
+  <path id="app-entry-read" class="wire data" d="M265 632 H300" marker-end="url(#arr-data)"/>
+  <path id="module-cli" class="wire data" d="M610 647 H820" marker-end="url(#arr-data)"/>
+  <path id="yaml-read" class="wire data" d="M361 731 H789 V686 H820" marker-end="url(#arr-data)"/>
+  <path id="kconfig-index" class="wire data" d="M1106 687 H1164 V751 H1210" marker-end="url(#arr-data)"/>
+  <path id="definition" class="wire data" d="M361 793 H1210" marker-end="url(#arr-data)"/>
+  <path id="conf-content" class="wire data" d="M361 850 H934 V839 H1210" marker-end="url(#arr-data)"/>
+  <path id="dts-read" class="wire data" d="M386 963 H560" marker-end="url(#arr-data)"/>
+  <path id="edt-to-kconfig" class="wire data" d="M867 940 H1113 V879 H1210" marker-end="url(#arr-data)"/>
+  <path id="cmake-index" class="wire data" d="M1106 607 H1715" marker-end="url(#arr-data)"/>
+  <path id="cmake-sources" class="wire data" d="M1573 664 H1715" marker-end="url(#arr-data)"/>
+  <path id="effective-config" class="wire switch" d="M1502 768 H1715" marker-end="url(#arr-switch)"/>
+  <path id="export-commands" class="wire data" d="M1993 780 H2027 q5 -10 10 0 H2068" marker-end="url(#arr-data)"/>
+  <path id="backend-plan" class="wire data" d="M1993 638 H2032 V1071 H1911 V1090" marker-end="url(#arr-data)"/>
+  <path id="c-defines" class="wire switch" d="M1502 875 H1540 V1222 H1203 q-5 -10 -10 0 H956 q-5 -10 -10 0 H866 V1267" marker-end="url(#arr-switch)"/>
+  <path id="dts-header" class="wire data" d="M867 994 H951 V1245 H871 q-5 -10 -10 0 H808 V1267" marker-end="url(#arr-data)"/>
+  <path id="start-ninja" class="wire call" d="M2042 1138 H1985" marker-end="url(#arr-call)"/>
+  <path id="schedule-gcc" class="wire call" d="M1875 1174 V1193 H1545 q-5 -10 -10 0 H956 q-5 -10 -10 0 H720 V1267" marker-end="url(#arr-call)"/>
+  <path id="schedule-ar" class="wire call" d="M1198 1193 V1267" marker-end="url(#arr-call)"/>
+  <path id="schedule-link" class="wire call" d="M1670 1193 V1267" marker-end="url(#arr-call)"/>
+  <path id="main-source" class="wire data" d="M351 1343 H565" marker-end="url(#arr-data)"/>
+  <path id="greet-source" class="wire data" d="M351 1405 H565" marker-end="url(#arr-data)"/>
+  <path id="header-read" class="wire data" d="M351 1463 H565" marker-end="url(#arr-data)"/>
+  <path id="kernel-input" class="wire data" d="M351 1521 H565" marker-end="url(#arr-data)"/>
+  <path id="app-object" class="wire data" d="M907 1343 H1110" marker-end="url(#arr-data)"/>
+  <path id="greet-object" class="wire data" d="M907 1405 H1110" marker-end="url(#arr-data)"/>
+  <path id="platform-object" class="wire data" d="M907 1521 H1110" marker-end="url(#arr-data)"/>
+  <path id="app-lib" class="wire data" d="M1332 1343 H1539 q5 -10 10 0 H1580" marker-end="url(#arr-data)"/>
+  <path id="greet-lib" class="wire data" d="M1332 1405 H1580" marker-end="url(#arr-data)"/>
+  <path id="os-libs" class="wire data" d="M1332 1521 H1580" marker-end="url(#arr-data)"/>
+  <path id="script-read" class="wire data" d="M1528 1282 H1544 V1372 H1580" marker-end="url(#arr-data)"/>
+  <path id="elf" class="wire data" d="M1822 1344 H2021" marker-end="url(#arr-data)"/>
+  <path id="serial-output" class="wire data" d="M2140 1392 V1442" marker-end="url(#arr-data)"/>
+  <g id="workspace-config">
+    <path d="M52 158h230l10 26 -10 26H52Z" class="part file"/>
+    <text x="64" y="181" class="source" text-anchor="start">.west/config</text>
+    <text x="64" y="200" class="sub" text-anchor="start">manifest.path、manifest.file</text>
+  </g>
+  <g id="west-manifest-file">
+    <path d="M52 217h230l10 26 -10 26H52Z" class="part file"/>
+    <text x="64" y="240" class="source" text-anchor="start">west.yml 及导入的清单</text>
+    <text x="64" y="259" class="sub" text-anchor="start">项目、修订、URL、检出路径</text>
+  </g>
+  <g id="west-manifest-api">
+    <rect x="370" y="146" width="278" height="123" rx="5" class="part tool"/>
+    <text x="384" y="172" class="parttitle" text-anchor="start">west.manifest</text>
+    <text x="384" y="193" class="sub" text-anchor="start">west 的 Python 清单接口</text>
+    <text x="385" y="221" class="small" text-anchor="start">定位并解析项目清单</text>
+    <text x="385" y="245" class="small" text-anchor="start">列出本地活动项目的路径</text>
+  </g>
+  <g id="west-update">
+    <rect x="918" y="146" width="166" height="73" rx="5" class="part tool"/>
+    <text x="932" y="172" class="parttitle" text-anchor="start">west update</text>
+    <text x="932" y="193" class="sub" text-anchor="start">按清单调用 Git</text>
+  </g>
+  <g id="checkouts">
+    <rect x="1116" y="147" width="191" height="64" rx="5" class="endbox"/>
+    <text x="1129" y="170" class="source" text-anchor="start">本地项目检出</text>
+    <text x="1129" y="191" class="sub" text-anchor="start">例如 modules/hal/cmsis_6</text>
+  </g>
+  <g id="west-argv">
+    <path d="M52 330h255l10 26 -10 26H52Z" class="part file"/>
+    <text x="64" y="353" class="source" text-anchor="start">west build 的命令行</text>
+    <text x="64" y="372" class="sub" text-anchor="start">应用路径、-b、-d、-- 后的 -D</text>
+  </g>
+  <g id="west-build">
+    <rect x="370" y="306" width="278" height="108" rx="5" class="part tool"/>
+    <text x="384" y="332" class="parttitle" text-anchor="start">west build</text>
+    <text x="384" y="353" class="sub" text-anchor="start">Zephyr 扩展 build.py</text>
+    <text x="386" y="387" class="small" text-anchor="start">组织两次 CMake 调用</text>
+  </g>
+  <g id="direct-config-argv">
+    <rect x="1390" y="146" width="554" height="171" rx="5" class="part cmd"/>
+    <text x="1404" y="172" class="parttitle" text-anchor="start">① 终端直接运行 cmake</text>
+    <text x="1404" y="193" class="sub" text-anchor="start">调用者显式给出本次配置所需的路径</text>
+    <text x="1405" y="220" class="small" text-anchor="start">-S ../applications/component_hello　-B …/component_hello-manual</text>
+    <text x="1405" y="248" class="small" text-anchor="start">-G Ninja　-DBOARD=mps2/an386　-DZEPHYR_SDK_INSTALL_DIR=…</text>
+    <text x="1405" y="280" class="code" text-anchor="start">-DZEPHYR_MODULES=&lt;cmsis_6 根&gt;;&lt;app_greeting 根&gt;</text>
+  </g>
+  <g id="direct-build-argv">
+    <rect x="1970" y="322" width="330" height="74" rx="5" class="part cmd"/>
+    <text x="1984" y="348" class="parttitle" text-anchor="start">② 终端直接运行 cmake --build</text>
+    <text x="1984" y="369" class="sub" text-anchor="start">选用刚生成的 …/component_hello-manual</text>
+  </g>
+  <g id="app-entry">
+    <path d="M51 606h204l10 26 -10 26H51Z" class="part file"/>
+    <text x="63" y="629" class="source" text-anchor="start">应用 CMakeLists.txt</text>
+    <text x="63" y="648" class="sub" text-anchor="start">find_package(Zephyr)</text>
+  </g>
+  <g id="cmake-entry">
+    <rect x="300" y="576" width="310" height="122" rx="5" class="part tool"/>
+    <text x="314" y="602" class="parttitle" text-anchor="start">CMake 读取本次参数</text>
+    <text x="314" y="623" class="sub" text-anchor="start">执行 zephyr_module.cmake</text>
+    <text x="315" y="652" class="small" text-anchor="start">A 只追加 app_greeting</text>
+    <text x="315" y="677" class="small" text-anchor="start">B 指定完整列表 cmsis_6、app_greeting</text>
+  </g>
+  <g id="module-yaml">
+    <path d="M51 705h300l10 26 -10 26H51Z" class="part file"/>
+    <text x="63" y="728" class="source" text-anchor="start">模块根/zephyr/module.yml</text>
+    <text x="63" y="747" class="sub" text-anchor="start">name、build.cmake、build.kconfig</text>
+  </g>
+  <g id="module-reader">
+    <rect x="820" y="573" width="286" height="143" rx="5" class="part tool"/>
+    <text x="834" y="599" class="parttitle" text-anchor="start">zephyr_module.py</text>
+    <text x="834" y="620" class="sub" text-anchor="start">process_module() 解析模块 YAML</text>
+    <text x="835" y="658" class="small" text-anchor="start">只查根下的固定入口</text>
+    <text x="835" y="686" class="small" text-anchor="start">输出 CMake 与 Kconfig 的入口</text>
+  </g>
+  <g id="kconfig-reader">
+    <rect x="1210" y="721" width="292" height="192" rx="5" class="part tool"/>
+    <text x="1224" y="747" class="parttitle" text-anchor="start">kconfig.py  /  Kconfiglib</text>
+    <text x="1224" y="768" class="sub" text-anchor="start">kconfig.cmake 启动 Python</text>
+    <path d="M1210 777h292" class="sep"/>
+    <text x="1223" y="798" class="pintext" text-anchor="start">载入符号定义</text>
+    <text x="1223" y="844" class="pintext" text-anchor="start">按顺序合并请求值</text>
+    <text x="1223" y="884" class="pintext" text-anchor="start">查询硬件信息</text>
+    <text x="1487" y="898" class="pintext" text-anchor="end">生成 C 宏</text>
+  </g>
+  <g id="module-kconfig">
+    <path d="M51 767h300l10 26 -10 26H51Z" class="part file"/>
+    <text x="63" y="790" class="source" text-anchor="start">模块 Kconfig</text>
+    <text x="63" y="809" class="sub" text-anchor="start">config APP_GREETING · bool · default n</text>
+  </g>
+  <g id="request">
+    <path d="M51 824h300l10 26 -10 26H51Z" class="part file"/>
+    <text x="63" y="847" class="source" text-anchor="start">板默认配置、应用 prj.conf</text>
+    <text x="63" y="866" class="sub" text-anchor="start">关闭版在最后追加 off.conf</text>
+  </g>
+  <g id="dts-input">
+    <path d="M51 937h325l10 26 -10 26H51Z" class="part file"/>
+    <text x="63" y="960" class="source" text-anchor="start">板级 .dts、引用的 .dtsi、绑定 YAML</text>
+    <text x="63" y="979" class="sub" text-anchor="start">本例使用 mps2_an386.dts</text>
   </g>
   <g id="devicetree">
-    <path d="M20 358 H780" class="rule"/>
-    <text x="24" y="391" class="file">板文件 mps2_an386.dts</text>
-    <text x="24" y="413" class="file">引用的 .dtsi</text>
-    <text x="24" y="435">硬件绑定文件（YAML）</text>
-    <path d="M244 408 H269" class="flow"/>
-    <rect x="272" y="359" width="224" height="98" rx="7" class="tool"/>
-    <text x="384" y="380" class="tool-name" text-anchor="middle">dts.cmake 调用的工具</text>
-    <text x="384" y="402" text-anchor="middle">C 预处理器展开包含文件</text>
-    <text x="384" y="424" text-anchor="middle">gen_edt.py 按绑定解析节点</text>
-    <text x="384" y="446" text-anchor="middle">gen_defines.py 生成硬件宏</text>
-    <path d="M496 408 H508 V385 H525" class="flow"/>
-    <path d="M508 408 V431 H525" class="flow"/>
-    <text x="533" y="379" class="file">zephyr/edt.pickle</text>
-    <text x="533" y="401" class="reader">Kconfig 函数可查询硬件节点</text>
-    <text x="533" y="425" class="file">devicetree_generated.h</text>
-    <text x="533" y="447" class="reader">C 预处理器展开驱动使用的硬件宏</text>
+    <rect x="560" y="911" width="307" height="113" rx="5" class="part tool"/>
+    <text x="574" y="937" class="parttitle" text-anchor="start">设备树工具</text>
+    <text x="574" y="958" class="sub" text-anchor="start">dts.cmake 调用 C 预处理器和 Python</text>
+    <text x="576" y="986" class="small" text-anchor="start">gen_edt.py 解析节点与绑定</text>
+    <text x="576" y="1008" class="small" text-anchor="start">gen_defines.py 生成硬件宏</text>
   </g>
-  <g id="kconfig">
-    <path d="M20 458 H780" class="rule"/>
-    <text x="24" y="491" class="file">模块 Kconfig、板级默认配置</text>
-    <text x="24" y="513" class="file">应用 prj.conf</text>
-    <text x="24" y="535">关闭版再追加 off.conf</text>
-    <path d="M244 508 H269" class="flow"/>
-    <rect x="272" y="470" width="224" height="76" rx="7" class="tool"/>
-    <text x="384" y="491" class="tool-name" text-anchor="middle">kconfig.py（Kconfig）</text>
-    <text x="384" y="513" text-anchor="middle">合并各层配置，按符号约束</text>
-    <text x="384" y="535" text-anchor="middle">求出 APP_GREETING 的值</text>
-    <path d="M496 508 H508 V485 H525" class="flow"/>
-    <path d="M508 508 V531 H525" class="flow"/>
-    <text x="533" y="479" class="file">zephyr/.config</text>
-    <text x="533" y="501" class="reader">CMake 导入开关值以选择源码</text>
-    <text x="533" y="525" class="file">autoconf.h</text>
-    <text x="533" y="547" class="reader">C 预处理器据此保留或去掉调用</text>
+  <g id="target-files">
+    <path d="M1250 638h313l10 26 -10 26H1250Z" class="part file"/>
+    <text x="1262" y="661" class="source" text-anchor="start">应用与模块各自的 CMakeLists.txt</text>
+    <text x="1262" y="680" class="sub" text-anchor="start">target_sources()、if(CONFIG_APP_GREETING)</text>
   </g>
-  <g id="generate">
-    <path d="M20 558 H780" class="rule"/>
-    <text x="24" y="591" class="file">应用与模块的 CMakeLists.txt</text>
-    <text x="24" y="613" class="file">从 .config 导入的</text>
-    <text x="24" y="635" class="file">CONFIG_APP_GREETING</text>
-    <path d="M244 608 H269" class="flow"/>
-    <rect x="272" y="570" width="224" height="76" rx="7" class="tool"/>
-    <text x="384" y="591" class="tool-name" text-anchor="middle">CMake</text>
-    <text x="384" y="613" text-anchor="middle">登记 main.c，开启时加入</text>
-    <text x="384" y="635" text-anchor="middle">greeting.c 和 include/ 目录</text>
-    <path d="M496 608 H508 V585 H525" class="flow"/>
-    <path d="M508 608 V631 H525" class="flow"/>
-    <text x="533" y="579" class="file">build.ninja</text>
-    <text x="533" y="601" class="reader">Ninja 读取规则与目标依赖</text>
-    <text x="533" y="625" class="file">compile_commands.json</text>
-    <text x="533" y="647" class="reader">本例开启导出，供读者查编译命令</text>
+  <g id="cmake-targets">
+    <rect x="1715" y="577" width="278" height="238" rx="5" class="part tool"/>
+    <text x="1729" y="603" class="parttitle" text-anchor="start">CMake 建立目标并生成规则</text>
+    <text x="1729" y="624" class="sub" text-anchor="start">执行应用与模块的 CMake 代码</text>
+    <path d="M1715 633h278" class="sep"/>
+    <text x="1728" y="681" class="pintext" text-anchor="start">登记 main.c</text>
+    <text x="1728" y="719" class="pintext" text-anchor="start">开启时加入 greeting.c 和 include/</text>
+    <text x="1728" y="773" class="pintext" text-anchor="start">import_kconfig() 导入符号值</text>
   </g>
-  <g id="build">
-    <rect x="12" y="667" width="776" height="38" rx="5" class="band"/>
-    <text x="24" y="692" class="band-title">② 执行构建</text>
-    <text x="168" y="692" class="band-note">Ninja 读取 build.ninja，按依赖调度编译、归档与链接任务</text>
+  <g id="inspection">
+    <rect x="2068" y="731" width="208" height="64" rx="5" class="endbox"/>
+    <text x="2081" y="754" class="source" text-anchor="start">compile_commands.json</text>
+    <text x="2081" y="775" class="sub" text-anchor="start">导出后可核对入选的源文件</text>
   </g>
-  <g id="compile">
-    <path d="M20 716 H780" class="rule"/>
-    <text x="24" y="738" class="file">应用 main.c、autoconf.h</text>
-    <text x="24" y="760">开启时还编译 greeting.c</text>
-    <text x="24" y="782">并读取组件头文件 greeting.h</text>
-    <path d="M244 755 H269" class="flow"/>
-    <rect x="272" y="728" width="224" height="54" rx="7" class="tool"/>
-    <text x="384" y="749" class="tool-name" text-anchor="middle">Arm GCC</text>
-    <text x="384" y="771" text-anchor="middle">预处理、编译并汇编</text>
-    <path d="M496 755 H525" class="flow"/>
-    <text x="533" y="738" class="file">main.c.obj</text>
-    <text x="533" y="760" class="file">greeting.c.obj（开启时）</text>
-    <text x="533" y="782" class="reader">归档器接收各目标的对象文件</text>
+  <g id="driver">
+    <rect x="2042" y="1088" width="214" height="82" rx="5" class="part cmd"/>
+    <text x="2056" y="1114" class="parttitle" text-anchor="start">cmake --build</text>
+    <text x="2056" y="1135" class="sub" text-anchor="start">选定构建目录，启动后端</text>
   </g>
-  <g id="archive">
-    <path d="M20 794 H780" class="rule"/>
-    <text x="24" y="833" class="file">应用与组件各自的 .obj</text>
-    <path d="M244 828 H269" class="flow"/>
-    <rect x="272" y="801" width="224" height="54" rx="7" class="tool"/>
-    <text x="384" y="822" class="tool-name" text-anchor="middle">归档器 ar</text>
-    <text x="384" y="844" text-anchor="middle">按目标把对象文件打包</text>
-    <path d="M496 828 H525" class="flow"/>
-    <text x="533" y="822" class="file">app/libapp.a、组件库（开启时）</text>
-    <text x="533" y="844" class="reader">链接器从静态库取得实现</text>
+  <g id="ninja">
+    <rect x="1780" y="1090" width="205" height="84" rx="5" class="part tool"/>
+    <text x="1794" y="1116" class="parttitle" text-anchor="start">Ninja</text>
+    <text x="1794" y="1137" class="sub" text-anchor="start">读取 build.ninja</text>
+    <text x="1794" y="1158" class="small" text-anchor="start">按依赖运行规则</text>
   </g>
-  <g id="link">
-    <path d="M20 862 H780" class="rule"/>
-    <text x="24" y="892">应用、内核等静态库与对象</text>
-    <text x="24" y="914" class="file">链接脚本 zephyr/linker.cmd</text>
-    <path d="M244 898 H269" class="flow"/>
-    <rect x="272" y="871" width="224" height="54" rx="7" class="tool"/>
-    <text x="384" y="892" class="tool-name" text-anchor="middle">链接器 ld（由 GCC 调用）</text>
-    <text x="384" y="914" text-anchor="middle">解析函数引用，安排段地址</text>
-    <path d="M496 898 H525" class="flow"/>
-    <text x="533" y="892" class="file">zephyr/zephyr.elf</text>
-    <text x="533" y="914" class="reader">交给 QEMU 加载运行</text>
+  <g id="main-c">
+    <path d="M51 1317h290l10 26 -10 26H51Z" class="part file"/>
+    <text x="63" y="1340" class="source" text-anchor="start">应用 src/main.c</text>
+    <text x="63" y="1359" class="sub" text-anchor="start">#if defined(CONFIG_APP_GREETING)</text>
   </g>
-  <g id="run">
-    <rect x="12" y="946" width="776" height="90" rx="6" fill="#eaf4ef" stroke="#a4c5b6"/>
-    <text x="24" y="974" class="strong">运行　QEMU 模拟 AN386，执行所选 ELF</text>
-    <text x="24" y="1000" class="reader">开启版串口</text>
-    <text x="152" y="1000" class="strong">Hello from app_greeting</text>
-    <text x="24" y="1024" class="reader">关闭版串口</text>
-    <text x="152" y="1024" class="strong">Greeting component is disabled</text>
+  <g id="greeting-c">
+    <path d="M51 1379h290l10 26 -10 26H51Z" class="part file"/>
+    <text x="63" y="1402" class="source" text-anchor="start">模块 src/greeting.c</text>
+    <text x="63" y="1421" class="sub" text-anchor="start">实现 app_greeting_message()</text>
   </g>
-  <g id="legend">
-    <path d="M23 1060 H52" class="call"/>
-    <text x="61" y="1065" class="muted">上级调用下级</text>
-    <path d="M192 1060 H221" class="flow"/>
-    <text x="231" y="1065" class="muted">输入或输出的流向</text>
-    <rect x="403" y="1052" width="23" height="16" rx="3" class="tool"/>
-    <text x="436" y="1065" class="muted">执行工具或工具组</text>
-    <text x="24" y="1086" class="muted">生成文件相对本次构建目录，图中两个生成头文件均位于 zephyr/include/generated/zephyr/。</text>
+  <g id="greeting-h">
+    <path d="M51 1437h290l10 26 -10 26H51Z" class="part file"/>
+    <text x="63" y="1460" class="source" text-anchor="start">模块 include/app_greeting/greeting.h</text>
+    <text x="63" y="1479" class="sub" text-anchor="start">提供函数声明</text>
   </g>
+  <g id="os-sources">
+    <path d="M51 1504h290l10 17 -10 17H51Z" class="part file"/>
+    <text x="63" y="1526" class="source" text-anchor="start">内核、驱动等 Zephyr 源文件</text>
+  </g>
+  <g id="gcc">
+    <rect x="565" y="1267" width="342" height="276" rx="5" class="part tool"/>
+    <text x="579" y="1293" class="parttitle" text-anchor="start">Arm GCC  /  编译器驱动</text>
+    <text x="579" y="1314" class="sub" text-anchor="start">预处理 → 编译 → 汇编</text>
+    <path d="M565 1323h342" class="sep"/>
+    <text x="578" y="1348" class="pintext" text-anchor="start">main.c</text>
+    <text x="894" y="1348" class="pintext" text-anchor="end">应用目标文件</text>
+    <text x="578" y="1410" class="pintext" text-anchor="start">greeting.c（开启时）</text>
+    <text x="894" y="1410" class="pintext" text-anchor="end">组件目标文件</text>
+    <text x="578" y="1468" class="pintext" text-anchor="start">按 include/ 搜索声明</text>
+    <text x="578" y="1526" class="pintext" text-anchor="start">平台源文件</text>
+    <text x="894" y="1526" class="pintext" text-anchor="end">平台目标文件</text>
+  </g>
+  <g id="archives">
+    <rect x="1110" y="1267" width="222" height="276" rx="5" class="part tool"/>
+    <text x="1124" y="1293" class="parttitle" text-anchor="start">ar  /  归档器</text>
+    <text x="1124" y="1314" class="sub" text-anchor="start">按 CMake 目标分别建库</text>
+    <path d="M1110 1323h222" class="sep"/>
+    <text x="1123" y="1348" class="pintext" text-anchor="start">应用对象 → 应用库</text>
+    <text x="1123" y="1410" class="pintext" text-anchor="start">组件对象 → 组件库</text>
+    <text x="1123" y="1526" class="pintext" text-anchor="start">平台对象 → 平台库</text>
+  </g>
+  <g id="ld">
+    <rect x="1580" y="1267" width="242" height="276" rx="5" class="part tool"/>
+    <text x="1594" y="1293" class="parttitle" text-anchor="start">ld  /  链接器</text>
+    <text x="1594" y="1314" class="sub" text-anchor="start">由 GCC 驱动调用</text>
+    <path d="M1580 1323h242" class="sep"/>
+    <text x="1593" y="1348" class="pintext" text-anchor="start">应用库</text>
+    <text x="1593" y="1410" class="pintext" text-anchor="start">组件库（开启时）</text>
+    <text x="1593" y="1526" class="pintext" text-anchor="start">平台库及其他对象</text>
+    <text x="1701" y="1455" class="small" text-anchor="middle">解析函数引用</text>
+    <text x="1701" y="1482" class="small" text-anchor="middle">按脚本放置各段</text>
+  </g>
+  <g id="linkscript">
+    <path d="M1356 1265h162l10 17 -10 17H1356Z" class="part file"/>
+    <text x="1368" y="1287" class="source" text-anchor="start">zephyr/linker.cmd</text>
+  </g>
+  <g id="qemu">
+    <rect x="2021" y="1287" width="245" height="105" rx="5" class="part runtime"/>
+    <text x="2035" y="1313" class="parttitle" text-anchor="start">QEMU  /  模拟 AN386</text>
+    <text x="2035" y="1334" class="sub" text-anchor="start">另行启动，加载 ELF，执行 main()</text>
+    <text x="2037" y="1367" class="small" text-anchor="start">模拟串口输出</text>
+  </g>
+  <g id="serial-console">
+    <rect x="1850" y="1442" width="426" height="103" rx="6" class="endbox"/>
+    <text x="1869" y="1471" class="source" text-anchor="start">模拟串口　/　每次运行一个 ELF</text>
+    <text x="1869" y="1500" class="small" text-anchor="start">开　Hello from app_greeting</text>
+    <text x="1869" y="1527" class="small" text-anchor="start">关　Greeting component is disabled</text>
+  </g>
+  <text x="668" y="171" class="wirelabel" text-anchor="start">URL、修订、目标路径</text>
+  <text x="919" y="243" class="note" text-anchor="start">需要取回对象时访问 Git 远端</text>
+  <text x="789" y="323" class="calltext" text-anchor="start">① 配置</text>
+  <text x="981" y="340" class="note" text-anchor="start">-S 应用　-B 构建目录　-DBOARD</text>
+  <text x="981" y="364" class="note" text-anchor="start">-- 后的 -D 转交给 CMake</text>
+  <text x="981" y="390" class="note" text-anchor="start">本例追加 EXTRA_ZEPHYR_MODULES</text>
+  <text x="772" y="380" class="calltext" text-anchor="start">② 执行构建</text>
+  <text x="772" y="275" class="wirelabel" text-anchor="start">活动项目路径</text>
+  <text x="773" y="296" class="note" text-anchor="start">A 用作默认候选</text>
+  <text x="1514" y="350" class="calltext" text-anchor="start">完整模块根列表由调用者提供</text>
+  <text x="1514" y="375" class="note" text-anchor="start">两条入口共用下方配置电路，每次构建选一条。</text>
+  <text x="626" y="635" class="wirelabel" text-anchor="start">--extra-modules（A）</text>
+  <text x="624" y="671" class="wirelabel" text-anchor="start">或 --modules（B）</text>
+  <text x="1180" y="712" class="wirelabel" text-anchor="start">Kconfig/Kconfig.modules</text>
+  <text x="590" y="782" class="wirelabel" text-anchor="start">经生成入口载入 app_greeting/Kconfig</text>
+  <text x="567" y="840" class="wirelabel" text-anchor="start">kconfig.cmake 选择片段路径并传给脚本</text>
+  <text x="890" y="929" class="wirelabel" text-anchor="start">zephyr/edt.pickle</text>
+  <text x="1275" y="597" class="wirelabel" text-anchor="start">zephyr_modules.txt  /  模块根与 CMake 入口目录</text>
+  <text x="1520" y="754" class="switchtext" text-anchor="start">zephyr/.config</text>
+  <text x="1519" y="795" class="note" text-anchor="start">CONFIG_APP_GREETING</text>
+  <text x="2048" y="641" class="wirelabel" text-anchor="start">build.ninja</text>
+  <text x="2048" y="668" class="note" text-anchor="start">目标、依赖及工具命令</text>
+  <text x="1555" y="879" class="switchtext" text-anchor="start">autoconf.h</text>
+  <text x="1555" y="905" class="note" text-anchor="start">开启时定义 CONFIG_APP_GREETING</text>
+  <text x="971" y="997" class="wirelabel" text-anchor="start">devicetree_generated.h</text>
+  <circle cx="1198" cy="1193" r="4.7" class="dot call"/>
+  <circle cx="1670" cy="1193" r="4.7" class="dot call"/>
+  <text x="1014" y="1182" class="calltext" text-anchor="start">调度编译</text>
+  <text x="1354" y="1182" class="calltext" text-anchor="start">调度归档</text>
+  <text x="1701" y="1182" class="calltext" text-anchor="start">调度链接</text>
+  <text x="938" y="1333" class="wirelabel" text-anchor="start">main.c.obj</text>
+  <text x="937" y="1395" class="wirelabel" text-anchor="start">greeting.c.obj</text>
+  <text x="936" y="1511" class="wirelabel" text-anchor="start">内核、驱动 .obj</text>
+  <text x="1355" y="1333" class="wirelabel" text-anchor="start">app/libapp.a</text>
+  <text x="1355" y="1395" class="wirelabel" text-anchor="start">app_greeting 的 .a</text>
+  <text x="1355" y="1511" class="wirelabel" text-anchor="start">Zephyr 各静态库</text>
+  <text x="1840" y="1333" class="wirelabel" text-anchor="start">zephyr/zephyr.elf</text>
+  <text x="54" y="1604" class="note" text-anchor="start">图中产物路径相对所选构建目录。两个生成头文件均位于 zephyr/include/generated/zephyr/。</text>
 </svg>
