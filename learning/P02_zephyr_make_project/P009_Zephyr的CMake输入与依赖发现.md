@@ -34,22 +34,9 @@ target_sources(app PRIVATE src/main.c)
 
 `find_package` 和 `target_sources` 都是 CMake 命令。第一行要求找到名为 Zephyr 的包，并把环境中的源码根作为查找提示。执行包的配置脚本后，Zephyr 已经准备了名为 `app` 的构建目标，最后一行才有地方登记 `src/main.c`。换一个板时，这三行可以原样保留。变化发生在 Zephyr 选入的那部分代码里。
 
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 22, "rankSpacing": 32, "wrappingWidth": 270}, "themeVariables": {"fontSize": "16px"}}}%%
-flowchart LR
-    A["samples/hello_world/CMakeLists.txt"]
-    A -->|"target_sources(app …)"| B["应用源码 src/main.c"]
-    A -->|"find_package(Zephyr …)"| C["Zephyr 构建脚本"]
-    D["BOARD=mps2/an386"] --> C
-    C -->|"板和 SoC 的配置"| E["zephyr/.config"]
-    C -->|"合并硬件描述"| F["zephyr/zephyr.dts"]
-    E -->|"CONFIG_UART_CMSDK_APB=y"| G["drivers/serial/uart_cmsdk_apb.c"]
-    B --> H["build.ninja 中的编译和链接任务"]
-    G --> H
-    H -->|"Ninja 执行任务"| I["zephyr/zephyr.elf"]
-    classDef result fill:#ecf6ef,stroke:#49765c,color:#152c1c
-    class I result
-```
+![从 BOARD、CONF_FILE、overlay 和工具链输入到真正的解析程序及固件](assets/p009-configuration-inputs.svg)
+
+`west build` 可以转交这些配置参数，直接运行 `cmake` 也可以提供它们。沿 `prj.conf` 看 Python 的 Kconfig 求值，再回到 CMake 如何使用 `.config`；沿设备树看预处理、binding 匹配和 C 宏生成。[Zephyr 构建系统](https://docs.zephyrproject.org/latest/build/cmake/index.html)
 
 看图中的串口分支。[drivers/serial/CMakeLists.txt](../../zephyr/drivers/serial/CMakeLists.txt) 有这样一行：
 

@@ -20,20 +20,9 @@ domains: [zephyr, cmake, tools]
 
 沿用 [P007 首次构建](P007_选择应用与硬件目标并构建.md) 的 UCRT64 归档路线。命令中的 `-S samples/hello_world` 指向应用，`-B build/learning-tools/first-ucrt-zip` 指定输出位置。以下文件名都从这个输出目录算起。用 west 或 P007 做过同一单镜像构建的读者也可以读自己的输出目录。
 
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 22, "rankSpacing": 32, "wrappingWidth": 270}, "themeVariables": {"fontSize": "16px"}}}%%
-flowchart LR
-    A["配置 hello_world"]
-    A -->|"写入"| B["CMakeCache.txt<br/>应用、板、SDK"]
-    B -->|"下次配置时读取"| A
-    A -->|"处理板和应用的输入"| C["zephyr/.config · 软件配置<br/>zephyr/zephyr.dts · 硬件描述"]
-    A -->|"配置成功后生成"| D["build.ninja · 构建规则<br/>compile_commands.json · 编译命令清单¹"]
-    D -->|"Ninja 按 build.ninja 执行编译、链接"| E["zephyr/zephyr.elf"]
-    classDef result fill:#ecf6ef,stroke:#49765c,color:#152c1c
-    class E result
-```
+![既有构建目录和新目录中，配置依赖、生成规则、编译和链接的去向](assets/p010-cache-and-reconfigure.svg)
 
-¹ 启用编译数据库导出时才有这份清单。本例已启用。
+本例启用了编译数据库导出。在同一目录修改 `prj.conf` 后，可从 Ninja 的重新生成命令追到新的 `.config`。只改已经入选的 `main.c` 时，先看该目标的编译与链接命令。
 
 沿图中的硬件描述打开 `zephyr/zephyr.dts`，搜索 `zephyr,console = &uart0;`，再找 `uart0: uart@40004000`。<span style="color:var(--typora-code-color-18794e, #18794e)">这两处把本次控制台连到了一个具体硬件地址</span>。
 

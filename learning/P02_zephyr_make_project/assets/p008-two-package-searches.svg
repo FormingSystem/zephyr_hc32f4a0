@@ -1,42 +1,115 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" role="img" aria-labelledby="title desc">
-<title id="title">Zephyr 源码包与 SDK 包是两次不同的查找</title>
-<desc id="desc">Zephyr 源码包与 SDK 包是两次不同的查找。原创教学示意；箭头与颜色含义见图内图例和正文。</desc>
-<defs>
-<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1769aa"/></marker>
-<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7540a0"/></marker>
-<marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#b45b13"/></marker>
-<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#217346"/></marker>
-<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#667080"/></marker>
-</defs>
-<rect width="760" height="100%" fill="#fff"/>
-<g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="16" fill="#243447">
-<rect x="20" y="25" width="320" height="70" rx="8" fill="#e8f2fc" stroke="#1769aa" stroke-width="1.5"/>
-<text x="180.0" y="54.0" text-anchor="middle" font-weight="700">应用 CMakeLists.txt</text>
-<text x="180.0" y="78.0" text-anchor="middle">find_package(Zephyr ...)</text>
-<rect x="420" y="25" width="320" height="100" rx="8" fill="#f1eafa" stroke="#7540a0" stroke-width="1.5"/>
-<text x="580.0" y="57.0" text-anchor="middle" font-weight="700">① Zephyr 包入口</text>
-<text x="580.0" y="81.0" text-anchor="middle">源码根/share/</text>
-<text x="580.0" y="105.0" text-anchor="middle">zephyr-package/cmake</text>
-<polyline points="340,60 420,60" fill="none" stroke="#7540a0" stroke-width="2" marker-end="url(#purple)"/>
-<rect x="420" y="200" width="320" height="100" rx="8" fill="#fff0df" stroke="#b45b13" stroke-width="1.5"/>
-<text x="580.0" y="232.0" text-anchor="middle" font-weight="700">② Zephyr-sdk 包入口</text>
-<text x="580.0" y="256.0" text-anchor="middle">SDK 根/cmake</text>
-<text x="580.0" y="280.0" text-anchor="middle">加载目标工具链规则</text>
-<polyline points="580,125 580,200" fill="none" stroke="#b45b13" stroke-width="2" marker-end="url(#orange)"/>
-<text x="405" y="168" text-anchor="start" fill="#b45b13">构建规则继续查找</text>
-<rect x="20" y="200" width="320" height="100" rx="8" fill="#e8f5ec" stroke="#217346" stroke-width="1.5"/>
-<text x="180.0" y="232.0" text-anchor="middle" font-weight="700">两份各自独立的定位信息</text>
-<text x="180.0" y="256.0" text-anchor="middle">注册记录 或 显式目录</text>
-<text x="180.0" y="280.0" text-anchor="middle">指定一个不会创建另一个</text>
-<polyline points="340,250 420,250" fill="none" stroke="#217346" stroke-width="2" marker-end="url(#green)"/>
-<text x="25" y="359" text-anchor="start">Zephyr_DIR 定位系统源码规则；SDK 根用于定位编译工具。</text>
-<text x="25" y="386" text-anchor="start">注册记录保存位置，不会下载源码、安装 SDK 或准备模块。</text>
-<line x1="24" y1="413" x2="48" y2="413" stroke="#1769aa"/>
-<text x="54" y="418" text-anchor="start">应用调用</text>
-<line x1="140" y1="413" x2="164" y2="413" stroke="#7540a0"/>
-<text x="170" y="418" text-anchor="start">源码包</text>
-<line x1="240" y1="413" x2="264" y2="413" stroke="#b45b13"/>
-<text x="270" y="418" text-anchor="start">SDK 包</text>
-<line x1="372" y1="413" x2="396" y2="413" stroke="#217346"/>
-<text x="402" y="418" text-anchor="start">定位方式</text>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2940" height="849" viewBox="0 0 2940 849">
+<title id="title">find_package(Zephyr) 先读哪份文件，ARM 编译器又在哪里选？</title><desc id="desc">跟一次 CMake 配置走到两个独立的查找点。左边的 Zephyr_DIR 指源码包配置目录，右边的 SDK 查找从目标工具需求出发。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2940" height="849" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">find_package(Zephyr) 先读哪份文件，ARM 编译器又在哪里选？</text>
+<text x="28" y="69" class="intro" text-anchor="start">跟一次 CMake 配置走到两个独立的查找点。左边的 Zephyr_DIR 指源码包配置目录，右边的 SDK 查找从目标工具需求出发。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
+<g transform="translate(0 112)">
+<path id="wire-app-pkg-0" class="net data" d="M625 134 H720" marker-end="url(#a-data)"/>
+<path id="wire-z-pkg-1" class="net data" d="M625 314 H652 V163 H720" marker-end="url(#a-data)"/>
+<path id="wire-pkg-host-2" class="net call" d="M1220 134 H1315" marker-end="url(#a-call)"/>
+<path id="wire-s-host-3" class="net data" d="M1220 343 H1242 q5 -9 10 0 H1263 V163 H1315" marker-end="url(#a-data)"/>
+<path id="wire-pkg-cross-4" class="net call" d="M1220 163 H1247 V494 H1315" marker-end="url(#a-call)"/>
+<path id="wire-x-cross-5" class="net data" d="M1220 523 H1315" marker-end="url(#a-data)"/>
+<path id="wire-host-gen-6" class="net data" d="M1795 148.5 H1822 V479.5 H1890" marker-end="url(#a-data)"/>
+<path id="wire-cross-gen-7" class="net data" d="M1795 508.5 H1890" marker-end="url(#a-data)"/>
+<path id="wire-b-gen-8" class="net data" d="M1795 679 H1822 V537.5 H1890" marker-end="url(#a-data)"/>
+<path id="wire-gen-cc-9" class="net data" d="M2320 508.5 H2415" marker-end="url(#a-data)"/>
+<g id="app"><rect x="25" y="50" width="600" height="110" rx="7" class="node file"/>
+<text x="42" y="80" class="name" text-anchor="start">应用 CMakeLists.txt</text>
+<text x="42" y="105" class="detail" text-anchor="start">find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})</text>
+<path d="M25 118h600" class="divider"/>
+<circle cx="625" cy="134" r="3.2" fill="#146876"/>
+<text x="614" y="139" class="pin data" text-anchor="end">包名及提示</text>
+</g>
+<g id="z"><rect x="105" y="206" width="520" height="134" rx="7" class="node file"/>
+<text x="122" y="236" class="name" text-anchor="start">本地 Zephyr 源码</text>
+<text x="122" y="261" class="detail" text-anchor="start">显式 Zephyr_DIR 指向 share/zephyr-package/cmake</text>
+<text x="122" y="285" class="detail" text-anchor="start">也可由源码提示或已有 CMake 包注册记录定位</text>
+<path d="M105 298h520" class="divider"/>
+<circle cx="625" cy="314" r="3.2" fill="#146876"/>
+<text x="614" y="319" class="pin data" text-anchor="end">源码包入口</text>
+</g>
+<g id="pkg"><rect x="720" y="50" width="500" height="139" rx="7" class="node tool"/>
+<text x="737" y="80" class="name" text-anchor="start">CMake 查找并执行 ZephyrConfig.cmake</text>
+<text x="737" y="105" class="detail" text-anchor="start">加载选定源码树的构建规则，开始板与工具配置</text>
+<path d="M720 118h500" class="divider"/>
+<circle cx="720" cy="134" r="3.2" fill="#146876"/>
+<text x="731" y="139" class="pin data" text-anchor="start">包名及提示</text>
+<circle cx="720" cy="163" r="3.2" fill="#146876"/>
+<text x="731" y="168" class="pin data" text-anchor="start">源码包入口</text>
+<circle cx="1220" cy="134" r="3.2" fill="#74468b"/>
+<text x="1209" y="139" class="pin call" text-anchor="end">SDK 路线</text>
+<circle cx="1220" cy="163" r="3.2" fill="#74468b"/>
+<text x="1209" y="168" class="pin call" text-anchor="end">独立工具链路线</text>
+</g>
+<g id="b"><rect x="1455" y="595" width="340" height="110" rx="7" class="node file"/>
+<text x="1472" y="625" class="name" text-anchor="start">BOARD=mps2/an386</text>
+<text x="1472" y="650" class="detail" text-anchor="start">板与 SoC 规则选用 Arm Cortex-M4</text>
+<path d="M1455 663h340" class="divider"/>
+<circle cx="1795" cy="679" r="3.2" fill="#146876"/>
+<text x="1784" y="684" class="pin data" text-anchor="end">目标架构</text>
+</g>
+<g id="s"><rect x="800" y="235" width="420" height="134" rx="7" class="node file"/>
+<text x="817" y="265" class="name" text-anchor="start">完整 SDK 或补齐 ARM 的 Minimal</text>
+<text x="817" y="290" class="detail" text-anchor="start">ZEPHYR_SDK_INSTALL_DIR 指向 SDK 根</text>
+<text x="817" y="314" class="detail" text-anchor="start">未显式指定时可使用已有 SDK 包发现记录</text>
+<path d="M800 327h420" class="divider"/>
+<circle cx="1220" cy="343" r="3.2" fill="#146876"/>
+<text x="1209" y="348" class="pin data" text-anchor="end">SDK 包入口</text>
+</g>
+<g id="host"><rect x="1315" y="26" width="480" height="163" rx="7" class="node tool"/>
+<text x="1332" y="56" class="name" text-anchor="start">FindHostTools.cmake 等规则查找 SDK</text>
+<text x="1332" y="81" class="detail" text-anchor="start">SDK 路线通过 Zephyr-sdk 包加载 SDK 根下的</text>
+<text x="1332" y="105" class="detail" text-anchor="start">cmake/Zephyr-sdkConfig.cmake，再按架构匹配工具</text>
+<path d="M1315 118h480" class="divider"/>
+<circle cx="1315" cy="134" r="3.2" fill="#74468b"/>
+<text x="1326" y="139" class="pin call" text-anchor="start">SDK 路线</text>
+<circle cx="1315" cy="163" r="3.2" fill="#146876"/>
+<text x="1326" y="168" class="pin data" text-anchor="start">SDK 包入口</text>
+<circle cx="1795" cy="148.5" r="3.2" fill="#146876"/>
+<text x="1784" y="153.5" class="pin data" text-anchor="end">SDK 工具位置</text>
+</g>
+<g id="x"><rect x="770" y="415" width="450" height="134" rx="7" class="node file"/>
+<text x="787" y="445" class="name" text-anchor="start">独立 ARM GNU 工具组件</text>
+<text x="787" y="470" class="detail" text-anchor="start">ZEPHYR_TOOLCHAIN_VARIANT=cross-compile</text>
+<text x="787" y="494" class="detail" text-anchor="start">CROSS_COMPILE 为工具路径的共同前缀</text>
+<path d="M770 507h450" class="divider"/>
+<circle cx="1220" cy="523" r="3.2" fill="#146876"/>
+<text x="1209" y="528" class="pin data" text-anchor="end">变体与前缀</text>
+</g>
+<g id="cross"><rect x="1315" y="410" width="480" height="139" rx="7" class="node tool"/>
+<text x="1332" y="440" class="name" text-anchor="start">CMake 执行 cross-compile 工具链规则</text>
+<text x="1332" y="465" class="detail" text-anchor="start">从给定前缀定位目标 gcc 等程序</text>
+<path d="M1315 478h480" class="divider"/>
+<circle cx="1315" cy="494" r="3.2" fill="#74468b"/>
+<text x="1326" y="499" class="pin call" text-anchor="start">独立工具链路线</text>
+<circle cx="1315" cy="523" r="3.2" fill="#146876"/>
+<text x="1326" y="528" class="pin data" text-anchor="start">变体与前缀</text>
+<circle cx="1795" cy="508.5" r="3.2" fill="#146876"/>
+<text x="1784" y="513.5" class="pin data" text-anchor="end">独立工具位置</text>
+</g>
+<g id="gen"><rect x="1890" y="395.5" width="430" height="168" rx="7" class="node tool"/>
+<text x="1907" y="425.5" class="name" text-anchor="start">CMake 写 build.ninja 与编译命令</text>
+<text x="1907" y="450.5" class="detail" text-anchor="start">绑定所选工具、目标参数以及实际源文件</text>
+<path d="M1890 463.5h430" class="divider"/>
+<circle cx="1890" cy="479.5" r="3.2" fill="#146876"/>
+<text x="1901" y="484.5" class="pin data" text-anchor="start">SDK 工具位置</text>
+<circle cx="1890" cy="508.5" r="3.2" fill="#146876"/>
+<text x="1901" y="513.5" class="pin data" text-anchor="start">独立工具位置</text>
+<circle cx="1890" cy="537.5" r="3.2" fill="#146876"/>
+<text x="1901" y="542.5" class="pin data" text-anchor="start">目标架构</text>
+<circle cx="2320" cy="508.5" r="3.2" fill="#146876"/>
+<text x="2309" y="513.5" class="pin data" text-anchor="end">实际命令</text>
+</g>
+<g id="cc"><rect x="2415" y="400.5" width="500" height="134" rx="7" class="node result"/>
+<text x="2432" y="430.5" class="name" text-anchor="start">compile_commands.json 中的一条记录</text>
+<text x="2432" y="455.5" class="detail" text-anchor="start">启用导出后可查编译器路径、-mcpu=cortex-m4、-mthumb</text>
+<text x="2432" y="479.5" class="detail" text-anchor="start">Ninja 按生成的规则启动对应程序</text>
+<path d="M2415 492.5h500" class="divider"/>
+<circle cx="2415" cy="508.5" r="3.2" fill="#146876"/>
+<text x="2426" y="513.5" class="pin data" text-anchor="start">实际命令</text>
+</g>
 </g></svg>

@@ -1,33 +1,125 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="190" viewBox="0 0 800 190" role="img" aria-labelledby="title desc"><title id="title">SDK 从下载到工程发现</title><desc id="desc">本章完成选包、下载校验、解压补装和核验，最后选择发现方式。完整应用配置在 P007 执行。</desc><defs>
-<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
-<marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b95309"/></marker>
-<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c3aed"/></marker>
-<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker>
-</defs><rect width="800" height="190" fill="#fff"/><g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#243447">
-<rect x="16" y="34" width="140" height="88" rx="7" fill="#edf4ff" stroke="#2563eb" stroke-width="1.5"/>
-<text x="86" y="62" font-weight="600" fill="#243447" text-anchor="middle">① 选包</text>
-<text x="86" y="84" font-weight="400" fill="#243447" text-anchor="middle">版本 / 主机</text>
-<text x="86" y="106" font-weight="400" fill="#243447" text-anchor="middle">GNU / 包含范围</text>
-<path d="M156 78h17" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#blue)"/>
-<rect x="173" y="34" width="140" height="88" rx="7" fill="#edf4ff" stroke="#2563eb" stroke-width="1.5"/>
-<text x="243" y="62" font-weight="600" fill="#243447" text-anchor="middle">② 下载、校验</text>
-<text x="243" y="84" font-weight="400" fill="#243447" text-anchor="middle">浏览器取附件</text>
-<text x="243" y="106" font-weight="400" fill="#243447" text-anchor="middle">核对 SHA256</text>
-<path d="M313 78h17" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#blue)"/>
-<rect x="330" y="34" width="140" height="88" rx="7" fill="#edf4ff" stroke="#2563eb" stroke-width="1.5"/>
-<text x="400" y="62" font-weight="600" fill="#243447" text-anchor="middle">③ 解压、补装</text>
-<text x="400" y="84" font-weight="400" fill="#243447" text-anchor="middle">7-Zip 解压</text>
-<text x="400" y="106" font-weight="400" fill="#243447" text-anchor="middle">Minimal 再补 ARM</text>
-<path d="M470 78h17" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#blue)"/>
-<rect x="487" y="34" width="140" height="88" rx="7" fill="#edf4ff" stroke="#2563eb" stroke-width="1.5"/>
-<text x="557" y="62" font-weight="600" fill="#243447" text-anchor="middle">④ 核验</text>
-<text x="557" y="84" font-weight="400" fill="#243447" text-anchor="middle">确认目录层级</text>
-<text x="557" y="106" font-weight="400" fill="#243447" text-anchor="middle">运行 GCC 查询</text>
-<path d="M627 78h17" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#blue)"/>
-<rect x="644" y="34" width="140" height="88" rx="7" fill="#edf8f0" stroke="#15804a" stroke-width="1.5"/>
-<text x="714" y="62" font-weight="600" fill="#243447" text-anchor="middle">⑤ 选择发现方式</text>
-<text x="714" y="84" font-weight="400" fill="#243447" text-anchor="middle">注册或显式路径</text>
-<text x="714" y="106" font-weight="400" fill="#243447" text-anchor="middle">P007 配置应用</text>
-<text x="18" y="154" font-weight="400" fill="#243447" text-anchor="start">蓝色箭头：准备顺序。绿色框：把已安装的工具交给后续工程配置。</text>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="4090" height="645" viewBox="0 0 4090 645">
+<title id="title">准备哪一包，CMake 最终能找到哪些工具？</title><desc id="desc">从所用 Zephyr 修订和主机平台出发。解包只提供文件，配置命令决定本次使用哪个目录。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="4090" height="645" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">准备哪一包，CMake 最终能找到哪些工具？</text>
+<text x="28" y="69" class="intro" text-anchor="start">从所用 Zephyr 修订和主机平台出发。解包只提供文件，配置命令决定本次使用哪个目录。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-src-rel-0" class="net data" d="M545 139 H640" marker-end="url(#a-data)"/>
+<path id="wire-rel-dl-1" class="net data" d="M1100 139 H1195" marker-end="url(#a-data)"/>
+<path id="wire-dl-full-2" class="net data" d="M1575 110 H1675" marker-end="url(#a-data)"/>
+<path id="wire-dl-min-3" class="net data" d="M1575 139 H1618 V266 H1670" marker-end="url(#a-data)"/>
+<path id="wire-dl-arm-4" class="net data" d="M1575 168 H1602 V460.5 H1730" marker-end="url(#a-data)"/>
+<path id="wire-full-sdk-5" class="net data" d="M2115 110 H2147 V237 H2235" marker-end="url(#a-data)"/>
+<path id="wire-min-sdk-6" class="net data" d="M2120 266 H2235" marker-end="url(#a-data)"/>
+<path id="wire-arm-sdk-7" class="net data" d="M2090 446 H2147 V295 H2235" marker-end="url(#a-data)"/>
+<path id="wire-arm-cross-8" class="net data" d="M2090 475 H2215" marker-end="url(#a-data)"/>
+<path id="wire-cross-bins-9" class="net data" d="M2735 475 H2762 V237 H2830" marker-end="url(#a-data)"/>
+<path id="wire-sdk-bins-10" class="net data" d="M2675 266 H2757 q5 -9 10 0 H2830" marker-end="url(#a-data)"/>
+<path id="wire-bins-cm-11" class="net data" d="M3360 251.5 H3455" marker-end="url(#a-data)"/>
+<g id="src"><rect x="25" y="55" width="520" height="110" rx="7" class="node file"/>
+<text x="42" y="85" class="name" text-anchor="start">Zephyr 修订与主机平台</text>
+<text x="42" y="110" class="detail" text-anchor="start">核对本修订支持的 SDK 版本、Windows/Linux 和 CPU 架构</text>
+<path d="M25 123h520" class="divider"/>
+<circle cx="545" cy="139" r="3.2" fill="#146876"/>
+<text x="534" y="144" class="pin data" text-anchor="end">版本、系统与架构</text>
+</g>
+<g id="rel"><rect x="640" y="31" width="460" height="134" rx="7" class="node file"/>
+<text x="657" y="61" class="name" text-anchor="start">对应版本的 SDK Release</text>
+<text x="657" y="86" class="detail" text-anchor="start">选择 GNU 全量包、Minimal 或单独的 ARM 工具组件</text>
+<text x="657" y="110" class="detail" text-anchor="start">同一发行版提供 sha256.sum</text>
+<path d="M640 123h460" class="divider"/>
+<circle cx="640" cy="139" r="3.2" fill="#146876"/>
+<text x="651" y="144" class="pin data" text-anchor="start">版本、系统与架构</text>
+<circle cx="1100" cy="139" r="3.2" fill="#146876"/>
+<text x="1089" y="144" class="pin data" text-anchor="end">附件与摘要</text>
+</g>
+<g id="dl"><rect x="1195" y="26" width="380" height="168" rx="7" class="node tool"/>
+<text x="1212" y="56" class="name" text-anchor="start">下载并校验附件</text>
+<text x="1212" y="81" class="detail" text-anchor="start">按文件名对照 sha256.sum，校验收到的归档</text>
+<path d="M1195 94h380" class="divider"/>
+<circle cx="1195" cy="139" r="3.2" fill="#146876"/>
+<text x="1206" y="144" class="pin data" text-anchor="start">附件与摘要</text>
+<circle cx="1575" cy="110" r="3.2" fill="#146876"/>
+<text x="1564" y="115" class="pin data" text-anchor="end">全量包</text>
+<circle cx="1575" cy="139" r="3.2" fill="#146876"/>
+<text x="1564" y="144" class="pin data" text-anchor="end">框架包</text>
+<circle cx="1575" cy="168" r="3.2" fill="#146876"/>
+<text x="1564" y="173" class="pin data" text-anchor="end">ARM 组件</text>
+</g>
+<g id="full"><rect x="1675" y="26" width="440" height="110" rx="7" class="node file"/>
+<text x="1692" y="56" class="name" text-anchor="start">GNU 全量包</text>
+<text x="1692" y="81" class="detail" text-anchor="start">解包到 SDK 根，核对 ARM 组件与 cmake/ 包入口</text>
+<path d="M1675 94h440" class="divider"/>
+<circle cx="1675" cy="110" r="3.2" fill="#146876"/>
+<text x="1686" y="115" class="pin data" text-anchor="start">全量包</text>
+<circle cx="2115" cy="110" r="3.2" fill="#146876"/>
+<text x="2104" y="115" class="pin data" text-anchor="end">完整 SDK 根</text>
+</g>
+<g id="min"><rect x="1670" y="182" width="450" height="110" rx="7" class="node file"/>
+<text x="1687" y="212" class="name" text-anchor="start">Minimal 包</text>
+<text x="1687" y="237" class="detail" text-anchor="start">含 SDK 框架与包入口，本例还需补齐 ARM GNU 组件</text>
+<path d="M1670 250h450" class="divider"/>
+<circle cx="1670" cy="266" r="3.2" fill="#146876"/>
+<text x="1681" y="271" class="pin data" text-anchor="start">框架包</text>
+<circle cx="2120" cy="266" r="3.2" fill="#146876"/>
+<text x="2109" y="271" class="pin data" text-anchor="end">SDK 包配置</text>
+</g>
+<g id="arm"><rect x="1730" y="362" width="360" height="139" rx="7" class="node file"/>
+<text x="1747" y="392" class="name" text-anchor="start">同版 arm-zephyr-eabi 组件</text>
+<text x="1747" y="417" class="detail" text-anchor="start">安装到 Minimal 对应位置，或独立解包</text>
+<path d="M1730 430h360" class="divider"/>
+<circle cx="1730" cy="460.5" r="3.2" fill="#146876"/>
+<text x="1741" y="465.5" class="pin data" text-anchor="start">ARM 组件</text>
+<circle cx="2090" cy="446" r="3.2" fill="#146876"/>
+<text x="2079" y="451" class="pin data" text-anchor="end">Minimal 补入的工具</text>
+<circle cx="2090" cy="475" r="3.2" fill="#146876"/>
+<text x="2079" y="480" class="pin data" text-anchor="end">独立解包的位置</text>
+</g>
+<g id="sdk"><rect x="2235" y="129" width="440" height="192" rx="7" class="node tool"/>
+<text x="2252" y="159" class="name" text-anchor="start">SDK 的 CMake 包</text>
+<text x="2252" y="184" class="detail" text-anchor="start">用 ZEPHYR_SDK_INSTALL_DIR 或已注册位置定位</text>
+<text x="2252" y="208" class="detail" text-anchor="start">读取 cmake/Zephyr-sdkConfig.cmake</text>
+<path d="M2235 221h440" class="divider"/>
+<circle cx="2235" cy="237" r="3.2" fill="#146876"/>
+<text x="2246" y="242" class="pin data" text-anchor="start">完整 SDK 根</text>
+<circle cx="2235" cy="266" r="3.2" fill="#146876"/>
+<text x="2246" y="271" class="pin data" text-anchor="start">SDK 包配置</text>
+<circle cx="2235" cy="295" r="3.2" fill="#146876"/>
+<text x="2246" y="300" class="pin data" text-anchor="start">Minimal 补入的工具</text>
+<circle cx="2675" cy="266" r="3.2" fill="#146876"/>
+<text x="2664" y="271" class="pin data" text-anchor="end">SDK 的 ARM 工具路径</text>
+</g>
+<g id="cross"><rect x="2215" y="367" width="520" height="134" rx="7" class="node tool"/>
+<text x="2232" y="397" class="name" text-anchor="start">Zephyr 的 cross-compile 规则</text>
+<text x="2232" y="422" class="detail" text-anchor="start">显式选择 ZEPHYR_TOOLCHAIN_VARIANT=cross-compile</text>
+<text x="2232" y="446" class="detail" text-anchor="start">CROSS_COMPILE 指到 bin 下带结尾横线的共同前缀</text>
+<path d="M2215 459h520" class="divider"/>
+<circle cx="2215" cy="475" r="3.2" fill="#146876"/>
+<text x="2226" y="480" class="pin data" text-anchor="start">独立解包的位置</text>
+<circle cx="2735" cy="475" r="3.2" fill="#146876"/>
+<text x="2724" y="480" class="pin data" text-anchor="end">工具前缀</text>
+</g>
+<g id="bins"><rect x="2830" y="129" width="530" height="163" rx="7" class="node tool"/>
+<text x="2847" y="159" class="name" text-anchor="start">本次选定的 ARM GNU 工具</text>
+<text x="2847" y="184" class="detail" text-anchor="start">验证 gcc -dumpmachine、--version，并查归档器和链接器</text>
+<text x="2847" y="208" class="detail" text-anchor="start">单组件还需有匹配的目标库，主机工具另外准备</text>
+<path d="M2830 221h530" class="divider"/>
+<circle cx="2830" cy="237" r="3.2" fill="#146876"/>
+<text x="2841" y="242" class="pin data" text-anchor="start">工具前缀</text>
+<circle cx="2830" cy="266" r="3.2" fill="#146876"/>
+<text x="2841" y="271" class="pin data" text-anchor="start">SDK 的 ARM 工具路径</text>
+<circle cx="3360" cy="251.5" r="3.2" fill="#146876"/>
+<text x="3349" y="256.5" class="pin data" text-anchor="end">实际工具及目标参数</text>
+</g>
+<g id="cm"><rect x="3455" y="143.5" width="610" height="134" rx="7" class="node result"/>
+<text x="3472" y="173.5" class="name" text-anchor="start">AN386 构建目录</text>
+<text x="3472" y="198.5" class="detail" text-anchor="start">在 CMakeCache.txt 核对所选目录</text>
+<text x="3472" y="222.5" class="detail" text-anchor="start">在 compile_commands.json 核对实际 gcc 和 -mcpu=cortex-m4</text>
+<path d="M3455 235.5h610" class="divider"/>
+<circle cx="3455" cy="251.5" r="3.2" fill="#146876"/>
+<text x="3466" y="256.5" class="pin data" text-anchor="start">实际工具及目标参数</text>
+</g>
 </g></svg>

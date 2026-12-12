@@ -1,0 +1,124 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="3385" height="910" viewBox="0 0 3385 910">
+<title id="title">复用同一构建目录时，一次改动会重跑配置还是只重编？</title><desc id="desc">从左端选择这次做的操作。每个 -B 目录有自己的缓存、生成规则、配置产物和目标文件。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="3385" height="910" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">复用同一构建目录时，一次改动会重跑配置还是只重编？</text>
+<text x="28" y="69" class="intro" text-anchor="start">从左端选择这次做的操作。每个 -B 目录有自己的缓存、生成规则、配置产物和目标文件。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
+<g transform="translate(0 112)">
+<path id="wire-first-cm-0" class="net data" d="M1060 110 H1103 V388 H1155" marker-end="url(#a-data)"/>
+<path id="wire-existing-cm-1" class="net data" d="M1060 266 H1087 V417 H1155" marker-end="url(#a-data)"/>
+<path id="wire-new-cm-2" class="net data" d="M1060 446 H1155" marker-end="url(#a-data)"/>
+<path id="wire-file-check-3" class="net data" d="M455 475 H482 V602 H620" marker-end="url(#a-data)"/>
+<path id="wire-build-check-4" class="net call" d="M455 631 H620" marker-end="url(#a-call)"/>
+<path id="wire-check-cm-5" class="net call" d="M990 602 H1087 V475 H1155" marker-end="url(#a-call)"/>
+<path id="wire-cm-rules-6" class="net data" d="M1535 431.5 H1630" marker-end="url(#a-data)"/>
+<path id="wire-rules-nj-7" class="net data" d="M2290 431.5 H2317 V602 H2385" marker-end="url(#a-data)"/>
+<path id="wire-check-nj-8" class="net call" d="M990 631 H2385" marker-end="url(#a-call)"/>
+<path id="wire-source-nj-9" class="net data" d="M2290 740 H2317 V660 H2385" marker-end="url(#a-data)"/>
+<path id="wire-nj-out-10" class="net data" d="M2825 631 H2920" marker-end="url(#a-data)"/>
+<g id="first"><rect x="550" y="26" width="510" height="110" rx="7" class="node cmd"/>
+<text x="567" y="56" class="name" text-anchor="start">首次配置 cmake -S … -B out -G Ninja</text>
+<text x="567" y="81" class="detail" text-anchor="start">输入应用、BOARD、工具链及可选配置文件</text>
+<path d="M550 94h510" class="divider"/>
+<circle cx="1060" cy="110" r="3.2" fill="#146876"/>
+<text x="1049" y="115" class="pin data" text-anchor="end">首次参数</text>
+</g>
+<g id="existing"><rect x="670" y="182" width="390" height="110" rx="7" class="node file"/>
+<text x="687" y="212" class="name" text-anchor="start">已配置的 out/CMakeCache.txt</text>
+<text x="687" y="237" class="detail" text-anchor="start">上次配置保存的源码目录、板与工具路径</text>
+<path d="M670 250h390" class="divider"/>
+<circle cx="1060" cy="266" r="3.2" fill="#146876"/>
+<text x="1049" y="271" class="pin data" text-anchor="end">同目录重配时的缓存</text>
+</g>
+<g id="new"><rect x="680" y="338" width="380" height="134" rx="7" class="node cmd"/>
+<text x="697" y="368" class="name" text-anchor="start">换应用、板或工具链时使用新的 -B</text>
+<text x="697" y="393" class="detail" text-anchor="start">例如 out/an386 与 out/hc32 独立</text>
+<text x="697" y="417" class="detail" text-anchor="start">新目录重新传入本次完整选择</text>
+<path d="M680 430h380" class="divider"/>
+<circle cx="1060" cy="446" r="3.2" fill="#146876"/>
+<text x="1049" y="451" class="pin data" text-anchor="end">新目录与新参数</text>
+</g>
+<g id="file"><rect x="25" y="391" width="430" height="110" rx="7" class="node file"/>
+<text x="42" y="421" class="name" text-anchor="start">被跟踪的配置输入已更新</text>
+<text x="42" y="446" class="detail" text-anchor="start">例如当前应用的 CMakeLists.txt 或 prj.conf</text>
+<path d="M25 459h430" class="divider"/>
+<circle cx="455" cy="475" r="3.2" fill="#146876"/>
+<text x="444" y="480" class="pin data" text-anchor="end">已跟踪配置依赖</text>
+</g>
+<g id="build"><rect x="175" y="547" width="280" height="110" rx="7" class="node cmd"/>
+<text x="192" y="577" class="name" text-anchor="start">cmake --build out</text>
+<text x="192" y="602" class="detail" text-anchor="start">读取已有构建目录及其后端选择</text>
+<path d="M175 615h280" class="divider"/>
+<circle cx="455" cy="631" r="3.2" fill="#74468b"/>
+<text x="444" y="636" class="pin call" text-anchor="end">启动后端</text>
+</g>
+<g id="check"><rect x="620" y="518" width="370" height="139" rx="7" class="node tool"/>
+<text x="637" y="548" class="name" text-anchor="start">Ninja 检查依赖和时间戳</text>
+<text x="637" y="573" class="detail" text-anchor="start">生成规则过期时运行 CMake 的重新生成命令</text>
+<path d="M620 586h370" class="divider"/>
+<circle cx="620" cy="602" r="3.2" fill="#146876"/>
+<text x="631" y="607" class="pin data" text-anchor="start">已跟踪配置依赖</text>
+<circle cx="620" cy="631" r="3.2" fill="#74468b"/>
+<text x="631" y="636" class="pin call" text-anchor="start">启动后端</text>
+<circle cx="990" cy="602" r="3.2" fill="#74468b"/>
+<text x="979" y="607" class="pin call" text-anchor="end">规则失效：重新配置</text>
+<circle cx="990" cy="631" r="3.2" fill="#74468b"/>
+<text x="979" y="636" class="pin call" text-anchor="end">规则有效：执行任务</text>
+</g>
+<g id="cm"><rect x="1155" y="280" width="380" height="221" rx="7" class="node tool"/>
+<text x="1172" y="310" class="name" text-anchor="start">CMake 配置与生成</text>
+<text x="1172" y="335" class="detail" text-anchor="start">执行工程规则，调用 Kconfig 与设备树工具</text>
+<text x="1172" y="359" class="detail" text-anchor="start">在当前目录写缓存、生成头与构建规则</text>
+<path d="M1155 372h380" class="divider"/>
+<circle cx="1155" cy="388" r="3.2" fill="#146876"/>
+<text x="1166" y="393" class="pin data" text-anchor="start">首次参数</text>
+<circle cx="1155" cy="417" r="3.2" fill="#146876"/>
+<text x="1166" y="422" class="pin data" text-anchor="start">同目录重配时的缓存</text>
+<circle cx="1155" cy="446" r="3.2" fill="#146876"/>
+<text x="1166" y="451" class="pin data" text-anchor="start">新目录与新参数</text>
+<circle cx="1155" cy="475" r="3.2" fill="#74468b"/>
+<text x="1166" y="480" class="pin call" text-anchor="start">规则失效：重新配置</text>
+<circle cx="1535" cy="431.5" r="3.2" fill="#146876"/>
+<text x="1524" y="436.5" class="pin data" text-anchor="end">本次生成文件</text>
+</g>
+<g id="rules"><rect x="1630" y="323.5" width="660" height="134" rx="7" class="node file"/>
+<text x="1647" y="353.5" class="name" text-anchor="start">当前目录中的构建证据</text>
+<text x="1647" y="378.5" class="detail" text-anchor="start">CMakeCache.txt 查已有选择，zephyr/.config 与 zephyr.dts 查生效值</text>
+<text x="1647" y="402.5" class="detail" text-anchor="start">build.ninja 列任务，开启导出时另有 compile_commands.json</text>
+<path d="M1630 415.5h660" class="divider"/>
+<circle cx="1630" cy="431.5" r="3.2" fill="#146876"/>
+<text x="1641" y="436.5" class="pin data" text-anchor="start">本次生成文件</text>
+<circle cx="2290" cy="431.5" r="3.2" fill="#146876"/>
+<text x="2279" y="436.5" class="pin data" text-anchor="end">build.ninja 与生成头</text>
+</g>
+<g id="source"><rect x="1930" y="656" width="360" height="110" rx="7" class="node file"/>
+<text x="1947" y="686" class="name" text-anchor="start">只改当前已入选的 src/main.c</text>
+<text x="1947" y="711" class="detail" text-anchor="start">改变源文件的内容</text>
+<path d="M1930 724h360" class="divider"/>
+<circle cx="2290" cy="740" r="3.2" fill="#146876"/>
+<text x="2279" y="745" class="pin data" text-anchor="end">源文件依赖</text>
+</g>
+<g id="nj"><rect x="2385" y="518" width="440" height="168" rx="7" class="node tool"/>
+<text x="2402" y="548" class="name" text-anchor="start">Ninja 执行过期的目标任务</text>
+<text x="2402" y="573" class="detail" text-anchor="start">编译器读源与生成头，归档器和链接器更新受影响的目标</text>
+<path d="M2385 586h440" class="divider"/>
+<circle cx="2385" cy="602" r="3.2" fill="#146876"/>
+<text x="2396" y="607" class="pin data" text-anchor="start">build.ninja 与生成头</text>
+<circle cx="2385" cy="631" r="3.2" fill="#74468b"/>
+<text x="2396" y="636" class="pin call" text-anchor="start">规则有效：执行任务</text>
+<circle cx="2385" cy="660" r="3.2" fill="#146876"/>
+<text x="2396" y="665" class="pin data" text-anchor="start">源文件依赖</text>
+<circle cx="2825" cy="631" r="3.2" fill="#146876"/>
+<text x="2814" y="636" class="pin data" text-anchor="end">对象与链接结果</text>
+</g>
+<g id="out"><rect x="2920" y="523" width="440" height="134" rx="7" class="node result"/>
+<text x="2937" y="553" class="name" text-anchor="start">对应构建目录的固件</text>
+<text x="2937" y="578" class="detail" text-anchor="start">zephyr/zephyr.elf 与 zephyr/zephyr.map</text>
+<text x="2937" y="602" class="detail" text-anchor="start">保留两套输出可逐项比较</text>
+<path d="M2920 615h440" class="divider"/>
+<circle cx="2920" cy="631" r="3.2" fill="#146876"/>
+<text x="2931" y="636" class="pin data" text-anchor="start">对象与链接结果</text>
+</g>
+</g></svg>
