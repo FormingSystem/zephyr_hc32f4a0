@@ -1,7 +1,7 @@
 # P013 13.4.1：检查组件仍被发现而源文件已关闭
 # 按正文前提选择本操作，不批量执行整个目录。
 # Windows UCRT64；只读检查组件关闭构建成功后的结果。
-cd /g/zephyr_practice/zephyr-main
+cd "$ZEPHYR_BASE"
 grep -F 'app_greeting' build/learning-tools/p006/component_hello-off/zephyr_modules.txt
 grep -F '# CONFIG_APP_GREETING is not set' build/learning-tools/p006/component_hello-off/zephyr/.config
 if grep -F 'greeting.c' build/learning-tools/p006/component_hello-off/compile_commands.json; then

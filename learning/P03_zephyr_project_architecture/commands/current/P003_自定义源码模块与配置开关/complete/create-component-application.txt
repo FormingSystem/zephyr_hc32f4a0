@@ -4,7 +4,7 @@
 # 本块在子shell中运行，任何失败立即停止；不会覆盖已存在的目标目录。
 (
 set -eu
-cd /g/zephyr_practice/zephyr-main
+cd "$ZEPHYR_BASE"
 if [ -e ../applications/component_hello ]; then
   printf '%s\n' '../applications/component_hello 已存在，请先阅读现有文件，不覆盖。' >&2
   exit 1
