@@ -8,5 +8,5 @@ export ZEPHYR_BASE="$PWD"
 west build -b mps2/an386 ../applications/component_hello \
   -d build/learning-tools/p006/component_hello-off \
   -- "-DEXTRA_ZEPHYR_MODULES=$PWD/../components/app_greeting" \
-  "-DEXTRA_CONF_FILE=$PWD/../applications/component_hello/off.conf" \
+  -DEXTRA_CONF_FILE=off.conf \
   -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
