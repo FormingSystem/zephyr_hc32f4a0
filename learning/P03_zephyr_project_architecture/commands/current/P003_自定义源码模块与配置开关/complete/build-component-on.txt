@@ -1,11 +1,13 @@
-# P013 13.3.1：构建启用 app_greeting 的应用
-# 起点为当前终端 ZEPHYR_BASE 指向的 Zephyr 源码根。
-# Windows UCRT64；前提：组件与应用创建步骤已完成；CMSIS、SDK、Python依赖齐全。
+# P003 3.3.1 在 UCRT64 中构建问候组件开启版
 cd "$ZEPHYR_BASE"
 source .venv/Scripts/activate
 export ZEPHYR_BASE="$PWD"
+
+# -b mps2/an386 由 west 转成 CMake 的 -DBOARD=mps2/an386，应用目录交给 -S。
+# -d 选择本次构建目录。west 配置时把它交给 -B，随后对同一目录执行 cmake --build。
+# -- 之后是 CMake 配置参数。EXTRA_ZEPHYR_MODULES 在清单项目根之外追加 app_greeting 根，CMSIS 仍由清单提供。
+# CMAKE_EXPORT_COMPILE_COMMANDS=ON 让 CMake 导出 compile_commands.json，可查 greeting.c 的实际编译命令。
 west build -b mps2/an386 ../applications/component_hello \
   -d build/learning-tools/p006/component_hello \
   -- "-DEXTRA_ZEPHYR_MODULES=$PWD/../components/app_greeting" \
   -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-# 默认west发现CMSIS；额外路径只追加app_greeting，不替换默认模块列表。
