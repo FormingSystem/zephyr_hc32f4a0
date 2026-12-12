@@ -1,0 +1,170 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="4195" height="674" viewBox="0 0 4195 674">
+<title id="title">从鼠标或键盘报告，一直追到屏幕传输完成</title><desc id="desc">两个输入线程各有报告队列。显示请求保存在共享队列，完成通知属于已提交的传输；单颗 CPU 按就绪状态执行这些软件。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="4195" height="674" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">从鼠标或键盘报告，一直追到屏幕传输完成</text>
+<text x="28" y="69" class="intro" text-anchor="start">两个输入线程各有报告队列。显示请求保存在共享队列，完成通知属于已提交的传输；单颗 CPU 按就绪状态执行这些软件。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
+<g transform="translate(0 112)">
+<path id="wire-m-mi-0" class="net data" d="M255 110 H350" marker-end="url(#a-data)"/>
+<path id="wire-k-ki-1" class="net data" d="M255 295 H350" marker-end="url(#a-data)"/>
+<path id="wire-mi-mq-2" class="net data" d="M660 110 H845" marker-end="url(#a-data)"/>
+<path id="wire-ki-kq-3" class="net data" d="M660 295 H845" marker-end="url(#a-data)"/>
+<path id="wire-mq-mt-4" class="net data" d="M1025 110 H1210" marker-end="url(#a-data)"/>
+<path id="wire-kq-kt-5" class="net data" d="M1025 295 H1137 q5 -9 10 0 H1210" marker-end="url(#a-data)"/>
+<path id="wire-sch-mt-6" class="net call" d="M1115 475 H1142 V139 H1210" marker-end="url(#a-call)"/>
+<path id="wire-sch-kt-7" class="net call" d="M1115 475 H1142 V324 H1210" marker-end="url(#a-call)"/>
+<path id="wire-mt-dq-8" class="net data" d="M1580 124.5 H1675" marker-end="url(#a-data)"/>
+<path id="wire-kt-dq-9" class="net data" d="M1580 309.5 H1607 V153.5 H1675" marker-end="url(#a-data)"/>
+<path id="wire-dq-dt-10" class="net data" d="M1955 139 H2050" marker-end="url(#a-data)"/>
+<path id="wire-sch-dt-11" class="net call" d="M1115 475 H1982 V168 H2050" marker-end="url(#a-call)"/>
+<path id="wire-dt-hw-12" class="net data" d="M2450 153.5 H2545" marker-end="url(#a-data)"/>
+<path id="wire-hw-irq-13" class="net call" d="M2865 153.5 H2960" marker-end="url(#a-call)"/>
+<path id="wire-irq-done-14" class="net data" d="M3240 153.5 H3335" marker-end="url(#a-data)"/>
+<path id="wire-done-next-15" class="net data" d="M3695 153.5 H3790" marker-end="url(#a-data)"/>
+<path id="wire-sch-next-16" class="net call" d="M1115 504 H3722 V182.5 H3790" marker-end="url(#a-call)"/>
+<circle cx="1142" cy="475" r="4" fill="#74468b"/>
+<circle cx="1142" cy="324" r="4" fill="#74468b"/>
+<g id="m"><rect x="25" y="26" width="230" height="110" rx="7" class="node file"/>
+<text x="42" y="56" class="name" text-anchor="start">鼠标接口收到报告</text>
+<text x="42" y="81" class="detail" text-anchor="start">控制器提供位移与按钮状态</text>
+<path d="M25 94h230" class="divider"/>
+<circle cx="255" cy="110" r="3.2" fill="#146876"/>
+<text x="244" y="115" class="pin data" text-anchor="end">报告与中断</text>
+</g>
+<g id="k"><rect x="45" y="211" width="210" height="110" rx="7" class="node file"/>
+<text x="62" y="241" class="name" text-anchor="start">键盘接口收到报告</text>
+<text x="62" y="266" class="detail" text-anchor="start">控制器提供按键报告</text>
+<path d="M45 279h210" class="divider"/>
+<circle cx="255" cy="295" r="3.2" fill="#146876"/>
+<text x="244" y="300" class="pin data" text-anchor="end">报告与中断</text>
+</g>
+<g id="mi"><rect x="350" y="26" width="310" height="110" rx="7" class="node tool"/>
+<text x="367" y="56" class="name" text-anchor="start">输入 ISR / 鼠标接收路径</text>
+<text x="367" y="81" class="detail" text-anchor="start">确认事件，保存鼠标数据</text>
+<path d="M350 94h310" class="divider"/>
+<circle cx="350" cy="110" r="3.2" fill="#146876"/>
+<text x="361" y="115" class="pin data" text-anchor="start">报告与中断</text>
+<circle cx="660" cy="110" r="3.2" fill="#146876"/>
+<text x="649" y="115" class="pin data" text-anchor="end">鼠标报告</text>
+</g>
+<g id="ki"><rect x="350" y="211" width="310" height="110" rx="7" class="node tool"/>
+<text x="367" y="241" class="name" text-anchor="start">输入 ISR / 键盘接收路径</text>
+<text x="367" y="266" class="detail" text-anchor="start">确认事件，保存按键数据</text>
+<path d="M350 279h310" class="divider"/>
+<circle cx="350" cy="295" r="3.2" fill="#146876"/>
+<text x="361" y="300" class="pin data" text-anchor="start">报告与中断</text>
+<circle cx="660" cy="295" r="3.2" fill="#146876"/>
+<text x="649" y="300" class="pin data" text-anchor="end">键盘报告</text>
+</g>
+<g id="mq"><rect x="845" y="26" width="180" height="110" rx="7" class="node reg"/>
+<text x="862" y="56" class="name" text-anchor="start">鼠标报告队列</text>
+<text x="862" y="81" class="detail" text-anchor="start">保留尚未消费的报告</text>
+<path d="M845 94h180" class="divider"/>
+<circle cx="845" cy="110" r="3.2" fill="#146876"/>
+<text x="856" y="115" class="pin data" text-anchor="start">鼠标报告</text>
+<circle cx="1025" cy="110" r="3.2" fill="#146876"/>
+<text x="1014" y="115" class="pin data" text-anchor="end">出队</text>
+</g>
+<g id="kq"><rect x="845" y="211" width="180" height="110" rx="7" class="node reg"/>
+<text x="862" y="241" class="name" text-anchor="start">键盘报告队列</text>
+<text x="862" y="266" class="detail" text-anchor="start">保留尚未消费的按键</text>
+<path d="M845 279h180" class="divider"/>
+<circle cx="845" cy="295" r="3.2" fill="#146876"/>
+<text x="856" y="300" class="pin data" text-anchor="start">键盘报告</text>
+<circle cx="1025" cy="295" r="3.2" fill="#146876"/>
+<text x="1014" y="300" class="pin data" text-anchor="end">出队</text>
+</g>
+<g id="mt"><rect x="1210" y="26" width="370" height="139" rx="7" class="node tool"/>
+<text x="1227" y="56" class="name" text-anchor="start">鼠标线程</text>
+<text x="1227" y="81" class="detail" text-anchor="start">等待鼠标队列；就绪并取得 CPU 后计算位置</text>
+<path d="M1210 94h370" class="divider"/>
+<circle cx="1210" cy="110" r="3.2" fill="#146876"/>
+<text x="1221" y="115" class="pin data" text-anchor="start">出队</text>
+<circle cx="1210" cy="139" r="3.2" fill="#74468b"/>
+<text x="1221" y="144" class="pin call" text-anchor="start">分配 CPU</text>
+<circle cx="1580" cy="124.5" r="3.2" fill="#146876"/>
+<text x="1569" y="129.5" class="pin data" text-anchor="end">位置更新</text>
+</g>
+<g id="kt"><rect x="1210" y="211" width="370" height="139" rx="7" class="node tool"/>
+<text x="1227" y="241" class="name" text-anchor="start">键盘线程</text>
+<text x="1227" y="266" class="detail" text-anchor="start">等待键盘队列；就绪并取得 CPU 后解释操作</text>
+<path d="M1210 279h370" class="divider"/>
+<circle cx="1210" cy="295" r="3.2" fill="#146876"/>
+<text x="1221" y="300" class="pin data" text-anchor="start">出队</text>
+<circle cx="1210" cy="324" r="3.2" fill="#74468b"/>
+<text x="1221" y="329" class="pin call" text-anchor="start">分配 CPU</text>
+<circle cx="1580" cy="309.5" r="3.2" fill="#146876"/>
+<text x="1569" y="314.5" class="pin data" text-anchor="end">按键动作</text>
+</g>
+<g id="dq"><rect x="1675" y="40.5" width="280" height="139" rx="7" class="node reg"/>
+<text x="1692" y="70.5" class="name" text-anchor="start">画面请求队列</text>
+<text x="1692" y="95.5" class="detail" text-anchor="start">保存画面请求或仍有效的缓冲引用</text>
+<path d="M1675 108.5h280" class="divider"/>
+<circle cx="1675" cy="124.5" r="3.2" fill="#146876"/>
+<text x="1686" y="129.5" class="pin data" text-anchor="start">位置更新</text>
+<circle cx="1675" cy="153.5" r="3.2" fill="#146876"/>
+<text x="1686" y="158.5" class="pin data" text-anchor="start">按键动作</text>
+<circle cx="1955" cy="139" r="3.2" fill="#146876"/>
+<text x="1944" y="144" class="pin data" text-anchor="end">待显示画面</text>
+</g>
+<g id="dt"><rect x="2050" y="31" width="400" height="163" rx="7" class="node tool"/>
+<text x="2067" y="61" class="name" text-anchor="start">显示线程</text>
+<text x="2067" y="86" class="detail" text-anchor="start">取到请求并获得 CPU 后组织像素，调用显示驱动</text>
+<text x="2067" y="110" class="detail" text-anchor="start">队列无请求时阻塞</text>
+<path d="M2050 123h400" class="divider"/>
+<circle cx="2050" cy="139" r="3.2" fill="#146876"/>
+<text x="2061" y="144" class="pin data" text-anchor="start">待显示画面</text>
+<circle cx="2050" cy="168" r="3.2" fill="#74468b"/>
+<text x="2061" y="173" class="pin call" text-anchor="start">分配 CPU</text>
+<circle cx="2450" cy="153.5" r="3.2" fill="#146876"/>
+<text x="2439" y="158.5" class="pin data" text-anchor="end">提交像素和长度</text>
+</g>
+<g id="hw"><rect x="2545" y="69.5" width="320" height="110" rx="7" class="node tool"/>
+<text x="2562" y="99.5" class="name" text-anchor="start">驱动 → DMA / 显示控制器</text>
+<text x="2562" y="124.5" class="detail" text-anchor="start">驱动提交缓冲和长度，硬件独立传输</text>
+<path d="M2545 137.5h320" class="divider"/>
+<circle cx="2545" cy="153.5" r="3.2" fill="#146876"/>
+<text x="2556" y="158.5" class="pin data" text-anchor="start">提交像素和长度</text>
+<circle cx="2865" cy="153.5" r="3.2" fill="#74468b"/>
+<text x="2854" y="158.5" class="pin call" text-anchor="end">完成中断</text>
+</g>
+<g id="irq"><rect x="2960" y="69.5" width="280" height="110" rx="7" class="node tool"/>
+<text x="2977" y="99.5" class="name" text-anchor="start">显示完成 ISR</text>
+<text x="2977" y="124.5" class="detail" text-anchor="start">确认对应完成事件，并通知等待者</text>
+<path d="M2960 137.5h280" class="divider"/>
+<circle cx="2960" cy="153.5" r="3.2" fill="#74468b"/>
+<text x="2971" y="158.5" class="pin call" text-anchor="start">完成中断</text>
+<circle cx="3240" cy="153.5" r="3.2" fill="#146876"/>
+<text x="3229" y="158.5" class="pin data" text-anchor="end">通知</text>
+</g>
+<g id="done"><rect x="3335" y="69.5" width="360" height="110" rx="7" class="node reg"/>
+<text x="3352" y="99.5" class="name" text-anchor="start">传输完成通知</text>
+<text x="3352" y="124.5" class="detail" text-anchor="start">给等待本次提交的线程，像素仍在数据缓冲中</text>
+<path d="M3335 137.5h360" class="divider"/>
+<circle cx="3335" cy="153.5" r="3.2" fill="#146876"/>
+<text x="3346" y="158.5" class="pin data" text-anchor="start">通知</text>
+<circle cx="3695" cy="153.5" r="3.2" fill="#146876"/>
+<text x="3684" y="158.5" class="pin data" text-anchor="end">唤醒条件</text>
+</g>
+<g id="next"><rect x="3790" y="69.5" width="380" height="139" rx="7" class="node result"/>
+<text x="3807" y="99.5" class="name" text-anchor="start">显示线程再次就绪</text>
+<text x="3807" y="124.5" class="detail" text-anchor="start">取得 CPU 后归还或复用缓冲，再取下一项请求</text>
+<path d="M3790 137.5h380" class="divider"/>
+<circle cx="3790" cy="153.5" r="3.2" fill="#146876"/>
+<text x="3801" y="158.5" class="pin data" text-anchor="start">唤醒条件</text>
+<circle cx="3790" cy="182.5" r="3.2" fill="#74468b"/>
+<text x="3801" y="187.5" class="pin call" text-anchor="start">取得 CPU</text>
+</g>
+<g id="sch"><rect x="755" y="367" width="360" height="163" rx="7" class="node tool"/>
+<text x="772" y="397" class="name" text-anchor="start">单核调度器</text>
+<text x="772" y="422" class="detail" text-anchor="start">按就绪状态与优先级选线程；阻塞让出 CPU</text>
+<text x="772" y="446" class="detail" text-anchor="start">各线程保留自己的 TCB 与栈</text>
+<path d="M755 459h360" class="divider"/>
+<circle cx="1115" cy="475" r="3.2" fill="#74468b"/>
+<text x="1104" y="480" class="pin call" text-anchor="end">分配 CPU</text>
+<circle cx="1115" cy="504" r="3.2" fill="#74468b"/>
+<text x="1104" y="509" class="pin call" text-anchor="end">取得 CPU</text>
+</g>
+</g></svg>

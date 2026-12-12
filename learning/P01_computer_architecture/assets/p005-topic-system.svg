@@ -1,1 +1,163 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="570" viewBox="0 0 760 570" role="img"><title>H743系统访问路径</title><desc>保留D1与D2相关角色，区分CPU紧耦合接口、缓存路径、DMA主设备与目标；省略D3及其他连接。</desc><defs><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#2563eb"/></marker><marker id="p" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#9333ea"/></marker></defs><rect width="760" height="570" fill="white"/><g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="16" fill="#172b4d"><rect x="20" y="20" width="720" height="274" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="36" y="48" fill="#172b4d">D1 域相关路径：CPU 与高带宽存储（简化）</text><rect x="42" y="77" width="170" height="66" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="54" y="102" fill="#172b4d">Cortex-M7</text><text x="54" y="126" fill="#172b4d">当前执行指令</text><rect x="292" y="77" width="174" height="66" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="304" y="102" fill="#172b4d">ITCM / DTCM</text><text x="304" y="126" fill="#172b4d">核侧紧耦合存储</text><path d="M212 109H292" fill="none" stroke="#2563eb" stroke-width="2"  marker-start="url(#b)" marker-end="url(#b)"/><text x="216" y="96" fill="#172b4d">核侧接口</text><rect x="42" y="196" width="170" height="66" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="54" y="221" fill="#172b4d">指令 / 数据缓存</text><path d="M127 143V196" fill="none" stroke="#2563eb" stroke-width="2"  marker-start="url(#b)" marker-end="url(#b)"/><rect x="292" y="196" width="174" height="66" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="304" y="221" fill="#172b4d">AXI互连</text><path d="M212 229H292" fill="none" stroke="#2563eb" stroke-width="2"  marker-start="url(#b)" marker-end="url(#b)"/><text x="216" y="216" fill="#172b4d">访问</text><rect x="548" y="196" width="166" height="66" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="560" y="221" fill="#172b4d">AXI SRAM</text><path d="M466 229H548" fill="none" stroke="#2563eb" stroke-width="2"  marker-start="url(#b)" marker-end="url(#b)"/><text x="480" y="216" fill="#172b4d">读写</text><rect x="20" y="335" width="720" height="150" rx="7" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="36" y="362" fill="#172b4d">D2 域相关路径：部分 DMA 与外设</text><rect x="42" y="391" width="170" height="66" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="54" y="416" fill="#172b4d">DMA1 / DMA2</text><text x="54" y="440" fill="#172b4d">独立发起访问</text><rect x="292" y="391" width="174" height="66" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="304" y="416" fill="#172b4d">AHB互连与桥</text><rect x="548" y="391" width="166" height="66" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="560" y="416" fill="#172b4d">串行外设等目标</text><path d="M212 424H292" fill="none" stroke="#2563eb" stroke-width="2"  marker-start="url(#b)" marker-end="url(#b)"/><path d="M466 424H548" fill="none" stroke="#2563eb" stroke-width="2"  marker-start="url(#b)" marker-end="url(#b)"/><path d="M380 262V391" fill="none" stroke="#2563eb" stroke-width="2"  marker-start="url(#b)" marker-end="url(#b)"/><text x="394" y="318" fill="#172b4d">跨域桥：核对发起者到目标的可达性</text><text x="24" y="518" fill="#172b4d">蓝色实线：选取的逻辑访问路径，不表示完整互连或固定传输延迟。</text><text x="24" y="546" fill="#172b4d">RCC 分别控制相关时钟与复位；省略 D3、其他主设备及目标。</text></g></svg>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2955" height="994" viewBox="0 0 2955 994">
+<title id="title">H743 的 CPU、DMA1/2 和 RCC 怎样分别接到内存与引脚？</title><desc id="desc">以 AXI SRAM、D2 SRAM、DTCM 与 GPIO 为对照。实线标出该事务的发起者和目标，紫色虚线给出使能和复用条件。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2955" height="994" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">H743 的 CPU、DMA1/2 和 RCC 怎样分别接到内存与引脚？</text>
+<text x="28" y="69" class="intro" text-anchor="start">以 AXI SRAM、D2 SRAM、DTCM 与 GPIO 为对照。实线标出该事务的发起者和目标，紫色虚线给出使能和复用条件。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
+<g transform="translate(0 112)">
+<path id="wire-cpu-tcm-0" class="net data" d="M800 549 H827 V266 H895" marker-end="url(#a-data)"/>
+<path id="wire-cpu-cache-1" class="net data" d="M800 578 H843 V436.5 H921.6666666666666" marker-end="url(#a-data)"/>
+<path id="wire-cpu-dma-2" class="net call" d="M800 607 H895" marker-end="url(#a-call)"/>
+<path id="wire-per-dma-3" class="net data" d="M800 795 H827 V636 H895" marker-end="url(#a-data)"/>
+<path id="wire-dma-d2-4" class="net data" d="M1325 607 H1368 V280.5 H1420" marker-end="url(#a-data)"/>
+<path id="wire-dma-no-5" class="net data" d="M1325 636 H1420" marker-end="url(#a-data)"/>
+<path id="wire-cache-axi-6" class="net data" d="M1311.6666666666665 422 H1352 V110 H1978.3333333333333" marker-end="url(#a-data)"/>
+<path id="wire-d2-axi-7" class="net data" d="M1840 266 H1867 V139 H1978.3333333333333" marker-end="url(#a-data)"/>
+<path id="wire-d2-s1-8" class="net data" d="M1840 295 H1935" marker-end="url(#a-data)"/>
+<path id="wire-axi-s2-9" class="net data" d="M2308.333333333333 124.5 H2490" marker-end="url(#a-data)"/>
+<path id="wire-cache-d3-10" class="net data" d="M1311.6666666666665 451 H1363 q5 -9 10 0 H1460" marker-end="url(#a-data)"/>
+<path id="wire-d3-gpio-11" class="net data" d="M1800 451 H1867 V657 H1952.5" marker-end="url(#a-data)"/>
+<path id="wire-rcc-gpio-12" class="net call" d="M335 780.5 H362 V686 H822 q5 -9 10 0 H1952.5" marker-end="url(#a-call)"/>
+<path id="wire-rcc-per-13" class="net call" d="M335 809.5 H430" marker-end="url(#a-call)"/>
+<path id="wire-per-gpio-14" class="net data" d="M800 824 H1867 V715 H1952.5" marker-end="url(#a-data)"/>
+<path id="wire-gpio-pin-15" class="net data" d="M2342.5 686 H2490" marker-end="url(#a-data)"/>
+<g id="cpu"><rect x="490" y="465" width="310" height="168" rx="7" class="node tool"/>
+<text x="507" y="495" class="name" text-anchor="start">D1 · Cortex-M7</text>
+<text x="507" y="520" class="detail" text-anchor="start">取指、加载、存储可走不同的核侧接口</text>
+<path d="M490 533h310" class="divider"/>
+<circle cx="800" cy="549" r="3.2" fill="#146876"/>
+<text x="789" y="554" class="pin data" text-anchor="end">TCM 指令或数据访问</text>
+<circle cx="800" cy="578" r="3.2" fill="#146876"/>
+<text x="789" y="583" class="pin data" text-anchor="end">AXI 访问</text>
+<circle cx="800" cy="607" r="3.2" fill="#74468b"/>
+<text x="789" y="612" class="pin call" text-anchor="end">设置并启动</text>
+</g>
+<g id="tcm"><rect x="895" y="182" width="420" height="110" rx="7" class="node reg"/>
+<text x="912" y="212" class="name" text-anchor="start">ITCM / DTCM</text>
+<text x="912" y="237" class="detail" text-anchor="start">经相应 TCM 接口访问，DTCM 基址 0x20000000</text>
+<path d="M895 250h420" class="divider"/>
+<circle cx="895" cy="266" r="3.2" fill="#146876"/>
+<text x="906" y="271" class="pin data" text-anchor="start">TCM 指令或数据访问</text>
+</g>
+<g id="cache"><rect x="921.6666666666666" y="338" width="390" height="139" rx="7" class="node tool"/>
+<text x="938.6666666666666" y="368" class="name" text-anchor="start">核侧 AXI 接口</text>
+<text x="938.6666666666666" y="393" class="detail" text-anchor="start">按区域属性使用或绕过 I-cache / D-cache</text>
+<path d="M921.6666666666666 406h390" class="divider"/>
+<circle cx="921.6666666666666" cy="436.5" r="3.2" fill="#146876"/>
+<text x="932.6666666666666" y="441.5" class="pin data" text-anchor="start">AXI 访问</text>
+<circle cx="1311.6666666666665" cy="422" r="3.2" fill="#146876"/>
+<text x="1300.6666666666665" y="427" class="pin data" text-anchor="end">地址、宽度与数据</text>
+<circle cx="1311.6666666666665" cy="451" r="3.2" fill="#146876"/>
+<text x="1300.6666666666665" y="456" class="pin data" text-anchor="end">到 D3 的外设事务</text>
+</g>
+<g id="dma"><rect x="895" y="523" width="430" height="139" rx="7" class="node tool"/>
+<text x="912" y="553" class="name" text-anchor="start">D2 · DMA1 / DMA2</text>
+<text x="912" y="578" class="detail" text-anchor="start">CPU 配置源、目地址与长度，DMA 自行发起总线事务</text>
+<path d="M895 591h430" class="divider"/>
+<circle cx="895" cy="607" r="3.2" fill="#74468b"/>
+<text x="906" y="612" class="pin call" text-anchor="start">设置并启动</text>
+<circle cx="895" cy="636" r="3.2" fill="#146876"/>
+<text x="906" y="641" class="pin data" text-anchor="start">待接收数据 / DMA 请求</text>
+<circle cx="1325" cy="607" r="3.2" fill="#146876"/>
+<text x="1314" y="612" class="pin data" text-anchor="end">源和目的事务</text>
+<circle cx="1325" cy="636" r="3.2" fill="#146876"/>
+<text x="1314" y="641" class="pin data" text-anchor="end">检查 DTCM 目标</text>
+</g>
+<g id="per"><rect x="430" y="711" width="370" height="139" rx="7" class="node reg"/>
+<text x="447" y="741" class="name" text-anchor="start">D2 · 串行外设等</text>
+<text x="447" y="766" class="detail" text-anchor="start">外设数据寄存器与 DMA 按请求交换数据</text>
+<path d="M430 779h370" class="divider"/>
+<circle cx="800" cy="795" r="3.2" fill="#146876"/>
+<text x="789" y="800" class="pin data" text-anchor="end">待接收数据 / DMA 请求</text>
+<circle cx="430" cy="809.5" r="3.2" fill="#74468b"/>
+<text x="441" y="814.5" class="pin call" text-anchor="start">外设时钟与复位</text>
+<circle cx="800" cy="824" r="3.2" fill="#146876"/>
+<text x="789" y="829" class="pin data" text-anchor="end">USART1 的 TX / RX 信号</text>
+</g>
+<g id="d2"><rect x="1420" y="182" width="420" height="139" rx="7" class="node tool"/>
+<text x="1437" y="212" class="name" text-anchor="start">D2 · AHB 互连</text>
+<text x="1437" y="237" class="detail" text-anchor="start">通往域内 SRAM 与外设，可经域间桥访问允许的目标</text>
+<path d="M1420 250h420" class="divider"/>
+<circle cx="1420" cy="280.5" r="3.2" fill="#146876"/>
+<text x="1431" y="285.5" class="pin data" text-anchor="start">源和目的事务</text>
+<circle cx="1840" cy="266" r="3.2" fill="#146876"/>
+<text x="1829" y="271" class="pin data" text-anchor="end">跨域访问</text>
+<circle cx="1840" cy="295" r="3.2" fill="#146876"/>
+<text x="1829" y="300" class="pin data" text-anchor="end">域内 SRAM 事务</text>
+</g>
+<g id="axi"><rect x="1978.3333333333333" y="26" width="330" height="139" rx="7" class="node tool"/>
+<text x="1995.3333333333333" y="56" class="name" text-anchor="start">D1 · AXI 互连</text>
+<text x="1995.3333333333333" y="81" class="detail" text-anchor="start">按发起端的可达路径与地址选择存储目标</text>
+<path d="M1978.3333333333333 94h330" class="divider"/>
+<circle cx="1978.3333333333333" cy="110" r="3.2" fill="#146876"/>
+<text x="1989.3333333333333" y="115" class="pin data" text-anchor="start">地址、宽度与数据</text>
+<circle cx="1978.3333333333333" cy="139" r="3.2" fill="#146876"/>
+<text x="1989.3333333333333" y="144" class="pin data" text-anchor="start">跨域访问</text>
+<circle cx="2308.333333333333" cy="124.5" r="3.2" fill="#146876"/>
+<text x="2297.333333333333" y="129.5" class="pin data" text-anchor="end">AXI SRAM 事务</text>
+</g>
+<g id="s1"><rect x="1935" y="211" width="460" height="110" rx="7" class="node reg"/>
+<text x="1952" y="241" class="name" text-anchor="start">D2 · SRAM1/2/3</text>
+<text x="1952" y="266" class="detail" text-anchor="start">SRAM1 从 0x30000000 开始，可放可达的 DMA 缓冲</text>
+<path d="M1935 279h460" class="divider"/>
+<circle cx="1935" cy="295" r="3.2" fill="#146876"/>
+<text x="1946" y="300" class="pin data" text-anchor="start">域内 SRAM 事务</text>
+</g>
+<g id="s2"><rect x="2490" y="40.5" width="440" height="110" rx="7" class="node reg"/>
+<text x="2507" y="70.5" class="name" text-anchor="start">D1 · AXI SRAM</text>
+<text x="2507" y="95.5" class="detail" text-anchor="start">从 0x24000000 开始；对可缓存缓冲还要交接所有权</text>
+<path d="M2490 108.5h440" class="divider"/>
+<circle cx="2490" cy="124.5" r="3.2" fill="#146876"/>
+<text x="2501" y="129.5" class="pin data" text-anchor="start">AXI SRAM 事务</text>
+</g>
+<g id="d3"><rect x="1460" y="367" width="340" height="110" rx="7" class="node tool"/>
+<text x="1477" y="397" class="name" text-anchor="start">通往 D3 的桥与 AHB4</text>
+<text x="1477" y="422" class="detail" text-anchor="start">CPU 对 GPIO 发起外设访问</text>
+<path d="M1460 435h340" class="divider"/>
+<circle cx="1460" cy="451" r="3.2" fill="#146876"/>
+<text x="1471" y="456" class="pin data" text-anchor="start">到 D3 的外设事务</text>
+<circle cx="1800" cy="451" r="3.2" fill="#146876"/>
+<text x="1789" y="456" class="pin data" text-anchor="end">引脚模式与复用寄存器</text>
+</g>
+<g id="rcc"><rect x="25" y="672.5" width="310" height="163" rx="7" class="node reg"/>
+<text x="42" y="702.5" class="name" text-anchor="start">时钟与复位配置</text>
+<text x="42" y="727.5" class="detail" text-anchor="start">使能 GPIO 所在总线与所需外设时钟</text>
+<text x="42" y="751.5" class="detail" text-anchor="start">外设内核时钟决定状态机速率</text>
+<path d="M25 764.5h310" class="divider"/>
+<circle cx="335" cy="780.5" r="3.2" fill="#74468b"/>
+<text x="324" y="785.5" class="pin call" text-anchor="end">GPIO 时钟</text>
+<circle cx="335" cy="809.5" r="3.2" fill="#74468b"/>
+<text x="324" y="814.5" class="pin call" text-anchor="end">外设时钟与复位</text>
+</g>
+<g id="gpio"><rect x="1952.5" y="549" width="390" height="192" rx="7" class="node reg"/>
+<text x="1969.5" y="579" class="name" text-anchor="start">D3 · GPIO 引脚单元</text>
+<text x="1969.5" y="604" class="detail" text-anchor="start">按 MODER 和 AFR 选择 GPIO 或外设复用</text>
+<text x="1969.5" y="628" class="detail" text-anchor="start">本章 USART1 示例使用 GPIO_AF7_USART1</text>
+<path d="M1952.5 641h390" class="divider"/>
+<circle cx="1952.5" cy="657" r="3.2" fill="#146876"/>
+<text x="1963.5" y="662" class="pin data" text-anchor="start">引脚模式与复用寄存器</text>
+<circle cx="1952.5" cy="686" r="3.2" fill="#74468b"/>
+<text x="1963.5" y="691" class="pin call" text-anchor="start">GPIO 时钟</text>
+<circle cx="1952.5" cy="715" r="3.2" fill="#146876"/>
+<text x="1963.5" y="720" class="pin data" text-anchor="start">USART1 的 TX / RX 信号</text>
+<circle cx="2342.5" cy="686" r="3.2" fill="#146876"/>
+<text x="2331.5" y="691" class="pin data" text-anchor="end">配置好的复用引脚</text>
+</g>
+<g id="pin"><rect x="2490" y="602" width="360" height="110" rx="7" class="node result"/>
+<text x="2507" y="632" class="name" text-anchor="start">板上 PA9 TX / PA10 RX</text>
+<text x="2507" y="657" class="detail" text-anchor="start">需要板级接线与正确复用，才能观察串口信号</text>
+<path d="M2490 670h360" class="divider"/>
+<circle cx="2490" cy="686" r="3.2" fill="#146876"/>
+<text x="2501" y="691" class="pin data" text-anchor="start">配置好的复用引脚</text>
+</g>
+<g id="no"><rect x="1420" y="528" width="350" height="134" rx="7" class="node result"/>
+<text x="1437" y="558" class="name" text-anchor="start">DMA1/2 目标若落在 DTCM</text>
+<text x="1437" y="583" class="detail" text-anchor="start">该主设备无法沿普通 AHB 路径访问此缓冲</text>
+<text x="1437" y="607" class="detail" text-anchor="start">改用可达 SRAM，并按缓存属性处理交接</text>
+<path d="M1420 620h350" class="divider"/>
+<circle cx="1420" cy="636" r="3.2" fill="#146876"/>
+<text x="1431" y="641" class="pin data" text-anchor="start">检查 DTCM 目标</text>
+</g>
+</g></svg>

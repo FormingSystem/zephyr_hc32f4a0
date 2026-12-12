@@ -1,0 +1,108 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="3420" height="622" viewBox="0 0 3420 622">
+<title id="title">IRQ40 如何从 NVIC 仲裁到真正的处理函数？</title><desc id="desc">教学数值：VTOR = 0x08000000。槽位地址、槽中读到的入口值、最终取指地址是三种不同的值。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="3420" height="622" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">IRQ40 如何从 NVIC 仲裁到真正的处理函数？</text>
+<text x="28" y="69" class="intro" text-anchor="start">教学数值：VTOR = 0x08000000。槽位地址、槽中读到的入口值、最终取指地址是三种不同的值。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
+<g transform="translate(0 112)">
+<path id="wire-event-gate-0" class="net data" d="M305 243 H400" marker-end="url(#a-data)"/>
+<path id="wire-gate-take-1" class="net call" d="M840 243 H935" marker-end="url(#a-call)"/>
+<path id="wire-take-addr-2" class="net data" d="M1325 228.5 H1420" marker-end="url(#a-data)"/>
+<path id="wire-base-addr-3" class="net data" d="M1325 413.5 H1347 q5 -9 10 0 H1368 V257.5 H1420" marker-end="url(#a-data)"/>
+<path id="wire-addr-tab-4" class="net data" d="M1780 243 H1875" marker-end="url(#a-data)"/>
+<path id="wire-tab-isr-5" class="net data" d="M2375 243 H2397 q5 -9 10 0 H2470" marker-end="url(#a-data)"/>
+<path id="wire-take-frame-6" class="net call" d="M1325 257.5 H1352 V437.5 H1935" marker-end="url(#a-call)"/>
+<path id="wire-frame-ret-7" class="net data" d="M2345 423 H2402 V110 H2985" marker-end="url(#a-data)"/>
+<path id="wire-isr-ret-8" class="net call" d="M2890 257.5 H2917 V139 H2985" marker-end="url(#a-call)"/>
+<path id="wire-frame-isr-9" class="net data" d="M2345 452 H2418 V272 H2470" marker-end="url(#a-data)"/>
+<g id="event"><rect x="25" y="159" width="280" height="110" rx="7" class="node file"/>
+<text x="42" y="189" class="name" text-anchor="start">外设事件</text>
+<text x="42" y="214" class="detail" text-anchor="start">外设状态与本地中断使能产生请求</text>
+<path d="M25 227h280" class="divider"/>
+<circle cx="305" cy="243" r="3.2" fill="#146876"/>
+<text x="294" y="248" class="pin data" text-anchor="end">IRQ 请求</text>
+</g>
+<g id="gate"><rect x="400" y="159" width="440" height="110" rx="7" class="node reg"/>
+<text x="417" y="189" class="name" text-anchor="start">NVIC 与当前 CPU 状态</text>
+<text x="417" y="214" class="detail" text-anchor="start">挂起、使能、优先级、屏蔽与当前异常共同决定能否接受</text>
+<path d="M400 227h440" class="divider"/>
+<circle cx="400" cy="243" r="3.2" fill="#146876"/>
+<text x="411" y="248" class="pin data" text-anchor="start">IRQ 请求</text>
+<circle cx="840" cy="243" r="3.2" fill="#74468b"/>
+<text x="829" y="248" class="pin call" text-anchor="end">允许进入</text>
+</g>
+<g id="take"><rect x="935" y="144.5" width="390" height="139" rx="7" class="node tool"/>
+<text x="952" y="174.5" class="name" text-anchor="start">接受外部 IRQ40</text>
+<text x="952" y="199.5" class="detail" text-anchor="start">外部编号从异常号 16 开始，40 + 16 = 56</text>
+<path d="M935 212.5h390" class="divider"/>
+<circle cx="935" cy="243" r="3.2" fill="#74468b"/>
+<text x="946" y="248" class="pin call" text-anchor="start">允许进入</text>
+<circle cx="1325" cy="228.5" r="3.2" fill="#146876"/>
+<text x="1314" y="233.5" class="pin data" text-anchor="end">异常号 56</text>
+<circle cx="1325" cy="257.5" r="3.2" fill="#74468b"/>
+<text x="1314" y="262.5" class="pin call" text-anchor="end">异常进入</text>
+</g>
+<g id="base"><rect x="1045" y="329.5" width="280" height="110" rx="7" class="node reg"/>
+<text x="1062" y="359.5" class="name" text-anchor="start">VTOR = 0x08000000</text>
+<text x="1062" y="384.5" class="detail" text-anchor="start">当前向量表的基址</text>
+<path d="M1045 397.5h280" class="divider"/>
+<circle cx="1325" cy="413.5" r="3.2" fill="#146876"/>
+<text x="1314" y="418.5" class="pin data" text-anchor="end">表基址</text>
+</g>
+<g id="addr"><rect x="1420" y="144.5" width="360" height="139" rx="7" class="node tool"/>
+<text x="1437" y="174.5" class="name" text-anchor="start">计算槽位</text>
+<text x="1437" y="199.5" class="detail" text-anchor="start">56 × 4 = 0xE0，地址为 0x080000E0</text>
+<path d="M1420 212.5h360" class="divider"/>
+<circle cx="1420" cy="228.5" r="3.2" fill="#146876"/>
+<text x="1431" y="233.5" class="pin data" text-anchor="start">异常号 56</text>
+<circle cx="1420" cy="257.5" r="3.2" fill="#146876"/>
+<text x="1431" y="262.5" class="pin data" text-anchor="start">表基址</text>
+<circle cx="1780" cy="243" r="3.2" fill="#146876"/>
+<text x="1769" y="248" class="pin data" text-anchor="end">32 位读地址</text>
+</g>
+<g id="tab"><rect x="1875" y="135" width="500" height="134" rx="7" class="node reg"/>
+<text x="1892" y="165" class="name" text-anchor="start">向量表槽中的 32 位值</text>
+<text x="1892" y="190" class="detail" text-anchor="start">假设该字为 0x08001235</text>
+<text x="1892" y="214" class="detail" text-anchor="start">本章配套 startup.S 的外部槽实际填 Default_Handler</text>
+<path d="M1875 227h500" class="divider"/>
+<circle cx="1875" cy="243" r="3.2" fill="#146876"/>
+<text x="1886" y="248" class="pin data" text-anchor="start">32 位读地址</text>
+<circle cx="2375" cy="243" r="3.2" fill="#146876"/>
+<text x="2364" y="248" class="pin data" text-anchor="end">入口值</text>
+</g>
+<g id="frame"><rect x="1935" y="315" width="410" height="163" rx="7" class="node reg"/>
+<text x="1952" y="345" class="name" text-anchor="start">硬件保存被打断现场</text>
+<text x="1952" y="370" class="detail" text-anchor="start">基本帧含 r0–r3、r12、LR、PC、xPSR</text>
+<text x="1952" y="394" class="detail" text-anchor="start">异常进入还将 EXC_RETURN 放入处理函数的 LR</text>
+<path d="M1935 407h410" class="divider"/>
+<circle cx="1935" cy="437.5" r="3.2" fill="#74468b"/>
+<text x="1946" y="442.5" class="pin call" text-anchor="start">异常进入</text>
+<circle cx="2345" cy="423" r="3.2" fill="#146876"/>
+<text x="2334" y="428" class="pin data" text-anchor="end">已保存现场</text>
+<circle cx="2345" cy="452" r="3.2" fill="#146876"/>
+<text x="2334" y="457" class="pin data" text-anchor="end">LR 中的 EXC_RETURN</text>
+</g>
+<g id="isr"><rect x="2470" y="135" width="420" height="163" rx="7" class="node tool"/>
+<text x="2487" y="165" class="name" text-anchor="start">从 0x08001234 取 Thumb 指令</text>
+<text x="2487" y="190" class="detail" text-anchor="start">入口值最低位给 Thumb 状态，代码地址按半字对齐</text>
+<text x="2487" y="214" class="detail" text-anchor="start">处理完中断来源，以 EXC_RETURN 启动异常返回</text>
+<path d="M2470 227h420" class="divider"/>
+<circle cx="2470" cy="243" r="3.2" fill="#146876"/>
+<text x="2481" y="248" class="pin data" text-anchor="start">入口值</text>
+<circle cx="2890" cy="257.5" r="3.2" fill="#74468b"/>
+<text x="2879" y="262.5" class="pin call" text-anchor="end">EXC_RETURN</text>
+<circle cx="2470" cy="272" r="3.2" fill="#146876"/>
+<text x="2481" y="277" class="pin data" text-anchor="start">LR 中的 EXC_RETURN</text>
+</g>
+<g id="ret"><rect x="2985" y="26" width="410" height="139" rx="7" class="node result"/>
+<text x="3002" y="56" class="name" text-anchor="start">异常返回</text>
+<text x="3002" y="81" class="detail" text-anchor="start">处理完来源，用 EXC_RETURN 恢复相应栈上现场</text>
+<path d="M2985 94h410" class="divider"/>
+<circle cx="2985" cy="110" r="3.2" fill="#146876"/>
+<text x="2996" y="115" class="pin data" text-anchor="start">已保存现场</text>
+<circle cx="2985" cy="139" r="3.2" fill="#74468b"/>
+<text x="2996" y="144" class="pin call" text-anchor="start">EXC_RETURN</text>
+</g>
+</g></svg>

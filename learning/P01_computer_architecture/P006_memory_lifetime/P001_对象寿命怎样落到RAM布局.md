@@ -18,7 +18,7 @@ domains: [computer-architecture, embedded]
 
 ![Flash初始值与RAM静态对象堆栈之间的初始化关系](../assets/p006-topic-lifetime.svg)
 
-**图例**　箭头描述分配、初始化或执行关系，不表示这些动作同时发生。
+**读图**　从链接脚本追静态对象的地址，再从复位代码追 .data 的初值与 .bss 的零。函数调用沿 SP 使用栈，动态分配沿分配器取得可用区间，两者的归还条件各在对应端点。
 
 - **SP**（Stack Pointer，栈指针），指示当前栈位置。
 - `.data`、`.bss` 是常见段名。

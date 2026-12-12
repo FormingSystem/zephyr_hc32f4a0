@@ -1,0 +1,385 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="5855" height="1227" viewBox="0 0 5855 1227">
+<title id="title">H743 工程从镜像到引脚，以及改用中断、DMA 与线程时要接入的路径</title><desc id="desc">先走 labs/main.c 的 PC13 → PB0 轮询实线。标有“独立例”的入口是后续章节推演的另一套配置，三个例子共用同一套地址、向量、寄存器和 CPU 上下文知识。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="5855" height="1227" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">H743 工程从镜像到引脚，以及改用中断、DMA 与线程时要接入的路径</text>
+<text x="28" y="69" class="intro" text-anchor="start">先走 labs/main.c 的 PC13 → PB0 轮询实线。标有“独立例”的入口是后续章节推演的另一套配置，三个例子共用同一套地址、向量、寄存器和 CPU 上下文知识。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text><path class="net config" d="M387 93h35" marker-end="url(#a-config)"/><text x="432" y="98" class="key" text-anchor="start">开关求值结果</text>
+<g transform="translate(0 112)">
+<path id="wire-src-cc-0" class="net data" d="M495 482.5 H630" marker-end="url(#a-data)"/>
+<path id="wire-flags-cc-1" class="net data" d="M495 1027.5 H522 V511.5 H630" marker-end="url(#a-data)"/>
+<path id="wire-st-obj-2" class="net data" d="M495 871.5 H517 q5 -9 10 0 H620" marker-end="url(#a-data)"/>
+<path id="wire-flags-obj-3" class="net data" d="M495 1056.5 H538 V900.5 H620" marker-end="url(#a-data)"/>
+<path id="wire-cc-ld-4" class="net data" d="M970 497 H1077 V633.5 H1145" marker-end="url(#a-data)"/>
+<path id="wire-obj-ld-5" class="net data" d="M1020 871.5 H1077 V662.5 H1145" marker-end="url(#a-data)"/>
+<path id="wire-scr-ld-6" class="net data" d="M1050 691.5 H1072 q5 -9 10 0 H1145" marker-end="url(#a-data)"/>
+<path id="wire-ld-deb-7" class="net data" d="M1565 648 H1660" marker-end="url(#a-data)"/>
+<path id="wire-obj-deb-8" class="net data" d="M1020 900.5 H1608 V677 H1660" marker-end="url(#a-data)"/>
+<path id="wire-ld-load-9" class="net data" d="M1565 677 H1592 V857 H1603 q5 -9 10 0 H1750" marker-end="url(#a-data)"/>
+<path id="wire-boot-reset-10" class="net data" d="M2160 468 H2255" marker-end="url(#a-data)"/>
+<path id="wire-load-reset-11" class="net data" d="M2070 857 H2187 V497 H2255" marker-end="url(#a-data)"/>
+<path id="wire-reset-crt-12" class="net call" d="M2535 482.5 H2630" marker-end="url(#a-call)"/>
+<path id="wire-crt-ram-13" class="net data" d="M3100 468 H3640" marker-end="url(#a-data)"/>
+<path id="wire-crt-init-14" class="net call" d="M3100 497 H3127 V862 H3195" marker-end="url(#a-call)"/>
+<path id="wire-init-idr-15" class="net call" d="M3515 833 H3542 V624 H3610" marker-end="url(#a-call)"/>
+<path id="wire-pc-idr-16" class="net data" d="M3515 653 H3537 q5 -9 10 0 H3610" marker-end="url(#a-data)"/>
+<path id="wire-idr-exec-17" class="net data" d="M4060 638.5 H4082 q5 -9 10 0 H4155" marker-end="url(#a-data)"/>
+<path id="wire-ram-exec-18" class="net data" d="M4030 468 H4087 V667.5 H4155" marker-end="url(#a-data)"/>
+<path id="wire-init-exec-19" class="net call" d="M3515 862 H4087 V696.5 H4155" marker-end="url(#a-call)"/>
+<path id="wire-exec-wr-20" class="net data" d="M4525 653 H4640" marker-end="url(#a-data)"/>
+<path id="wire-init-pad-21" class="net call" d="M3515 891 H5047 V624 H5115" marker-end="url(#a-call)"/>
+<path id="wire-wr-pad-22" class="net data" d="M5000 653 H5042 q5 -9 10 0 H5115" marker-end="url(#a-data)"/>
+<path id="wire-pad-led-23" class="net data" d="M5435 638.5 H5530" marker-end="url(#a-data)"/>
+<path id="wire-exec-loop-24" class="net call" d="M4525 682 H4552 V809 H4620" marker-end="url(#a-call)"/>
+<path id="wire-other-evt-25" class="net config" d="M1865 134 H1960" marker-end="url(#a-config)"/>
+<path id="wire-evt-irq-26" class="net data" d="M2370 134 H2465" marker-end="url(#a-data)"/>
+<path id="wire-table-irq-27" class="net data" d="M2370 314 H2397 V163 H2465" marker-end="url(#a-data)"/>
+<path id="wire-irq-isr-28" class="net data" d="M3005 148.5 H3100" marker-end="url(#a-data)"/>
+<path id="wire-isr-q-29" class="net data" d="M3480 148.5 H3575" marker-end="url(#a-data)"/>
+<path id="wire-q-buf-30" class="net data" d="M3995 148.5 H4090" marker-end="url(#a-data)"/>
+<path id="wire-buf-dma-31" class="net data" d="M4530 148.5 H4625" marker-end="url(#a-data)"/>
+<path id="wire-dma-done-32" class="net data" d="M4995 148.5 H5090" marker-end="url(#a-data)"/>
+<path id="wire-bad-fault-33" class="net data" d="M415 134 H510" marker-end="url(#a-data)"/>
+<path id="wire-fault-sym-34" class="net data" d="M940 134 H1035" marker-end="url(#a-data)"/>
+<path id="wire-felf-sym-35" class="net data" d="M940 290 H967 V163 H1035" marker-end="url(#a-data)"/>
+<g id="src"><rect x="65" y="374.5" width="430" height="134" rx="7" class="node file"/>
+<text x="82" y="404.5" class="name" text-anchor="start">labs/main.c</text>
+<text x="82" y="429.5" class="detail" text-anchor="start">initial_value = 7，loop_count 为零初始化</text>
+<text x="82" y="453.5" class="detail" text-anchor="start">main 调用 gpio_init 后反复读取 PC13</text>
+<path d="M65 466.5h430" class="divider"/>
+<circle cx="495" cy="482.5" r="3.2" fill="#146876"/>
+<text x="484" y="487.5" class="pin data" text-anchor="end">C 源码与头文件</text>
+</g>
+<g id="flags"><rect x="25" y="943.5" width="470" height="139" rx="7" class="node cmd"/>
+<text x="42" y="973.5" class="name" text-anchor="start">主机上的 Arm GCC 驱动</text>
+<text x="42" y="998.5" class="detail" text-anchor="start">-mcpu=cortex-m7 -mthumb -mfloat-abi=soft</text>
+<path d="M25 1011.5h470" class="divider"/>
+<circle cx="495" cy="1027.5" r="3.2" fill="#146876"/>
+<text x="484" y="1032.5" class="pin data" text-anchor="end">目标和选项</text>
+<circle cx="495" cy="1056.5" r="3.2" fill="#146876"/>
+<text x="484" y="1061.5" class="pin data" text-anchor="end">汇编目标</text>
+</g>
+<g id="cc"><rect x="630" y="374.5" width="340" height="163" rx="7" class="node tool"/>
+<text x="647" y="404.5" class="name" text-anchor="start">预处理 → 编译 → 汇编</text>
+<text x="647" y="429.5" class="detail" text-anchor="start">展开包含与宏，选择 Thumb 指令并编码</text>
+<text x="647" y="453.5" class="detail" text-anchor="start">可分别保留 .i、.s、.o</text>
+<path d="M630 466.5h340" class="divider"/>
+<circle cx="630" cy="482.5" r="3.2" fill="#146876"/>
+<text x="641" y="487.5" class="pin data" text-anchor="start">C 源码与头文件</text>
+<circle cx="630" cy="511.5" r="3.2" fill="#146876"/>
+<text x="641" y="516.5" class="pin data" text-anchor="start">目标和选项</text>
+<circle cx="970" cy="497" r="3.2" fill="#146876"/>
+<text x="959" y="502" class="pin data" text-anchor="end">main.o</text>
+</g>
+<g id="st"><rect x="35" y="763.5" width="460" height="134" rx="7" class="node file"/>
+<text x="52" y="793.5" class="name" text-anchor="start">labs/startup.S</text>
+<text x="52" y="818.5" class="detail" text-anchor="start">向量表首项 __stack_top，第二项 Reset_Handler</text>
+<text x="52" y="842.5" class="detail" text-anchor="start">启动汇编用 bl main 引用 C 函数</text>
+<path d="M35 855.5h460" class="divider"/>
+<circle cx="495" cy="871.5" r="3.2" fill="#146876"/>
+<text x="484" y="876.5" class="pin data" text-anchor="end">启动文件</text>
+</g>
+<g id="obj"><rect x="620" y="763.5" width="400" height="163" rx="7" class="node tool"/>
+<text x="637" y="793.5" class="name" text-anchor="start">处理启动汇编</text>
+<text x="637" y="818.5" class="detail" text-anchor="start">生成向量表和机器码</text>
+<text x="637" y="842.5" class="detail" text-anchor="start">为 bl main 留下 R_ARM_THM_CALL 重定位</text>
+<path d="M620 855.5h400" class="divider"/>
+<circle cx="620" cy="871.5" r="3.2" fill="#146876"/>
+<text x="631" y="876.5" class="pin data" text-anchor="start">启动文件</text>
+<circle cx="620" cy="900.5" r="3.2" fill="#146876"/>
+<text x="631" y="905.5" class="pin data" text-anchor="start">汇编目标</text>
+<circle cx="1020" cy="871.5" r="3.2" fill="#146876"/>
+<text x="1009" y="876.5" class="pin data" text-anchor="end">startup.o</text>
+<circle cx="1020" cy="900.5" r="3.2" fill="#146876"/>
+<text x="1009" y="905.5" class="pin data" text-anchor="end">启动目标文件</text>
+</g>
+<g id="scr"><rect x="590" y="583.5" width="460" height="134" rx="7" class="node file"/>
+<text x="607" y="613.5" class="name" text-anchor="start">labs/minimal.ld</text>
+<text x="607" y="638.5" class="detail" text-anchor="start">FLASH 起于 0x08000000，RAM 起于 0x20000000</text>
+<text x="607" y="662.5" class="detail" text-anchor="start">定义段位置、栈顶和 .data 的加载地址</text>
+<path d="M590 675.5h460" class="divider"/>
+<circle cx="1050" cy="691.5" r="3.2" fill="#146876"/>
+<text x="1039" y="696.5" class="pin data" text-anchor="end">段布局和符号定义</text>
+</g>
+<g id="ld"><rect x="1145" y="525.5" width="420" height="192" rx="7" class="node tool"/>
+<text x="1162" y="555.5" class="name" text-anchor="start">链接器</text>
+<text x="1162" y="580.5" class="detail" text-anchor="start">解析对 main 和链接符号的引用</text>
+<text x="1162" y="604.5" class="detail" text-anchor="start">布置 .isr_vector、.text、.data 和 .bss</text>
+<path d="M1145 617.5h420" class="divider"/>
+<circle cx="1145" cy="633.5" r="3.2" fill="#146876"/>
+<text x="1156" y="638.5" class="pin data" text-anchor="start">main.o</text>
+<circle cx="1145" cy="662.5" r="3.2" fill="#146876"/>
+<text x="1156" y="667.5" class="pin data" text-anchor="start">startup.o</text>
+<circle cx="1145" cy="691.5" r="3.2" fill="#146876"/>
+<text x="1156" y="696.5" class="pin data" text-anchor="start">段布局和符号定义</text>
+<circle cx="1565" cy="648" r="3.2" fill="#146876"/>
+<text x="1554" y="653" class="pin data" text-anchor="end">带符号的 ELF</text>
+<circle cx="1565" cy="677" r="3.2" fill="#146876"/>
+<text x="1554" y="682" class="pin data" text-anchor="end">可装载段与地址</text>
+</g>
+<g id="deb"><rect x="1660" y="540" width="500" height="163" rx="7" class="node result"/>
+<text x="1677" y="570" class="name" text-anchor="start">主机上核对 ELF</text>
+<text x="1677" y="595" class="detail" text-anchor="start">objdump -dr startup.o 看待解析调用</text>
+<text x="1677" y="619" class="detail" text-anchor="start">objdump -d / -h 和 readelf 分别核对入口、段与地址</text>
+<path d="M1660 632h500" class="divider"/>
+<circle cx="1660" cy="648" r="3.2" fill="#146876"/>
+<text x="1671" y="653" class="pin data" text-anchor="start">带符号的 ELF</text>
+<circle cx="1660" cy="677" r="3.2" fill="#146876"/>
+<text x="1671" y="682" class="pin data" text-anchor="start">启动目标文件</text>
+</g>
+<g id="load"><rect x="1750" y="749" width="320" height="134" rx="7" class="node tool"/>
+<text x="1767" y="779" class="name" text-anchor="start">下载器或调试器</text>
+<text x="1767" y="804" class="detail" text-anchor="start">按 ELF 的装载地址写入镜像</text>
+<text x="1767" y="828" class="detail" text-anchor="start">若导出原始 BIN，下载时另给起始地址</text>
+<path d="M1750 841h320" class="divider"/>
+<circle cx="1750" cy="857" r="3.2" fill="#146876"/>
+<text x="1761" y="862" class="pin data" text-anchor="start">可装载段与地址</text>
+<circle cx="2070" cy="857" r="3.2" fill="#146876"/>
+<text x="2059" y="862" class="pin data" text-anchor="end">向量表两个字</text>
+</g>
+<g id="boot"><rect x="1840" y="384" width="320" height="110" rx="7" class="node file"/>
+<text x="1857" y="414" class="name" text-anchor="start">芯片的启动配置</text>
+<text x="1857" y="439" class="detail" text-anchor="start">本例选择映有用户 Flash 的启动区域</text>
+<path d="M1840 452h320" class="divider"/>
+<circle cx="2160" cy="468" r="3.2" fill="#146876"/>
+<text x="2149" y="473" class="pin data" text-anchor="end">启动区域</text>
+</g>
+<g id="reset"><rect x="2255" y="360" width="280" height="163" rx="7" class="node tool"/>
+<text x="2272" y="390" class="name" text-anchor="start">复位取向量</text>
+<text x="2272" y="415" class="detail" text-anchor="start">载入表的第一个字作为初始 MSP</text>
+<text x="2272" y="439" class="detail" text-anchor="start">第二个字给出 Thumb 复位入口</text>
+<path d="M2255 452h280" class="divider"/>
+<circle cx="2255" cy="468" r="3.2" fill="#146876"/>
+<text x="2266" y="473" class="pin data" text-anchor="start">启动区域</text>
+<circle cx="2255" cy="497" r="3.2" fill="#146876"/>
+<text x="2266" y="502" class="pin data" text-anchor="start">向量表两个字</text>
+<circle cx="2535" cy="482.5" r="3.2" fill="#74468b"/>
+<text x="2524" y="487.5" class="pin call" text-anchor="end">复位入口</text>
+</g>
+<g id="crt"><rect x="2630" y="360" width="470" height="163" rx="7" class="node tool"/>
+<text x="2647" y="390" class="name" text-anchor="start">Reset_Handler 执行启动代码</text>
+<text x="2647" y="415" class="detail" text-anchor="start">设置 VTOR，再以链接符号定位源、目的和边界</text>
+<text x="2647" y="439" class="detail" text-anchor="start">把 .data 初值从 Flash 复制到 RAM，将 .bss 清零</text>
+<path d="M2630 452h470" class="divider"/>
+<circle cx="2630" cy="482.5" r="3.2" fill="#74468b"/>
+<text x="2641" y="487.5" class="pin call" text-anchor="start">复位入口</text>
+<circle cx="3100" cy="468" r="3.2" fill="#146876"/>
+<text x="3089" y="473" class="pin data" text-anchor="end">复制与清零</text>
+<circle cx="3100" cy="497" r="3.2" fill="#74468b"/>
+<text x="3089" y="502" class="pin call" text-anchor="end">bl main</text>
+</g>
+<g id="ram"><rect x="3640" y="360" width="390" height="134" rx="7" class="node reg"/>
+<text x="3657" y="390" class="name" text-anchor="start">运行时 RAM</text>
+<text x="3657" y="415" class="detail" text-anchor="start">initial_value = 7，loop_count = 0</text>
+<text x="3657" y="439" class="detail" text-anchor="start">栈按初始 MSP 供调用与局部数据使用</text>
+<path d="M3640 452h390" class="divider"/>
+<circle cx="3640" cy="468" r="3.2" fill="#146876"/>
+<text x="3651" y="473" class="pin data" text-anchor="start">复制与清零</text>
+<circle cx="4030" cy="468" r="3.2" fill="#146876"/>
+<text x="4019" y="473" class="pin data" text-anchor="end">本轮数据状态</text>
+</g>
+<g id="init"><rect x="3195" y="725" width="320" height="192" rx="7" class="node tool"/>
+<text x="3212" y="755" class="name" text-anchor="start">main → gpio_init</text>
+<text x="3212" y="780" class="detail" text-anchor="start">开启 RCC 的 GPIOB/C 时钟并回读</text>
+<text x="3212" y="804" class="detail" text-anchor="start">PC13 设输入上拉，PB0 设推挽输出</text>
+<path d="M3195 817h320" class="divider"/>
+<circle cx="3195" cy="862" r="3.2" fill="#74468b"/>
+<text x="3206" y="867" class="pin call" text-anchor="start">bl main</text>
+<circle cx="3515" cy="833" r="3.2" fill="#74468b"/>
+<text x="3504" y="838" class="pin call" text-anchor="end">输入时钟、模式与上拉</text>
+<circle cx="3515" cy="862" r="3.2" fill="#74468b"/>
+<text x="3504" y="867" class="pin call" text-anchor="end">进入轮询</text>
+<circle cx="3515" cy="891" r="3.2" fill="#74468b"/>
+<text x="3504" y="896" class="pin call" text-anchor="end">输出时钟与模式</text>
+</g>
+<g id="pc"><rect x="3295" y="569" width="220" height="110" rx="7" class="node file"/>
+<text x="3312" y="599" class="name" text-anchor="start">PC13 按钮与上拉</text>
+<text x="3312" y="624" class="detail" text-anchor="start">松开为高，按下拉低</text>
+<path d="M3295 637h220" class="divider"/>
+<circle cx="3515" cy="653" r="3.2" fill="#146876"/>
+<text x="3504" y="658" class="pin data" text-anchor="end">引脚电平</text>
+</g>
+<g id="idr"><rect x="3610" y="540" width="450" height="139" rx="7" class="node reg"/>
+<text x="3627" y="570" class="name" text-anchor="start">GPIOC 输入电路</text>
+<text x="3627" y="595" class="detail" text-anchor="start">GPIOC_IDR 地址 0x58020810，第 13 位是采样值</text>
+<path d="M3610 608h450" class="divider"/>
+<circle cx="3610" cy="624" r="3.2" fill="#74468b"/>
+<text x="3621" y="629" class="pin call" text-anchor="start">输入时钟、模式与上拉</text>
+<circle cx="3610" cy="653" r="3.2" fill="#146876"/>
+<text x="3621" y="658" class="pin data" text-anchor="start">引脚电平</text>
+<circle cx="4060" cy="638.5" r="3.2" fill="#146876"/>
+<text x="4049" y="643.5" class="pin data" text-anchor="end">读取 bit 13</text>
+</g>
+<g id="exec"><rect x="4155" y="530.5" width="370" height="192" rx="7" class="node tool"/>
+<text x="4172" y="560.5" class="name" text-anchor="start">Cortex-M7 执行 main 的一轮</text>
+<text x="4172" y="585.5" class="detail" text-anchor="start">取指、译码；通过映射地址执行易变读</text>
+<text x="4172" y="609.5" class="detail" text-anchor="start">测试 bit 13，计算写 1 或 1 &lt;&lt; 16</text>
+<path d="M4155 622.5h370" class="divider"/>
+<circle cx="4155" cy="638.5" r="3.2" fill="#146876"/>
+<text x="4166" y="643.5" class="pin data" text-anchor="start">读取 bit 13</text>
+<circle cx="4155" cy="667.5" r="3.2" fill="#146876"/>
+<text x="4166" y="672.5" class="pin data" text-anchor="start">本轮数据状态</text>
+<circle cx="4155" cy="696.5" r="3.2" fill="#74468b"/>
+<text x="4166" y="701.5" class="pin call" text-anchor="start">进入轮询</text>
+<circle cx="4525" cy="653" r="3.2" fill="#146876"/>
+<text x="4514" y="658" class="pin data" text-anchor="end">总线写值</text>
+<circle cx="4525" cy="682" r="3.2" fill="#74468b"/>
+<text x="4514" y="687" class="pin call" text-anchor="end">本轮完成</text>
+</g>
+<g id="wr"><rect x="4640" y="545" width="360" height="134" rx="7" class="node reg"/>
+<text x="4657" y="575" class="name" text-anchor="start">GPIOB_BSRR @ 0x58020418</text>
+<text x="4657" y="600" class="detail" text-anchor="start">写 bit 0 置位，写 bit 16 复位</text>
+<text x="4657" y="624" class="detail" text-anchor="start">一次写操作只改变选中的输出位</text>
+<path d="M4640 637h360" class="divider"/>
+<circle cx="4640" cy="653" r="3.2" fill="#146876"/>
+<text x="4651" y="658" class="pin data" text-anchor="start">总线写值</text>
+<circle cx="5000" cy="653" r="3.2" fill="#146876"/>
+<text x="4989" y="658" class="pin data" text-anchor="end">PB0 锁存位</text>
+</g>
+<g id="pad"><rect x="5115" y="540" width="320" height="139" rx="7" class="node tool"/>
+<text x="5132" y="570" class="name" text-anchor="start">GPIOB 锁存与 PB0 输出级</text>
+<text x="5132" y="595" class="detail" text-anchor="start">用配置好的引脚模式驱动外部负载</text>
+<path d="M5115 608h320" class="divider"/>
+<circle cx="5115" cy="624" r="3.2" fill="#74468b"/>
+<text x="5126" y="629" class="pin call" text-anchor="start">输出时钟与模式</text>
+<circle cx="5115" cy="653" r="3.2" fill="#146876"/>
+<text x="5126" y="658" class="pin data" text-anchor="start">PB0 锁存位</text>
+<circle cx="5435" cy="638.5" r="3.2" fill="#146876"/>
+<text x="5424" y="643.5" class="pin data" text-anchor="end">电压与电流</text>
+</g>
+<g id="led"><rect x="5530" y="554.5" width="300" height="110" rx="7" class="node result"/>
+<text x="5547" y="584.5" class="name" text-anchor="start">可观察的板上输出</text>
+<text x="5547" y="609.5" class="detail" text-anchor="start">实测 PB0 电压、限流电阻和灯电流</text>
+<path d="M5530 622.5h300" class="divider"/>
+<circle cx="5530" cy="638.5" r="3.2" fill="#146876"/>
+<text x="5541" y="643.5" class="pin data" text-anchor="start">电压与电流</text>
+</g>
+<g id="loop"><rect x="4620" y="725" width="400" height="110" rx="7" class="node result"/>
+<text x="4637" y="755" class="name" text-anchor="start">回到下一轮采样</text>
+<text x="4637" y="780" class="detail" text-anchor="start">loop_count 递增；下一次读取时才观察新电平</text>
+<path d="M4620 793h400" class="divider"/>
+<circle cx="4620" cy="809" r="3.2" fill="#74468b"/>
+<text x="4631" y="814" class="pin call" text-anchor="start">本轮完成</text>
+</g>
+<g id="other"><rect x="1505" y="26" width="360" height="134" rx="7" class="node cmd"/>
+<text x="1522" y="56" class="name" text-anchor="start">独立例：改用事件驱动</text>
+<text x="1522" y="81" class="detail" text-anchor="start">按需要另行配置和登记外设、IRQ 或 RTOS</text>
+<text x="1522" y="105" class="detail" text-anchor="start">按钮镜像本身只轮询，也没有使能外部 IRQ</text>
+<path d="M1505 118h360" class="divider"/>
+<circle cx="1865" cy="134" r="3.2" fill="#ae4a19"/>
+<text x="1854" y="139" class="pin config" text-anchor="end">外设与中断配置</text>
+</g>
+<g id="evt"><rect x="1960" y="50" width="410" height="110" rx="7" class="node reg"/>
+<text x="1977" y="80" class="name" text-anchor="start">外设状态、使能位与 IRQ 线</text>
+<text x="1977" y="105" class="detail" text-anchor="start">例如定时器计数达到更新条件，置位状态并请求中断</text>
+<path d="M1960 118h410" class="divider"/>
+<circle cx="1960" cy="134" r="3.2" fill="#ae4a19"/>
+<text x="1971" y="139" class="pin config" text-anchor="start">外设与中断配置</text>
+<circle cx="2370" cy="134" r="3.2" fill="#146876"/>
+<text x="2359" y="139" class="pin data" text-anchor="end">有效 IRQ 请求</text>
+</g>
+<g id="irq"><rect x="2465" y="26" width="540" height="163" rx="7" class="node tool"/>
+<text x="2482" y="56" class="name" text-anchor="start">NVIC 与 Cortex-M 异常进入</text>
+<text x="2482" y="81" class="detail" text-anchor="start">仲裁使能、优先级和屏蔽；取 VTOR + 4 × (16 + IRQn) 的项</text>
+<text x="2482" y="105" class="detail" text-anchor="start">硬件保存现场，从槽中的 Thumb 入口取指</text>
+<path d="M2465 118h540" class="divider"/>
+<circle cx="2465" cy="134" r="3.2" fill="#146876"/>
+<text x="2476" y="139" class="pin data" text-anchor="start">有效 IRQ 请求</text>
+<circle cx="2465" cy="163" r="3.2" fill="#146876"/>
+<text x="2476" y="168" class="pin data" text-anchor="start">已登记的入口</text>
+<circle cx="3005" cy="148.5" r="3.2" fill="#146876"/>
+<text x="2994" y="153.5" class="pin data" text-anchor="end">异常入口与已保存现场</text>
+</g>
+<g id="table"><rect x="2010" y="206" width="360" height="134" rx="7" class="node file"/>
+<text x="2027" y="236" class="name" text-anchor="start">中断例自己的向量表</text>
+<text x="2027" y="261" class="detail" text-anchor="start">相应槽必须引用实际处理函数</text>
+<text x="2027" y="285" class="detail" text-anchor="start">按钮实验的外部槽填 Default_Handler</text>
+<path d="M2010 298h360" class="divider"/>
+<circle cx="2370" cy="314" r="3.2" fill="#146876"/>
+<text x="2359" y="319" class="pin data" text-anchor="end">已登记的入口</text>
+</g>
+<g id="isr"><rect x="3100" y="40.5" width="380" height="134" rx="7" class="node tool"/>
+<text x="3117" y="70.5" class="name" text-anchor="start">已登记的 ISR</text>
+<text x="3117" y="95.5" class="detail" text-anchor="start">确认并处理本次来源，按外设规则清标志</text>
+<text x="3117" y="119.5" class="detail" text-anchor="start">结束时凭 EXC_RETURN 恢复被打断的上下文</text>
+<path d="M3100 132.5h380" class="divider"/>
+<circle cx="3100" cy="148.5" r="3.2" fill="#146876"/>
+<text x="3111" y="153.5" class="pin data" text-anchor="start">异常入口与已保存现场</text>
+<circle cx="3480" cy="148.5" r="3.2" fill="#146876"/>
+<text x="3469" y="153.5" class="pin data" text-anchor="end">报告和唤醒条件</text>
+</g>
+<g id="q"><rect x="3575" y="40.5" width="420" height="134" rx="7" class="node reg"/>
+<text x="3592" y="70.5" class="name" text-anchor="start">独立例：输入队列与线程</text>
+<text x="3592" y="95.5" class="detail" text-anchor="start">ISR 保存报告并通知；就绪线程获 CPU 后处理输入</text>
+<text x="3592" y="119.5" class="detail" text-anchor="start">画面请求队列把结果交给显示线程</text>
+<path d="M3575 132.5h420" class="divider"/>
+<circle cx="3575" cy="148.5" r="3.2" fill="#146876"/>
+<text x="3586" y="153.5" class="pin data" text-anchor="start">报告和唤醒条件</text>
+<circle cx="3995" cy="148.5" r="3.2" fill="#146876"/>
+<text x="3984" y="153.5" class="pin data" text-anchor="end">画面数据与缓冲引用</text>
+</g>
+<g id="buf"><rect x="4090" y="40.5" width="440" height="134" rx="7" class="node tool"/>
+<text x="4107" y="70.5" class="name" text-anchor="start">显示线程与驱动准备 DMA 源缓冲</text>
+<text x="4107" y="95.5" class="detail" text-anchor="start">选择 DMA 可达的 SRAM，按传输方向处理缓存一致性</text>
+<text x="4107" y="119.5" class="detail" text-anchor="start">TX 时完成必要的 clean 和同步后才交给 DMA</text>
+<path d="M4090 132.5h440" class="divider"/>
+<circle cx="4090" cy="148.5" r="3.2" fill="#146876"/>
+<text x="4101" y="153.5" class="pin data" text-anchor="start">画面数据与缓冲引用</text>
+<circle cx="4530" cy="148.5" r="3.2" fill="#146876"/>
+<text x="4519" y="153.5" class="pin data" text-anchor="end">可访问的地址与长度</text>
+</g>
+<g id="dma"><rect x="4625" y="40.5" width="370" height="134" rx="7" class="node tool"/>
+<text x="4642" y="70.5" class="name" text-anchor="start">DMA 与显示外设</text>
+<text x="4642" y="95.5" class="detail" text-anchor="start">按地址及长度从 RAM 读数据，硬件独立传输</text>
+<text x="4642" y="119.5" class="detail" text-anchor="start">完成时置位状态，发出该通道的完成中断</text>
+<path d="M4625 132.5h370" class="divider"/>
+<circle cx="4625" cy="148.5" r="3.2" fill="#146876"/>
+<text x="4636" y="153.5" class="pin data" text-anchor="start">可访问的地址与长度</text>
+<circle cx="4995" cy="148.5" r="3.2" fill="#146876"/>
+<text x="4984" y="153.5" class="pin data" text-anchor="end">对应通道完成</text>
+</g>
+<g id="done"><rect x="5090" y="40.5" width="320" height="134" rx="7" class="node result"/>
+<text x="5107" y="70.5" class="name" text-anchor="start">完成 ISR 与等待者</text>
+<text x="5107" y="95.5" class="detail" text-anchor="start">完成通知使等待该次提交的线程就绪</text>
+<text x="5107" y="119.5" class="detail" text-anchor="start">再次取得 CPU 后方可回收或复用缓冲</text>
+<path d="M5090 132.5h320" class="divider"/>
+<circle cx="5090" cy="148.5" r="3.2" fill="#146876"/>
+<text x="5101" y="153.5" class="pin data" text-anchor="start">对应通道完成</text>
+</g>
+<g id="bad"><rect x="25" y="26" width="390" height="134" rx="7" class="node cmd"/>
+<text x="42" y="56" class="name" text-anchor="start">独立例：错误访问</text>
+<text x="42" y="81" class="detail" text-anchor="start">示例用错误地址、权限或违规对齐触发故障</text>
+<text x="42" y="105" class="detail" text-anchor="start">是否单独进入相应处理函数取决于使能与升级条件</text>
+<path d="M25 118h390" class="divider"/>
+<circle cx="415" cy="134" r="3.2" fill="#146876"/>
+<text x="404" y="139" class="pin data" text-anchor="end">故障状态与现场</text>
+</g>
+<g id="fault"><rect x="510" y="26" width="430" height="134" rx="7" class="node tool"/>
+<text x="527" y="56" class="name" text-anchor="start">可配置 Fault 或升级的 HardFault</text>
+<text x="527" y="81" class="detail" text-anchor="start">读 CFSR、HFSR 与有效的故障地址</text>
+<text x="527" y="105" class="detail" text-anchor="start">结合 EXC_RETURN 定位栈帧，取出当时的 PC</text>
+<path d="M510 118h430" class="divider"/>
+<circle cx="510" cy="134" r="3.2" fill="#146876"/>
+<text x="521" y="139" class="pin data" text-anchor="start">故障状态与现场</text>
+<circle cx="940" cy="134" r="3.2" fill="#146876"/>
+<text x="929" y="139" class="pin data" text-anchor="end">PC 及故障记录</text>
+</g>
+<g id="sym"><rect x="1035" y="26" width="450" height="163" rx="7" class="node result"/>
+<text x="1052" y="56" class="name" text-anchor="start">用 ELF 定位触发访问的指令</text>
+<text x="1052" y="81" class="detail" text-anchor="start">对应构建的 objdump 或 addr2line 加上故障 PC</text>
+<text x="1052" y="105" class="detail" text-anchor="start">核对指令使用的寄存器、地址和访问宽度</text>
+<path d="M1035 118h450" class="divider"/>
+<circle cx="1035" cy="134" r="3.2" fill="#146876"/>
+<text x="1046" y="139" class="pin data" text-anchor="start">PC 及故障记录</text>
+<circle cx="1035" cy="163" r="3.2" fill="#146876"/>
+<text x="1046" y="168" class="pin data" text-anchor="start">对应构建的 ELF</text>
+</g>
+<g id="felf"><rect x="580" y="206" width="360" height="110" rx="7" class="node file"/>
+<text x="597" y="236" class="name" text-anchor="start">故障例自身的链接结果</text>
+<text x="597" y="261" class="detail" text-anchor="start">保留与正在调试的固件相匹配的带符号 ELF</text>
+<path d="M580 274h360" class="divider"/>
+<circle cx="940" cy="290" r="3.2" fill="#146876"/>
+<text x="929" y="295" class="pin data" text-anchor="end">对应构建的 ELF</text>
+</g>
+</g></svg>

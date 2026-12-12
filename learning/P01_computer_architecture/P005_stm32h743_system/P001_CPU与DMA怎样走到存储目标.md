@@ -18,7 +18,7 @@ domains: [computer-architecture, embedded]
 
 ![H743中CPU与DMA沿不同接口访问存储及外设](../assets/p005-topic-system.svg)
 
-**图例**　蓝色实线沿请求方向表示选取的逻辑访问路径，读取结果沿相应接口返回；D1蓝底与D2橙底表示不同域，不是完整芯片连线图。RCC配置依赖写在图下。省略 D3、其他主设备及若干存储目标，不据此推断被省略对象不存在。
+**读图**　先选 CPU 或 DMA1/2，分别追到 DTCM、AXI SRAM 或外设。D3 的 RCC 和 GPIO 是两条支线，在引脚位置与 D2 的 USART1 汇合。核对一根串口线时，需要同时找到 USART 时钟、GPIO 时钟、引脚复用和实际连线。
 
 - **TCM**（Tightly Coupled Memory，紧耦合存储器），通过核侧接口服务指令或数据。
 - **DMA**（Direct Memory Access，直接存储器访问），在配置后搬运数据。

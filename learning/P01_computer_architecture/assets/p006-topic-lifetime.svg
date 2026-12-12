@@ -1,1 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="570" viewBox="0 0 760 570" role="img"><title>程序镜像与运行时对象</title><desc>左侧Flash保存指令和初始值，右侧RAM分别安排静态对象、堆和调用栈，CPU执行初始化与分配操作。</desc><defs><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2563eb"/></marker><marker id="p" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#9333ea"/></marker></defs><rect width="760" height="570" fill="white"/><g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="16" fill="#172b4d"><rect x="24" y="22" width="284" height="420" rx="7" fill="#f5f3ff" stroke="#9333ea" stroke-width="1.5"/><text x="40" y="50" fill="#172b4d">Flash：掉电保留的镜像</text><rect x="42" y="78" width="248" height="80" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="54" y="103" fill="#172b4d">text：函数机器指令</text><text x="54" y="127" fill="#172b4d">CPU从这里取指</text><rect x="42" y="200" width="248" height="80" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="54" y="225" fill="#172b4d">data初始值副本</text><text x="54" y="249" fill="#172b4d">例如 threshold = 25</text><rect x="42" y="330" width="248" height="80" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="54" y="355" fill="#172b4d">链接布局与启动代码</text><text x="54" y="379" fill="#172b4d">给出源、目的与区间边界</text><rect x="432" y="22" width="304" height="420" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/><text x="448" y="50" fill="#172b4d">RAM：运行时布局（非比例）</text><rect x="450" y="78" width="268" height="64" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="462" y="103" fill="#172b4d">data：可修改的静态对象</text><rect x="450" y="162" width="268" height="64" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="462" y="187" fill="#172b4d">bss：启动时清零的对象</text><rect x="450" y="246" width="268" height="64" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="462" y="271" fill="#172b4d">堆：分配器管理的块</text><rect x="450" y="330" width="268" height="84" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="462" y="355" fill="#172b4d">栈：调用信息与临时保存</text><text x="462" y="379" fill="#172b4d">SP随压栈 / 恢复而变化</text><path d="M290 230H354V110H450" fill="none" stroke="#2563eb" stroke-width="2"  marker-end="url(#b)"/><text x="316" y="96" fill="#172b4d">复制初值</text><path d="M290 360H390V194H450" fill="none" stroke="#9333ea" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#p)"/><text x="318" y="181" fill="#9333ea">清零区间</text><text x="24" y="477" fill="#172b4d">CPU 执行 malloc / free 管理堆；函数调用按需使用寄存器和栈。</text><text x="24" y="506" fill="#172b4d">蓝线：初始值搬运；紫色虚线：启动代码按布局执行清零。</text><text x="24" y="535" fill="#172b4d">图中区间由工程安排；栈与堆不是两种不同的物理 RAM。</text></g></svg>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2660" height="677" viewBox="0 0 2660 677">
+<title id="title">同一块 RAM 中，静态对象、栈帧和堆块的寿命由谁决定？</title><desc id="desc">沿链接与复位追 initial_value、loop_count。再分别沿一次函数调用和一次分配追到对象失效的时刻。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2660" height="677" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">同一块 RAM 中，静态对象、栈帧和堆块的寿命由谁决定？</text>
+<text x="28" y="69" class="intro" text-anchor="start">沿链接与复位追 initial_value、loop_count。再分别沿一次函数调用和一次分配追到对象失效的时刻。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
+<g transform="translate(0 112)">
+<path id="wire-src-ld-0" class="net data" d="M465 322 H560" marker-end="url(#a-data)"/>
+<path id="wire-ld-flash-1" class="net data" d="M1020 293 H1115" marker-end="url(#a-data)"/>
+<path id="wire-ld-crt-2" class="net data" d="M1020 322 H1047 V343 H1472 V264 H1540" marker-end="url(#a-data)"/>
+<path id="wire-flash-crt-3" class="net data" d="M1445 293 H1467 q5 -9 10 0 H1540" marker-end="url(#a-data)"/>
+<path id="wire-crt-stat-4" class="net data" d="M2070 278.5 H2165" marker-end="url(#a-data)"/>
+<path id="wire-ld-sp-5" class="net data" d="M1020 351 H1047 V478 H1118.3333333333333" marker-end="url(#a-data)"/>
+<path id="wire-call-sp-6" class="net call" d="M1020 507 H1118.3333333333333" marker-end="url(#a-call)"/>
+<path id="wire-sp-ret-7" class="net data" d="M1438.3333333333333 492.5 H1540" marker-end="url(#a-data)"/>
+<path id="wire-heap-malloc-8" class="net data" d="M465 110 H560" marker-end="url(#a-data)"/>
+<path id="wire-malloc-free-9" class="net data" d="M890 110 H985" marker-end="url(#a-data)"/>
+<g id="src"><rect x="25" y="238" width="440" height="110" rx="7" class="node file"/>
+<text x="42" y="268" class="name" text-anchor="start">main.c 的静态存储期对象</text>
+<text x="42" y="293" class="detail" text-anchor="start">initial_value 初值 7，loop_count 零初始化</text>
+<path d="M25 306h440" class="divider"/>
+<circle cx="465" cy="322" r="3.2" fill="#146876"/>
+<text x="454" y="327" class="pin data" text-anchor="end">变量定义与输入段</text>
+</g>
+<g id="ld"><rect x="560" y="185" width="460" height="192" rx="7" class="node tool"/>
+<text x="577" y="215" class="name" text-anchor="start">链接器与 minimal.ld</text>
+<text x="577" y="240" class="detail" text-anchor="start">将 .data 的加载地址放在 Flash、运行地址放在 RAM</text>
+<text x="577" y="264" class="detail" text-anchor="start">为 .bss 指定 RAM 区间，并定义栈顶</text>
+<path d="M560 277h460" class="divider"/>
+<circle cx="560" cy="322" r="3.2" fill="#146876"/>
+<text x="571" y="327" class="pin data" text-anchor="start">变量定义与输入段</text>
+<circle cx="1020" cy="293" r="3.2" fill="#146876"/>
+<text x="1009" y="298" class="pin data" text-anchor="end">指令与初值</text>
+<circle cx="1020" cy="322" r="3.2" fill="#146876"/>
+<text x="1009" y="327" class="pin data" text-anchor="end">区间边界</text>
+<circle cx="1020" cy="351" r="3.2" fill="#146876"/>
+<text x="1009" y="356" class="pin data" text-anchor="end">启动时的栈顶</text>
+</g>
+<g id="flash"><rect x="1115" y="209" width="330" height="110" rx="7" class="node reg"/>
+<text x="1132" y="239" class="name" text-anchor="start">Flash 中的镜像</text>
+<text x="1132" y="264" class="detail" text-anchor="start">.text 提供指令，.data 有初值字节</text>
+<path d="M1115 277h330" class="divider"/>
+<circle cx="1115" cy="293" r="3.2" fill="#146876"/>
+<text x="1126" y="298" class="pin data" text-anchor="start">指令与初值</text>
+<circle cx="1445" cy="293" r="3.2" fill="#146876"/>
+<text x="1434" y="298" class="pin data" text-anchor="end">启动指令与 .data 源字节</text>
+</g>
+<g id="crt"><rect x="1540" y="156" width="530" height="163" rx="7" class="node tool"/>
+<text x="1557" y="186" class="name" text-anchor="start">Reset_Handler</text>
+<text x="1557" y="211" class="detail" text-anchor="start">按 __data_load / __data_start / __data_end 复制</text>
+<text x="1557" y="235" class="detail" text-anchor="start">按 __bss_start / __bss_end 清零</text>
+<path d="M1540 248h530" class="divider"/>
+<circle cx="1540" cy="264" r="3.2" fill="#146876"/>
+<text x="1551" y="269" class="pin data" text-anchor="start">区间边界</text>
+<circle cx="1540" cy="293" r="3.2" fill="#146876"/>
+<text x="1551" y="298" class="pin data" text-anchor="start">启动指令与 .data 源字节</text>
+<circle cx="2070" cy="278.5" r="3.2" fill="#146876"/>
+<text x="2059" y="283.5" class="pin data" text-anchor="end">复制与清零</text>
+</g>
+<g id="stat"><rect x="2165" y="170.5" width="470" height="134" rx="7" class="node result"/>
+<text x="2182" y="200.5" class="name" text-anchor="start">RAM 中的静态对象</text>
+<text x="2182" y="225.5" class="detail" text-anchor="start">进入 main 时 initial_value=7、loop_count=0</text>
+<text x="2182" y="249.5" class="detail" text-anchor="start">函数返回后仍然存在</text>
+<path d="M2165 262.5h470" class="divider"/>
+<circle cx="2165" cy="278.5" r="3.2" fill="#146876"/>
+<text x="2176" y="283.5" class="pin data" text-anchor="start">复制与清零</text>
+</g>
+<g id="call"><rect x="670" y="423" width="350" height="110" rx="7" class="node cmd"/>
+<text x="687" y="453" class="name" text-anchor="start">执行一次函数调用</text>
+<text x="687" y="478" class="detail" text-anchor="start">编译器按 ABI 使用寄存器，按需安排栈帧</text>
+<path d="M670 491h350" class="divider"/>
+<circle cx="1020" cy="507" r="3.2" fill="#74468b"/>
+<text x="1009" y="512" class="pin call" text-anchor="end">需要栈空间</text>
+</g>
+<g id="sp"><rect x="1118.3333333333333" y="394" width="320" height="139" rx="7" class="node reg"/>
+<text x="1135.3333333333333" y="424" class="name" text-anchor="start">当前线程或裸机上下文的 SP</text>
+<text x="1135.3333333333333" y="449" class="detail" text-anchor="start">为保存的寄存器、局部量等调整 SP</text>
+<path d="M1118.3333333333333 462h320" class="divider"/>
+<circle cx="1118.3333333333333" cy="478" r="3.2" fill="#146876"/>
+<text x="1129.3333333333333" y="483" class="pin data" text-anchor="start">启动时的栈顶</text>
+<circle cx="1118.3333333333333" cy="507" r="3.2" fill="#74468b"/>
+<text x="1129.3333333333333" y="512" class="pin call" text-anchor="start">需要栈空间</text>
+<circle cx="1438.3333333333333" cy="492.5" r="3.2" fill="#146876"/>
+<text x="1427.3333333333333" y="497.5" class="pin data" text-anchor="end">本次调用帧</text>
+</g>
+<g id="ret"><rect x="1540" y="384.5" width="360" height="134" rx="7" class="node result"/>
+<text x="1557" y="414.5" class="name" text-anchor="start">退出函数作用域</text>
+<text x="1557" y="439.5" class="detail" text-anchor="start">自动对象寿命结束，函数恢复所需现场与 SP</text>
+<text x="1557" y="463.5" class="detail" text-anchor="start">旧栈字节可能仍可见</text>
+<path d="M1540 476.5h360" class="divider"/>
+<circle cx="1540" cy="492.5" r="3.2" fill="#146876"/>
+<text x="1551" y="497.5" class="pin data" text-anchor="start">本次调用帧</text>
+</g>
+<g id="heap"><rect x="25" y="26" width="440" height="110" rx="7" class="node file"/>
+<text x="42" y="56" class="name" text-anchor="start">有分配器的独立示例</text>
+<text x="42" y="81" class="detail" text-anchor="start">分配器取得一块可用 RAM；本章最小启动镜像不调用它</text>
+<path d="M25 94h440" class="divider"/>
+<circle cx="465" cy="110" r="3.2" fill="#146876"/>
+<text x="454" y="115" class="pin data" text-anchor="end">空闲区</text>
+</g>
+<g id="malloc"><rect x="560" y="26" width="330" height="110" rx="7" class="node tool"/>
+<text x="577" y="56" class="name" text-anchor="start">malloc</text>
+<text x="577" y="81" class="detail" text-anchor="start">从空闲块分配所需大小，失败返回空指针</text>
+<path d="M560 94h330" class="divider"/>
+<circle cx="560" cy="110" r="3.2" fill="#146876"/>
+<text x="571" y="115" class="pin data" text-anchor="start">空闲区</text>
+<circle cx="890" cy="110" r="3.2" fill="#146876"/>
+<text x="879" y="115" class="pin data" text-anchor="end">成功分配的块</text>
+</g>
+<g id="free"><rect x="985" y="26" width="310" height="110" rx="7" class="node result"/>
+<text x="1002" y="56" class="name" text-anchor="start">所有者调用 free</text>
+<text x="1002" y="81" class="detail" text-anchor="start">块可再次分配，原指针不再标识活对象</text>
+<path d="M985 94h310" class="divider"/>
+<circle cx="985" cy="110" r="3.2" fill="#146876"/>
+<text x="996" y="115" class="pin data" text-anchor="start">成功分配的块</text>
+</g>
+</g></svg>

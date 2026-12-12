@@ -16,26 +16,9 @@ domains: [computer-architecture, embedded]
 
 ## 1.1 从中断号算出向量槽地址
 
-```mermaid
-%%{init: {"markdownAutoWrap": false, "flowchart": {"wrappingWidth": 280}, "themeVariables": {"fontSize": "16px"}}}%%
-flowchart LR
- EVENT["外设事件"] --> REQ["中断请求IRQ n"]
- REQ --> NVIC["NVIC 判定<br/>是否可接受"]
- NVIC --> NUM["异常编号<br/>16加n"]
- BASE["VTOR提供表基址"] --> ADDR["表项地址<br/>基址加4乘异常编号"]
- NUM --> ADDR
- ADDR --> WORD["读取32位<br/>入口值"]
- WORD --> CHECK["核对Thumb状态<br/>与可执行地址"]
- CHECK --> HANDLER["执行处理函数机器<br/>指令"]
- STACK["异常进入时<br/>保存的现场"] -.->|"稍后用于返回"| HANDLER
- classDef control fill:#f3e8ff,stroke:#9333ea,color:#172b4d
- classDef storage fill:#fff7ed,stroke:#c2410c,color:#172b4d
- classDef default fill:#eff6ff,stroke:#2563eb,color:#172b4d
- class NVIC,CHECK control
- class BASE,WORD,STACK storage
-```
+![IRQ40 经 NVIC、向量槽与已保存现场进入处理函数及异常返回](../assets/p007-irq-to-handler.svg)
 
-**图例**　紫色节点检查中断资格与入口，橙色节点给出向量表基址、入口值和返回所需的栈帧。实线是选择入口的依赖关系，虚线连接返回所需状态，图没有把向量查找与压栈画成逐周期时序。
+**读图**　先算槽位地址，再读出入口值，最后取得执行地址。异常进入时，硬件一边保存栈帧，一边在 LR 中设置 EXC_RETURN。沿这两条线可以看出处理函数怎样触发返回，以及 CPU 从哪里恢复原先的 PC。
 
 - **NVIC**（Nested Vectored Interrupt Controller，嵌套向量中断控制器），管理中断挂起、优先级与接受条件。
 - **VTOR**（Vector Table Offset Register，向量表偏移寄存器），提供可重定位向量表的位置。

@@ -1,0 +1,134 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2420" height="850" viewBox="0 0 2420 850">
+<title id="title">从 0x24000003 读取一个字节或一个字，目的寄存器会收到什么？</title><desc id="desc">例中 SRAM 按小端排列。00、01 等标记为相对 0x24000000 的十六进制偏移。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2420" height="850" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">从 0x24000003 读取一个字节或一个字，目的寄存器会收到什么？</text>
+<text x="28" y="69" class="intro" text-anchor="start">例中 SRAM 按小端排列。00、01 等标记为相对 0x24000000 的十六进制偏移。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net config" d="M230 93h35" marker-end="url(#a-config)"/><text x="275" y="98" class="key" text-anchor="start">开关求值结果</text>
+<g transform="translate(0 112)">
+<path id="wire-base-a-0" class="net data" d="M345 110 H495" marker-end="url(#a-data)"/>
+<path id="wire-a-b-1" class="net data" d="M825 110 H1051.6666666666667" marker-end="url(#a-data)"/>
+<path id="wire-a-w-2" class="net data" d="M825 110 H923 V494.5 H999" marker-end="url(#a-data)"/>
+<path id="wire-op-b-3" class="net data" d="M880 494.5 H907 V139 H918 q5 -9 10 0 H1051.6666666666667" marker-end="url(#a-data)"/>
+<path id="wire-op-w-4" class="net data" d="M880 523.5 H999" marker-end="url(#a-data)"/>
+<path id="wire-cfg-w-5" class="net config" d="M880 679.5 H907 V552.5 H999" marker-end="url(#a-config)"/>
+<path id="wire-b-readb-6" class="net data" d="M1301.6666666666667 124.5 H1590" marker-end="url(#a-data)"/>
+<path id="wire-mem-readb-7" class="net data" d="M1455 309.5 H1482 V153.5 H1590" marker-end="url(#a-data)"/>
+<path id="wire-w-readw-8" class="net data" d="M1419 509 H1498 V309.5 H1566.6666666666667" marker-end="url(#a-data)"/>
+<path id="wire-mem-readw-9" class="net data" d="M1455 338.5 H1493 q5 -9 10 0 H1566.6666666666667" marker-end="url(#a-data)"/>
+<path id="wire-w-trap-10" class="net data" d="M1419 538 H1550" marker-end="url(#a-data)"/>
+<path id="wire-readb-rb-11" class="net data" d="M1860 139 H2035" marker-end="url(#a-data)"/>
+<path id="wire-readw-rw-12" class="net data" d="M1906.6666666666667 324 H2035" marker-end="url(#a-data)"/>
+<circle cx="923" cy="110" r="4" fill="#146876"/>
+<g id="base"><rect x="25" y="26" width="320" height="110" rx="7" class="node reg"/>
+<text x="42" y="56" class="name" text-anchor="start">r0 与指令偏移</text>
+<text x="42" y="81" class="detail" text-anchor="start">r0 = 0x24000000，立即数偏移 3</text>
+<path d="M25 94h320" class="divider"/>
+<circle cx="345" cy="110" r="3.2" fill="#146876"/>
+<text x="334" y="115" class="pin data" text-anchor="end">基址与偏移</text>
+</g>
+<g id="a"><rect x="495" y="26" width="330" height="110" rx="7" class="node tool"/>
+<text x="512" y="56" class="name" text-anchor="start">地址生成单元</text>
+<text x="512" y="81" class="detail" text-anchor="start">0x24000000 + 3 = 0x24000003</text>
+<path d="M495 94h330" class="divider"/>
+<circle cx="495" cy="110" r="3.2" fill="#146876"/>
+<text x="506" y="115" class="pin data" text-anchor="start">基址与偏移</text>
+<circle cx="825" cy="110" r="3.2" fill="#146876"/>
+<text x="814" y="115" class="pin data" text-anchor="end">有效地址</text>
+</g>
+<g id="op"><rect x="540" y="410.5" width="340" height="139" rx="7" class="node file"/>
+<text x="557" y="440.5" class="name" text-anchor="start">译码得到的访问宽度</text>
+<text x="557" y="465.5" class="detail" text-anchor="start">LDRB 请求 1 字节，LDR 请求 4 字节</text>
+<path d="M540 478.5h340" class="divider"/>
+<circle cx="880" cy="494.5" r="3.2" fill="#146876"/>
+<text x="869" y="499.5" class="pin data" text-anchor="end">宽度 1</text>
+<circle cx="880" cy="523.5" r="3.2" fill="#146876"/>
+<text x="869" y="528.5" class="pin data" text-anchor="end">宽度 4</text>
+</g>
+<g id="b"><rect x="1051.6666666666667" y="26" width="250" height="139" rx="7" class="node tool"/>
+<text x="1068.6666666666667" y="56" class="name" text-anchor="start">LDRB 发起字节读取</text>
+<text x="1068.6666666666667" y="81" class="detail" text-anchor="start">起点 03，宽度 1，自然对齐</text>
+<path d="M1051.6666666666667 94h250" class="divider"/>
+<circle cx="1051.6666666666667" cy="110" r="3.2" fill="#146876"/>
+<text x="1062.6666666666667" y="115" class="pin data" text-anchor="start">有效地址</text>
+<circle cx="1051.6666666666667" cy="139" r="3.2" fill="#146876"/>
+<text x="1062.6666666666667" y="144" class="pin data" text-anchor="start">宽度 1</text>
+<circle cx="1301.6666666666667" cy="124.5" r="3.2" fill="#146876"/>
+<text x="1290.6666666666667" y="129.5" class="pin data" text-anchor="end">03 的字节读请求</text>
+</g>
+<g id="w"><rect x="999" y="410.5" width="420" height="168" rx="7" class="node tool"/>
+<text x="1016" y="440.5" class="name" text-anchor="start">LDR 检查未对齐字访问</text>
+<text x="1016" y="465.5" class="detail" text-anchor="start">03 不是 4 的倍数；本例为普通 SRAM、单次 LDR</text>
+<path d="M999 478.5h420" class="divider"/>
+<circle cx="999" cy="494.5" r="3.2" fill="#146876"/>
+<text x="1010" y="499.5" class="pin data" text-anchor="start">有效地址</text>
+<circle cx="999" cy="523.5" r="3.2" fill="#146876"/>
+<text x="1010" y="528.5" class="pin data" text-anchor="start">宽度 4</text>
+<circle cx="999" cy="552.5" r="3.2" fill="#ae4a19"/>
+<text x="1010" y="557.5" class="pin config" text-anchor="start">访问条件</text>
+<circle cx="1419" cy="509" r="3.2" fill="#146876"/>
+<text x="1408" y="514" class="pin data" text-anchor="end">允许时的 03–06 读请求</text>
+<circle cx="1419" cy="538" r="3.2" fill="#146876"/>
+<text x="1408" y="543" class="pin data" text-anchor="end">禁止时的未对齐访问</text>
+</g>
+<g id="cfg"><rect x="440" y="595.5" width="440" height="110" rx="7" class="node reg"/>
+<text x="457" y="625.5" class="name" text-anchor="start">内存属性与 CCR.UNALIGN_TRP</text>
+<text x="457" y="650.5" class="detail" text-anchor="start">本例允许时可取未对齐字；打开对齐陷阱会进入故障路径</text>
+<path d="M440 663.5h440" class="divider"/>
+<circle cx="880" cy="679.5" r="3.2" fill="#ae4a19"/>
+<text x="869" y="684.5" class="pin config" text-anchor="end">访问条件</text>
+</g>
+<g id="mem"><rect x="975" y="225.5" width="480" height="139" rx="7" class="node file"/>
+<text x="992" y="255.5" class="name" text-anchor="start">同一片 SRAM 的两个相邻四字节区</text>
+<text x="992" y="280.5" class="detail" text-anchor="start">00–03 存 78 56 34 12，04–07 存 9A BC DE F0</text>
+<path d="M975 293.5h480" class="divider"/>
+<circle cx="1455" cy="309.5" r="3.2" fill="#146876"/>
+<text x="1444" y="314.5" class="pin data" text-anchor="end">地址 03 的内容</text>
+<circle cx="1455" cy="338.5" r="3.2" fill="#146876"/>
+<text x="1444" y="343.5" class="pin data" text-anchor="end">四个地址的内容</text>
+</g>
+<g id="readb"><rect x="1590" y="40.5" width="270" height="139" rx="7" class="node tool"/>
+<text x="1607" y="70.5" class="name" text-anchor="start">读地址 03 的存储字节</text>
+<text x="1607" y="95.5" class="detail" text-anchor="start">取 12 并零扩展至 32 位</text>
+<path d="M1590 108.5h270" class="divider"/>
+<circle cx="1590" cy="124.5" r="3.2" fill="#146876"/>
+<text x="1601" y="129.5" class="pin data" text-anchor="start">03 的字节读请求</text>
+<circle cx="1590" cy="153.5" r="3.2" fill="#146876"/>
+<text x="1601" y="158.5" class="pin data" text-anchor="start">地址 03 的内容</text>
+<circle cx="1860" cy="139" r="3.2" fill="#146876"/>
+<text x="1849" y="144" class="pin data" text-anchor="end">零扩展后的值</text>
+</g>
+<g id="readw"><rect x="1566.6666666666667" y="225.5" width="340" height="139" rx="7" class="node tool"/>
+<text x="1583.6666666666667" y="255.5" class="name" text-anchor="start">读地址 03、04、05、06</text>
+<text x="1583.6666666666667" y="280.5" class="detail" text-anchor="start">依地址顺序取 12 9A BC DE，小端组合</text>
+<path d="M1566.6666666666667 293.5h340" class="divider"/>
+<circle cx="1566.6666666666667" cy="309.5" r="3.2" fill="#146876"/>
+<text x="1577.6666666666667" y="314.5" class="pin data" text-anchor="start">允许时的 03–06 读请求</text>
+<circle cx="1566.6666666666667" cy="338.5" r="3.2" fill="#146876"/>
+<text x="1577.6666666666667" y="343.5" class="pin data" text-anchor="start">四个地址的内容</text>
+<circle cx="1906.6666666666667" cy="324" r="3.2" fill="#146876"/>
+<text x="1895.6666666666667" y="329" class="pin data" text-anchor="end">组合后的值</text>
+</g>
+<g id="trap"><rect x="1550" y="454" width="390" height="110" rx="7" class="node result"/>
+<text x="1567" y="484" class="name" text-anchor="start">对齐故障</text>
+<text x="1567" y="509" class="detail" text-anchor="start">检查 CFSR 的 UNALIGNED；本次加载未完成</text>
+<path d="M1550 522h390" class="divider"/>
+<circle cx="1550" cy="538" r="3.2" fill="#146876"/>
+<text x="1561" y="543" class="pin data" text-anchor="start">禁止时的未对齐访问</text>
+</g>
+<g id="rb"><rect x="2035" y="55" width="240" height="110" rx="7" class="node result"/>
+<text x="2052" y="85" class="name" text-anchor="start">LDRB 的目标寄存器</text>
+<text x="2052" y="110" class="detail" text-anchor="start">0x00000012</text>
+<path d="M2035 123h240" class="divider"/>
+<circle cx="2035" cy="139" r="3.2" fill="#146876"/>
+<text x="2046" y="144" class="pin data" text-anchor="start">零扩展后的值</text>
+</g>
+<g id="rw"><rect x="2035" y="240" width="360" height="110" rx="7" class="node result"/>
+<text x="2052" y="270" class="name" text-anchor="start">允许未对齐时 LDR 的目标寄存器</text>
+<text x="2052" y="295" class="detail" text-anchor="start">0xDEBC9A12</text>
+<path d="M2035 308h360" class="divider"/>
+<circle cx="2035" cy="324" r="3.2" fill="#146876"/>
+<text x="2046" y="329" class="pin data" text-anchor="start">组合后的值</text>
+</g>
+</g></svg>

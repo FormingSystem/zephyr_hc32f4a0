@@ -1,0 +1,117 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="3605" height="500" viewBox="0 0 3605 500">
+<title id="title">sum_samples_asm 的两次条件分支分别读取谁写的 Z 标志？</title><desc id="desc">按 labs/sum_samples.S 读一次迭代。以 n = 0 与 n &gt; 0 两种调用为入口，下一轮输入在右端交接。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="3605" height="500" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">sum_samples_asm 的两次条件分支分别读取谁写的 Z 标志？</text>
+<text x="28" y="69" class="intro" text-anchor="start">按 labs/sum_samples.S 读一次迭代。以 n = 0 与 n &gt; 0 两种调用为入口，下一轮输入在右端交接。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net config" d="M230 93h35" marker-end="url(#a-config)"/><text x="275" y="98" class="key" text-anchor="start">开关求值结果</text><path class="net call" d="M402 93h35" marker-end="url(#a-call)"/><text x="447" y="98" class="key" text-anchor="start">调用或控制</text>
+<g transform="translate(0 112)">
+<path id="wire-arg-init-0" class="net data" d="M575 148.5 H670" marker-end="url(#a-data)"/>
+<path id="wire-init-test-1" class="net config" d="M1070 134 H1165" marker-end="url(#a-config)"/>
+<path id="wire-test-load-2" class="net call" d="M1485 119.5 H1580" marker-end="url(#a-call)"/>
+<path id="wire-arr-load-3" class="net data" d="M1485 304.5 H1507 q5 -9 10 0 H1528 V148.5 H1580" marker-end="url(#a-data)"/>
+<path id="wire-load-sum-4" class="net data" d="M1810 134 H1905" marker-end="url(#a-data)"/>
+<path id="wire-init-sum-5" class="net data" d="M1070 163 H1097 V354.5 H1837 V163 H1905" marker-end="url(#a-data)"/>
+<path id="wire-sum-step-6" class="net data" d="M2225 148.5 H2320" marker-end="url(#a-data)"/>
+<path id="wire-step-go-7" class="net config" d="M2750 148.5 H2845" marker-end="url(#a-config)"/>
+<path id="wire-go-next-8" class="net call" d="M3095 134 H3190" marker-end="url(#a-call)"/>
+<path id="wire-go-ret-9" class="net call" d="M3095 163 H3122 V290 H3190" marker-end="url(#a-call)"/>
+<path id="wire-test-ret-10" class="net call" d="M1485 148.5 H1512 V319 H1832 q5 -9 10 0 H3190" marker-end="url(#a-call)"/>
+<g id="arg"><rect x="25" y="64.5" width="550" height="110" rx="7" class="node reg"/>
+<text x="42" y="94.5" class="name" text-anchor="start">调用者给入的寄存器</text>
+<text x="42" y="119.5" class="detail" text-anchor="start">r0 指向 uint8_t 数组首元素，r1 是元素个数，LR 保存返回位置</text>
+<path d="M25 132.5h550" class="divider"/>
+<circle cx="575" cy="148.5" r="3.2" fill="#146876"/>
+<text x="564" y="153.5" class="pin data" text-anchor="end">寄存器初值</text>
+</g>
+<g id="init"><rect x="670" y="50" width="400" height="139" rx="7" class="node tool"/>
+<text x="687" y="80" class="name" text-anchor="start">movs r2,#0；cmp r1,#0</text>
+<text x="687" y="105" class="detail" text-anchor="start">清空累加器，CMP 更新标志，其 Z 对应原始个数</text>
+<path d="M670 118h400" class="divider"/>
+<circle cx="670" cy="148.5" r="3.2" fill="#146876"/>
+<text x="681" y="153.5" class="pin data" text-anchor="start">寄存器初值</text>
+<circle cx="1070" cy="134" r="3.2" fill="#ae4a19"/>
+<text x="1059" y="139" class="pin config" text-anchor="end">CMP 的 Z</text>
+<circle cx="1070" cy="163" r="3.2" fill="#146876"/>
+<text x="1059" y="168" class="pin data" text-anchor="end">初始累计和</text>
+</g>
+<g id="test"><rect x="1165" y="35.5" width="320" height="139" rx="7" class="node tool"/>
+<text x="1182" y="65.5" class="name" text-anchor="start">beq .Ldone</text>
+<text x="1182" y="90.5" class="detail" text-anchor="start">读取 CMP 的 Z，个数为零时直接收尾</text>
+<path d="M1165 103.5h320" class="divider"/>
+<circle cx="1165" cy="134" r="3.2" fill="#ae4a19"/>
+<text x="1176" y="139" class="pin config" text-anchor="start">CMP 的 Z</text>
+<circle cx="1485" cy="119.5" r="3.2" fill="#74468b"/>
+<text x="1474" y="124.5" class="pin call" text-anchor="end">Z=0，进入循环</text>
+<circle cx="1485" cy="148.5" r="3.2" fill="#74468b"/>
+<text x="1474" y="153.5" class="pin call" text-anchor="end">Z=1，空数组</text>
+</g>
+<g id="load"><rect x="1580" y="35.5" width="230" height="139" rx="7" class="node tool"/>
+<text x="1597" y="65.5" class="name" text-anchor="start">ldrb r3,[r0]</text>
+<text x="1597" y="90.5" class="detail" text-anchor="start">读当前字节，无符号零扩展</text>
+<path d="M1580 103.5h230" class="divider"/>
+<circle cx="1580" cy="119.5" r="3.2" fill="#74468b"/>
+<text x="1591" y="124.5" class="pin call" text-anchor="start">Z=0，进入循环</text>
+<circle cx="1580" cy="148.5" r="3.2" fill="#146876"/>
+<text x="1591" y="153.5" class="pin data" text-anchor="start">当前字节</text>
+<circle cx="1810" cy="134" r="3.2" fill="#146876"/>
+<text x="1799" y="139" class="pin data" text-anchor="end">r3</text>
+</g>
+<g id="arr"><rect x="1225" y="220.5" width="260" height="110" rx="7" class="node file"/>
+<text x="1242" y="250.5" class="name" text-anchor="start">数组存储区</text>
+<text x="1242" y="275.5" class="detail" text-anchor="start">有效地址 r0 上的 8 位采样</text>
+<path d="M1225 288.5h260" class="divider"/>
+<circle cx="1485" cy="304.5" r="3.2" fill="#146876"/>
+<text x="1474" y="309.5" class="pin data" text-anchor="end">当前字节</text>
+</g>
+<g id="sum"><rect x="1905" y="50" width="320" height="139" rx="7" class="node tool"/>
+<text x="1922" y="80" class="name" text-anchor="start">adds r2,r2,r3</text>
+<text x="1922" y="105" class="detail" text-anchor="start">将本轮样本加到累计和，保留低 32 位</text>
+<path d="M1905 118h320" class="divider"/>
+<circle cx="1905" cy="134" r="3.2" fill="#146876"/>
+<text x="1916" y="139" class="pin data" text-anchor="start">r3</text>
+<circle cx="1905" cy="163" r="3.2" fill="#146876"/>
+<text x="1916" y="168" class="pin data" text-anchor="start">初始累计和</text>
+<circle cx="2225" cy="148.5" r="3.2" fill="#146876"/>
+<text x="2214" y="153.5" class="pin data" text-anchor="end">新 r2，顺序执行</text>
+</g>
+<g id="step"><rect x="2320" y="40.5" width="430" height="134" rx="7" class="node tool"/>
+<text x="2337" y="70.5" class="name" text-anchor="start">adds r0,r0,#1；subs r1,r1,#1</text>
+<text x="2337" y="95.5" class="detail" text-anchor="start">指针前进一个字节，剩余数减一</text>
+<text x="2337" y="119.5" class="detail" text-anchor="start">SUBS 最后写标志，其 Z 表示新剩余数是否为零</text>
+<path d="M2320 132.5h430" class="divider"/>
+<circle cx="2320" cy="148.5" r="3.2" fill="#146876"/>
+<text x="2331" y="153.5" class="pin data" text-anchor="start">新 r2，顺序执行</text>
+<circle cx="2750" cy="148.5" r="3.2" fill="#ae4a19"/>
+<text x="2739" y="153.5" class="pin config" text-anchor="end">SUBS 的 Z</text>
+</g>
+<g id="go"><rect x="2845" y="50" width="250" height="139" rx="7" class="node tool"/>
+<text x="2862" y="80" class="name" text-anchor="start">bne .Lloop</text>
+<text x="2862" y="105" class="detail" text-anchor="start">检查 SUBS 留下的 Z</text>
+<path d="M2845 118h250" class="divider"/>
+<circle cx="2845" cy="148.5" r="3.2" fill="#ae4a19"/>
+<text x="2856" y="153.5" class="pin config" text-anchor="start">SUBS 的 Z</text>
+<circle cx="3095" cy="134" r="3.2" fill="#74468b"/>
+<text x="3084" y="139" class="pin call" text-anchor="end">Z=0，还有样本</text>
+<circle cx="3095" cy="163" r="3.2" fill="#74468b"/>
+<text x="3084" y="168" class="pin call" text-anchor="end">Z=1，末轮完成</text>
+</g>
+<g id="next"><rect x="3190" y="26" width="390" height="134" rx="7" class="node result"/>
+<text x="3207" y="56" class="name" text-anchor="start">下一轮 .Lloop 的入口状态</text>
+<text x="3207" y="81" class="detail" text-anchor="start">r0 指下一样本，r1 是剩余数，r2 带入当前和</text>
+<text x="3207" y="105" class="detail" text-anchor="start">下一条重新执行 ldrb</text>
+<path d="M3190 118h390" class="divider"/>
+<circle cx="3190" cy="134" r="3.2" fill="#74468b"/>
+<text x="3201" y="139" class="pin call" text-anchor="start">Z=0，还有样本</text>
+</g>
+<g id="ret"><rect x="3190" y="206" width="360" height="139" rx="7" class="node result"/>
+<text x="3207" y="236" class="name" text-anchor="start">.Ldone：mov r0,r2；bx lr</text>
+<text x="3207" y="261" class="detail" text-anchor="start">r0 返回累计和，PC 恢复调用者的返回位置</text>
+<path d="M3190 274h360" class="divider"/>
+<circle cx="3190" cy="290" r="3.2" fill="#74468b"/>
+<text x="3201" y="295" class="pin call" text-anchor="start">Z=1，末轮完成</text>
+<circle cx="3190" cy="319" r="3.2" fill="#74468b"/>
+<text x="3201" y="324" class="pin call" text-anchor="start">Z=1，空数组</text>
+</g>
+</g></svg>
