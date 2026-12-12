@@ -1,5 +1,5 @@
 # Windows PowerShell；前提：7.4 的 zip 分支已构建成功。
-Set-Location G:\zephyr_practice\zephyr-main
+# 从 Zephyr 源码根执行，先核对对应的构建目录。
 if (-not (Test-Path 'build/learning-tools/first-powershell-zip/zephyr/.config')) {
     throw '请先完成 P007 7.4 对应分支的构建'
 }

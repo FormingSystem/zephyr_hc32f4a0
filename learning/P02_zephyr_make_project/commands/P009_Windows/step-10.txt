@@ -1,9 +1,9 @@
 # Windows UCRT64；源码根；west-demo 已配置成功。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 source .venv/Scripts/activate
-# 仅重新配置；这次没有要求清空缓存。
+# -d 沿用 west-demo 的缓存。-c 强制重配，--cmake-only 在生成规则后返回，保留原构建目录。
 west build -d build/learning-tools/west-demo -c --cmake-only
-# 只列出当前 Ninja 工程提供的 target；不会烧录开发板。
+# -t help 让 CMake 请求 Ninja 的 help 目标，列出本目录能构建的目标。
 west build -d build/learning-tools/west-demo -t help
-# 日常构建，-o 的参数交给 Ninja。
+# -o=-j4 把 -j4 交给 Ninja，最多同时执行四个任务。
 west build -d build/learning-tools/west-demo -o=-j4

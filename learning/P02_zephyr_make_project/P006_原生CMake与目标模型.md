@@ -51,7 +51,7 @@ CMake 建模和生成规则之后，<span style="color:var(--typora-code-color-1
 
 CMake、Ninja 和主机 GCC 的准备见 [P003 §3.1.1](P003_主机工具与Python环境_UCRT64.md#section-3-1-1)；本节创建自己的练习文件。
 
-终端为 **Windows MSYS2 UCRT64 Bash**，从 `/g/zephyr_practice/zephyr-main` 开始。本章把练习文件放在源码根的 `build/learning-tools/cmake-native/`，只是为了集中存放练习；它不是 Zephyr 应用，不读取 Zephyr 的根 CMakeLists.txt，也不使用 ARM SDK 编译器。`source/` 是本章自行创建的练习源码目录，`out/` 是 CMake 随后生成的构建目录。
+终端为 **Windows MSYS2 UCRT64 Bash**，从 Zephyr 源码根开始。本章把练习文件放在源码根的 `build/learning-tools/cmake-native/`，只是为了集中存放练习；它不是 Zephyr 应用，不读取 Zephyr 的根 CMakeLists.txt，也不使用 ARM SDK 编译器。`source/` 是本章自行创建的练习源码目录，`out/` 是 CMake 随后生成的构建目录。
 
 先检查 P003 准备的 CMake 和 Ninja。本章要在 Windows 上直接运行实验程序，选择编译器时看它生成的程序要在哪里运行：
 
@@ -62,7 +62,7 @@ CMake、Ninja 和主机 GCC 的准备见 [P003 §3.1.1](P003_主机工具与Pyth
 
 ```bash
 # Windows UCRT64；源码根；只检查，不安装或编译。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 cmake --version
 ninja --version
 command -v gcc
@@ -93,7 +93,7 @@ zephyr-main/
 
 ```bash
 # Windows UCRT64；源码根；前提：已确认主机 CMake、Ninja、GCC 可用。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 if test -e build/learning-tools/cmake-native/source; then
   printf '%s\n' '练习源码已存在，请先检查内容，不覆盖。'
 else
@@ -130,10 +130,13 @@ fi
 
 ```bash
 # Windows UCRT64；源码根；前提：6.2.1 的两个练习文件已经创建。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
+# -S 读取 source/CMakeLists.txt，-B 在 out 保存缓存，-G Ninja 让 CMake 写出 build.ninja。
 cmake -S build/learning-tools/cmake-native/source \
   -B build/learning-tools/cmake-native/out -G Ninja
 ```
+
+![第一阶段从 source 的工程声明到 out 里的程序与输出](assets/p007-diagram-01.svg)
 
 `-S` 选择顶层 CMakeLists.txt 所在的源码目录；`-B` 选择独立的构建目录；`-G Ninja` 选择生成器，即要求 CMake 输出适合 Ninja 的规则。Ninja 必须已安装，`-G` 不会下载它。
 
@@ -141,7 +144,8 @@ cmake -S build/learning-tools/cmake-native/source \
 
 ```bash
 # Windows UCRT64；源码根；前提：上一块 configure/generate 正常结束。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
+# --build 指向刚配置的 out，--parallel 4 限制并发数。成功才执行新生成的 my_app.exe。
 if cmake --build build/learning-tools/cmake-native/out --parallel 4; then
   ./build/learning-tools/cmake-native/out/my_app.exe
 else
@@ -352,7 +356,7 @@ endif()
 
 ```bash
 # Windows UCRT64；源码根；仅已手动加入上一段 option/if 后执行。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 cmake -S build/learning-tools/cmake-native/source \
   -B build/learning-tools/cmake-native/out -DDEMO_TRACE:BOOL=ON
 cmake -N -LAH build/learning-tools/cmake-native/out

@@ -4,6 +4,8 @@ set -e
 cd "$ZEPHYR_BASE"
 build_dir=build/learning-tools/sysbuild-ucrt-local
 hal_dir="$(cygpath -am ../modules/hal)"
+# -S 选择 share/sysbuild，APP_DIR 指向主应用 hello_world，BOARD 选择 mps2/an386。
+# -B 保存顶层 Ninja 工程，ZEPHYR_MODULES 显式列出两个 CMSIS 根。--build 执行顶层规则，--parallel 4 限制并行度。在 domains.yaml 查 hello_world，再进入该域检查 ELF。
 cmake -S share/sysbuild -B "$build_dir" -G Ninja \
   "-DAPP_DIR=$PWD/samples/hello_world" -DBOARD=mps2/an386 \
   "-DZEPHYR_MODULES=$hal_dir/cmsis;$hal_dir/cmsis_6"

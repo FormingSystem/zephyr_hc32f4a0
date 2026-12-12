@@ -1,105 +1,115 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2720" height="480" viewBox="0 0 2720 480">
-<title id="title">从手写的 CMakeLists.txt 到可运行的 my_app</title><desc id="desc">配置和生成由同一次 cmake -S … -B … 完成。进入构建阶段以后，Ninja 才根据时间戳与依赖调度编译、链接。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="4315" height="494" viewBox="0 0 4315 494">
+<title id="title">第一次构建 my_app，谁写规则、谁调用编译器、谁运行程序？</title><desc id="desc">在源码根的 UCRT64 中执行。source 和 out 均位于 build/learning-tools/cmake-native 下。</desc>
 <defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
-<rect width="2720" height="480" fill="white"/>
-<text x="26" y="40" class="title" text-anchor="start">从手写的 CMakeLists.txt 到可运行的 my_app</text>
-<text x="28" y="69" class="intro" text-anchor="start">配置和生成由同一次 cmake -S … -B … 完成。进入构建阶段以后，Ninja 才根据时间戳与依赖调度编译、链接。</text>
+<rect width="4315" height="494" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">第一次构建 my_app，谁写规则、谁调用编译器、谁运行程序？</text>
+<text x="28" y="69" class="intro" text-anchor="start">在源码根的 UCRT64 中执行。source 和 out 均位于 build/learning-tools/cmake-native 下。</text>
 <path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
 <g transform="translate(0 112)">
-<path id="wire-cl-cfg-0" class="net data" d="M505 110 H600" marker-end="url(#a-data)"/>
-<path id="wire-cmd-cfg-1" class="net call" d="M505 266 H532 V139 H600" marker-end="url(#a-call)"/>
-<path id="wire-cfg-gen-2" class="net data" d="M870 124.5 H965" marker-end="url(#a-data)"/>
-<path id="wire-gen-n-3" class="net data" d="M1245 124.5 H1340" marker-end="url(#a-data)"/>
-<path id="wire-go-n-4" class="net call" d="M1245 280.5 H1272 V153.5 H1340" marker-end="url(#a-call)"/>
-<path id="wire-n-cc-5" class="net call" d="M1670 139 H1765" marker-end="url(#a-call)"/>
-<path id="wire-src-cc-6" class="net data" d="M1670 309.5 H1697 V168 H1765" marker-end="url(#a-data)"/>
-<path id="wire-cc-ld-7" class="net data" d="M1985 153.5 H2080" marker-end="url(#a-data)"/>
-<path id="wire-ld-app-8" class="net data" d="M2350 153.5 H2445" marker-end="url(#a-data)"/>
-<g id="cl"><rect x="155" y="26" width="350" height="110" rx="7" class="node file"/>
-<text x="172" y="56" class="name" text-anchor="start">source/CMakeLists.txt</text>
-<text x="172" y="81" class="detail" text-anchor="start">add_executable(my_app main.c)</text>
-<path d="M155 94h350" class="divider"/>
-<circle cx="505" cy="110" r="3.2" fill="#146876"/>
-<text x="494" y="115" class="pin data" text-anchor="end">项目声明</text>
+<path id="wire-c-f-0" class="net data" d="M515 266 H542 V139 H610" marker-end="url(#a-data)"/>
+<path id="wire-c-o-1" class="net data" d="M515 295 H645" marker-end="url(#a-data)"/>
+<path id="wire-c-g-2" class="net data" d="M515 324 H542 V345 H1227 V110 H1387.5" marker-end="url(#a-data)"/>
+<path id="wire-f-g-3" class="net data" d="M1200 139 H1222 q5 -9 10 0 H1387.5" marker-end="url(#a-data)"/>
+<path id="wire-o-g-4" class="net data" d="M1165 295 H1222 q5 -9 10 0 H1243 V168 H1387.5" marker-end="url(#a-data)"/>
+<path id="wire-g-n-5" class="net data" d="M1777.5 139 H2150" marker-end="url(#a-data)"/>
+<path id="wire-b-n-6" class="net call" d="M2055 324 H2082 V168 H2150" marker-end="url(#a-call)"/>
+<path id="wire-n-m-7" class="net call" d="M2380 153.5 H2475" marker-end="url(#a-call)"/>
+<path id="wire-m-ld-8" class="net data" d="M2715 153.5 H2810" marker-end="url(#a-data)"/>
+<path id="wire-ld-run-9" class="net data" d="M3070 153.5 H3165" marker-end="url(#a-data)"/>
+<path id="wire-run-end-10" class="net data" d="M3905 153.5 H4000" marker-end="url(#a-data)"/>
+<g id="c"><rect x="25" y="182" width="490" height="168" rx="7" class="node cmd"/>
+<text x="42" y="212" class="name" text-anchor="start">cmake</text>
+<text x="42" y="237" class="detail" text-anchor="start">配置和生成</text>
+<path d="M25 250h490" class="divider"/>
+<circle cx="515" cy="266" r="3.2" fill="#146876"/>
+<text x="504" y="271" class="pin data" text-anchor="end">-S build/learning-tools/cmake-native/source</text>
+<circle cx="515" cy="295" r="3.2" fill="#146876"/>
+<text x="504" y="300" class="pin data" text-anchor="end">-B build/learning-tools/cmake-native/out</text>
+<circle cx="515" cy="324" r="3.2" fill="#146876"/>
+<text x="504" y="329" class="pin data" text-anchor="end">-G Ninja</text>
 </g>
-<g id="cmd"><rect x="25" y="182" width="480" height="110" rx="7" class="node cmd"/>
-<text x="42" y="212" class="name" text-anchor="start">cmake -S source -B out -G Ninja</text>
-<text x="42" y="237" class="detail" text-anchor="start">选择源码、构建目录和生成器</text>
-<path d="M25 250h480" class="divider"/>
-<circle cx="505" cy="266" r="3.2" fill="#74468b"/>
-<text x="494" y="271" class="pin call" text-anchor="end">配置参数</text>
+<g id="f"><rect x="610" y="55" width="590" height="110" rx="7" class="node file"/>
+<text x="627" y="85" class="name" text-anchor="start">source/CMakeLists.txt</text>
+<text x="627" y="110" class="detail" text-anchor="start">add_executable(my_app main.c) 建立可执行目标</text>
+<path d="M610 123h590" class="divider"/>
+<circle cx="610" cy="139" r="3.2" fill="#146876"/>
+<text x="621" y="144" class="pin data" text-anchor="start">-S build/learning-tools/cmake-native/source</text>
+<circle cx="1200" cy="139" r="3.2" fill="#146876"/>
+<text x="1189" y="144" class="pin data" text-anchor="end">目标 my_app</text>
 </g>
-<g id="cfg"><rect x="600" y="26" width="270" height="139" rx="7" class="node tool"/>
-<text x="617" y="56" class="name" text-anchor="start">CMake 配置</text>
-<text x="617" y="81" class="detail" text-anchor="start">解释脚本，建立 my_app 目标</text>
-<path d="M600 94h270" class="divider"/>
-<circle cx="600" cy="110" r="3.2" fill="#146876"/>
-<text x="611" y="115" class="pin data" text-anchor="start">项目声明</text>
-<circle cx="600" cy="139" r="3.2" fill="#74468b"/>
-<text x="611" y="144" class="pin call" text-anchor="start">配置参数</text>
-<circle cx="870" cy="124.5" r="3.2" fill="#146876"/>
-<text x="859" y="129.5" class="pin data" text-anchor="end">目标模型</text>
+<g id="o"><rect x="645" y="211" width="520" height="110" rx="7" class="node file"/>
+<text x="662" y="241" class="name" text-anchor="start">out/CMakeCache.txt</text>
+<text x="662" y="266" class="detail" text-anchor="start">记录源目录、生成器和主机编译器</text>
+<path d="M645 279h520" class="divider"/>
+<circle cx="645" cy="295" r="3.2" fill="#146876"/>
+<text x="656" y="300" class="pin data" text-anchor="start">-B build/learning-tools/cmake-native/out</text>
+<circle cx="1165" cy="295" r="3.2" fill="#146876"/>
+<text x="1154" y="300" class="pin data" text-anchor="end">输出位置</text>
 </g>
-<g id="gen"><rect x="965" y="40.5" width="280" height="110" rx="7" class="node tool"/>
-<text x="982" y="70.5" class="name" text-anchor="start">CMake 生成</text>
-<text x="982" y="95.5" class="detail" text-anchor="start">把目标及依赖写成 Ninja 规则</text>
-<path d="M965 108.5h280" class="divider"/>
-<circle cx="965" cy="124.5" r="3.2" fill="#146876"/>
-<text x="976" y="129.5" class="pin data" text-anchor="start">目标模型</text>
-<circle cx="1245" cy="124.5" r="3.2" fill="#146876"/>
-<text x="1234" y="129.5" class="pin data" text-anchor="end">out/build.ninja</text>
+<g id="g"><rect x="1387.5" y="26" width="390" height="168" rx="7" class="node tool"/>
+<text x="1404.5" y="56" class="name" text-anchor="start">CMake 生成 out/build.ninja</text>
+<text x="1404.5" y="81" class="detail" text-anchor="start">按目标依赖写入编译和链接规则</text>
+<path d="M1387.5 94h390" class="divider"/>
+<circle cx="1387.5" cy="110" r="3.2" fill="#146876"/>
+<text x="1398.5" y="115" class="pin data" text-anchor="start">-G Ninja</text>
+<circle cx="1387.5" cy="139" r="3.2" fill="#146876"/>
+<text x="1398.5" y="144" class="pin data" text-anchor="start">目标 my_app</text>
+<circle cx="1387.5" cy="168" r="3.2" fill="#146876"/>
+<text x="1398.5" y="173" class="pin data" text-anchor="start">输出位置</text>
+<circle cx="1777.5" cy="139" r="3.2" fill="#146876"/>
+<text x="1766.5" y="144" class="pin data" text-anchor="end">build.ninja</text>
 </g>
-<g id="go"><rect x="965" y="196.5" width="280" height="110" rx="7" class="node cmd"/>
-<text x="982" y="226.5" class="name" text-anchor="start">cmake --build out</text>
-<text x="982" y="251.5" class="detail" text-anchor="start">选择已配置的构建目录</text>
-<path d="M965 264.5h280" class="divider"/>
-<circle cx="1245" cy="280.5" r="3.2" fill="#74468b"/>
-<text x="1234" y="285.5" class="pin call" text-anchor="end">启动后端</text>
+<g id="b"><rect x="1295" y="240" width="760" height="110" rx="7" class="node cmd"/>
+<text x="1312" y="270" class="name" text-anchor="start">cmake --build build/learning-tools/cmake-native/out</text>
+<text x="1312" y="295" class="detail" text-anchor="start">--parallel 4 请求至多四项并行任务</text>
+<path d="M1295 308h760" class="divider"/>
+<circle cx="2055" cy="324" r="3.2" fill="#74468b"/>
+<text x="2044" y="329" class="pin call" text-anchor="end">启动后端</text>
 </g>
-<g id="n"><rect x="1340" y="40.5" width="330" height="139" rx="7" class="node tool"/>
-<text x="1357" y="70.5" class="name" text-anchor="start">Ninja</text>
-<text x="1357" y="95.5" class="detail" text-anchor="start">读取 build.ninja，执行过期的任务</text>
-<path d="M1340 108.5h330" class="divider"/>
-<circle cx="1340" cy="124.5" r="3.2" fill="#146876"/>
-<text x="1351" y="129.5" class="pin data" text-anchor="start">out/build.ninja</text>
-<circle cx="1340" cy="153.5" r="3.2" fill="#74468b"/>
-<text x="1351" y="158.5" class="pin call" text-anchor="start">启动后端</text>
-<circle cx="1670" cy="139" r="3.2" fill="#74468b"/>
-<text x="1659" y="144" class="pin call" text-anchor="end">编译命令</text>
+<g id="n"><rect x="2150" y="55" width="230" height="139" rx="7" class="node tool"/>
+<text x="2167" y="85" class="name" text-anchor="start">Ninja 按依赖调度</text>
+<text x="2167" y="110" class="detail" text-anchor="start">在 out 中执行过期规则</text>
+<path d="M2150 123h230" class="divider"/>
+<circle cx="2150" cy="139" r="3.2" fill="#146876"/>
+<text x="2161" y="144" class="pin data" text-anchor="start">build.ninja</text>
+<circle cx="2150" cy="168" r="3.2" fill="#74468b"/>
+<text x="2161" y="173" class="pin call" text-anchor="start">启动后端</text>
+<circle cx="2380" cy="153.5" r="3.2" fill="#74468b"/>
+<text x="2369" y="158.5" class="pin call" text-anchor="end">编译规则</text>
 </g>
-<g id="src"><rect x="1450" y="225.5" width="220" height="110" rx="7" class="node file"/>
-<text x="1467" y="255.5" class="name" text-anchor="start">source/main.c</text>
-<text x="1467" y="280.5" class="detail" text-anchor="start">本章的主机程序</text>
-<path d="M1450 293.5h220" class="divider"/>
-<circle cx="1670" cy="309.5" r="3.2" fill="#146876"/>
-<text x="1659" y="314.5" class="pin data" text-anchor="end">main.c</text>
+<g id="m"><rect x="2475" y="69.5" width="240" height="110" rx="7" class="node tool"/>
+<text x="2492" y="99.5" class="name" text-anchor="start">GCC 编译 main.c</text>
+<text x="2492" y="124.5" class="detail" text-anchor="start">调用 puts 打印问候</text>
+<path d="M2475 137.5h240" class="divider"/>
+<circle cx="2475" cy="153.5" r="3.2" fill="#74468b"/>
+<text x="2486" y="158.5" class="pin call" text-anchor="start">编译规则</text>
+<circle cx="2715" cy="153.5" r="3.2" fill="#146876"/>
+<text x="2704" y="158.5" class="pin data" text-anchor="end">main.c.obj</text>
 </g>
-<g id="cc"><rect x="1765" y="55" width="220" height="139" rx="7" class="node tool"/>
-<text x="1782" y="85" class="name" text-anchor="start">主机编译器</text>
-<text x="1782" y="110" class="detail" text-anchor="start">将源文件编译为目标文件</text>
-<path d="M1765 123h220" class="divider"/>
-<circle cx="1765" cy="139" r="3.2" fill="#74468b"/>
-<text x="1776" y="144" class="pin call" text-anchor="start">编译命令</text>
-<circle cx="1765" cy="168" r="3.2" fill="#146876"/>
-<text x="1776" y="173" class="pin data" text-anchor="start">main.c</text>
-<circle cx="1985" cy="153.5" r="3.2" fill="#146876"/>
-<text x="1974" y="158.5" class="pin data" text-anchor="end">main.c.obj</text>
+<g id="ld"><rect x="2810" y="69.5" width="260" height="110" rx="7" class="node tool"/>
+<text x="2827" y="99.5" class="name" text-anchor="start">GCC 驱动链接</text>
+<text x="2827" y="124.5" class="detail" text-anchor="start">生成 out/my_app.exe</text>
+<path d="M2810 137.5h260" class="divider"/>
+<circle cx="2810" cy="153.5" r="3.2" fill="#146876"/>
+<text x="2821" y="158.5" class="pin data" text-anchor="start">main.c.obj</text>
+<circle cx="3070" cy="153.5" r="3.2" fill="#146876"/>
+<text x="3059" y="158.5" class="pin data" text-anchor="end">my_app.exe</text>
 </g>
-<g id="ld"><rect x="2080" y="69.5" width="270" height="110" rx="7" class="node tool"/>
-<text x="2097" y="99.5" class="name" text-anchor="start">链接器</text>
-<text x="2097" y="124.5" class="detail" text-anchor="start">把目标文件与所需运行库链接</text>
-<path d="M2080 137.5h270" class="divider"/>
-<circle cx="2080" cy="153.5" r="3.2" fill="#146876"/>
-<text x="2091" y="158.5" class="pin data" text-anchor="start">main.c.obj</text>
-<circle cx="2350" cy="153.5" r="3.2" fill="#146876"/>
-<text x="2339" y="158.5" class="pin data" text-anchor="end">主机可执行程序</text>
+<g id="run"><rect x="3165" y="69.5" width="740" height="110" rx="7" class="node cmd"/>
+<text x="3182" y="99.5" class="name" text-anchor="start">./build/learning-tools/cmake-native/out/my_app.exe</text>
+<text x="3182" y="124.5" class="detail" text-anchor="start">Bash 在构建成功后运行新程序</text>
+<path d="M3165 137.5h740" class="divider"/>
+<circle cx="3165" cy="153.5" r="3.2" fill="#146876"/>
+<text x="3176" y="158.5" class="pin data" text-anchor="start">my_app.exe</text>
+<circle cx="3905" cy="153.5" r="3.2" fill="#146876"/>
+<text x="3894" y="158.5" class="pin data" text-anchor="end">标准输出</text>
 </g>
-<g id="app"><rect x="2445" y="69.5" width="250" height="110" rx="7" class="node result"/>
-<text x="2462" y="99.5" class="name" text-anchor="start">out/my_app.exe</text>
-<text x="2462" y="124.5" class="detail" text-anchor="start">本例在 Windows 主机运行</text>
-<path d="M2445 137.5h250" class="divider"/>
-<circle cx="2445" cy="153.5" r="3.2" fill="#146876"/>
-<text x="2456" y="158.5" class="pin data" text-anchor="start">主机可执行程序</text>
+<g id="end"><rect x="4000" y="69.5" width="290" height="110" rx="7" class="node result"/>
+<text x="4017" y="99.5" class="name" text-anchor="start">终端标准输出</text>
+<text x="4017" y="124.5" class="detail" text-anchor="start">Hello from native CMake</text>
+<path d="M4000 137.5h290" class="divider"/>
+<circle cx="4000" cy="153.5" r="3.2" fill="#146876"/>
+<text x="4011" y="158.5" class="pin data" text-anchor="start">标准输出</text>
 </g>
 </g></svg>

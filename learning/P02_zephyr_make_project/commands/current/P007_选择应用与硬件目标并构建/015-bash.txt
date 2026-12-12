@@ -3,6 +3,8 @@
 set -e
 cd "$ZEPHYR_BASE"
 build_dir=build/learning-tools/sysbuild-ucrt-west
+# --sysbuild 选择 share/sysbuild，应用位置参数成为 APP_DIR。-b 指定 mps2/an386，-d 保存顶层规则。
+# 工作区提供 CMSIS，west 发起构建。在 domains.yaml 查 hello_world，再进入该域检查 ELF。
 west build --sysbuild -b mps2/an386 -d "$build_dir" samples/hello_world
 cat "$build_dir/domains.yaml"
 test -s "$build_dir/hello_world/zephyr/zephyr.elf"

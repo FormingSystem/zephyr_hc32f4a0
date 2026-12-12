@@ -1,0 +1,24 @@
+# 在源码根，沿用 7.4 的工具位置。-S 指向样例，-B 单独保存本次结果。
+$src = (Get-Location).Path.Replace('\','/')
+$env:ZEPHYR_BASE = $src
+$build = "$src/build/learning-tools/controller-powershell"
+$sdk = if ($env:ZEPHYR_SDK_INSTALL_DIR) { $env:ZEPHYR_SDK_INSTALL_DIR } else { "$src/../zephyr-sdk-1.0.1" }
+$py = "$src/.venv/Scripts/python.exe"
+$cmake = (Get-Command cmake -CommandType Application).Source
+$ninja = (Get-Command ninja -CommandType Application).Source
+$cmsis = "$src/../modules/hal/cmsis"
+$cmsis6 = "$src/../modules/hal/cmsis_6"
+# 数组让分号列表完整传入。工具、板和显式模块沿用首次构建，新增的片段交给 Kconfig。
+$configureArgs = @(
+    '-S', "$src/samples/hello_world", '-B', $build, '-G', 'Ninja', '-DBOARD=mps2/an386',
+    "-DZephyr_DIR=$src/share/zephyr-package/cmake",
+    "-DPYTHON_EXECUTABLE=$py", "-DPython3_EXECUTABLE=$py",
+    "-DCMAKE_MAKE_PROGRAM=$ninja", "-DZEPHYR_SDK_INSTALL_DIR=$sdk",
+    "-DZEPHYR_MODULES=$cmsis;$cmsis6", '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON',
+    "-DEXTRA_CONF_FILE=$src/../applications/build-options/output.conf"
+)
+& $cmake @configureArgs
+if ($LASTEXITCODE -ne 0) { throw '配置失败，先核对追加文件路径' }
+# 构建同一目录，最多四个并行任务。
+& $cmake --build $build --parallel 4
+if ($LASTEXITCODE -ne 0) { throw '构建失败，请先检查工具链日志' }

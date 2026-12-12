@@ -1,6 +1,8 @@
 # P001_Windows / 1.5.1_建立临时_Git_元数据仓库
 # 仅执行当前操作单元；替代路线二选一。先阅读正文前提与预期结果。
 # 当前位置：源码存放目录；终端：UCRT64。
+# 远端选 zephyr 的 main 分支；--depth=1 只取一层历史，--filter=blob:none 暂缓获取文件内容。
+# --no-checkout 保留原 ZIP 工作树，把仓库数据单独存到 git-meta/.git。
 git clone \
     --filter=blob:none \
     --no-checkout \

@@ -1,0 +1,14 @@
+# 在源码根，已按 7.5 激活项目环境并准备 SDK。分号列表中的每个目录都用 Windows 路径。
+(
+set -e
+export ZEPHYR_BASE="$(cygpath -am .)"
+hal_dir="$(cygpath -am ../modules/hal)"
+build_dir=build/learning-tools/controller-ucrt
+# -S 和 BOARD 不变，-B 单独保存本次结果。-G Ninja 选择后端，两个 CMSIS 根显式传入。
+# 导出编译清单。EXTRA_CONF_FILE 追加应用目录外的 output.conf，使用绝对路径。
+cmake -S samples/hello_world -B "$build_dir" -G Ninja -DBOARD=mps2/an386 \
+  "-DZEPHYR_MODULES=$hal_dir/cmsis;$hal_dir/cmsis_6" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+  "-DEXTRA_CONF_FILE=$ZEPHYR_BASE/../applications/build-options/output.conf"
+# 在新目录按刚生成的规则构建，至多四项并行。
+cmake --build "$build_dir" --parallel 4
+)

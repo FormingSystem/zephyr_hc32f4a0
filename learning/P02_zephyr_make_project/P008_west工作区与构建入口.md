@@ -23,7 +23,7 @@ domains: [zephyr, west, cmake]
 
 沿图先查看工作区和清单，再查扩展如何接收 `-b`。已有完整工作区时，可以全程从查询开始；只有清单项目确实缺失，才需要选择允许访问的来源并更新。
 
-**实验基线**　Windows UCRT64，源码根 `/g/zephyr_practice/zephyr-main`，west 1.5.0，Zephyr 修订 `25c8f4a23988dd3b2cfb463613622738298c2d6c`。先按 [P003 恢复项目 Python](P003_主机工具与Python环境_UCRT64.md#section-3-2-2)，再使用[本章命令索引](commands/current/P008_west工作区与构建入口/README.md)。
+**实验基线**　Windows UCRT64，从 Zephyr 源码根执行，west 1.5.0，Zephyr 修订 `25c8f4a23988dd3b2cfb463613622738298c2d6c`。先按 [P003 恢复项目 Python](P003_主机工具与Python环境_UCRT64.md#section-3-2-2)，再使用[本章命令索引](commands/current/P008_west工作区与构建入口/README.md)。
 
 <a id="west-core"></a>
 
@@ -47,7 +47,7 @@ west 是 Python 程序。`python -m pip install west==1.5.0` 将它装入当时�
 
 ```bash
 # Windows UCRT64；进入 P002 的源码根，复用 P003 创建的环境。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 source .venv/Scripts/activate
 python --version
 west --version
@@ -67,7 +67,7 @@ west --help
 <span style="color:var(--typora-code-color-175cd3, #175cd3)">工作区是多个项目的共同目录</span>；Zephyr 源码根只是其中一个项目。当前实验的预期结构如下，目录名是本系列选择的名字，west 不要求所有用户都叫 zephyr-main：
 
 ```text
-/g/zephyr_practice/                   UCRT64 中的工作区根
+工作区根/
 ├── .west/                            west init 生成的工作区管理目录
 │   └── config                        无扩展名的文本文件，保存本地配置
 ├── zephyr-main/                      P003 下载的官方源码
@@ -100,20 +100,20 @@ west 从当前目录向上寻找 `.west`；找到后读取 config 中的 `manife
 
 ```bash
 # Windows UCRT64；源码根；P004 环境已经存在。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 source .venv/Scripts/activate
 west topdir
 west config manifest.path
 west config manifest.file
 ```
 
-本系列预期依次为工作区根、`zephyr-main`、`west.yml`。若一致，直接复用。`already initialized in G:\zephyr_practice` 表示工作区已经存在，不是需要删除 `.west` 的理由。若指向其他目录，先核对当前所在位置与已有配置，不能继续下载到错误工作区。
+本系列预期依次为工作区根、`zephyr-main`、`west.yml`。若一致，直接复用。`already initialized in` 表示工作区已经存在，不是需要删除 `.west` 的理由。若指向其他目录，先核对当前所在位置与已有配置，不能继续下载到错误工作区。
 
 **只有 topdir 明确报告当前没有工作区**，并确认这个源码目录中有 P002 下载的完整 `west.yml` 时，才使用本地清单初始化：
 
 ```bash
 # Windows UCRT64；仅“尚无工作区”分支。已有工作区跳过整块。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 source .venv/Scripts/activate
 test -f west.yml && west init -l . &&
   west topdir && west config manifest.path && west config manifest.file
@@ -124,8 +124,8 @@ test -f west.yml && west init -l . &&
 工作区就绪后，直接打开本地配置，观察前面的查询值保存在哪里：
 
 ```bash
-# Windows UCRT64；8.2 已确认工作区根为 /g/zephyr_practice。
-cd /g/zephyr_practice/zephyr-main
+# Windows UCRT64；8.2 已确认当前源码根属于目标工作区。
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 ls -l ../.west/config && cat ../.west/config
 ```
 
@@ -142,7 +142,7 @@ file = west.yml
 1. `path` 是清单仓库相对**工作区根**的位置。用 `west config manifest.path` 查询，本例得到 `zephyr-main`。
 2. `file` 是清单相对**清单仓库**的位置。用 `west config manifest.file` 查询，本例得到 `west.yml`。
 
-把两段接起来，UCRT64 中的实际文件是 `/g/zephyr_practice/zephyr-main/west.yml`。打开它才会看到项目和版本；初始化写入 `.west/config` 的只是定位这份清单的信息。
+把两段接起来，UCRT64 中的实际文件是 `工作区根/zephyr-main/west.yml`。打开它才会看到项目和版本；初始化写入 `.west/config` 的只是定位这份清单的信息。
 
 <a id="downstream-manifest"></a>
 
@@ -170,7 +170,7 @@ file = west.yml
 
 ```bash
 # Windows UCRT64；源码根；8.2 已确认正确工作区。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 source .venv/Scripts/activate
 # 只读解析结果，不下载、不修改清单。
 west list cmsis cmsis_6 -f '{name} {url} {revision} {abspath}'
@@ -183,7 +183,7 @@ P005 已准备好材料且未更换清单的读者直接核验现有文件。首
 ```bash
 # Windows UCRT64；源码根；工作区正确，模块本地修改已保存，项目地址允许访问。
 # P003 已核对原生 Git 来源；本块防止当前窗口选回 MSYS2 Git。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 source .venv/Scripts/activate
 type -a git
 if test "$(type -t git)" != file; then
@@ -252,7 +252,7 @@ west-commands: scripts/west-commands.yml
 
 ```bash
 # Windows UCRT64；源码根；工作区检查已通过。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 source .venv/Scripts/activate
 west help build
 west build --help
@@ -334,10 +334,15 @@ sequenceDiagram
 ```bash
 # UCRT64；已完成 P007 的环境准备，当前工作区已有清单指定的 CMSIS。
 cd "$ZEPHYR_BASE"
+# -b 给出 mps2/an386，west 将应用交给 -S，-d 交给 -B，-- 后的 -D 转交给 CMake。
+# -v 打印实际调用。--no-sysbuild 使用应用入口，--cmake-only 到生成规则即返回。
+# CMAKE_EXPORT_COMPILE_COMMANDS=ON 导出 compile_commands.json，可查 main.c 用的编译器和头文件路径。
 west -v build --no-sysbuild --cmake-only -b mps2/an386 \
   -d build/learning-tools/west-demo samples/hello_world -- \
   -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 ```
+
+![west 单镜像配置，从参数追到构建规则和编译数据库](assets/p008-west-demo.svg)
 
 `-v` 显示 west 发起的 CMake 调用。其中 `-b` 对应 `BOARD`，`-d` 对应构建目录，应用目录对应 CMake 的 `-S`。`--` 后的选项使 CMake 同时生成编译命令清单。SDK 与 Python 沿用 P007 的环境，CMSIS 来自已有工作区。
 
@@ -347,7 +352,7 @@ west -v build --no-sysbuild --cmake-only -b mps2/an386 \
 
 `--no-sysbuild` 选择单镜像流程，`--cmake-only` 运行配置和生成。终端显示 `Configuring done` 和 `Generating done` 后，可以在 `west-demo` 查到配置记录；下一节再执行编译与链接。
 
-west 还会传 `WEST_PYTHON`、`WEST_TOPDIR`、`WEST_VERSION` 等来源信息，所以表中是核心等价关系，不是声称两条入口生成的所有命令字符完全相同。这些是扩展替读者传入的上下文，不要求初学者手动填写。具体依据是 `Build._run_cmake()` 组织参数，然后调用 `zcmake.run_cmake()`。
+west 还会传 `WEST_PYTHON`、`WEST_TOPDIR`、`WEST_VERSION` 等来源信息，图中列出影响本次工程选择的输入。这些是扩展替读者传入的上下文，不要求初学者手动填写。具体依据是 `Build._run_cmake()` 组织参数，然后调用 `zcmake.run_cmake()`。
 
 <a id="section-8-5-2"></a>
 
@@ -357,7 +362,7 @@ west 还会传 `WEST_PYTHON`、`WEST_TOPDIR`、`WEST_VERSION` 等来源信息，
 
 ```bash
 # Windows UCRT64；源码根；上一块 west-demo 已配置、生成成功。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 source .venv/Scripts/activate
 if west build -d build/learning-tools/west-demo; then
   ls -l build/learning-tools/west-demo/zephyr/zephyr.elf
@@ -372,7 +377,7 @@ fi
 
 ```bash
 # Windows UCRT64；源码根；west-demo 已成功配置，工具位置没有改变。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 source .venv/Scripts/activate
 # 直接 CMake 复用 west 创建的同一缓存和规则。
 cmake --build build/learning-tools/west-demo --parallel 4
@@ -382,7 +387,7 @@ cmake --build build/learning-tools/west-demo --parallel 4
 
 ```bash
 # Windows UCRT64；源码根；P007 对应路线已配置成功。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 source .venv/Scripts/activate
 # 反向对照：仅 P007 UCRT64 的 route=zip 已成功配置时执行。
 # 如果当时选 route=west，则将末尾目录改为 first-ucrt-west。
@@ -401,36 +406,23 @@ west build -d build/learning-tools/first-ucrt-zip
 
 至此，同一工程已有两种操作：维护清单中的源码版本，或按现有源码编译应用。以后只改 `main.c` 就构建；清单修订变了才核对并更新相应项目；增加清单外组件则调整模块输入。把动作和对象对应起来，比记住一组固定的命令顺序更适合日常开发。
 
-| 目的 | west 形式（选项说明，不是整块操作） | 实际影响 |
-| --- | --- | --- |
-| 正常增量构建 | west build -d 构建目录 | 复用配置；构建到期任务 |
-| 强制重跑 CMake | west build -d 构建目录 -c | 重配后通常继续构建；没有清空缓存 |
-| 只重配 | 再加 --cmake-only | 不执行后续固件构建 |
-| 改 CMake 输入 | -- -D名字=值 | 转交配置阶段，可能留在 CMakeCache.txt |
-| 指定构建目标 | -t help、-t menuconfig | 调用后端目标；目标需由当前工程提供 |
-| 给 Ninja 传并行数 | -o=-j4 | 传给构建后端，不是 CMake -D |
-| 全新配置 | 新的 -d | 与旧目录相互独立 |
-| 清空所选构建状态后重配 | -p always | 破坏该构建目录的旧状态；不是日常必做 |
+下面三次调用都用同一个构建目录。若只改过应用源文件，可以直接做第三步。若要保留原实验又更换板或工具链，先在新目录配置。
+
+配置选项放在 `--` 后。需要打开配置菜单时，用 `-t menuconfig` 指定目标。单独用 `-c` 重配后会继续构建，第一条命令加上 `--cmake-only` 才会在生成后停下。慎用 `-p always`，它会清除所选目录的旧构建状态。
 
 ```bash
 # Windows UCRT64；源码根；west-demo 已配置成功。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 source .venv/Scripts/activate
-# 仅重新配置；这次没有要求清空缓存。
+# -d 沿用 west-demo 的缓存。-c 强制重配，--cmake-only 在生成规则后返回，保留原构建目录。
 west build -d build/learning-tools/west-demo -c --cmake-only
-# 只列出当前 Ninja 工程提供的 target；不会烧录开发板。
+# -t help 让 CMake 请求 Ninja 的 help 目标，列出本目录能构建的目标。
 west build -d build/learning-tools/west-demo -t help
-# 日常构建，-o 的参数交给 Ninja。
+# -o=-j4 把 -j4 交给 Ninja，最多同时执行四个任务。
 west build -d build/learning-tools/west-demo -o=-j4
 ```
 
-<!-- parameter-lines:start -->
-| 命令行号（含注释） | 参数 | 读取者与作用 |
-| --- | --- | --- |
-| 5 | `-d`、`-c`、`--cmake-only` | west 选择构建目录，对应 CMake 的 -B；west 强制重新运行 CMake 配置；west 本次只配置和生成，不编译固件 |
-| 7 | `-d`、`-t` | west 选择构建目录，对应 CMake 的 -B；west 选择后端构建目标，本例 help 列出目标 |
-| 9 | `-d`、`-o=` | west 选择构建目录，对应 CMake 的 -B；west 将后续选项交给后端，本例 -j4 控制 Ninja 并行数 |
-<!-- parameter-lines:end -->
+![同一个 west-demo 目录分别用于重新配置、列出目标和四路并行构建](assets/p008-west-reuse.svg)
 
 不要把 `-DBOARD=...` 当作 `-o` 的值；Ninja 不负责解析 Zephyr 的配置变量。west 命令里的 `--` 用于转交 CMake 配置参数，而 `cmake --build ... --` 后的参数交给构建后端，同样的符号在不同命令层级含义不同。
 

@@ -1,5 +1,5 @@
 # Windows PowerShell；上方配置成功；route 与上方保持相同。
-Set-Location -LiteralPath 'G:\zephyr_practice\zephyr-main'
+if (-not (Test-Path -LiteralPath ./samples/hello_world/CMakeLists.txt)) { throw "请先进入 Zephyr 源码根" }
 $route = 'zip'
 $build = "build/learning-tools/first-powershell-$route"
 cmake --build $build

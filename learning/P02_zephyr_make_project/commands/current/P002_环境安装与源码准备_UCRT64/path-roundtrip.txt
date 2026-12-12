@@ -1,0 +1,6 @@
+# Windows UCRT64，当前目录为用于存放源码的父目录。
+# -a 取得绝对路径，-m 使用 Windows 卷名和正斜杠。-u 转回 Bash 路径，与 pwd 核对。
+win_dir="$(cygpath -am "$PWD")"
+printf '%s\n' "$win_dir"
+cygpath -u "$win_dir"
+pwd

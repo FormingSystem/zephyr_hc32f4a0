@@ -21,8 +21,8 @@ pacman -S --needed mingw-w64-ucrt-x86_64-cmake \
 **检查本窗口实际调用的程序。** 在随后的输出中，`cmake` 和 `ninja` 应来自 `/ucrt64/bin`，`python` 应来自源码目录里的 `.venv`。下面导出的两个路径会传给本窗口启动的进程。
 
 ```bash
-# UCRT64；从任意目录进入示例源码根，准备本次终端的工具环境。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，在已准备的 Zephyr 源码根执行。
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 source .venv/Scripts/activate
 export ZEPHYR_BASE="$PWD"
 export ZEPHYR_SDK_INSTALL_DIR="$PWD/../zephyr-sdk-1.0.1"
@@ -55,16 +55,19 @@ case "$route" in
     ;;
   *) echo 'route 应为 zip 或 west' >&2; exit 1 ;;
 esac
+# -S 选择 hello_world，-B 保存本次缓存，-G Ninja 生成构建规则。BOARD 选择 mps2/an386。
+# route=zip 时把两个 CMSIS 根合为一个 ZEPHYR_MODULES 参数；west 时数组为空，由已有工作区提供项目根。
+# CMAKE_EXPORT_COMPILE_COMMANDS=ON 导出 compile_commands.json，可查 main.c 用的编译器和头文件路径。
 cmake -S samples/hello_world -B "build/learning-tools/first-ucrt-$route" -G Ninja \
   -DBOARD=mps2/an386 "${module_args[@]}" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 )
 ```
 
-| 块内行号 | 读取处 | 应核对的输入或结果 |
-| ---: | --- | --- |
-| 12 | `ZEPHYR_MODULES` | 本地归档分支给 Zephyr 两个模块根。 |
-| 19 | `-S`、`-B`、`-G` | 应用目录、当前路线的输出目录和 Ninja 生成器。 |
-| 20 | `BOARD`、`CMAKE_EXPORT_COMPILE_COMMANDS` | 本次选择 AN386，生成编译命令清单。 |
+![UCRT64 显式传入两个 CMSIS 根，配置 AN386](../../assets/p007-ucrt-zip.svg)
+
+只把 `route` 改成 `west`，模块参数数组就为空。下面从同一条 CMake 命令追到工作区提供的根。两次配置写入不同目录，分别检查 `zephyr_modules.txt` 和 `compile_commands.json`。
+
+![UCRT64 从已有 west 工作区取得项目根并生成规则](../../assets/p007-ucrt-west.svg)
 
 如果日志把 Windows 盘符接到了 `samples/hello_world/` 后面，先[检查原生 CMake 的实际路径及其缓存](../../reference/UCRT64构建故障与源码依据.md#section-12-4-3)。同名目录如果已有另一套工具生成的缓存，保留现场，给配置及下方构建命令同时换用新的输出目录。
 

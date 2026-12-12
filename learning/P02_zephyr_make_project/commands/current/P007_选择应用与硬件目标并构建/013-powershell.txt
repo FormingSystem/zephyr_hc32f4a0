@@ -1,16 +1,20 @@
 # Windows PowerShell。使用 P004 的 SDK 和 P005 核验的模块，先完成 7.4 的单镜像构建。
 $ErrorActionPreference = 'Stop'
-Set-Location -LiteralPath 'G:\zephyr_practice\zephyr-main'
+if (-not (Test-Path -LiteralPath ./samples/hello_world/CMakeLists.txt)) { throw "请先进入 Zephyr 源码根" }
 $src = (Get-Location).Path.Replace('\', '/')
 $appRel = 'samples/hello_world'
 $boardTarget = 'mps2/an386'
 $build = "$src/build/learning-tools/sysbuild-powershell-local"
-$sdk = 'G:/zephyr_practice/zephyr-sdk-1.0.1'
+$sdk = if ($env:ZEPHYR_SDK_INSTALL_DIR) { $env:ZEPHYR_SDK_INSTALL_DIR } else { "$src/../zephyr-sdk-1.0.1" }
 $py = "$src/.venv/Scripts/python.exe"
 $cmsis = (Resolve-Path '..\modules\hal\cmsis').Path.Replace('\', '/')
 $cmsis6 = (Resolve-Path '..\modules\hal\cmsis_6').Path.Replace('\', '/')
 $ninja = (Get-Command ninja -CommandType Application).Source
 $env:ZEPHYR_BASE = $src
+# -S 选择 share/sysbuild，APP_DIR 指向主应用 hello_world，BOARD 选择 mps2/an386。
+# Zephyr_DIR 指向 ZephyrConfig.cmake 所在目录。PYTHON_EXECUTABLE 和 Python3_EXECUTABLE 都指向项目 venv。
+# CMAKE_MAKE_PROGRAM 选择主机 Ninja。ZEPHYR_SDK_INSTALL_DIR 指定 Arm 交叉工具链所在的 SDK。
+# -B 保存顶层 Ninja 工程，ZEPHYR_MODULES 显式列出两个 CMSIS 根。--build 执行顶层规则，--parallel 4 限制并行度。在 domains.yaml 查 hello_world，再进入该域检查 ELF。
 $argsCmake = @(
     '-S', "$src/share/sysbuild", '-B', $build, '-G', 'Ninja',
     "-DAPP_DIR=$src/$appRel", "-DBOARD=$boardTarget",

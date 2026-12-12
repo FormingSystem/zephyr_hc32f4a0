@@ -1,5 +1,8 @@
 # UCRT64；已完成 P008 的环境准备，当前工作区已有清单指定的 CMSIS。
 cd "$ZEPHYR_BASE"
+# -b 给出 mps2/an386，west 将应用交给 -S，-d 交给 -B，-- 后的 -D 转交给 CMake。
+# -v 打印实际调用。--no-sysbuild 使用应用入口，--cmake-only 到生成规则即返回。
+# CMAKE_EXPORT_COMPILE_COMMANDS=ON 导出 compile_commands.json，可查 main.c 用的编译器和头文件路径。
 west -v build --no-sysbuild --cmake-only -b mps2/an386 \
   -d build/learning-tools/west-demo samples/hello_world -- \
   -DCMAKE_EXPORT_COMPILE_COMMANDS=ON

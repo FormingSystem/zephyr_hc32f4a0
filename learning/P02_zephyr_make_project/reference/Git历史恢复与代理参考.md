@@ -50,6 +50,8 @@ echo $?
 
 ```bash
 # 当前位置：源码存放目录；终端：UCRT64。
+# 远端选 zephyr 的 main 分支；--depth=1 只取一层历史，--filter=blob:none 暂缓获取文件内容。
+# --no-checkout 保留原 ZIP 工作树，把仓库数据单独存到 git-meta/.git。
 git clone \
     --filter=blob:none \
     --no-checkout \
@@ -61,15 +63,7 @@ git clone \
 
 成功后，`git-meta/` 与 `zephyr-main/` 并列。前者暂存 Git 数据，后者保留 ZIP 的源码。
 
-| 参数 | 含义与当前用途 |
-| --- | --- |
-| `git clone` | 从远程取得 Git 仓库 |
-| `--filter=blob:none` | 初次不取得全部 blob，即保存文件内容的对象；后续需要时再取 |
-| `--no-checkout` | 不生成第二套工作区源码文件 |
-| `--depth=1` | 只取得最浅一层提交历史，先建立最小浅仓库 |
-| `--branch main` | 选择 main 分支；与 ZIP 分支同名不保证提交相同 |
-| 仓库网址 | Git 数据的远程来源 |
-| `git-meta` | 本文自定的临时目录名 |
+![从分支、过滤条件与目标目录追到 git-meta 中的浅仓库](../assets/p008-git-meta.svg)
 
 三个减量选项各有作用：过滤文件内容、暂不检出源码、限制历史深度。它们让我们先接好仓库，再按需补历史。
 

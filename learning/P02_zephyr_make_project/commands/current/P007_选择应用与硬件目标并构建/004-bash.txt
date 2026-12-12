@@ -30,6 +30,11 @@ case "$route" in
     ;;
   *) printf 'route 只能为 zip 或 west\n' >&2; exit 1 ;;
 esac
+# -S 选择 hello_world，-B 保存本次缓存，-G Ninja 生成构建规则。BOARD 选择 mps2/an386。
+# Zephyr_DIR 指向 ZephyrConfig.cmake 所在目录。PYTHON_EXECUTABLE 和 Python3_EXECUTABLE 都指向项目 venv。
+# ZEPHYR_SDK_INSTALL_DIR 指定 Arm 交叉工具链所在的 SDK。
+# route=zip 时把两个 CMSIS 根合为一个 ZEPHYR_MODULES 参数；west 时数组为空，由已有工作区提供项目根。
+# CMAKE_EXPORT_COMPILE_COMMANDS=ON 导出 compile_commands.json，可查 main.c 用的编译器和头文件路径。
 cmake -S "$SRC/samples/hello_world" -B "$BUILD" -G Ninja \
   -DBOARD=mps2/an386 \
   "-DZephyr_DIR=$SRC/share/zephyr-package/cmake" \

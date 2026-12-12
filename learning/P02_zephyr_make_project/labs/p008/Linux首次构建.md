@@ -43,6 +43,11 @@ case "$route" in
     ;;
   *) printf 'route 只能为 zip 或 west\n' >&2; exit 1 ;;
 esac
+# -S 选择 hello_world，-B 保存本次缓存，-G Ninja 生成构建规则。BOARD 选择 mps2/an386。
+# Zephyr_DIR 指向 ZephyrConfig.cmake 所在目录。PYTHON_EXECUTABLE 和 Python3_EXECUTABLE 都指向项目 venv。
+# ZEPHYR_SDK_INSTALL_DIR 指定 Arm 交叉工具链所在的 SDK。
+# route=zip 时把两个 CMSIS 根合为一个 ZEPHYR_MODULES 参数；west 时数组为空，由已有工作区提供项目根。
+# CMAKE_EXPORT_COMPILE_COMMANDS=ON 导出 compile_commands.json，可查 main.c 用的编译器和头文件路径。
 cmake -S "$SRC/samples/hello_world" -B "$BUILD" -G Ninja \
   -DBOARD=mps2/an386 \
   "-DZephyr_DIR=$SRC/share/zephyr-package/cmake" \
@@ -54,15 +59,11 @@ cmake -S "$SRC/samples/hello_world" -B "$BUILD" -G Ninja \
 
 在 `zip` 路线中，CMake 收到用分号连接的两个模块根；`west` 路线从当前工作区查询模块。如果日志中的工作区根或模块目录与已核验的源码不符，先检查路径。出现 `Configuring done` 和 `Generating done` 后，核对输出目录，再开始编译。
 
-| 在命令中找 | 块内行号 | 改动会影响什么 |
-| --- | ---: | --- |
-| `ZEPHYR_MODULES` | 25 | 归档路线将两个 CMSIS 根作为一个参数传入。 |
-| `-S`、`-B`、`-G` | 33 | 分别选择应用目录、构建目录和 Ninja 生成器。 |
-| `BOARD` | 34 | 选择 `mps2/an386` 的芯片及板级配置。 |
-| `Zephyr_DIR` | 35 | 让 CMake 找到这份源码的 Zephyr 包。 |
-| 两个 Python 参数 | 36 | 为脚本和 CMake 的 Python3 查找指定 venv 解释器。 |
-| `ZEPHYR_SDK_INSTALL_DIR` | 37 | 选择 Linux 上安装的交叉工具链。 |
-| `CMAKE_EXPORT_COMPILE_COMMANDS` | 38 | 保存实际编译命令，供构建后追查源文件。 |
+![Linux Bash 显式传入两个 CMSIS 根，配置 AN386](../../assets/p007-linux-zip.svg)
+
+只把 `route` 改成 `west`，模块参数数组就为空。下面从同一条 CMake 命令追到工作区提供的根。两次配置写入不同目录，分别检查 `zephyr_modules.txt` 和 `compile_commands.json`。
+
+![Linux Bash 从已有 west 工作区取得项目根并生成规则](../../assets/p007-linux-west.svg)
 
 ## 从 Ninja 规则编译固件
 

@@ -1,5 +1,5 @@
-# UCRT64；从任意目录进入示例源码根，准备本次终端的工具环境。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64；在已准备的 Zephyr 源码根执行，准备本次终端的工具环境。
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 source .venv/Scripts/activate
 export ZEPHYR_BASE="$PWD"
 export ZEPHYR_SDK_INSTALL_DIR="$PWD/../zephyr-sdk-1.0.1"

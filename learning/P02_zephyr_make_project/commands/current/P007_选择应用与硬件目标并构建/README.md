@@ -16,6 +16,9 @@
 | 009 | bash | [7.5_Windows UCRT64 明确工具和路径边界](../../../labs/p008/UCRT64首次构建.md#85_windows-ucrt64-明确工具和路径边界) | [完整命令](009-bash.txt) |
 | 010 | bash | [7.5_Windows UCRT64 明确工具和路径边界](../../../labs/p008/UCRT64首次构建.md#85_windows-ucrt64-明确工具和路径边界) | [完整命令](010-bash.txt) |
 | 011 | bash | [7.5_Windows UCRT64 明确工具和路径边界](../../../labs/p008/UCRT64首次构建.md#85_windows-ucrt64-明确工具和路径边界) | [完整命令](011-bash.txt) |
+| linux 输出格式 | bash | [7.6.2 固件名称与输出格式](../../../P007_选择应用与硬件目标并构建.md#controller-output) | [完整命令](controller-linux.txt) |
+| powershell 输出格式 | powershell | [7.6.2 固件名称与输出格式](../../../P007_选择应用与硬件目标并构建.md#controller-output) | [完整命令](controller-powershell.txt) |
+| ucrt 输出格式 | bash | [7.6.2 固件名称与输出格式](../../../P007_选择应用与硬件目标并构建.md#controller-output) | [完整命令](controller-ucrt.txt) |
 | Linux 菜单 | bash | [7.6.3_配置菜单与 Linux 内核对照](../../../P007_选择应用与硬件目标并构建.md#menuconfig-and-kbuild) | [完整命令](menu-linux-bash.txt) |
 | PowerShell 菜单 | powershell | [7.6.3_配置菜单与 Linux 内核对照](../../../P007_选择应用与硬件目标并构建.md#menuconfig-and-kbuild) | [完整命令](menu-powershell.txt) |
 | UCRT64 菜单 | bash | [7.6.3_配置菜单与 Linux 内核对照](../../../P007_选择应用与硬件目标并构建.md#menuconfig-and-kbuild) | [完整命令](menu-ucrt-bash.txt) |

@@ -18,6 +18,7 @@
 | 012 | bash | [2.3.1_安装_Git_与下载解压工具](../../../P002_环境安装与源码准备_UCRT64.md#section-2-3-1) | [完整命令](012-bash.txt) |
 | 013 | bash | [2.3.3_准备_Windows_Python_并区分主机与目标编译器](../../../P002_环境安装与源码准备_UCRT64.md#section-2-3-3) | [完整命令](013-bash.txt) |
 | 014 | bash | [2.3.3_准备_Windows_Python_并区分主机与目标编译器](../../../P002_环境安装与源码准备_UCRT64.md#section-2-3-3) | [完整命令](014-bash.txt) |
+| 路径转换 | bash | [2.4 下载 Zephyr 源码](../../../P002_环境安装与源码准备_UCRT64.md#section-2-4) | [完整命令](path-roundtrip.txt) |
 | 015 | bash | [2.4_下载_Zephyr_源码](../../../P002_环境安装与源码准备_UCRT64.md#section-2-4) | [完整命令](015-bash.txt) |
 | 016 | bash | [2.4.1_使用_Git_克隆](../../../P002_环境安装与源码准备_UCRT64.md#section-2-4-1) | [完整命令](016-bash.txt) |
 | 017 | bash | [2.4.1_使用_Git_克隆](../../../P002_环境安装与源码准备_UCRT64.md#section-2-4-1) | [完整命令](017-bash.txt) |

@@ -1,0 +1,247 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="5844" height="1357" viewBox="0 0 5844 1357">
+<title id="title">PowerShell · cmake -S $src/share/sysbuild 生成哪个域？</title><desc id="desc">out 指向 build/learning-tools/sysbuild-powershell-local。本图包含构建调用，终点为链接生成的固件。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="5844" height="1357" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">PowerShell · cmake -S $src/share/sysbuild 生成哪个域？</text>
+<text x="28" y="69" class="intro" text-anchor="start">out 指向 build/learning-tools/sysbuild-powershell-local。本图包含构建调用，终点为链接生成的固件。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
+<g transform="translate(0 112)">
+<path id="wire-cmd-top-0" class="net data" d="M525 897 H552 V304.5 H563 q5 -9 10 0 H920.3333333333333" marker-end="url(#a-data)"/>
+<path id="wire-cmd-out-1" class="net data" d="M525 926 H563 q5 -9 10 0 H584 V499 H707" marker-end="url(#a-data)"/>
+<path id="wire-cmd-out-2" class="net data" d="M525 955 H563 q5 -9 10 0 H600 V528 H707" marker-end="url(#a-data)"/>
+<path id="wire-cmd-app-3" class="net data" d="M525 984 H568 V134 H1572" marker-end="url(#a-data)"/>
+<path id="wire-cmd-target-4" class="net data" d="M525 1013 H616 V607 H659 q5 -9 10 0 H2144 q5 -9 10 0 H2834 V711 H2942" marker-end="url(#a-data)"/>
+<path id="wire-top-app-5" class="net call" d="M1370.3333333333333 290 H1504 V163 H1572" marker-end="url(#a-call)"/>
+<path id="wire-top-domain-6" class="net data" d="M1370.3333333333333 319 H1575.3333333333333" marker-end="url(#a-data)"/>
+<path id="wire-out-domain-7" class="net data" d="M1477 499 H1504 V348 H1575.3333333333333" marker-end="url(#a-data)"/>
+<path id="wire-app-pkg-8" class="net call" d="M2122 134 H2149 V740 H2217" marker-end="url(#a-call)"/>
+<path id="wire-cmd-pkg-9" class="net data" d="M525 1042 H632 V769 H659 q5 -9 10 0 H2217" marker-end="url(#a-data)"/>
+<path id="wire-cmd-py-10" class="net data" d="M525 1071 H648 V963.5 H659 q5 -9 10 0 H827" marker-end="url(#a-data)"/>
+<path id="wire-cmd-py-11" class="net data" d="M525 1100 H659 q5 -9 10 0 H680 V992.5 H827" marker-end="url(#a-data)"/>
+<path id="wire-cmd-out-12" class="net data" d="M525 1129 H664 V557 H707" marker-end="url(#a-data)"/>
+<path id="wire-cmd-sdk-13" class="net data" d="M525 1158 H2861 q5 -9 10 0 H3504 q5 -9 10 0 H3623.6666666666665" marker-end="url(#a-data)"/>
+<path id="wire-cmd-mods-14" class="net data" d="M525 1187 H2866 V949 H2902" marker-end="url(#a-data)"/>
+<path id="wire-py-mods-15" class="net call" d="M1237 978 H2829 q5 -9 10 0 H2861 q5 -9 10 0 H2902" marker-end="url(#a-call)"/>
+<path id="wire-py-target-16" class="net call" d="M1237 978 H2829 q5 -9 10 0 H2850 V740 H2942" marker-end="url(#a-call)"/>
+<path id="wire-pkg-mods-17" class="net call" d="M2807 740 H2834 V1007 H2861 q5 -9 10 0 H2902" marker-end="url(#a-call)"/>
+<path id="wire-mods-record-18" class="net data" d="M3482 978 H3504 q5 -9 10 0 H3627" marker-end="url(#a-data)"/>
+<path id="wire-pkg-target-19" class="net call" d="M2807 769 H2829 q5 -9 10 0 H2845 q5 -9 10 0 H2942" marker-end="url(#a-call)"/>
+<path id="wire-target-cfg-20" class="net data" d="M3422 725.5 H3577" marker-end="url(#a-data)"/>
+<path id="wire-target-sdk-21" class="net data" d="M3422 754.5 H3509 V1187 H3623.6666666666665" marker-end="url(#a-data)"/>
+<path id="wire-cfg-gen-22" class="net data" d="M4127 725.5 H4149 q5 -9 10 0 H4197 q5 -9 10 0 H4229" marker-end="url(#a-data)"/>
+<path id="wire-record-gen-23" class="net data" d="M4077 978 H4170 V754.5 H4197 q5 -9 10 0 H4229" marker-end="url(#a-data)"/>
+<path id="wire-sdk-gen-24" class="net data" d="M4033.6666666666665 1172.5 H4186 V783.5 H4197 q5 -9 10 0 H4229" marker-end="url(#a-data)"/>
+<path id="wire-app-gen-25" class="net data" d="M2122 163 H2144 q5 -9 10 0 H4202 V812.5 H4229" marker-end="url(#a-data)"/>
+<path id="wire-out-gen-26" class="net data" d="M1477 528 H2144 q5 -9 10 0 H4154 V841.5 H4165 q5 -9 10 0 H4181 q5 -9 10 0 H4229" marker-end="url(#a-data)"/>
+<path id="wire-gen-run-27" class="net data" d="M4629 783.5 H4651 q5 -9 10 0 H4724" marker-end="url(#a-data)"/>
+<path id="wire-out-run-28" class="net data" d="M1477 557 H2144 q5 -9 10 0 H4149 q5 -9 10 0 H4197 q5 -9 10 0 H4656 V812.5 H4724" marker-end="url(#a-data)"/>
+<path id="wire-run-elf-29" class="net data" d="M5224 798 H5246 q5 -9 10 0 H5319" marker-end="url(#a-data)"/>
+<path id="wire-domain-elf-30" class="net data" d="M2115.333333333333 333.5 H2144 q5 -9 10 0 H4197 q5 -9 10 0 H5251 V827 H5319" marker-end="url(#a-data)"/>
+<circle cx="2850" cy="978" r="4" fill="#74468b"/>
+<g id="cmd"><rect x="25" y="813" width="500" height="400" rx="7" class="node cmd"/>
+<text x="42" y="843" class="name" text-anchor="start">cmake @argsCmake</text>
+<text x="42" y="868" class="detail" text-anchor="start">在源码根启动系统构建</text>
+<path d="M25 881h500" class="divider"/>
+<circle cx="525" cy="897" r="3.2" fill="#146876"/>
+<text x="514" y="902" class="pin data" text-anchor="end">-S $src/share/sysbuild</text>
+<circle cx="525" cy="926" r="3.2" fill="#146876"/>
+<text x="514" y="931" class="pin data" text-anchor="end">-B $build</text>
+<circle cx="525" cy="955" r="3.2" fill="#146876"/>
+<text x="514" y="960" class="pin data" text-anchor="end">-G Ninja</text>
+<circle cx="525" cy="984" r="3.2" fill="#146876"/>
+<text x="514" y="989" class="pin data" text-anchor="end">-DAPP_DIR=$src/$appRel</text>
+<circle cx="525" cy="1013" r="3.2" fill="#146876"/>
+<text x="514" y="1018" class="pin data" text-anchor="end">-DBOARD=$boardTarget</text>
+<circle cx="525" cy="1042" r="3.2" fill="#146876"/>
+<text x="514" y="1047" class="pin data" text-anchor="end">-DZephyr_DIR=$src/share/zephyr-package/cmake</text>
+<circle cx="525" cy="1071" r="3.2" fill="#146876"/>
+<text x="514" y="1076" class="pin data" text-anchor="end">-DPYTHON_EXECUTABLE=$py</text>
+<circle cx="525" cy="1100" r="3.2" fill="#146876"/>
+<text x="514" y="1105" class="pin data" text-anchor="end">-DPython3_EXECUTABLE=$py</text>
+<circle cx="525" cy="1129" r="3.2" fill="#146876"/>
+<text x="514" y="1134" class="pin data" text-anchor="end">-DCMAKE_MAKE_PROGRAM=$ninja</text>
+<circle cx="525" cy="1158" r="3.2" fill="#146876"/>
+<text x="514" y="1163" class="pin data" text-anchor="end">-DZEPHYR_SDK_INSTALL_DIR=$sdk</text>
+<circle cx="525" cy="1187" r="3.2" fill="#146876"/>
+<text x="514" y="1192" class="pin data" text-anchor="end">-DZEPHYR_MODULES=$cmsis;$cmsis6</text>
+</g>
+<g id="top"><rect x="920.3333333333333" y="206" width="450" height="139" rx="7" class="node file"/>
+<text x="937.3333333333333" y="236" class="name" text-anchor="start">share/sysbuild/CMakeLists.txt</text>
+<text x="937.3333333333333" y="261" class="detail" text-anchor="start">配置系统工程，登记主应用域 hello_world</text>
+<path d="M920.3333333333333 274h450" class="divider"/>
+<circle cx="920.3333333333333" cy="304.5" r="3.2" fill="#146876"/>
+<text x="931.3333333333333" y="309.5" class="pin data" text-anchor="start">-S $src/share/sysbuild</text>
+<circle cx="1370.3333333333333" cy="290" r="3.2" fill="#74468b"/>
+<text x="1359.3333333333333" y="295" class="pin call" text-anchor="end">配置子工程</text>
+<circle cx="1370.3333333333333" cy="319" r="3.2" fill="#146876"/>
+<text x="1359.3333333333333" y="324" class="pin data" text-anchor="end">域名和构建目录</text>
+</g>
+<g id="domain"><rect x="1575.3333333333333" y="235" width="540" height="139" rx="7" class="node result"/>
+<text x="1592.3333333333333" y="265" class="name" text-anchor="start">out/domains.yaml</text>
+<text x="1592.3333333333333" y="290" class="detail" text-anchor="start">default 指向 hello_world，域目录为 out/hello_world</text>
+<path d="M1575.3333333333333 303h540" class="divider"/>
+<circle cx="1575.3333333333333" cy="319" r="3.2" fill="#146876"/>
+<text x="1586.3333333333333" y="324" class="pin data" text-anchor="start">域名和构建目录</text>
+<circle cx="1575.3333333333333" cy="348" r="3.2" fill="#146876"/>
+<text x="1586.3333333333333" y="353" class="pin data" text-anchor="start">顶层目录</text>
+<circle cx="2115.333333333333" cy="333.5" r="3.2" fill="#146876"/>
+<text x="2104.333333333333" y="338.5" class="pin data" text-anchor="end">按域核对</text>
+</g>
+<g id="out"><rect x="707" y="391" width="770" height="192" rx="7" class="node file"/>
+<text x="724" y="421" class="name" text-anchor="start">out = build/learning-tools/sysbuild-powershell-local</text>
+<text x="724" y="446" class="detail" text-anchor="start">CMakeCache.txt 保存生成器、工具路径和本次选择</text>
+<text x="724" y="470" class="detail" text-anchor="start">生成器为 Ninja</text>
+<path d="M707 483h770" class="divider"/>
+<circle cx="707" cy="499" r="3.2" fill="#146876"/>
+<text x="718" y="504" class="pin data" text-anchor="start">-B $build</text>
+<circle cx="707" cy="528" r="3.2" fill="#146876"/>
+<text x="718" y="533" class="pin data" text-anchor="start">-G Ninja</text>
+<circle cx="1477" cy="499" r="3.2" fill="#146876"/>
+<text x="1466" y="504" class="pin data" text-anchor="end">顶层目录</text>
+<circle cx="707" cy="557" r="3.2" fill="#146876"/>
+<text x="718" y="562" class="pin data" text-anchor="start">-DCMAKE_MAKE_PROGRAM=$ninja</text>
+<circle cx="1477" cy="528" r="3.2" fill="#146876"/>
+<text x="1466" y="533" class="pin data" text-anchor="end">生成器与目录</text>
+<circle cx="1477" cy="557" r="3.2" fill="#146876"/>
+<text x="1466" y="562" class="pin data" text-anchor="end">同一构建目录</text>
+</g>
+<g id="app"><rect x="1572" y="26" width="550" height="163" rx="7" class="node file"/>
+<text x="1589" y="56" class="name" text-anchor="start">samples/hello_world/CMakeLists.txt</text>
+<text x="1589" y="81" class="detail" text-anchor="start">find_package(Zephyr) 载入 Zephyr 包</text>
+<text x="1589" y="105" class="detail" text-anchor="start">target_sources(app PRIVATE src/main.c) 登记应用入口</text>
+<path d="M1572 118h550" class="divider"/>
+<circle cx="1572" cy="134" r="3.2" fill="#146876"/>
+<text x="1583" y="139" class="pin data" text-anchor="start">-DAPP_DIR=$src/$appRel</text>
+<circle cx="1572" cy="163" r="3.2" fill="#74468b"/>
+<text x="1583" y="168" class="pin call" text-anchor="start">配置子工程</text>
+<circle cx="2122" cy="134" r="3.2" fill="#74468b"/>
+<text x="2111" y="139" class="pin call" text-anchor="end">find_package</text>
+<circle cx="2122" cy="163" r="3.2" fill="#146876"/>
+<text x="2111" y="168" class="pin data" text-anchor="end">src/main.c</text>
+</g>
+<g id="pkg"><rect x="2217" y="632" width="590" height="163" rx="7" class="node tool"/>
+<text x="2234" y="662" class="name" text-anchor="start">CMake 加载 ZephyrConfig.cmake</text>
+<text x="2234" y="687" class="detail" text-anchor="start">使用本份源码下的 share/zephyr-package/cmake</text>
+<text x="2234" y="711" class="detail" text-anchor="start">执行 cmake/modules 下的配置规则</text>
+<path d="M2217 724h590" class="divider"/>
+<circle cx="2217" cy="740" r="3.2" fill="#74468b"/>
+<text x="2228" y="745" class="pin call" text-anchor="start">find_package</text>
+<circle cx="2217" cy="769" r="3.2" fill="#146876"/>
+<text x="2228" y="774" class="pin data" text-anchor="start">-DZephyr_DIR=$src/share/zephyr-package/cmake</text>
+<circle cx="2807" cy="740" r="3.2" fill="#74468b"/>
+<text x="2796" y="745" class="pin call" text-anchor="end">调用模块发现</text>
+<circle cx="2807" cy="769" r="3.2" fill="#74468b"/>
+<text x="2796" y="774" class="pin call" text-anchor="end">执行选板规则</text>
+</g>
+<g id="py"><rect x="827" y="879.5" width="410" height="139" rx="7" class="node tool"/>
+<text x="844" y="909.5" class="name" text-anchor="start">CMake 选择项目 venv 的 Python</text>
+<text x="844" y="934.5" class="detail" text-anchor="start">用该解释器运行模块发现和板查询脚本</text>
+<path d="M827 947.5h410" class="divider"/>
+<circle cx="827" cy="963.5" r="3.2" fill="#146876"/>
+<text x="838" y="968.5" class="pin data" text-anchor="start">-DPYTHON_EXECUTABLE=$py</text>
+<circle cx="827" cy="992.5" r="3.2" fill="#146876"/>
+<text x="838" y="997.5" class="pin data" text-anchor="start">-DPython3_EXECUTABLE=$py</text>
+<circle cx="1237" cy="978" r="3.2" fill="#74468b"/>
+<text x="1226" y="983" class="pin call" text-anchor="end">运行脚本</text>
+</g>
+<g id="mods"><rect x="2902" y="841" width="580" height="192" rx="7" class="node tool"/>
+<text x="2919" y="871" class="name" text-anchor="start">zephyr_module.cmake → zephyr_module.py</text>
+<text x="2919" y="896" class="detail" text-anchor="start">按 ZEPHYR_MODULES 完整列表逐根检查</text>
+<text x="2919" y="920" class="detail" text-anchor="start">在每个候选根下查 zephyr/module.yml 等固定入口</text>
+<path d="M2902 933h580" class="divider"/>
+<circle cx="2902" cy="949" r="3.2" fill="#146876"/>
+<text x="2913" y="954" class="pin data" text-anchor="start">-DZEPHYR_MODULES=$cmsis;$cmsis6</text>
+<circle cx="2902" cy="978" r="3.2" fill="#74468b"/>
+<text x="2913" y="983" class="pin call" text-anchor="start">运行脚本</text>
+<circle cx="2902" cy="1007" r="3.2" fill="#74468b"/>
+<text x="2913" y="1012" class="pin call" text-anchor="start">调用模块发现</text>
+<circle cx="3482" cy="978" r="3.2" fill="#146876"/>
+<text x="3471" y="983" class="pin data" text-anchor="end">模块名、根与入口</text>
+</g>
+<g id="record"><rect x="3627" y="870" width="450" height="134" rx="7" class="node file"/>
+<text x="3644" y="900" class="name" text-anchor="start">主应用域 下的 zephyr_modules.txt</text>
+<text x="3644" y="925" class="detail" text-anchor="start">核对 cmsis_6 根和接入目录</text>
+<text x="3644" y="949" class="detail" text-anchor="start">CMSIS_6 提供 Cortex-M 内核头文件</text>
+<path d="M3627 962h450" class="divider"/>
+<circle cx="3627" cy="978" r="3.2" fill="#146876"/>
+<text x="3638" y="983" class="pin data" text-anchor="start">模块名、根与入口</text>
+<circle cx="4077" cy="978" r="3.2" fill="#146876"/>
+<text x="4066" y="983" class="pin data" text-anchor="end">模块的使用要求</text>
+</g>
+<g id="target"><rect x="2942" y="603" width="480" height="192" rx="7" class="node tool"/>
+<text x="2959" y="633" class="name" text-anchor="start">boards.cmake 调用 list_boards.py</text>
+<text x="2959" y="658" class="detail" text-anchor="start">核对 boards/arm/mps2/board.yml 中的 mps2</text>
+<text x="2959" y="682" class="detail" text-anchor="start">核对限定符 an386</text>
+<path d="M2942 695h480" class="divider"/>
+<circle cx="2942" cy="711" r="3.2" fill="#146876"/>
+<text x="2953" y="716" class="pin data" text-anchor="start">-DBOARD=$boardTarget</text>
+<circle cx="2942" cy="740" r="3.2" fill="#74468b"/>
+<text x="2953" y="745" class="pin call" text-anchor="start">运行脚本</text>
+<circle cx="2942" cy="769" r="3.2" fill="#74468b"/>
+<text x="2953" y="774" class="pin call" text-anchor="start">执行选板规则</text>
+<circle cx="3422" cy="725.5" r="3.2" fill="#146876"/>
+<text x="3411" y="730.5" class="pin data" text-anchor="end">mps2/an386</text>
+<circle cx="3422" cy="754.5" r="3.2" fill="#146876"/>
+<text x="3411" y="759.5" class="pin data" text-anchor="end">Arm 目标架构</text>
+</g>
+<g id="cfg"><rect x="3577" y="617.5" width="550" height="134" rx="7" class="node file"/>
+<text x="3594" y="647.5" class="name" text-anchor="start">目标配置与设备树</text>
+<text x="3594" y="672.5" class="detail" text-anchor="start">kconfig.py 合并板默认值和 prj.conf → zephyr/.config</text>
+<text x="3594" y="696.5" class="detail" text-anchor="start">设备树工具处理板 DTS → zephyr/zephyr.dts</text>
+<path d="M3577 709.5h550" class="divider"/>
+<circle cx="3577" cy="725.5" r="3.2" fill="#146876"/>
+<text x="3588" y="730.5" class="pin data" text-anchor="start">mps2/an386</text>
+<circle cx="4127" cy="725.5" r="3.2" fill="#146876"/>
+<text x="4116" y="730.5" class="pin data" text-anchor="end">配置和生成头文件</text>
+</g>
+<g id="sdk"><rect x="3623.6666666666665" y="1050" width="410" height="163" rx="7" class="node tool"/>
+<text x="3640.6666666666665" y="1080" class="name" text-anchor="start">Zephyr 工具链选择</text>
+<text x="3640.6666666666665" y="1105" class="detail" text-anchor="start">在指定 SDK 根查找 ARM 工具链</text>
+<text x="3640.6666666666665" y="1129" class="detail" text-anchor="start">确定 Arm 交叉编译器和链接工具</text>
+<path d="M3623.6666666666665 1142h410" class="divider"/>
+<circle cx="3623.6666666666665" cy="1158" r="3.2" fill="#146876"/>
+<text x="3634.6666666666665" y="1163" class="pin data" text-anchor="start">-DZEPHYR_SDK_INSTALL_DIR=$sdk</text>
+<circle cx="3623.6666666666665" cy="1187" r="3.2" fill="#146876"/>
+<text x="3634.6666666666665" y="1192" class="pin data" text-anchor="start">Arm 目标架构</text>
+<circle cx="4033.6666666666665" cy="1172.5" r="3.2" fill="#146876"/>
+<text x="4022.6666666666665" y="1177.5" class="pin data" text-anchor="end">工具路径</text>
+</g>
+<g id="gen"><rect x="4229" y="641.5" width="400" height="226" rx="7" class="node tool"/>
+<text x="4246" y="671.5" class="name" text-anchor="start">CMake 生成 Ninja 规则</text>
+<text x="4246" y="696.5" class="detail" text-anchor="start">顶层与 hello_world 域各有 build.ninja</text>
+<path d="M4229 709.5h400" class="divider"/>
+<circle cx="4229" cy="725.5" r="3.2" fill="#146876"/>
+<text x="4240" y="730.5" class="pin data" text-anchor="start">配置和生成头文件</text>
+<circle cx="4229" cy="754.5" r="3.2" fill="#146876"/>
+<text x="4240" y="759.5" class="pin data" text-anchor="start">模块的使用要求</text>
+<circle cx="4229" cy="783.5" r="3.2" fill="#146876"/>
+<text x="4240" y="788.5" class="pin data" text-anchor="start">工具路径</text>
+<circle cx="4229" cy="812.5" r="3.2" fill="#146876"/>
+<text x="4240" y="817.5" class="pin data" text-anchor="start">src/main.c</text>
+<circle cx="4229" cy="841.5" r="3.2" fill="#146876"/>
+<text x="4240" y="846.5" class="pin data" text-anchor="start">生成器与目录</text>
+<circle cx="4629" cy="783.5" r="3.2" fill="#146876"/>
+<text x="4618" y="788.5" class="pin data" text-anchor="end">build.ninja</text>
+</g>
+<g id="run"><rect x="4724" y="699.5" width="500" height="139" rx="7" class="node tool"/>
+<text x="4741" y="729.5" class="name" text-anchor="start">cmake --build $build --parallel 4</text>
+<text x="4741" y="754.5" class="detail" text-anchor="start">Ninja 从顶层调度 hello_world 域，顶层最多四项并行</text>
+<path d="M4724 767.5h500" class="divider"/>
+<circle cx="4724" cy="783.5" r="3.2" fill="#146876"/>
+<text x="4735" y="788.5" class="pin data" text-anchor="start">build.ninja</text>
+<circle cx="4724" cy="812.5" r="3.2" fill="#146876"/>
+<text x="4735" y="817.5" class="pin data" text-anchor="start">同一构建目录</text>
+<circle cx="5224" cy="798" r="3.2" fill="#146876"/>
+<text x="5213" y="803" class="pin data" text-anchor="end">交叉工具链编译并链接</text>
+</g>
+<g id="elf"><rect x="5319" y="714" width="500" height="139" rx="7" class="node result"/>
+<text x="5336" y="744" class="name" text-anchor="start">out/hello_world/zephyr/zephyr.elf</text>
+<text x="5336" y="769" class="detail" text-anchor="start">按 domains.yaml 定位域，再检查该文件</text>
+<path d="M5319 782h500" class="divider"/>
+<circle cx="5319" cy="798" r="3.2" fill="#146876"/>
+<text x="5330" y="803" class="pin data" text-anchor="start">交叉工具链编译并链接</text>
+<circle cx="5319" cy="827" r="3.2" fill="#146876"/>
+<text x="5330" y="832" class="pin data" text-anchor="start">按域核对</text>
+</g>
+</g></svg>

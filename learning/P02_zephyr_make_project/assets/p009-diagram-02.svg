@@ -1,44 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="386" viewBox="0 0 800 386" role="img" aria-labelledby="title desc">
-  <title id="title">从当前工作区找到活动的 west.yml</title>
-  <desc id="desc">UCRT64 · 在 Zephyr 源码根执行本节的三条查询。三项结果按“工作区根、清单项目目录、文件名”拼合。本例中 manifest.path 相对于工作区根，manifest.file 相对于清单项目目录。</desc>
-  <rect width="800" height="386" fill="#ffffff"/>
-  <path d="M400 86 V103 M137.333 103 H662.667" fill="none" stroke="#6c808a" stroke-width="2"/>
-  <path d="M137.333 103 V124" fill="none" stroke="#6c808a" stroke-width="2"/>
-  <path d="M137.333 170 V187" fill="none" stroke="#25618b" stroke-width="2"/>
-  <path d="M137.333 233 V250" fill="none" stroke="#25618b" stroke-width="2"/>
-  <path d="M400 103 V124" fill="none" stroke="#6c808a" stroke-width="2"/>
-  <path d="M400 170 V187" fill="none" stroke="#705197" stroke-width="2"/>
-  <path d="M400 233 V250" fill="none" stroke="#705197" stroke-width="2"/>
-  <path d="M662.667 103 V124" fill="none" stroke="#6c808a" stroke-width="2"/>
-  <path d="M662.667 170 V187" fill="none" stroke="#207767" stroke-width="2"/>
-  <path d="M662.667 233 V250" fill="none" stroke="#207767" stroke-width="2"/>
-  <g text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-  <rect x="14" y="12" width="772" height="74" rx="8" fill="#edf3f6" stroke="#37586a" stroke-width="1.5"/>
-  <text x="400" y="37" font-size="16" font-weight="400" fill="#435f70">UCRT64 · 在 Zephyr 源码根执行本节的三条查询</text>
-  <text x="400" y="64" font-size="17" font-weight="700" fill="#172d3e">west topdir &amp;&amp; west config manifest.path &amp;&amp; west config manifest.file</text>
-  <rect x="14" y="124" width="246.667" height="46" rx="8" fill="#e9f4fb" stroke="#25618b" stroke-width="1.5"/>
-  <text x="137.333" y="152" font-size="17" font-weight="700" fill="#25618b">工作区根</text>
-  <rect x="14" y="187" width="246.667" height="46" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="137.333" y="215" font-size="16" font-weight="400" fill="#182e3d">west topdir</text>
-  <rect x="14" y="250" width="246.667" height="70" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="137.333" y="278" font-size="16" font-weight="400" fill="#182e3d">沿当前目录向上定位 .west，取</text>
-  <text x="137.333" y="302" font-size="16" font-weight="400" fill="#182e3d">得工作区根</text>
-  <rect x="276.667" y="124" width="246.667" height="46" rx="8" fill="#f4eff9" stroke="#705197" stroke-width="1.5"/>
-  <text x="400" y="152" font-size="17" font-weight="700" fill="#705197">清单项目目录</text>
-  <rect x="276.667" y="187" width="246.667" height="46" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="400" y="215" font-size="16" font-weight="400" fill="#182e3d">manifest.path</text>
-  <rect x="276.667" y="250" width="246.667" height="118" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="400" y="278" font-size="16" font-weight="400" fill="#182e3d">读取 .west/config 中的</text>
-  <text x="400" y="302" font-size="16" font-weight="400" fill="#182e3d">[manifest] path</text>
-  <text x="400" y="326" font-size="16" font-weight="400" fill="#182e3d">本例为 zephyr-main</text>
-  <text x="400" y="350" font-size="16" font-weight="400" fill="#182e3d">相对于工作区根</text>
-  <rect x="539.333" y="124" width="246.667" height="46" rx="8" fill="#e9f6f2" stroke="#207767" stroke-width="1.5"/>
-  <text x="662.667" y="152" font-size="17" font-weight="700" fill="#207767">清单文件名</text>
-  <rect x="539.333" y="187" width="246.667" height="46" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="662.667" y="215" font-size="16" font-weight="400" fill="#182e3d">manifest.file</text>
-  <rect x="539.333" y="250" width="246.667" height="94" rx="8" fill="#ffffff" stroke="#9bacb6" stroke-width="1.5"/>
-  <text x="662.667" y="278" font-size="16" font-weight="400" fill="#182e3d">本例文件名为 west.yml；活动</text>
-  <text x="662.667" y="302" font-size="16" font-weight="400" fill="#182e3d">清单位于工作区根下的</text>
-  <text x="662.667" y="326" font-size="16" font-weight="400" fill="#182e3d">zephyr-main/west.yml</text>
-  </g>
-</svg>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2120" height="621" viewBox="0 0 2120 621">
+<title id="title">三次 west 查询如何定位本工作区的活动清单？</title><desc id="desc">在 Zephyr 源码根执行。这里的 .west/config 已显式设置 manifest.path 和 manifest.file。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2120" height="621" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">三次 west 查询如何定位本工作区的活动清单？</text>
+<text x="28" y="69" class="intro" text-anchor="start">在 Zephyr 源码根执行。这里的 .west/config 已显式设置 manifest.path 和 manifest.file。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-a-root-0" class="net data" d="M225 124.5 H406.66666666666663" marker-end="url(#a-data)"/>
+<path id="wire-root-f-1" class="net data" d="M666.6666666666666 110 H737 V266 H805" marker-end="url(#a-data)"/>
+<path id="wire-root-res-2" class="net data" d="M666.6666666666666 139 H732 q5 -9 10 0 H1657 V251.5 H1725" marker-end="url(#a-data)"/>
+<path id="wire-b-f-3" class="net data" d="M710 295 H805" marker-end="url(#a-data)"/>
+<path id="wire-c-f-4" class="net data" d="M710 451 H737 V324 H805" marker-end="url(#a-data)"/>
+<path id="wire-f-dir-5" class="net data" d="M1155 280.5 H1250" marker-end="url(#a-data)"/>
+<path id="wire-f-file-6" class="net data" d="M1155 309.5 H1182 V436.5 H1250" marker-end="url(#a-data)"/>
+<path id="wire-dir-res-7" class="net data" d="M1630 280.5 H1725" marker-end="url(#a-data)"/>
+<path id="wire-file-res-8" class="net data" d="M1630 436.5 H1657 V309.5 H1725" marker-end="url(#a-data)"/>
+<g id="a"><rect x="25" y="40.5" width="200" height="110" rx="7" class="node cmd"/>
+<text x="42" y="70.5" class="name" text-anchor="start">west topdir</text>
+<text x="42" y="95.5" class="detail" text-anchor="start">从当前工作目录开始</text>
+<path d="M25 108.5h200" class="divider"/>
+<circle cx="225" cy="124.5" r="3.2" fill="#146876"/>
+<text x="214" y="129.5" class="pin data" text-anchor="end">当前目录</text>
+</g>
+<g id="b"><rect x="320" y="211" width="390" height="110" rx="7" class="node cmd"/>
+<text x="337" y="241" class="name" text-anchor="start">west config manifest.path</text>
+<text x="337" y="266" class="detail" text-anchor="start">查询清单项目目录</text>
+<path d="M320 279h390" class="divider"/>
+<circle cx="710" cy="295" r="3.2" fill="#146876"/>
+<text x="699" y="300" class="pin data" text-anchor="end">manifest.path</text>
+</g>
+<g id="c"><rect x="320" y="367" width="390" height="110" rx="7" class="node cmd"/>
+<text x="337" y="397" class="name" text-anchor="start">west config manifest.file</text>
+<text x="337" y="422" class="detail" text-anchor="start">查询清单文件名</text>
+<path d="M320 435h390" class="divider"/>
+<circle cx="710" cy="451" r="3.2" fill="#146876"/>
+<text x="699" y="456" class="pin data" text-anchor="end">manifest.file</text>
+</g>
+<g id="root"><rect x="406.66666666666663" y="26" width="260" height="139" rx="7" class="node tool"/>
+<text x="423.66666666666663" y="56" class="name" text-anchor="start">west 工作区定位</text>
+<text x="423.66666666666663" y="81" class="detail" text-anchor="start">向上检查各级目录中的 .west</text>
+<path d="M406.66666666666663 94h260" class="divider"/>
+<circle cx="406.66666666666663" cy="124.5" r="3.2" fill="#146876"/>
+<text x="417.66666666666663" y="129.5" class="pin data" text-anchor="start">当前目录</text>
+<circle cx="666.6666666666666" cy="110" r="3.2" fill="#146876"/>
+<text x="655.6666666666666" y="115" class="pin data" text-anchor="end">.west 所在位置</text>
+<circle cx="666.6666666666666" cy="139" r="3.2" fill="#146876"/>
+<text x="655.6666666666666" y="144" class="pin data" text-anchor="end">topdir 输出</text>
+</g>
+<g id="f"><rect x="805" y="182" width="350" height="168" rx="7" class="node file"/>
+<text x="822" y="212" class="name" text-anchor="start">工作区根下的 .west/config</text>
+<text x="822" y="237" class="detail" text-anchor="start">读取 [manifest] 小节</text>
+<path d="M805 250h350" class="divider"/>
+<circle cx="805" cy="266" r="3.2" fill="#146876"/>
+<text x="816" y="271" class="pin data" text-anchor="start">.west 所在位置</text>
+<circle cx="805" cy="295" r="3.2" fill="#146876"/>
+<text x="816" y="300" class="pin data" text-anchor="start">manifest.path</text>
+<circle cx="805" cy="324" r="3.2" fill="#146876"/>
+<text x="816" y="329" class="pin data" text-anchor="start">manifest.file</text>
+<circle cx="1155" cy="280.5" r="3.2" fill="#146876"/>
+<text x="1144" y="285.5" class="pin data" text-anchor="end">path</text>
+<circle cx="1155" cy="309.5" r="3.2" fill="#146876"/>
+<text x="1144" y="314.5" class="pin data" text-anchor="end">file</text>
+</g>
+<g id="dir"><rect x="1250" y="196.5" width="380" height="110" rx="7" class="node result"/>
+<text x="1267" y="226.5" class="name" text-anchor="start">清单项目目录</text>
+<text x="1267" y="251.5" class="detail" text-anchor="start">path = zephyr-main，相对工作区根解析</text>
+<path d="M1250 264.5h380" class="divider"/>
+<circle cx="1250" cy="280.5" r="3.2" fill="#146876"/>
+<text x="1261" y="285.5" class="pin data" text-anchor="start">path</text>
+<circle cx="1630" cy="280.5" r="3.2" fill="#146876"/>
+<text x="1619" y="285.5" class="pin data" text-anchor="end">zephyr-main</text>
+</g>
+<g id="file"><rect x="1250" y="352.5" width="380" height="110" rx="7" class="node result"/>
+<text x="1267" y="382.5" class="name" text-anchor="start">清单文件名</text>
+<text x="1267" y="407.5" class="detail" text-anchor="start">file = west.yml，相对清单项目目录解析</text>
+<path d="M1250 420.5h380" class="divider"/>
+<circle cx="1250" cy="436.5" r="3.2" fill="#146876"/>
+<text x="1261" y="441.5" class="pin data" text-anchor="start">file</text>
+<circle cx="1630" cy="436.5" r="3.2" fill="#146876"/>
+<text x="1619" y="441.5" class="pin data" text-anchor="end">west.yml</text>
+</g>
+<g id="res"><rect x="1725" y="143.5" width="370" height="192" rx="7" class="node result"/>
+<text x="1742" y="173.5" class="name" text-anchor="start">定位活动清单</text>
+<text x="1742" y="198.5" class="detail" text-anchor="start">工作区根 / zephyr-main / west.yml</text>
+<text x="1742" y="222.5" class="detail" text-anchor="start">west 按该清单解析项目与导入关系</text>
+<path d="M1725 235.5h370" class="divider"/>
+<circle cx="1725" cy="251.5" r="3.2" fill="#146876"/>
+<text x="1736" y="256.5" class="pin data" text-anchor="start">topdir 输出</text>
+<circle cx="1725" cy="280.5" r="3.2" fill="#146876"/>
+<text x="1736" y="285.5" class="pin data" text-anchor="start">zephyr-main</text>
+<circle cx="1725" cy="309.5" r="3.2" fill="#146876"/>
+<text x="1736" y="314.5" class="pin data" text-anchor="start">west.yml</text>
+</g>
+</g></svg>

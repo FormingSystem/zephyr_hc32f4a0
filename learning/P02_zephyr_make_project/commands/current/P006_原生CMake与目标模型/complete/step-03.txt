@@ -1,5 +1,5 @@
 # Windows UCRT64；源码根；前提：已确认主机 CMake、Ninja、GCC 可用。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
 if test -e build/learning-tools/cmake-native/source; then
   printf '%s\n' '练习源码已存在，请先检查内容，不覆盖。'
 else

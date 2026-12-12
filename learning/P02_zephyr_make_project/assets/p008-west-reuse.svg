@@ -1,0 +1,122 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2065" height="846" viewBox="0 0 2065 846">
+<title id="title">共用 west-demo 目录，三次 west build 各执行到哪一步？</title><desc id="desc">按正文从上到下执行三条命令。每次调用从左向右追踪，缓存中保留 samples/hello_world、mps2/an386 和 Ninja。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="2065" height="846" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">共用 west-demo 目录，三次 west build 各执行到哪一步？</text>
+<text x="28" y="69" class="intro" text-anchor="start">按正文从上到下执行三条命令。每次调用从左向右追踪，缓存中保留 samples/hello_world、mps2/an386 和 Ninja。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
+<g transform="translate(0 112)">
+<path id="wire-a-out-0" class="net data" d="M415 110 H442 V320.5 H510" marker-end="url(#a-data)"/>
+<path id="wire-a-re-1" class="net data" d="M415 139 H437 q5 -9 10 0 H997 V277 H1105" marker-end="url(#a-data)"/>
+<path id="wire-a-stop-2" class="net call" d="M415 168 H437 q5 -9 10 0 H992 q5 -9 10 0 H1552 V262.5 H1620" marker-end="url(#a-call)"/>
+<path id="wire-b-out-3" class="net data" d="M415 433 H442 V320.5 H510" marker-end="url(#a-data)"/>
+<path id="wire-b-help-4" class="net data" d="M415 462 H437 q5 -9 10 0 H992 q5 -9 10 0 H1081.6666666666667" marker-end="url(#a-data)"/>
+<path id="wire-c-out-5" class="net data" d="M415 618 H442 V320.5 H510" marker-end="url(#a-data)"/>
+<path id="wire-c-run-6" class="net data" d="M415 647 H992 q5 -9 10 0 H1065" marker-end="url(#a-data)"/>
+<path id="wire-out-re-7" class="net data" d="M970 306 H1105" marker-end="url(#a-data)"/>
+<path id="wire-re-stop-8" class="net data" d="M1445 291.5 H1620" marker-end="url(#a-data)"/>
+<path id="wire-out-help-9" class="net data" d="M970 335 H997 V491 H1081.6666666666667" marker-end="url(#a-data)"/>
+<path id="wire-help-ls-10" class="net data" d="M1491.6666666666667 476.5 H1620" marker-end="url(#a-data)"/>
+<path id="wire-out-run-11" class="net data" d="M970 335 H997 V676 H1065" marker-end="url(#a-data)"/>
+<path id="wire-run-done-12" class="net data" d="M1525 661.5 H1620" marker-end="url(#a-data)"/>
+<circle cx="442" cy="320.5" r="4" fill="#146876"/>
+<circle cx="442" cy="433" r="4" fill="#146876"/>
+<circle cx="997" cy="491" r="4" fill="#146876"/>
+<g id="a"><rect x="25" y="26" width="390" height="168" rx="7" class="node cmd"/>
+<text x="42" y="56" class="name" text-anchor="start">west build · 第一次</text>
+<text x="42" y="81" class="detail" text-anchor="start">强制重跑配置</text>
+<path d="M25 94h390" class="divider"/>
+<circle cx="415" cy="110" r="3.2" fill="#146876"/>
+<text x="404" y="115" class="pin data" text-anchor="end">-d build/learning-tools/west-demo</text>
+<circle cx="415" cy="139" r="3.2" fill="#146876"/>
+<text x="404" y="144" class="pin data" text-anchor="end">-c</text>
+<circle cx="415" cy="168" r="3.2" fill="#74468b"/>
+<text x="404" y="173" class="pin call" text-anchor="end">--cmake-only</text>
+</g>
+<g id="b"><rect x="25" y="349" width="390" height="139" rx="7" class="node cmd"/>
+<text x="42" y="379" class="name" text-anchor="start">west build · 第二次</text>
+<text x="42" y="404" class="detail" text-anchor="start">请求后端帮助</text>
+<path d="M25 417h390" class="divider"/>
+<circle cx="415" cy="433" r="3.2" fill="#146876"/>
+<text x="404" y="438" class="pin data" text-anchor="end">-d build/learning-tools/west-demo</text>
+<circle cx="415" cy="462" r="3.2" fill="#146876"/>
+<text x="404" y="467" class="pin data" text-anchor="end">-t help</text>
+</g>
+<g id="c"><rect x="25" y="534" width="390" height="139" rx="7" class="node cmd"/>
+<text x="42" y="564" class="name" text-anchor="start">west build · 第三次</text>
+<text x="42" y="589" class="detail" text-anchor="start">控制后端并行度</text>
+<path d="M25 602h390" class="divider"/>
+<circle cx="415" cy="618" r="3.2" fill="#146876"/>
+<text x="404" y="623" class="pin data" text-anchor="end">-d build/learning-tools/west-demo</text>
+<circle cx="415" cy="647" r="3.2" fill="#146876"/>
+<text x="404" y="652" class="pin data" text-anchor="end">-o=-j4</text>
+</g>
+<g id="out"><rect x="510" y="222" width="460" height="139" rx="7" class="node file"/>
+<text x="527" y="252" class="name" text-anchor="start">build/learning-tools/west-demo</text>
+<text x="527" y="277" class="detail" text-anchor="start">west 读取 CMakeCache.txt 中已选的应用和板目标</text>
+<path d="M510 290h460" class="divider"/>
+<circle cx="510" cy="320.5" r="3.2" fill="#146876"/>
+<text x="521" y="325.5" class="pin data" text-anchor="start">-d build/learning-tools/west-demo</text>
+<circle cx="970" cy="306" r="3.2" fill="#146876"/>
+<text x="959" y="311" class="pin data" text-anchor="end">已有配置</text>
+<circle cx="970" cy="335" r="3.2" fill="#146876"/>
+<text x="959" y="340" class="pin data" text-anchor="end">同一目录</text>
+</g>
+<g id="re"><rect x="1105" y="193" width="340" height="139" rx="7" class="node tool"/>
+<text x="1122" y="223" class="name" text-anchor="start">build.py 再次运行 CMake</text>
+<text x="1122" y="248" class="detail" text-anchor="start">复用缓存，重新读取工程输入并生成规则</text>
+<path d="M1105 261h340" class="divider"/>
+<circle cx="1105" cy="277" r="3.2" fill="#146876"/>
+<text x="1116" y="282" class="pin data" text-anchor="start">-c</text>
+<circle cx="1105" cy="306" r="3.2" fill="#146876"/>
+<text x="1116" y="311" class="pin data" text-anchor="start">已有配置</text>
+<circle cx="1445" cy="291.5" r="3.2" fill="#146876"/>
+<text x="1434" y="296.5" class="pin data" text-anchor="end">生成结果</text>
+</g>
+<g id="stop"><rect x="1620" y="178.5" width="330" height="139" rx="7" class="node result"/>
+<text x="1637" y="208.5" class="name" text-anchor="start">更新 build.ninja 后返回</text>
+<text x="1637" y="233.5" class="detail" text-anchor="start">没有发起 cmake --build</text>
+<path d="M1620 246.5h330" class="divider"/>
+<circle cx="1620" cy="262.5" r="3.2" fill="#74468b"/>
+<text x="1631" y="267.5" class="pin call" text-anchor="start">--cmake-only</text>
+<circle cx="1620" cy="291.5" r="3.2" fill="#146876"/>
+<text x="1631" y="296.5" class="pin data" text-anchor="start">生成结果</text>
+</g>
+<g id="help"><rect x="1081.6666666666667" y="378" width="410" height="139" rx="7" class="node tool"/>
+<text x="1098.6666666666667" y="408" class="name" text-anchor="start">cmake --build 选择 help 目标</text>
+<text x="1098.6666666666667" y="433" class="detail" text-anchor="start">Ninja 按已有构建图查询目标</text>
+<path d="M1081.6666666666667 446h410" class="divider"/>
+<circle cx="1081.6666666666667" cy="462" r="3.2" fill="#146876"/>
+<text x="1092.6666666666667" y="467" class="pin data" text-anchor="start">-t help</text>
+<circle cx="1081.6666666666667" cy="491" r="3.2" fill="#146876"/>
+<text x="1092.6666666666667" y="496" class="pin data" text-anchor="start">同一目录</text>
+<circle cx="1491.6666666666667" cy="476.5" r="3.2" fill="#146876"/>
+<text x="1480.6666666666667" y="481.5" class="pin data" text-anchor="end">目标清单</text>
+</g>
+<g id="ls"><rect x="1620" y="392.5" width="270" height="110" rx="7" class="node result"/>
+<text x="1637" y="422.5" class="name" text-anchor="start">终端列出可构建目标</text>
+<text x="1637" y="447.5" class="detail" text-anchor="start">可检查 help、clean 等名称</text>
+<path d="M1620 460.5h270" class="divider"/>
+<circle cx="1620" cy="476.5" r="3.2" fill="#146876"/>
+<text x="1631" y="481.5" class="pin data" text-anchor="start">目标清单</text>
+</g>
+<g id="run"><rect x="1065" y="563" width="460" height="139" rx="7" class="node tool"/>
+<text x="1082" y="593" class="name" text-anchor="start">cmake --build 将 -j4 传给 Ninja</text>
+<text x="1082" y="618" class="detail" text-anchor="start">按 build.ninja 检查依赖，至多并行执行四个任务</text>
+<path d="M1065 631h460" class="divider"/>
+<circle cx="1065" cy="647" r="3.2" fill="#146876"/>
+<text x="1076" y="652" class="pin data" text-anchor="start">-o=-j4</text>
+<circle cx="1065" cy="676" r="3.2" fill="#146876"/>
+<text x="1076" y="681" class="pin data" text-anchor="start">同一目录</text>
+<circle cx="1525" cy="661.5" r="3.2" fill="#146876"/>
+<text x="1514" y="666.5" class="pin data" text-anchor="end">默认目标</text>
+</g>
+<g id="done"><rect x="1620" y="577.5" width="420" height="110" rx="7" class="node result"/>
+<text x="1637" y="607.5" class="name" text-anchor="start">west-demo/zephyr/zephyr.elf</text>
+<text x="1637" y="632.5" class="detail" text-anchor="start">只重建过期目标，全部最新时没有编译任务</text>
+<path d="M1620 645.5h420" class="divider"/>
+<circle cx="1620" cy="661.5" r="3.2" fill="#146876"/>
+<text x="1631" y="666.5" class="pin data" text-anchor="start">默认目标</text>
+</g>
+</g></svg>

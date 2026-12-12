@@ -16,6 +16,9 @@ case "$route" in
     ;;
   *) echo 'route 应为 zip 或 west' >&2; exit 1 ;;
 esac
+# -S 选择 hello_world，-B 保存本次缓存，-G Ninja 生成构建规则。BOARD 选择 mps2/an386。
+# route=zip 时把两个 CMSIS 根合为一个 ZEPHYR_MODULES 参数；west 时数组为空，由已有工作区提供项目根。
+# CMAKE_EXPORT_COMPILE_COMMANDS=ON 导出 compile_commands.json，可查 main.c 用的编译器和头文件路径。
 cmake -S samples/hello_world -B "build/learning-tools/first-ucrt-$route" -G Ninja \
   -DBOARD=mps2/an386 "${module_args[@]}" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 )

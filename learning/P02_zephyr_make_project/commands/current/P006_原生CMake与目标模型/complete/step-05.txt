@@ -1,5 +1,6 @@
 # Windows UCRT64；源码根；前提：上一块 configure/generate 正常结束。
-cd /g/zephyr_practice/zephyr-main
+# UCRT64，从含 VERSION 和 samples 的 Zephyr 源码根执行。
+# --build 指向刚配置的 out，--parallel 4 限制并发数。成功才执行新生成的 my_app.exe。
 if cmake --build build/learning-tools/cmake-native/out --parallel 4; then
   ./build/learning-tools/cmake-native/out/my_app.exe
 else

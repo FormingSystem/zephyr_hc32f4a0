@@ -1,9 +1,9 @@
 # Windows PowerShell。按 P002 PowerShell 准备源码和 venv，按 P004 安装 SDK，按 P005 核验模块。
 $ErrorActionPreference = 'Stop'
-Set-Location -LiteralPath 'G:\zephyr_practice\zephyr-main'
+if (-not (Test-Path -LiteralPath ./samples/hello_world/CMakeLists.txt)) { throw "请先进入 Zephyr 源码根" }
 $route = 'zip'                   # 正确 west 工作区可改为 west
 $src = (Get-Location).Path.Replace('\', '/')
-$sdk = 'G:/zephyr_practice/zephyr-sdk-1.0.1'
+$sdk = if ($env:ZEPHYR_SDK_INSTALL_DIR) { $env:ZEPHYR_SDK_INSTALL_DIR } else { "$src/../zephyr-sdk-1.0.1" }
 $py = "$src/.venv/Scripts/python.exe"
 $build = "$src/build/learning-tools/first-powershell-$route"
 $env:ZEPHYR_BASE = $src
@@ -34,6 +34,11 @@ if ($route -eq 'zip') {
 } else {
     throw 'route 只能为 zip 或 west'
 }
+# -S 选择 hello_world，-B 保存本次缓存，-G Ninja 生成构建规则。BOARD 选择 mps2/an386。
+# Zephyr_DIR 指向 ZephyrConfig.cmake 所在目录。PYTHON_EXECUTABLE 和 Python3_EXECUTABLE 都指向项目 venv。
+# CMAKE_MAKE_PROGRAM 选择主机 Ninja。ZEPHYR_SDK_INSTALL_DIR 指定 Arm 交叉工具链所在的 SDK。
+# route=zip 时把两个 CMSIS 根合为一个 ZEPHYR_MODULES 参数；west 时数组为空，由已有工作区提供项目根。
+# CMAKE_EXPORT_COMPILE_COMMANDS=ON 导出 compile_commands.json，可查 main.c 用的编译器和头文件路径。
 $configureArgs = @(
     '-S', "$src/samples/hello_world", '-B', $build, '-G', 'Ninja',
     '-DBOARD=mps2/an386',

@@ -4,7 +4,7 @@
 
 # PowerShell 首次构建：为 AN386 编译 hello_world
 
-在 Windows PowerShell 中，用原生 CMake 读取[样例的入口文件](../../../../zephyr/samples/hello_world/CMakeLists.txt)，以 `mps2/an386` 为板目标。示例从 `G:\zephyr_practice\zephyr-main` 读取源码，配置和编译共用一个输出目录。
+在 Windows PowerShell 中，用原生 CMake 读取[样例的入口文件](../../../../zephyr/samples/hello_world/CMakeLists.txt)，以 `mps2/an386` 为板目标。从 Zephyr 源码根执行，配置和编译共用一个输出目录。
 
 ## 选定解释器和模块来源
 
@@ -15,10 +15,10 @@
 ```powershell
 # Windows PowerShell。按 P002 PowerShell 准备源码和 venv，按 P004 安装 SDK，按 P005 核验模块。
 $ErrorActionPreference = 'Stop'
-Set-Location -LiteralPath 'G:\zephyr_practice\zephyr-main'
+if (-not (Test-Path -LiteralPath ./samples/hello_world/CMakeLists.txt)) { throw "请先进入 Zephyr 源码根" }
 $route = 'zip'                   # 正确 west 工作区可改为 west
 $src = (Get-Location).Path.Replace('\', '/')
-$sdk = 'G:/zephyr_practice/zephyr-sdk-1.0.1'
+$sdk = if ($env:ZEPHYR_SDK_INSTALL_DIR) { $env:ZEPHYR_SDK_INSTALL_DIR } else { "$src/../zephyr-sdk-1.0.1" }
 $py = "$src/.venv/Scripts/python.exe"
 $build = "$src/build/learning-tools/first-powershell-$route"
 $env:ZEPHYR_BASE = $src
@@ -49,6 +49,11 @@ if ($route -eq 'zip') {
 } else {
     throw 'route 只能为 zip 或 west'
 }
+# -S 选择 hello_world，-B 保存本次缓存，-G Ninja 生成构建规则。BOARD 选择 mps2/an386。
+# Zephyr_DIR 指向 ZephyrConfig.cmake 所在目录。PYTHON_EXECUTABLE 和 Python3_EXECUTABLE 都指向项目 venv。
+# CMAKE_MAKE_PROGRAM 选择主机 Ninja。ZEPHYR_SDK_INSTALL_DIR 指定 Arm 交叉工具链所在的 SDK。
+# route=zip 时把两个 CMSIS 根合为一个 ZEPHYR_MODULES 参数；west 时数组为空，由已有工作区提供项目根。
+# CMAKE_EXPORT_COMPILE_COMMANDS=ON 导出 compile_commands.json，可查 main.c 用的编译器和头文件路径。
 $configureArgs = @(
     '-S', "$src/samples/hello_world", '-B', $build, '-G', 'Ninja',
     '-DBOARD=mps2/an386',
@@ -63,14 +68,11 @@ if ($LASTEXITCODE -ne 0) { throw '配置失败；不继续构建，先查首个�
 
 **配置成功后**，先看 `-B` 指向的目录中有没有 `CMakeCache.txt` 和 `build.ninja`。参数数组保留了模块列表中的分号，关键原生程序之后用 `$LASTEXITCODE` 检查退出码。回查参数时，从代码块的第一行注释起数。
 
-| 在命令中找 | 块内行号 | 改动会影响什么 |
-| --- | ---: | --- |
-| `-S`、`-B`、`-G` | 38 | 应用入口是 `samples/hello_world`，输出进入 `$build`，生成器是 Ninja。 |
-| `BOARD` | 39 | 选中 MPS2 的 AN386 目标。 |
-| `Zephyr_DIR` | 40 | 让 CMake 加载对应源码中的 Zephyr 包。 |
-| 两个 Python 参数 | 41 | 把 Zephyr 脚本和 CMake 查找的解释器都固定到项目 venv。 |
-| `CMAKE_MAKE_PROGRAM` 与 SDK | 42 | 分别定位在主机运行的 Ninja 和为目标生成指令的工具链。 |
-| `CMAKE_EXPORT_COMPILE_COMMANDS` | 43 | 导出 `compile_commands.json`，用于查实际编译的源文件。 |
+![PowerShell 显式传入两个 CMSIS 根，配置 AN386](../../assets/p007-powershell-zip.svg)
+
+只把 `route` 改成 `west`，模块参数数组就为空。下面从同一条 CMake 命令追到工作区提供的根。两次配置写入不同目录，分别检查 `zephyr_modules.txt` 和 `compile_commands.json`。
+
+![PowerShell 从已有 west 工作区取得项目根并生成规则](../../assets/p007-powershell-west.svg)
 
 ## 构建固件并从输出验证选择
 
@@ -78,7 +80,7 @@ if ($LASTEXITCODE -ne 0) { throw '配置失败；不继续构建，先查首个�
 
 ```powershell
 # Windows PowerShell；上方配置成功；route 与上方保持相同。
-Set-Location -LiteralPath 'G:\zephyr_practice\zephyr-main'
+if (-not (Test-Path -LiteralPath ./samples/hello_world/CMakeLists.txt)) { throw "请先进入 Zephyr 源码根" }
 $route = 'zip'
 $build = "build/learning-tools/first-powershell-$route"
 cmake --build $build

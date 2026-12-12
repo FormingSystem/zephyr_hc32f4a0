@@ -1,121 +1,175 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2395" height="830" viewBox="0 0 2395 830">
-<title id="title">arithmetic 的公开头文件和静态库分别被谁使用？</title><desc id="desc">main.c 调用 add(2, 3)。沿 include/ 找到两个编译动作，再沿 src/add.c 找到归档和最终链接。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="5875" height="689" viewBox="0 0 5875 689">
+<title id="title">重建 my_app 时，头文件和静态库在哪一步交给应用？</title><desc id="desc">在源码根的 UCRT64 中执行。source 和 out 均位于 build/learning-tools/cmake-native 下。</desc>
 <defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
-<rect width="2395" height="830" fill="white"/>
-<text x="26" y="40" class="title" text-anchor="start">arithmetic 的公开头文件和静态库分别被谁使用？</text>
-<text x="28" y="69" class="intro" text-anchor="start">main.c 调用 add(2, 3)。沿 include/ 找到两个编译动作，再沿 src/add.c 找到归档和最终链接。</text>
-<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<rect width="5875" height="689" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">重建 my_app 时，头文件和静态库在哪一步交给应用？</text>
+<text x="28" y="69" class="intro" text-anchor="start">在源码根的 UCRT64 中执行。source 和 out 均位于 build/learning-tools/cmake-native 下。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
 <g transform="translate(0 112)">
-<path id="wire-cl-cm-0" class="net data" d="M405 475 H530" marker-end="url(#a-data)"/>
-<path id="wire-cm-ac-1" class="net data" d="M810 446 H847 V208 H858 q5 -9 10 0 H922.5" marker-end="url(#a-data)"/>
-<path id="wire-cm-mc-2" class="net data" d="M810 475 H858 q5 -9 10 0 H915" marker-end="url(#a-data)"/>
-<path id="wire-s-ac-3" class="net data" d="M820 110 H863 V237 H922.5" marker-end="url(#a-data)"/>
-<path id="wire-h-ac-4" class="net data" d="M820 266 H842 q5 -9 10 0 H922.5" marker-end="url(#a-data)"/>
-<path id="wire-h-mc-5" class="net data" d="M820 266 H842 q5 -9 10 0 H863 V504 H915" marker-end="url(#a-data)"/>
-<path id="wire-m-mc-6" class="net data" d="M820 660 H863 V533 H915" marker-end="url(#a-data)"/>
-<path id="wire-ac-ar-7" class="net data" d="M1202.5 237 H1320" marker-end="url(#a-data)"/>
-<path id="wire-ar-ld-8" class="net data" d="M1630 237 H1657 V475 H1725" marker-end="url(#a-data)"/>
-<path id="wire-mc-ld-9" class="net data" d="M1225 504 H1725" marker-end="url(#a-data)"/>
-<path id="wire-ld-exe-10" class="net data" d="M2015 504 H2110" marker-end="url(#a-data)"/>
-<path id="wire-cm-ld-11" class="net data" d="M810 504 H847 V583 H858 q5 -9 10 0 H1657 V533 H1725" marker-end="url(#a-data)"/>
-<circle cx="863" cy="266" r="4" fill="#146876"/>
-<g id="cl"><rect x="25" y="367" width="380" height="134" rx="7" class="node file"/>
-<text x="42" y="397" class="name" text-anchor="start">CMakeLists.txt</text>
-<text x="42" y="422" class="detail" text-anchor="start">arithmetic 的 include/ 为 PUBLIC</text>
-<text x="42" y="446" class="detail" text-anchor="start">my_app 以 PRIVATE 链接 arithmetic</text>
-<path d="M25 459h380" class="divider"/>
-<circle cx="405" cy="475" r="3.2" fill="#146876"/>
-<text x="394" y="480" class="pin data" text-anchor="end">目标属性</text>
+<path id="wire-c-f-0" class="net data" d="M515 325.5 H542 V148.5 H610" marker-end="url(#a-data)"/>
+<path id="wire-c-o-1" class="net data" d="M515 354.5 H542 V333.5 H1335" marker-end="url(#a-data)"/>
+<path id="wire-c-g-2" class="net data" d="M515 383.5 H1898 V275.5 H1909 q5 -9 10 0 H2024" marker-end="url(#a-data)"/>
+<path id="wire-f-g-3" class="net data" d="M1240 134 H1267 V39.5 H1914 V304.5 H2024" marker-end="url(#a-data)"/>
+<path id="wire-o-g-4" class="net data" d="M1855 333.5 H1877 q5 -9 10 0 H1893 q5 -9 10 0 H2024" marker-end="url(#a-data)"/>
+<path id="wire-g-n-5" class="net data" d="M2414 319 H2737 V489.5 H2965" marker-end="url(#a-data)"/>
+<path id="wire-b-n-6" class="net call" d="M2710 518.5 H2965" marker-end="url(#a-call)"/>
+<path id="wire-f-a-7" class="net data" d="M1240 163 H1341.6666666666667" marker-end="url(#a-data)"/>
+<path id="wire-a-i-8" class="net data" d="M1851.6666666666667 148.5 H1909 q5 -9 10 0 H2805" marker-end="url(#a-data)"/>
+<path id="wire-a-g-9" class="net data" d="M1851.6666666666667 177.5 H1882 V362.5 H1893 q5 -9 10 0 H2024" marker-end="url(#a-data)"/>
+<path id="wire-i-m-10" class="net data" d="M3515 134 H3613.3333333333335" marker-end="url(#a-data)"/>
+<path id="wire-i-gcc-11" class="net data" d="M3515 163 H3542 V475 H3553 q5 -9 10 0 H3610" marker-end="url(#a-data)"/>
+<path id="wire-n-gcc-12" class="net call" d="M3195 504 H3610" marker-end="url(#a-call)"/>
+<path id="wire-gcc-ar-13" class="net data" d="M3910 489.5 H4005" marker-end="url(#a-data)"/>
+<path id="wire-ar-ld-14" class="net data" d="M4345 489.5 H4367 q5 -9 10 0 H4440" marker-end="url(#a-data)"/>
+<path id="wire-n-m-15" class="net call" d="M3195 504 H3558 V163 H3613.3333333333335" marker-end="url(#a-call)"/>
+<path id="wire-m-ld-16" class="net data" d="M3903.3333333333335 148.5 H4372 V518.5 H4440" marker-end="url(#a-data)"/>
+<path id="wire-ld-run-17" class="net data" d="M4750 504 H4845" marker-end="url(#a-data)"/>
+<path id="wire-run-end-18" class="net data" d="M5585 504 H5680" marker-end="url(#a-data)"/>
+<circle cx="3558" cy="504" r="4" fill="#74468b"/>
+<g id="c"><rect x="25" y="241.5" width="490" height="168" rx="7" class="node cmd"/>
+<text x="42" y="271.5" class="name" text-anchor="start">cmake</text>
+<text x="42" y="296.5" class="detail" text-anchor="start">配置和生成</text>
+<path d="M25 309.5h490" class="divider"/>
+<circle cx="515" cy="325.5" r="3.2" fill="#146876"/>
+<text x="504" y="330.5" class="pin data" text-anchor="end">-S build/learning-tools/cmake-native/source</text>
+<circle cx="515" cy="354.5" r="3.2" fill="#146876"/>
+<text x="504" y="359.5" class="pin data" text-anchor="end">-B build/learning-tools/cmake-native/out</text>
+<circle cx="515" cy="383.5" r="3.2" fill="#146876"/>
+<text x="504" y="388.5" class="pin data" text-anchor="end">-G Ninja</text>
 </g>
-<g id="cm"><rect x="530" y="338" width="280" height="192" rx="7" class="node tool"/>
-<text x="547" y="368" class="name" text-anchor="start">CMake 生成目标规则</text>
-<text x="547" y="393" class="detail" text-anchor="start">为库和使用者生成头文件搜索参数</text>
-<text x="547" y="417" class="detail" text-anchor="start">记录 my_app 链接所需的库</text>
-<path d="M530 430h280" class="divider"/>
-<circle cx="530" cy="475" r="3.2" fill="#146876"/>
-<text x="541" y="480" class="pin data" text-anchor="start">目标属性</text>
-<circle cx="810" cy="446" r="3.2" fill="#146876"/>
-<text x="799" y="451" class="pin data" text-anchor="end">库的 -Iinclude</text>
-<circle cx="810" cy="475" r="3.2" fill="#146876"/>
-<text x="799" y="480" class="pin data" text-anchor="end">传递的 -Iinclude</text>
-<circle cx="810" cy="504" r="3.2" fill="#146876"/>
-<text x="799" y="509" class="pin data" text-anchor="end">链接规则中的库参数</text>
+<g id="f"><rect x="610" y="26" width="630" height="163" rx="7" class="node file"/>
+<text x="627" y="56" class="name" text-anchor="start">source/CMakeLists.txt</text>
+<text x="627" y="81" class="detail" text-anchor="start">add_executable(my_app) 和 target_sources 登记 main.c</text>
+<text x="627" y="105" class="detail" text-anchor="start">target_link_libraries(my_app PRIVATE arithmetic) 建立依赖</text>
+<path d="M610 118h630" class="divider"/>
+<circle cx="610" cy="148.5" r="3.2" fill="#146876"/>
+<text x="621" y="153.5" class="pin data" text-anchor="start">-S build/learning-tools/cmake-native/source</text>
+<circle cx="1240" cy="134" r="3.2" fill="#146876"/>
+<text x="1229" y="139" class="pin data" text-anchor="end">目标 my_app</text>
+<circle cx="1240" cy="163" r="3.2" fill="#146876"/>
+<text x="1229" y="168" class="pin data" text-anchor="end">库定义</text>
 </g>
-<g id="h"><rect x="580" y="182" width="240" height="110" rx="7" class="node file"/>
-<text x="597" y="212" class="name" text-anchor="start">include/add.h</text>
-<text x="597" y="237" class="detail" text-anchor="start">声明 add 的参数与返回值</text>
-<path d="M580 250h240" class="divider"/>
-<circle cx="820" cy="266" r="3.2" fill="#146876"/>
-<text x="809" y="271" class="pin data" text-anchor="end">add.h</text>
+<g id="o"><rect x="1335" y="249.5" width="520" height="110" rx="7" class="node file"/>
+<text x="1352" y="279.5" class="name" text-anchor="start">out/CMakeCache.txt</text>
+<text x="1352" y="304.5" class="detail" text-anchor="start">记录源目录、生成器和主机编译器</text>
+<path d="M1335 317.5h520" class="divider"/>
+<circle cx="1335" cy="333.5" r="3.2" fill="#146876"/>
+<text x="1346" y="338.5" class="pin data" text-anchor="start">-B build/learning-tools/cmake-native/out</text>
+<circle cx="1855" cy="333.5" r="3.2" fill="#146876"/>
+<text x="1844" y="338.5" class="pin data" text-anchor="end">输出位置</text>
 </g>
-<g id="s"><rect x="500" y="26" width="320" height="110" rx="7" class="node file"/>
-<text x="517" y="56" class="name" text-anchor="start">src/add.c</text>
-<text x="517" y="81" class="detail" text-anchor="start">arithmetic 的 PRIVATE 源文件</text>
-<path d="M500 94h320" class="divider"/>
-<circle cx="820" cy="110" r="3.2" fill="#146876"/>
-<text x="809" y="115" class="pin data" text-anchor="end">实现源码</text>
+<g id="g"><rect x="2024" y="191.5" width="390" height="197" rx="7" class="node tool"/>
+<text x="2041" y="221.5" class="name" text-anchor="start">CMake 生成 out/build.ninja</text>
+<text x="2041" y="246.5" class="detail" text-anchor="start">按目标依赖写入编译和链接规则</text>
+<path d="M2024 259.5h390" class="divider"/>
+<circle cx="2024" cy="275.5" r="3.2" fill="#146876"/>
+<text x="2035" y="280.5" class="pin data" text-anchor="start">-G Ninja</text>
+<circle cx="2024" cy="304.5" r="3.2" fill="#146876"/>
+<text x="2035" y="309.5" class="pin data" text-anchor="start">目标 my_app</text>
+<circle cx="2024" cy="333.5" r="3.2" fill="#146876"/>
+<text x="2035" y="338.5" class="pin data" text-anchor="start">输出位置</text>
+<circle cx="2414" cy="319" r="3.2" fill="#146876"/>
+<text x="2403" y="324" class="pin data" text-anchor="end">build.ninja</text>
+<circle cx="2024" cy="362.5" r="3.2" fill="#146876"/>
+<text x="2035" y="367.5" class="pin data" text-anchor="start">静态库目标</text>
 </g>
-<g id="m"><rect x="540" y="576" width="280" height="110" rx="7" class="node file"/>
-<text x="557" y="606" class="name" text-anchor="start">main.c</text>
-<text x="557" y="631" class="detail" text-anchor="start">my_app 的 PRIVATE 源文件</text>
-<path d="M540 644h280" class="divider"/>
-<circle cx="820" cy="660" r="3.2" fill="#146876"/>
-<text x="809" y="665" class="pin data" text-anchor="end">调用端源码</text>
+<g id="b"><rect x="1950" y="434.5" width="760" height="110" rx="7" class="node cmd"/>
+<text x="1967" y="464.5" class="name" text-anchor="start">cmake --build build/learning-tools/cmake-native/out</text>
+<text x="1967" y="489.5" class="detail" text-anchor="start">--parallel 4 请求至多四项并行任务</text>
+<path d="M1950 502.5h760" class="divider"/>
+<circle cx="2710" cy="518.5" r="3.2" fill="#74468b"/>
+<text x="2699" y="523.5" class="pin call" text-anchor="end">启动后端</text>
 </g>
-<g id="ac"><rect x="922.5" y="124" width="280" height="168" rx="7" class="node tool"/>
-<text x="939.5" y="154" class="name" text-anchor="start">编译 src/add.c</text>
-<text x="939.5" y="179" class="detail" text-anchor="start">为库生成 add 的实现</text>
-<path d="M922.5 192h280" class="divider"/>
-<circle cx="922.5" cy="208" r="3.2" fill="#146876"/>
-<text x="933.5" y="213" class="pin data" text-anchor="start">库的 -Iinclude</text>
-<circle cx="922.5" cy="237" r="3.2" fill="#146876"/>
-<text x="933.5" y="242" class="pin data" text-anchor="start">实现源码</text>
-<circle cx="922.5" cy="266" r="3.2" fill="#146876"/>
-<text x="933.5" y="271" class="pin data" text-anchor="start">add.h</text>
-<circle cx="1202.5" cy="237" r="3.2" fill="#146876"/>
-<text x="1191.5" y="242" class="pin data" text-anchor="end">add.c.obj</text>
+<g id="n"><rect x="2965" y="405.5" width="230" height="139" rx="7" class="node tool"/>
+<text x="2982" y="435.5" class="name" text-anchor="start">Ninja 按依赖调度</text>
+<text x="2982" y="460.5" class="detail" text-anchor="start">在 out 中执行过期规则</text>
+<path d="M2965 473.5h230" class="divider"/>
+<circle cx="2965" cy="489.5" r="3.2" fill="#146876"/>
+<text x="2976" y="494.5" class="pin data" text-anchor="start">build.ninja</text>
+<circle cx="2965" cy="518.5" r="3.2" fill="#74468b"/>
+<text x="2976" y="523.5" class="pin call" text-anchor="start">启动后端</text>
+<circle cx="3195" cy="504" r="3.2" fill="#74468b"/>
+<text x="3184" y="509" class="pin call" text-anchor="end">编译规则</text>
 </g>
-<g id="mc"><rect x="915" y="391" width="310" height="168" rx="7" class="node tool"/>
-<text x="932" y="421" class="name" text-anchor="start">编译 main.c</text>
-<text x="932" y="446" class="detail" text-anchor="start">读声明并留下对 add 的引用</text>
-<path d="M915 459h310" class="divider"/>
-<circle cx="915" cy="475" r="3.2" fill="#146876"/>
-<text x="926" y="480" class="pin data" text-anchor="start">传递的 -Iinclude</text>
-<circle cx="915" cy="504" r="3.2" fill="#146876"/>
-<text x="926" y="509" class="pin data" text-anchor="start">add.h</text>
-<circle cx="915" cy="533" r="3.2" fill="#146876"/>
-<text x="926" y="538" class="pin data" text-anchor="start">调用端源码</text>
-<circle cx="1225" cy="504" r="3.2" fill="#146876"/>
-<text x="1214" y="509" class="pin data" text-anchor="end">main.c.obj</text>
+<g id="a"><rect x="1341.6666666666667" y="64.5" width="510" height="139" rx="7" class="node file"/>
+<text x="1358.6666666666667" y="94.5" class="name" text-anchor="start">add_library(arithmetic STATIC)</text>
+<text x="1358.6666666666667" y="119.5" class="detail" text-anchor="start">target_sources(arithmetic PRIVATE src/add.c)</text>
+<path d="M1341.6666666666667 132.5h510" class="divider"/>
+<circle cx="1341.6666666666667" cy="163" r="3.2" fill="#146876"/>
+<text x="1352.6666666666667" y="168" class="pin data" text-anchor="start">库定义</text>
+<circle cx="1851.6666666666667" cy="148.5" r="3.2" fill="#146876"/>
+<text x="1840.6666666666667" y="153.5" class="pin data" text-anchor="end">公开使用要求</text>
+<circle cx="1851.6666666666667" cy="177.5" r="3.2" fill="#146876"/>
+<text x="1840.6666666666667" y="182.5" class="pin data" text-anchor="end">静态库目标</text>
 </g>
-<g id="ar"><rect x="1320" y="153" width="310" height="110" rx="7" class="node tool"/>
-<text x="1337" y="183" class="name" text-anchor="start">归档器</text>
-<text x="1337" y="208" class="detail" text-anchor="start">把 add 的目标文件加入静态库</text>
-<path d="M1320 221h310" class="divider"/>
-<circle cx="1320" cy="237" r="3.2" fill="#146876"/>
-<text x="1331" y="242" class="pin data" text-anchor="start">add.c.obj</text>
-<circle cx="1630" cy="237" r="3.2" fill="#146876"/>
-<text x="1619" y="242" class="pin data" text-anchor="end">arithmetic 静态库</text>
+<g id="i"><rect x="2805" y="50" width="710" height="139" rx="7" class="node file"/>
+<text x="2822" y="80" class="name" text-anchor="start">target_include_directories(arithmetic PUBLIC …)</text>
+<text x="2822" y="105" class="detail" text-anchor="start">include/add.h 声明 int add(int, int)</text>
+<path d="M2805 118h710" class="divider"/>
+<circle cx="2805" cy="148.5" r="3.2" fill="#146876"/>
+<text x="2816" y="153.5" class="pin data" text-anchor="start">公开使用要求</text>
+<circle cx="3515" cy="134" r="3.2" fill="#146876"/>
+<text x="3504" y="139" class="pin data" text-anchor="end">传递 include/</text>
+<circle cx="3515" cy="163" r="3.2" fill="#146876"/>
+<text x="3504" y="168" class="pin data" text-anchor="end">自身使用 include/</text>
 </g>
-<g id="ld"><rect x="1725" y="391" width="290" height="168" rx="7" class="node tool"/>
-<text x="1742" y="421" class="name" text-anchor="start">链接 my_app</text>
-<text x="1742" y="446" class="detail" text-anchor="start">用库成员提供的定义解析 add</text>
-<path d="M1725 459h290" class="divider"/>
-<circle cx="1725" cy="475" r="3.2" fill="#146876"/>
-<text x="1736" y="480" class="pin data" text-anchor="start">arithmetic 静态库</text>
-<circle cx="1725" cy="504" r="3.2" fill="#146876"/>
-<text x="1736" y="509" class="pin data" text-anchor="start">main.c.obj</text>
-<circle cx="2015" cy="504" r="3.2" fill="#146876"/>
-<text x="2004" y="509" class="pin data" text-anchor="end">可执行文件</text>
-<circle cx="1725" cy="533" r="3.2" fill="#146876"/>
-<text x="1736" y="538" class="pin data" text-anchor="start">链接规则中的库参数</text>
+<g id="gcc"><rect x="3610" y="391" width="300" height="139" rx="7" class="node tool"/>
+<text x="3627" y="421" class="name" text-anchor="start">GCC 编译 src/add.c</text>
+<text x="3627" y="446" class="detail" text-anchor="start">实现 add 并返回两数之和</text>
+<path d="M3610 459h300" class="divider"/>
+<circle cx="3610" cy="475" r="3.2" fill="#146876"/>
+<text x="3621" y="480" class="pin data" text-anchor="start">自身使用 include/</text>
+<circle cx="3610" cy="504" r="3.2" fill="#74468b"/>
+<text x="3621" y="509" class="pin call" text-anchor="start">编译规则</text>
+<circle cx="3910" cy="489.5" r="3.2" fill="#146876"/>
+<text x="3899" y="494.5" class="pin data" text-anchor="end">add.c.obj</text>
 </g>
-<g id="exe"><rect x="2110" y="420" width="260" height="110" rx="7" class="node result"/>
-<text x="2127" y="450" class="name" text-anchor="start">my_app.exe</text>
-<text x="2127" y="475" class="detail" text-anchor="start">执行 add(2, 3) 后取得 5</text>
-<path d="M2110 488h260" class="divider"/>
-<circle cx="2110" cy="504" r="3.2" fill="#146876"/>
-<text x="2121" y="509" class="pin data" text-anchor="start">可执行文件</text>
+<g id="ar"><rect x="4005" y="405.5" width="340" height="110" rx="7" class="node tool"/>
+<text x="4022" y="435.5" class="name" text-anchor="start">归档器生成静态库</text>
+<text x="4022" y="460.5" class="detail" text-anchor="start">libarithmetic.a 保存 add 的定义</text>
+<path d="M4005 473.5h340" class="divider"/>
+<circle cx="4005" cy="489.5" r="3.2" fill="#146876"/>
+<text x="4016" y="494.5" class="pin data" text-anchor="start">add.c.obj</text>
+<circle cx="4345" cy="489.5" r="3.2" fill="#146876"/>
+<text x="4334" y="494.5" class="pin data" text-anchor="end">libarithmetic.a</text>
+</g>
+<g id="m"><rect x="3613.3333333333335" y="50" width="290" height="139" rx="7" class="node tool"/>
+<text x="3630.3333333333335" y="80" class="name" text-anchor="start">GCC 编译 main.c</text>
+<text x="3630.3333333333335" y="105" class="detail" text-anchor="start">包含 add.h，调用 add(2, 3)</text>
+<path d="M3613.3333333333335 118h290" class="divider"/>
+<circle cx="3613.3333333333335" cy="134" r="3.2" fill="#146876"/>
+<text x="3624.3333333333335" y="139" class="pin data" text-anchor="start">传递 include/</text>
+<circle cx="3613.3333333333335" cy="163" r="3.2" fill="#74468b"/>
+<text x="3624.3333333333335" y="168" class="pin call" text-anchor="start">编译规则</text>
+<circle cx="3903.3333333333335" cy="148.5" r="3.2" fill="#146876"/>
+<text x="3892.3333333333335" y="153.5" class="pin data" text-anchor="end">main.c.obj</text>
+</g>
+<g id="ld"><rect x="4440" y="405.5" width="310" height="139" rx="7" class="node tool"/>
+<text x="4457" y="435.5" class="name" text-anchor="start">GCC 驱动链接</text>
+<text x="4457" y="460.5" class="detail" text-anchor="start">生成 out/my_app.exe</text>
+<path d="M4440 473.5h310" class="divider"/>
+<circle cx="4440" cy="489.5" r="3.2" fill="#146876"/>
+<text x="4451" y="494.5" class="pin data" text-anchor="start">libarithmetic.a</text>
+<circle cx="4440" cy="518.5" r="3.2" fill="#146876"/>
+<text x="4451" y="523.5" class="pin data" text-anchor="start">main.c.obj</text>
+<circle cx="4750" cy="504" r="3.2" fill="#146876"/>
+<text x="4739" y="509" class="pin data" text-anchor="end">my_app.exe</text>
+</g>
+<g id="run"><rect x="4845" y="420" width="740" height="110" rx="7" class="node cmd"/>
+<text x="4862" y="450" class="name" text-anchor="start">./build/learning-tools/cmake-native/out/my_app.exe</text>
+<text x="4862" y="475" class="detail" text-anchor="start">Bash 在构建成功后运行新程序</text>
+<path d="M4845 488h740" class="divider"/>
+<circle cx="4845" cy="504" r="3.2" fill="#146876"/>
+<text x="4856" y="509" class="pin data" text-anchor="start">my_app.exe</text>
+<circle cx="5585" cy="504" r="3.2" fill="#146876"/>
+<text x="5574" y="509" class="pin data" text-anchor="end">标准输出</text>
+</g>
+<g id="end"><rect x="5680" y="420" width="170" height="110" rx="7" class="node result"/>
+<text x="5697" y="450" class="name" text-anchor="start">终端标准输出</text>
+<text x="5697" y="475" class="detail" text-anchor="start">2 + 3 = 5</text>
+<path d="M5680 488h170" class="divider"/>
+<circle cx="5680" cy="504" r="3.2" fill="#146876"/>
+<text x="5691" y="509" class="pin data" text-anchor="start">标准输出</text>
 </g>
 </g></svg>
