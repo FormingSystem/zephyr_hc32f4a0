@@ -1,0 +1,122 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="4400" height="532" viewBox="0 0 4400 532">
+<title id="title">逐阶段编译 access_width.c，在哪个文件里能核对访问宽度？</title><desc id="desc">所有 gcc 调用共用 -mcpu=cortex-m7 -mthumb -mfloat-abi=soft。右端分别检查目标指令、ELF 类型与布局断言。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="4400" height="532" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">逐阶段编译 access_width.c，在哪个文件里能核对访问宽度？</text>
+<text x="28" y="69" class="intro" text-anchor="start">所有 gcc 调用共用 -mcpu=cortex-m7 -mthumb -mfloat-abi=soft。右端分别检查目标指令、ELF 类型与布局断言。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-arg-pre-0" class="net data" d="M575 163 H835" marker-end="url(#a-data)"/>
+<path id="wire-arg-comp-1" class="net data" d="M575 192 H602 V213 H1487 V134 H1555" marker-end="url(#a-data)"/>
+<path id="wire-arg-asm-2" class="net data" d="M575 221 H602 V229 H2222 V119.5 H2290" marker-end="url(#a-data)"/>
+<path id="wire-arg-layout-3" class="net data" d="M575 250 H602 V362 H670" marker-end="url(#a-data)"/>
+<path id="wire-pre-comp-4" class="net data" d="M1295 163 H1482 q5 -9 10 0 H1555" marker-end="url(#a-data)"/>
+<path id="wire-comp-asm-5" class="net data" d="M2195 148.5 H2217 q5 -9 10 0 H2290" marker-end="url(#a-data)"/>
+<path id="wire-asm-obj-6" class="net data" d="M2810 134 H2905" marker-end="url(#a-data)"/>
+<path id="wire-obj-od-7" class="net data" d="M3395 134 H3490" marker-end="url(#a-data)"/>
+<path id="wire-obj-hdr-8" class="net data" d="M3395 134 H3422 V290 H3495" marker-end="url(#a-data)"/>
+<path id="wire-od-proof-9" class="net data" d="M3880 134 H3975" marker-end="url(#a-data)"/>
+<path id="wire-hdr-proof-10" class="net data" d="M3875 290 H3907 V163 H3975" marker-end="url(#a-data)"/>
+<path id="wire-layout-nm-11" class="net data" d="M1460 362 H1555" marker-end="url(#a-data)"/>
+<circle cx="3422" cy="134" r="4" fill="#146876"/>
+<g id="arg"><rect x="25" y="79" width="550" height="197" rx="7" class="node cmd"/>
+<text x="42" y="109" class="name" text-anchor="start">arm-none-eabi-gcc</text>
+<text x="42" y="134" class="detail" text-anchor="start">在练习目录运行，build/ 已创建</text>
+<path d="M25 147h550" class="divider"/>
+<circle cx="575" cy="163" r="3.2" fill="#146876"/>
+<text x="564" y="168" class="pin data" text-anchor="end">-E access_width.c</text>
+<circle cx="575" cy="192" r="3.2" fill="#146876"/>
+<text x="564" y="197" class="pin data" text-anchor="end">-O1 -Wall -Wextra -ffreestanding -S</text>
+<circle cx="575" cy="221" r="3.2" fill="#146876"/>
+<text x="564" y="226" class="pin data" text-anchor="end">-c build/access_width.s</text>
+<circle cx="575" cy="250" r="3.2" fill="#146876"/>
+<text x="564" y="255" class="pin data" text-anchor="end">-std=c11 -Wall -Wextra -Werror -c layout_checks.c</text>
+</g>
+<g id="pre"><rect x="835" y="79" width="460" height="110" rx="7" class="node tool"/>
+<text x="852" y="109" class="name" text-anchor="start">预处理器</text>
+<text x="852" y="134" class="detail" text-anchor="start">展开头文件及宏，-E 在预处理后停止</text>
+<path d="M835 147h460" class="divider"/>
+<circle cx="835" cy="163" r="3.2" fill="#146876"/>
+<text x="846" y="168" class="pin data" text-anchor="start">-E access_width.c</text>
+<circle cx="1295" cy="163" r="3.2" fill="#146876"/>
+<text x="1284" y="168" class="pin data" text-anchor="end">-o build/access_width.i</text>
+</g>
+<g id="comp"><rect x="1555" y="26" width="640" height="163" rx="7" class="node tool"/>
+<text x="1572" y="56" class="name" text-anchor="start">编译器</text>
+<text x="1572" y="81" class="detail" text-anchor="start">对 .i 执行 -O1 优化，-S 输出汇编</text>
+<text x="1572" y="105" class="detail" text-anchor="start">按独立环境编译并启用 -Wall -Wextra</text>
+<path d="M1555 118h640" class="divider"/>
+<circle cx="1555" cy="134" r="3.2" fill="#146876"/>
+<text x="1566" y="139" class="pin data" text-anchor="start">-O1 -Wall -Wextra -ffreestanding -S</text>
+<circle cx="1555" cy="163" r="3.2" fill="#146876"/>
+<text x="1566" y="168" class="pin data" text-anchor="start">build/access_width.i</text>
+<circle cx="2195" cy="148.5" r="3.2" fill="#146876"/>
+<text x="2184" y="153.5" class="pin data" text-anchor="end">-o build/access_width.s</text>
+</g>
+<g id="asm"><rect x="2290" y="35.5" width="520" height="139" rx="7" class="node tool"/>
+<text x="2307" y="65.5" class="name" text-anchor="start">汇编器</text>
+<text x="2307" y="90.5" class="detail" text-anchor="start">把 .s 编码为 Thumb 机器码，-c 在链接前停止</text>
+<path d="M2290 103.5h520" class="divider"/>
+<circle cx="2290" cy="119.5" r="3.2" fill="#146876"/>
+<text x="2301" y="124.5" class="pin data" text-anchor="start">-c build/access_width.s</text>
+<circle cx="2290" cy="148.5" r="3.2" fill="#146876"/>
+<text x="2301" y="153.5" class="pin data" text-anchor="start">build/access_width.s</text>
+<circle cx="2810" cy="134" r="3.2" fill="#146876"/>
+<text x="2799" y="139" class="pin data" text-anchor="end">-o build/access_width.o</text>
+</g>
+<g id="obj"><rect x="2905" y="50" width="490" height="110" rx="7" class="node file"/>
+<text x="2922" y="80" class="name" text-anchor="start">build/access_width.o</text>
+<text x="2922" y="105" class="detail" text-anchor="start">目标文件含函数符号和代码段</text>
+<path d="M2905 118h490" class="divider"/>
+<circle cx="2905" cy="134" r="3.2" fill="#146876"/>
+<text x="2916" y="139" class="pin data" text-anchor="start">-o build/access_width.o</text>
+<circle cx="3395" cy="134" r="3.2" fill="#146876"/>
+<text x="3384" y="139" class="pin data" text-anchor="end">build/access_width.o</text>
+</g>
+<g id="od"><rect x="3490" y="50" width="390" height="110" rx="7" class="node tool"/>
+<text x="3507" y="80" class="name" text-anchor="start">arm-none-eabi-objdump -dr</text>
+<text x="3507" y="105" class="detail" text-anchor="start">解码目标指令并显示重定位</text>
+<path d="M3490 118h390" class="divider"/>
+<circle cx="3490" cy="134" r="3.2" fill="#146876"/>
+<text x="3501" y="139" class="pin data" text-anchor="start">build/access_width.o</text>
+<circle cx="3880" cy="134" r="3.2" fill="#146876"/>
+<text x="3869" y="139" class="pin data" text-anchor="end">访存指令</text>
+</g>
+<g id="hdr"><rect x="3495" y="206" width="380" height="110" rx="7" class="node tool"/>
+<text x="3512" y="236" class="name" text-anchor="start">arm-none-eabi-readelf -h</text>
+<text x="3512" y="261" class="detail" text-anchor="start">读取 ELF 文件头</text>
+<path d="M3495 274h380" class="divider"/>
+<circle cx="3495" cy="290" r="3.2" fill="#146876"/>
+<text x="3506" y="295" class="pin data" text-anchor="start">build/access_width.o</text>
+<circle cx="3875" cy="290" r="3.2" fill="#146876"/>
+<text x="3864" y="295" class="pin data" text-anchor="end">ELF 类型</text>
+</g>
+<g id="proof"><rect x="3975" y="26" width="400" height="163" rx="7" class="node result"/>
+<text x="3992" y="56" class="name" text-anchor="start">本次访问与文件类型</text>
+<text x="3992" y="81" class="detail" text-anchor="start">在 write_byte 中核对 strb，确认是字节写</text>
+<text x="3992" y="105" class="detail" text-anchor="start">文件头 Type 为 REL，尚待链接</text>
+<path d="M3975 118h400" class="divider"/>
+<circle cx="3975" cy="134" r="3.2" fill="#146876"/>
+<text x="3986" y="139" class="pin data" text-anchor="start">访存指令</text>
+<circle cx="3975" cy="163" r="3.2" fill="#146876"/>
+<text x="3986" y="168" class="pin data" text-anchor="start">ELF 类型</text>
+</g>
+<g id="layout"><rect x="670" y="254" width="790" height="134" rx="7" class="node tool"/>
+<text x="687" y="284" class="name" text-anchor="start">单独编译 layout_checks.c</text>
+<text x="687" y="309" class="detail" text-anchor="start">使用 -std=c11 -Wall -Wextra -Werror -c</text>
+<text x="687" y="333" class="detail" text-anchor="start">检查 _Static_assert，布局满足条件后写出目标文件</text>
+<path d="M670 346h790" class="divider"/>
+<circle cx="670" cy="362" r="3.2" fill="#146876"/>
+<text x="681" y="367" class="pin data" text-anchor="start">-std=c11 -Wall -Wextra -Werror -c layout_checks.c</text>
+<circle cx="1460" cy="362" r="3.2" fill="#146876"/>
+<text x="1449" y="367" class="pin data" text-anchor="end">-o build/layout_checks.o</text>
+</g>
+<g id="nm"><rect x="1555" y="278" width="620" height="110" rx="7" class="node result"/>
+<text x="1572" y="308" class="name" text-anchor="start">arm-none-eabi-nm -S build/layout_checks.o</text>
+<text x="1572" y="333" class="detail" text-anchor="start">查看符号及其大小，断言在编译时检查</text>
+<path d="M1555 346h620" class="divider"/>
+<circle cx="1555" cy="362" r="3.2" fill="#146876"/>
+<text x="1566" y="367" class="pin data" text-anchor="start">-o build/layout_checks.o</text>
+</g>
+</g></svg>

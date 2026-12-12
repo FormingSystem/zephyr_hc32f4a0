@@ -1,134 +1,135 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="3900" height="576" viewBox="0 0 3900 576">
-<title id="title">同一颗 CPU 执行 LDR、ADDS、STR 时，地址和值分别走哪条线？</title><desc id="desc">按指令的架构语义向右读。三个执行框是同一颗 Cortex-M7 的三个时刻，图中连线不代表流水线的逐拍时序。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="3690" height="523" viewBox="0 0 3690 523">
+<title id="title">从 0x24000000 读出 7，加 4 后写到哪里？</title><desc id="desc">同一颗 Cortex-M7 顺序执行 LDR、ADDS、STR。沿地址、数据和条件标志的输出分别核对寄存器与内存。</desc>
 <defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
-<rect width="3900" height="576" fill="white"/>
-<text x="26" y="40" class="title" text-anchor="start">同一颗 CPU 执行 LDR、ADDS、STR 时，地址和值分别走哪条线？</text>
-<text x="28" y="69" class="intro" text-anchor="start">按指令的架构语义向右读。三个执行框是同一颗 Cortex-M7 的三个时刻，图中连线不代表流水线的逐拍时序。</text>
+<rect width="3690" height="523" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">从 0x24000000 读出 7，加 4 后写到哪里？</text>
+<text x="28" y="69" class="intro" text-anchor="start">同一颗 Cortex-M7 顺序执行 LDR、ADDS、STR。沿地址、数据和条件标志的输出分别核对寄存器与内存。</text>
 <path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text>
 <g transform="translate(0 112)">
-<path id="wire-flash-decode-0" class="net data" d="M950 163 H1067.5" marker-end="url(#a-data)"/>
-<path id="wire-pc-flash-1" class="net data" d="M305 163 H400" marker-end="url(#a-data)"/>
-<path id="wire-decode-load-2" class="net call" d="M1427.5 134 H1530" marker-end="url(#a-call)"/>
-<path id="wire-addr-load-3" class="net data" d="M1435 348 H1457 q5 -9 10 0 H1494 V163 H1530" marker-end="url(#a-data)"/>
-<path id="wire-load-mem-4" class="net data" d="M1860 148.5 H1955" marker-end="url(#a-data)"/>
-<path id="wire-mem-wb-5" class="net data" d="M2215 148.5 H2310" marker-end="url(#a-data)"/>
-<path id="wire-wb-alu-6" class="net data" d="M2650 148.5 H2745" marker-end="url(#a-data)"/>
-<path id="wire-decode-alu-7" class="net call" d="M1427.5 163 H1478 V213 H1489 q5 -9 10 0 H2677 V177.5 H2745" marker-end="url(#a-call)"/>
-<path id="wire-alu-flags-8" class="net data" d="M3095 148.5 H3190" marker-end="url(#a-data)"/>
-<path id="wire-alu-store-9" class="net data" d="M3095 177.5 H3122 V348 H3190" marker-end="url(#a-data)"/>
-<path id="wire-addr-store-10" class="net data" d="M1435 377 H1457 q5 -9 10 0 H3190" marker-end="url(#a-data)"/>
-<path id="wire-decode-store-11" class="net call" d="M1427.5 192 H1462 V393 H3122 V406 H3190" marker-end="url(#a-call)"/>
-<path id="wire-store-out-12" class="net data" d="M3540 377 H3635" marker-end="url(#a-data)"/>
-<g id="pc"><rect x="25" y="79" width="280" height="110" rx="7" class="node reg"/>
-<text x="42" y="109" class="name" text-anchor="start">PC 与取指接口</text>
-<text x="42" y="134" class="detail" text-anchor="start">PC 指向下一条待执行指令的位置</text>
-<path d="M25 147h280" class="divider"/>
-<circle cx="305" cy="163" r="3.2" fill="#146876"/>
-<text x="294" y="168" class="pin data" text-anchor="end">取指地址</text>
+<path id="wire-pc-rom-0" class="net data" d="M255 324 H350" marker-end="url(#a-data)"/>
+<path id="wire-rom-dec-1" class="net data" d="M840 324 H935" marker-end="url(#a-data)"/>
+<path id="wire-dec-ld-2" class="net call" d="M1315 295 H1342 V110 H1410" marker-end="url(#a-call)"/>
+<path id="wire-r0-ld-3" class="net data" d="M1315 139 H1337 q5 -9 10 0 H1410" marker-end="url(#a-data)"/>
+<path id="wire-ld-mem-4" class="net data" d="M1720 124.5 H1815" marker-end="url(#a-data)"/>
+<path id="wire-mem-r1-5" class="net data" d="M2105 124.5 H2200" marker-end="url(#a-data)"/>
+<path id="wire-r1-add-6" class="net data" d="M2430 124.5 H2525" marker-end="url(#a-data)"/>
+<path id="wire-dec-add-7" class="net call" d="M1315 324 H2457 V153.5 H2525" marker-end="url(#a-call)"/>
+<path id="wire-add-apsr-8" class="net data" d="M2845 124.5 H2940" marker-end="url(#a-data)"/>
+<path id="wire-add-st-9" class="net data" d="M2845 153.5 H2872 V280.5 H2940" marker-end="url(#a-data)"/>
+<path id="wire-r2-st-10" class="net data" d="M2845 309.5 H2940" marker-end="url(#a-data)"/>
+<path id="wire-dec-st-11" class="net call" d="M1315 353 H1342 V359.5 H2872 V338.5 H2940" marker-end="url(#a-call)"/>
+<path id="wire-st-dest-12" class="net data" d="M3280 309.5 H3375" marker-end="url(#a-data)"/>
+<g id="pc"><rect x="25" y="240" width="230" height="110" rx="7" class="node reg"/>
+<text x="42" y="270" class="name" text-anchor="start">PC 与取指接口</text>
+<text x="42" y="295" class="detail" text-anchor="start">依次取三条 Thumb 指令</text>
+<path d="M25 308h230" class="divider"/>
+<circle cx="255" cy="324" r="3.2" fill="#146876"/>
+<text x="244" y="329" class="pin data" text-anchor="end">取指地址</text>
 </g>
-<g id="flash"><rect x="400" y="79" width="550" height="110" rx="7" class="node file"/>
-<text x="417" y="109" class="name" text-anchor="start">代码存储区</text>
-<text x="417" y="134" class="detail" text-anchor="start">存有 LDR r1,[r0]、ADDS r1,r1,#4、STR r1,[r2] 的编码</text>
-<path d="M400 147h550" class="divider"/>
-<circle cx="950" cy="163" r="3.2" fill="#146876"/>
-<text x="939" y="168" class="pin data" text-anchor="end">指令编码</text>
-<circle cx="400" cy="163" r="3.2" fill="#146876"/>
-<text x="411" y="168" class="pin data" text-anchor="start">取指地址</text>
+<g id="rom"><rect x="350" y="240" width="490" height="110" rx="7" class="node file"/>
+<text x="367" y="270" class="name" text-anchor="start">代码存储区</text>
+<text x="367" y="295" class="detail" text-anchor="start">LDR r1,[r0] → ADDS r1,r1,#4 → STR r1,[r2]</text>
+<path d="M350 308h490" class="divider"/>
+<circle cx="350" cy="324" r="3.2" fill="#146876"/>
+<text x="361" y="329" class="pin data" text-anchor="start">取指地址</text>
+<circle cx="840" cy="324" r="3.2" fill="#146876"/>
+<text x="829" y="329" class="pin data" text-anchor="end">指令编码</text>
 </g>
-<g id="decode"><rect x="1067.5" y="50" width="360" height="168" rx="7" class="node tool"/>
-<text x="1084.5" y="80" class="name" text-anchor="start">取指与译码</text>
-<text x="1084.5" y="105" class="detail" text-anchor="start">识别操作、访问宽度、源寄存器和目的寄存器</text>
-<path d="M1067.5 118h360" class="divider"/>
-<circle cx="1067.5" cy="163" r="3.2" fill="#146876"/>
-<text x="1078.5" y="168" class="pin data" text-anchor="start">指令编码</text>
-<circle cx="1427.5" cy="134" r="3.2" fill="#74468b"/>
-<text x="1416.5" y="139" class="pin call" text-anchor="end">字读、目的 r1</text>
-<circle cx="1427.5" cy="163" r="3.2" fill="#74468b"/>
-<text x="1416.5" y="168" class="pin call" text-anchor="end">操作与立即数 4</text>
-<circle cx="1427.5" cy="192" r="3.2" fill="#74468b"/>
-<text x="1416.5" y="197" class="pin call" text-anchor="end">字写</text>
+<g id="dec"><rect x="935" y="211" width="380" height="168" rx="7" class="node tool"/>
+<text x="952" y="241" class="name" text-anchor="start">译码器</text>
+<text x="952" y="266" class="detail" text-anchor="start">确定读写宽度、源寄存器、目的寄存器和立即数</text>
+<path d="M935 279h380" class="divider"/>
+<circle cx="935" cy="324" r="3.2" fill="#146876"/>
+<text x="946" y="329" class="pin data" text-anchor="start">指令编码</text>
+<circle cx="1315" cy="295" r="3.2" fill="#74468b"/>
+<text x="1304" y="300" class="pin call" text-anchor="end">字读，目的 r1</text>
+<circle cx="1315" cy="324" r="3.2" fill="#74468b"/>
+<text x="1304" y="329" class="pin call" text-anchor="end">加法，立即数 4</text>
+<circle cx="1315" cy="353" r="3.2" fill="#74468b"/>
+<text x="1304" y="358" class="pin call" text-anchor="end">执行字写</text>
 </g>
-<g id="addr"><rect x="1045" y="264" width="390" height="139" rx="7" class="node reg"/>
-<text x="1062" y="294" class="name" text-anchor="start">寄存器组：初始值</text>
-<text x="1062" y="319" class="detail" text-anchor="start">正文取 r0=0x24000000，r2=0x24000010</text>
-<path d="M1045 332h390" class="divider"/>
-<circle cx="1435" cy="348" r="3.2" fill="#146876"/>
-<text x="1424" y="353" class="pin data" text-anchor="end">r0 的地址</text>
-<circle cx="1435" cy="377" r="3.2" fill="#146876"/>
-<text x="1424" y="382" class="pin data" text-anchor="end">r2 的地址</text>
+<g id="r0"><rect x="1065" y="55" width="250" height="110" rx="7" class="node reg"/>
+<text x="1082" y="85" class="name" text-anchor="start">r0 = 0x24000000</text>
+<text x="1082" y="110" class="detail" text-anchor="start">存放采样值的源地址</text>
+<path d="M1065 123h250" class="divider"/>
+<circle cx="1315" cy="139" r="3.2" fill="#146876"/>
+<text x="1304" y="144" class="pin data" text-anchor="end">0x24000000</text>
 </g>
-<g id="mem"><rect x="1955" y="64.5" width="260" height="110" rx="7" class="node reg"/>
-<text x="1972" y="94.5" class="name" text-anchor="start">数据存储器中的采样</text>
-<text x="1972" y="119.5" class="detail" text-anchor="start">r0 所指字的内容 x = 7</text>
-<path d="M1955 132.5h260" class="divider"/>
-<circle cx="1955" cy="148.5" r="3.2" fill="#146876"/>
-<text x="1966" y="153.5" class="pin data" text-anchor="start">r0 指向的字读请求</text>
-<circle cx="2215" cy="148.5" r="3.2" fill="#146876"/>
-<text x="2204" y="153.5" class="pin data" text-anchor="end">读响应 x</text>
+<g id="ld"><rect x="1410" y="26" width="310" height="139" rx="7" class="node tool"/>
+<text x="1427" y="56" class="name" text-anchor="start">LDR r1,[r0]</text>
+<text x="1427" y="81" class="detail" text-anchor="start">以 r0 的值为有效地址发起一次字读</text>
+<path d="M1410 94h310" class="divider"/>
+<circle cx="1410" cy="110" r="3.2" fill="#74468b"/>
+<text x="1421" y="115" class="pin call" text-anchor="start">字读，目的 r1</text>
+<circle cx="1410" cy="139" r="3.2" fill="#146876"/>
+<text x="1421" y="144" class="pin data" text-anchor="start">0x24000000</text>
+<circle cx="1720" cy="124.5" r="3.2" fill="#146876"/>
+<text x="1709" y="129.5" class="pin data" text-anchor="end">读 0x24000000</text>
 </g>
-<g id="load"><rect x="1530" y="26" width="330" height="163" rx="7" class="node tool"/>
-<text x="1547" y="56" class="name" text-anchor="start">① LDR r1,[r0]</text>
-<text x="1547" y="81" class="detail" text-anchor="start">地址生成与加载单元发起一次字读</text>
-<text x="1547" y="105" class="detail" text-anchor="start">输出读地址与宽度，等待存储器返回该字</text>
-<path d="M1530 118h330" class="divider"/>
-<circle cx="1530" cy="134" r="3.2" fill="#74468b"/>
-<text x="1541" y="139" class="pin call" text-anchor="start">字读、目的 r1</text>
-<circle cx="1530" cy="163" r="3.2" fill="#146876"/>
-<text x="1541" y="168" class="pin data" text-anchor="start">r0 的地址</text>
-<circle cx="1860" cy="148.5" r="3.2" fill="#146876"/>
-<text x="1849" y="153.5" class="pin data" text-anchor="end">r0 指向的字读请求</text>
+<g id="mem"><rect x="1815" y="40.5" width="290" height="110" rx="7" class="node file"/>
+<text x="1832" y="70.5" class="name" text-anchor="start">源字 @ 0x24000000</text>
+<text x="1832" y="95.5" class="detail" text-anchor="start">本例内存中保存 0x00000007</text>
+<path d="M1815 108.5h290" class="divider"/>
+<circle cx="1815" cy="124.5" r="3.2" fill="#146876"/>
+<text x="1826" y="129.5" class="pin data" text-anchor="start">读 0x24000000</text>
+<circle cx="2105" cy="124.5" r="3.2" fill="#146876"/>
+<text x="2094" y="129.5" class="pin data" text-anchor="end">0x00000007</text>
 </g>
-<g id="alu"><rect x="2745" y="40.5" width="350" height="163" rx="7" class="node tool"/>
-<text x="2762" y="70.5" class="name" text-anchor="start">② ADDS r1,r1,#4</text>
-<text x="2762" y="95.5" class="detail" text-anchor="start">ALU 把 r1 与立即数 4 相加并写回 r1</text>
-<text x="2762" y="119.5" class="detail" text-anchor="start">同时更新 APSR 的 N、Z、C、V</text>
-<path d="M2745 132.5h350" class="divider"/>
-<circle cx="2745" cy="148.5" r="3.2" fill="#146876"/>
-<text x="2756" y="153.5" class="pin data" text-anchor="start">r1 = x</text>
-<circle cx="2745" cy="177.5" r="3.2" fill="#74468b"/>
-<text x="2756" y="182.5" class="pin call" text-anchor="start">操作与立即数 4</text>
-<circle cx="3095" cy="148.5" r="3.2" fill="#146876"/>
-<text x="3084" y="153.5" class="pin data" text-anchor="end">N、Z、C、V</text>
-<circle cx="3095" cy="177.5" r="3.2" fill="#146876"/>
-<text x="3084" y="182.5" class="pin data" text-anchor="end">r1 = x + 4</text>
+<g id="r1"><rect x="2200" y="40.5" width="230" height="110" rx="7" class="node reg"/>
+<text x="2217" y="70.5" class="name" text-anchor="start">读响应写回 r1</text>
+<text x="2217" y="95.5" class="detail" text-anchor="start">r1 = 7</text>
+<path d="M2200 108.5h230" class="divider"/>
+<circle cx="2200" cy="124.5" r="3.2" fill="#146876"/>
+<text x="2211" y="129.5" class="pin data" text-anchor="start">0x00000007</text>
+<circle cx="2430" cy="124.5" r="3.2" fill="#146876"/>
+<text x="2419" y="129.5" class="pin data" text-anchor="end">操作数 7</text>
 </g>
-<g id="flags"><rect x="3190" y="64.5" width="250" height="110" rx="7" class="node reg"/>
-<text x="3207" y="94.5" class="name" text-anchor="start">APSR 条件标志</text>
-<text x="3207" y="119.5" class="detail" text-anchor="start">后续条件指令或分支可以读取</text>
-<path d="M3190 132.5h250" class="divider"/>
-<circle cx="3190" cy="148.5" r="3.2" fill="#146876"/>
-<text x="3201" y="153.5" class="pin data" text-anchor="start">N、Z、C、V</text>
+<g id="add"><rect x="2525" y="40.5" width="320" height="139" rx="7" class="node tool"/>
+<text x="2542" y="70.5" class="name" text-anchor="start">ADDS r1,r1,#4</text>
+<text x="2542" y="95.5" class="detail" text-anchor="start">7 + 4 = 11，写回 r1 并更新标志</text>
+<path d="M2525 108.5h320" class="divider"/>
+<circle cx="2525" cy="124.5" r="3.2" fill="#146876"/>
+<text x="2536" y="129.5" class="pin data" text-anchor="start">操作数 7</text>
+<circle cx="2525" cy="153.5" r="3.2" fill="#74468b"/>
+<text x="2536" y="158.5" class="pin call" text-anchor="start">加法，立即数 4</text>
+<circle cx="2845" cy="124.5" r="3.2" fill="#146876"/>
+<text x="2834" y="129.5" class="pin data" text-anchor="end">N、Z、C、V</text>
+<circle cx="2845" cy="153.5" r="3.2" fill="#146876"/>
+<text x="2834" y="158.5" class="pin data" text-anchor="end">r1 = 11</text>
 </g>
-<g id="store"><rect x="3190" y="240" width="350" height="192" rx="7" class="node tool"/>
-<text x="3207" y="270" class="name" text-anchor="start">③ STR r1,[r2]</text>
-<text x="3207" y="295" class="detail" text-anchor="start">以 r2 为目的地址，以新的 r1 为写数据</text>
-<text x="3207" y="319" class="detail" text-anchor="start">存储单元发起一次字写</text>
-<path d="M3190 332h350" class="divider"/>
-<circle cx="3190" cy="348" r="3.2" fill="#146876"/>
-<text x="3201" y="353" class="pin data" text-anchor="start">r1 = x + 4</text>
-<circle cx="3190" cy="377" r="3.2" fill="#146876"/>
-<text x="3201" y="382" class="pin data" text-anchor="start">r2 的地址</text>
-<circle cx="3190" cy="406" r="3.2" fill="#74468b"/>
-<text x="3201" y="411" class="pin call" text-anchor="start">字写</text>
-<circle cx="3540" cy="377" r="3.2" fill="#146876"/>
-<text x="3529" y="382" class="pin data" text-anchor="end">地址、宽度、写数据</text>
+<g id="apsr"><rect x="2940" y="40.5" width="220" height="110" rx="7" class="node result"/>
+<text x="2957" y="70.5" class="name" text-anchor="start">APSR 条件标志</text>
+<text x="2957" y="95.5" class="detail" text-anchor="start">N=0，Z=0，C=0，V=0</text>
+<path d="M2940 108.5h220" class="divider"/>
+<circle cx="2940" cy="124.5" r="3.2" fill="#146876"/>
+<text x="2951" y="129.5" class="pin data" text-anchor="start">N、Z、C、V</text>
 </g>
-<g id="out"><rect x="3635" y="269" width="240" height="134" rx="7" class="node result"/>
-<text x="3652" y="299" class="name" text-anchor="start">r2 指向的目标字</text>
-<text x="3652" y="324" class="detail" text-anchor="start">写入 x + 4 的低 32 位</text>
-<text x="3652" y="348" class="detail" text-anchor="start">r0 和 r2 仍是各自的地址</text>
-<path d="M3635 361h240" class="divider"/>
-<circle cx="3635" cy="377" r="3.2" fill="#146876"/>
-<text x="3646" y="382" class="pin data" text-anchor="start">地址、宽度、写数据</text>
+<g id="r2"><rect x="2595" y="225.5" width="250" height="110" rx="7" class="node reg"/>
+<text x="2612" y="255.5" class="name" text-anchor="start">r2 = 0x24000010</text>
+<text x="2612" y="280.5" class="detail" text-anchor="start">存放计算结果的目的地址</text>
+<path d="M2595 293.5h250" class="divider"/>
+<circle cx="2845" cy="309.5" r="3.2" fill="#146876"/>
+<text x="2834" y="314.5" class="pin data" text-anchor="end">0x24000010</text>
 </g>
-<g id="wb"><rect x="2310" y="64.5" width="340" height="110" rx="7" class="node reg"/>
-<text x="2327" y="94.5" class="name" text-anchor="start">加载完成，写回目的寄存器 r1</text>
-<text x="2327" y="119.5" class="detail" text-anchor="start">取总线读响应中的 32 位值，r1 = 7</text>
-<path d="M2310 132.5h340" class="divider"/>
-<circle cx="2310" cy="148.5" r="3.2" fill="#146876"/>
-<text x="2321" y="153.5" class="pin data" text-anchor="start">读响应 x</text>
-<circle cx="2650" cy="148.5" r="3.2" fill="#146876"/>
-<text x="2639" y="153.5" class="pin data" text-anchor="end">r1 = x</text>
+<g id="st"><rect x="2940" y="196.5" width="340" height="168" rx="7" class="node tool"/>
+<text x="2957" y="226.5" class="name" text-anchor="start">STR r1,[r2]</text>
+<text x="2957" y="251.5" class="detail" text-anchor="start">r2 给出写地址，r1 给出 32 位写数据</text>
+<path d="M2940 264.5h340" class="divider"/>
+<circle cx="2940" cy="280.5" r="3.2" fill="#146876"/>
+<text x="2951" y="285.5" class="pin data" text-anchor="start">r1 = 11</text>
+<circle cx="2940" cy="309.5" r="3.2" fill="#146876"/>
+<text x="2951" y="314.5" class="pin data" text-anchor="start">0x24000010</text>
+<circle cx="2940" cy="338.5" r="3.2" fill="#74468b"/>
+<text x="2951" y="343.5" class="pin call" text-anchor="start">执行字写</text>
+<circle cx="3280" cy="309.5" r="3.2" fill="#146876"/>
+<text x="3269" y="314.5" class="pin data" text-anchor="end">地址与数据</text>
+</g>
+<g id="dest"><rect x="3375" y="225.5" width="290" height="110" rx="7" class="node result"/>
+<text x="3392" y="255.5" class="name" text-anchor="start">目标字 @ 0x24000010</text>
+<text x="3392" y="280.5" class="detail" text-anchor="start">写入 0x0000000B，源字仍是 7</text>
+<path d="M3375 293.5h290" class="divider"/>
+<circle cx="3375" cy="309.5" r="3.2" fill="#146876"/>
+<text x="3386" y="314.5" class="pin data" text-anchor="start">地址与数据</text>
 </g>
 </g></svg>

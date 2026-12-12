@@ -1,65 +1,86 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2175" height="280" viewBox="0 0 2175 280">
-<title id="title">一次按下怎样让 PB0 输出高电平？</title><desc id="desc">前提是 RCC 已使能 GPIO 时钟，并已配置输入上拉与输出模式。以本章的高电平点亮接线为例。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="2705" height="460" viewBox="0 0 2705 460">
+<title id="title">按住 PC13 时，PB0 为什么变成高电平？</title><desc id="desc">沿 labs/main.c 已完成 gpio_init() 的一轮轮询读。用本章高电平点亮的接线，只追踪按住时的值。</desc>
 <defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
-<rect width="2175" height="280" fill="white"/>
-<text x="26" y="40" class="title" text-anchor="start">一次按下怎样让 PB0 输出高电平？</text>
-<text x="28" y="69" class="intro" text-anchor="start">前提是 RCC 已使能 GPIO 时钟，并已配置输入上拉与输出模式。以本章的高电平点亮接线为例。</text>
+<rect width="2705" height="460" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">按住 PC13 时，PB0 为什么变成高电平？</text>
+<text x="28" y="69" class="intro" text-anchor="start">沿 labs/main.c 已完成 gpio_init() 的一轮轮询读。用本章高电平点亮的接线，只追踪按住时的值。</text>
 <path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
 <g transform="translate(0 112)">
-<path id="wire-n0-n1-0" class="net data" d="M285 110 H380" marker-end="url(#a-data)"/>
-<path id="wire-n1-n2-1" class="net data" d="M660 110 H755" marker-end="url(#a-data)"/>
-<path id="wire-n2-n3-2" class="net data" d="M1105 110 H1200" marker-end="url(#a-data)"/>
-<path id="wire-n3-n4-3" class="net data" d="M1570 110 H1665" marker-end="url(#a-data)"/>
-<path id="wire-n4-n5-4" class="net data" d="M1885 110 H1980" marker-end="url(#a-data)"/>
-<g id="n0"><rect x="25" y="26" width="260" height="110" rx="7" class="node file"/>
-<text x="42" y="56" class="name" text-anchor="start">按钮与上拉电阻</text>
-<text x="42" y="81" class="detail" text-anchor="start">按下把 PC13 拉低，松开为高</text>
-<path d="M25 94h260" class="divider"/>
-<circle cx="285" cy="110" r="3.2" fill="#146876"/>
-<text x="274" y="115" class="pin data" text-anchor="end">引脚电压</text>
+<path id="wire-in-idr-0" class="net data" d="M335 119.5 H430" marker-end="url(#a-data)"/>
+<path id="wire-addr-idr-1" class="net data" d="M335 275.5 H362 V148.5 H430" marker-end="url(#a-data)"/>
+<path id="wire-idr-cpu-2" class="net data" d="M810 134 H905" marker-end="url(#a-data)"/>
+<path id="wire-cpu-bsrr-3" class="net data" d="M1335 134 H1430" marker-end="url(#a-data)"/>
+<path id="wire-wr-bsrr-4" class="net data" d="M1335 290 H1362 V163 H1430" marker-end="url(#a-data)"/>
+<path id="wire-bsrr-pad-5" class="net data" d="M1830 148.5 H1925" marker-end="url(#a-data)"/>
+<path id="wire-pad-led-6" class="net data" d="M2265 148.5 H2360" marker-end="url(#a-data)"/>
+<g id="in"><rect x="75" y="35.5" width="260" height="110" rx="7" class="node file"/>
+<text x="92" y="65.5" class="name" text-anchor="start">按钮按下</text>
+<text x="92" y="90.5" class="detail" text-anchor="start">上拉输入 PC13 被拉到低电平</text>
+<path d="M75 103.5h260" class="divider"/>
+<circle cx="335" cy="119.5" r="3.2" fill="#146876"/>
+<text x="324" y="124.5" class="pin data" text-anchor="end">PC13 = 0</text>
 </g>
-<g id="n1"><rect x="380" y="26" width="280" height="110" rx="7" class="node reg"/>
-<text x="397" y="56" class="name" text-anchor="start">GPIOC 输入电路</text>
-<text x="397" y="81" class="detail" text-anchor="start">GPIOC_IDR @ 0x58020810</text>
-<path d="M380 94h280" class="divider"/>
-<circle cx="380" cy="110" r="3.2" fill="#146876"/>
-<text x="391" y="115" class="pin data" text-anchor="start">引脚电压</text>
-<circle cx="660" cy="110" r="3.2" fill="#146876"/>
-<text x="649" y="115" class="pin data" text-anchor="end">读 bit 13</text>
+<g id="addr"><rect x="25" y="191.5" width="310" height="110" rx="7" class="node reg"/>
+<text x="42" y="221.5" class="name" text-anchor="start">GPIOC_IDR 读地址</text>
+<text x="42" y="246.5" class="detail" text-anchor="start">基址 0x58020800 + 偏移 0x10</text>
+<path d="M25 259.5h310" class="divider"/>
+<circle cx="335" cy="275.5" r="3.2" fill="#146876"/>
+<text x="324" y="280.5" class="pin data" text-anchor="end">32 位读地址</text>
 </g>
-<g id="n2"><rect x="755" y="26" width="350" height="110" rx="7" class="node tool"/>
-<text x="772" y="56" class="name" text-anchor="start">CPU 主循环</text>
-<text x="772" y="81" class="detail" text-anchor="start">测试 bit 13，选择要写入的位</text>
-<path d="M755 94h350" class="divider"/>
-<circle cx="755" cy="110" r="3.2" fill="#146876"/>
-<text x="766" y="115" class="pin data" text-anchor="start">读 bit 13</text>
-<circle cx="1105" cy="110" r="3.2" fill="#146876"/>
-<text x="1094" y="115" class="pin data" text-anchor="end">按下写 1，松开写 1 &lt;&lt; 16</text>
+<g id="idr"><rect x="430" y="35.5" width="380" height="139" rx="7" class="node reg"/>
+<text x="447" y="65.5" class="name" text-anchor="start">GPIOC_IDR @ 0x58020810</text>
+<text x="447" y="90.5" class="detail" text-anchor="start">本次读取的第 13 位为 0，其他位与判断无关</text>
+<path d="M430 103.5h380" class="divider"/>
+<circle cx="430" cy="119.5" r="3.2" fill="#146876"/>
+<text x="441" y="124.5" class="pin data" text-anchor="start">PC13 = 0</text>
+<circle cx="430" cy="148.5" r="3.2" fill="#146876"/>
+<text x="441" y="153.5" class="pin data" text-anchor="start">32 位读地址</text>
+<circle cx="810" cy="134" r="3.2" fill="#146876"/>
+<text x="799" y="139" class="pin data" text-anchor="end">input 的 bit 13 = 0</text>
 </g>
-<g id="n3"><rect x="1200" y="26" width="370" height="110" rx="7" class="node reg"/>
-<text x="1217" y="56" class="name" text-anchor="start">GPIOB_BSRR @ 0x58020418</text>
-<text x="1217" y="81" class="detail" text-anchor="start">写 bit 0 置位；写 bit 16 复位</text>
-<path d="M1200 94h370" class="divider"/>
-<circle cx="1200" cy="110" r="3.2" fill="#146876"/>
-<text x="1211" y="115" class="pin data" text-anchor="start">按下写 1，松开写 1 &lt;&lt; 16</text>
-<circle cx="1570" cy="110" r="3.2" fill="#146876"/>
-<text x="1559" y="115" class="pin data" text-anchor="end">PB0 输出状态</text>
+<g id="cpu"><rect x="905" y="26" width="430" height="134" rx="7" class="node tool"/>
+<text x="922" y="56" class="name" text-anchor="start">Cortex-M7 执行 main 的条件表达式</text>
+<text x="922" y="81" class="detail" text-anchor="start">input &amp; (1u &lt;&lt; 13) 的结果为 0</text>
+<text x="922" y="105" class="detail" text-anchor="start">条件为假，选择 1u</text>
+<path d="M905 118h430" class="divider"/>
+<circle cx="905" cy="134" r="3.2" fill="#146876"/>
+<text x="916" y="139" class="pin data" text-anchor="start">input 的 bit 13 = 0</text>
+<circle cx="1335" cy="134" r="3.2" fill="#146876"/>
+<text x="1324" y="139" class="pin data" text-anchor="end">写数据 0x00000001</text>
 </g>
-<g id="n4"><rect x="1665" y="26" width="220" height="110" rx="7" class="node tool"/>
-<text x="1682" y="56" class="name" text-anchor="start">PB0 输出级</text>
-<text x="1682" y="81" class="detail" text-anchor="start">按锁存状态驱动引脚</text>
-<path d="M1665 94h220" class="divider"/>
-<circle cx="1665" cy="110" r="3.2" fill="#146876"/>
-<text x="1676" y="115" class="pin data" text-anchor="start">PB0 输出状态</text>
-<circle cx="1885" cy="110" r="3.2" fill="#146876"/>
-<text x="1874" y="115" class="pin data" text-anchor="end">负载电流</text>
+<g id="wr"><rect x="1025" y="206" width="310" height="110" rx="7" class="node reg"/>
+<text x="1042" y="236" class="name" text-anchor="start">GPIOB_BSRR 写地址</text>
+<text x="1042" y="261" class="detail" text-anchor="start">基址 0x58020400 + 偏移 0x18</text>
+<path d="M1025 274h310" class="divider"/>
+<circle cx="1335" cy="290" r="3.2" fill="#146876"/>
+<text x="1324" y="295" class="pin data" text-anchor="end">32 位写地址</text>
 </g>
-<g id="n5"><rect x="1980" y="26" width="170" height="110" rx="7" class="node result"/>
-<text x="1997" y="56" class="name" text-anchor="start">板上的 LED</text>
-<text x="1997" y="81" class="detail" text-anchor="start">电流经过限流电阻</text>
-<path d="M1980 94h170" class="divider"/>
-<circle cx="1980" cy="110" r="3.2" fill="#146876"/>
-<text x="1991" y="115" class="pin data" text-anchor="start">负载电流</text>
+<g id="bsrr"><rect x="1430" y="50" width="400" height="139" rx="7" class="node tool"/>
+<text x="1447" y="80" class="name" text-anchor="start">写 GPIOB_BSRR @ 0x58020418</text>
+<text x="1447" y="105" class="detail" text-anchor="start">写值 0x00000001 使 bit 0 置位命令生效</text>
+<path d="M1430 118h400" class="divider"/>
+<circle cx="1430" cy="134" r="3.2" fill="#146876"/>
+<text x="1441" y="139" class="pin data" text-anchor="start">写数据 0x00000001</text>
+<circle cx="1430" cy="163" r="3.2" fill="#146876"/>
+<text x="1441" y="168" class="pin data" text-anchor="start">32 位写地址</text>
+<circle cx="1830" cy="148.5" r="3.2" fill="#146876"/>
+<text x="1819" y="153.5" class="pin data" text-anchor="end">置位 PB0</text>
+</g>
+<g id="pad"><rect x="1925" y="64.5" width="340" height="110" rx="7" class="node reg"/>
+<text x="1942" y="94.5" class="name" text-anchor="start">GPIOB 输出锁存与推挽输出级</text>
+<text x="1942" y="119.5" class="detail" text-anchor="start">GPIOB_ODR 的 bit 0 变为 1</text>
+<path d="M1925 132.5h340" class="divider"/>
+<circle cx="1925" cy="148.5" r="3.2" fill="#146876"/>
+<text x="1936" y="153.5" class="pin data" text-anchor="start">置位 PB0</text>
+<circle cx="2265" cy="148.5" r="3.2" fill="#146876"/>
+<text x="2254" y="153.5" class="pin data" text-anchor="end">引脚高电平</text>
+</g>
+<g id="led"><rect x="2360" y="64.5" width="320" height="110" rx="7" class="node result"/>
+<text x="2377" y="94.5" class="name" text-anchor="start">PB0 驱动限流电阻和 LED</text>
+<text x="2377" y="119.5" class="detail" text-anchor="start">高电平接线下电流流过 LED，指示灯亮</text>
+<path d="M2360 132.5h320" class="divider"/>
+<circle cx="2360" cy="148.5" r="3.2" fill="#146876"/>
+<text x="2371" y="153.5" class="pin data" text-anchor="start">引脚高电平</text>
 </g>
 </g></svg>

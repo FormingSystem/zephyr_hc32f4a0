@@ -1,0 +1,165 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="3730" height="1004" viewBox="0 0 3730 1004">
+<title id="title">从启动源码到向量表，哪些参数决定镜像的布局？</title><desc id="desc">在 H743 练习目录运行。GCC 驱动编译、汇编和链接，右侧四条查询都读取同一份 build/minimal.elf。</desc>
+<defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}</style></defs>
+<rect width="3730" height="1004" fill="white"/>
+<text x="26" y="40" class="title" text-anchor="start">从启动源码到向量表，哪些参数决定镜像的布局？</text>
+<text x="28" y="69" class="intro" text-anchor="start">在 H743 练习目录运行。GCC 驱动编译、汇编和链接，右侧四条查询都读取同一份 build/minimal.elf。</text>
+<path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text>
+<g transform="translate(0 112)">
+<path id="wire-g-cpu-0" class="net data" d="M575 573 H602 V153.5 H613 q5 -9 10 0 H725" marker-end="url(#a-data)"/>
+<path id="wire-g-asm-1" class="net data" d="M575 602 H618 V30 H1322 V110 H1473.3333333333333" marker-end="url(#a-data)"/>
+<path id="wire-g-compiler-2" class="net data" d="M575 631 H634 V295 H1333 q5 -9 10 0 H1390" marker-end="url(#a-data)"/>
+<path id="wire-g-compiler-3" class="net data" d="M575 660 H650 V387 H1322 V324 H1333 q5 -9 10 0 H1390" marker-end="url(#a-data)"/>
+<path id="wire-g-ld-4" class="net data" d="M575 689 H666 V403 H2022 q5 -9 10 0 H2038 q5 -9 10 0 H2095" marker-end="url(#a-data)"/>
+<path id="wire-g-script-5" class="net data" d="M575 718 H682 V512 H800" marker-end="url(#a-data)"/>
+<path id="wire-g-map-6" class="net data" d="M575 747 H698 V562 H2607 q5 -9 10 0 H2623 q5 -9 10 0 H2680" marker-end="url(#a-data)"/>
+<path id="wire-g-elf-7" class="net data" d="M575 776 H2607 q5 -9 10 0 H2680" marker-end="url(#a-data)"/>
+<path id="wire-cpu-asm-8" class="net data" d="M1295 139 H1473.3333333333333" marker-end="url(#a-data)"/>
+<path id="wire-cpu-compiler-9" class="net data" d="M1295 168 H1338 V353 H1390" marker-end="url(#a-data)"/>
+<path id="wire-asm-ld-10" class="net data" d="M1833.3333333333333 124.5 H2043 V432 H2095" marker-end="url(#a-data)"/>
+<path id="wire-compiler-ld-11" class="net data" d="M2000 324 H2027 V461 H2095" marker-end="url(#a-data)"/>
+<path id="wire-script-ld-12" class="net data" d="M1220 512 H2027 V490 H2095" marker-end="url(#a-data)"/>
+<path id="wire-ld-map-13" class="net data" d="M2585 432 H2628 V591 H2680" marker-end="url(#a-data)"/>
+<path id="wire-ld-elf-14" class="net data" d="M2585 461 H2612 V805 H2680" marker-end="url(#a-data)"/>
+<path id="wire-elf-hdr-15" class="net data" d="M3020 747 H3047 V366 H3115" marker-end="url(#a-data)"/>
+<path id="wire-elf-sec-16" class="net data" d="M3020 776 H3063 V522 H3115" marker-end="url(#a-data)"/>
+<path id="wire-elf-vec-17" class="net data" d="M3020 805 H3079 V678 H3115" marker-end="url(#a-data)"/>
+<path id="wire-elf-sym-18" class="net data" d="M3020 834 H3115" marker-end="url(#a-data)"/>
+<g id="g"><rect x="25" y="489" width="550" height="313" rx="7" class="node cmd"/>
+<text x="42" y="519" class="name" text-anchor="start">arm-none-eabi-gcc</text>
+<text x="42" y="544" class="detail" text-anchor="start">build/ 已创建</text>
+<path d="M25 557h550" class="divider"/>
+<circle cx="575" cy="573" r="3.2" fill="#146876"/>
+<text x="564" y="578" class="pin data" text-anchor="end">-mcpu=cortex-m7 -mthumb -mfloat-abi=soft</text>
+<circle cx="575" cy="602" r="3.2" fill="#146876"/>
+<text x="564" y="607" class="pin data" text-anchor="end">startup.S</text>
+<circle cx="575" cy="631" r="3.2" fill="#146876"/>
+<text x="564" y="636" class="pin data" text-anchor="end">main.c</text>
+<circle cx="575" cy="660" r="3.2" fill="#146876"/>
+<text x="564" y="665" class="pin data" text-anchor="end">-O1 -g3 -Wall -Wextra -ffreestanding -fno-builtin</text>
+<circle cx="575" cy="689" r="3.2" fill="#146876"/>
+<text x="564" y="694" class="pin data" text-anchor="end">-nostdlib</text>
+<circle cx="575" cy="718" r="3.2" fill="#146876"/>
+<text x="564" y="723" class="pin data" text-anchor="end">-T minimal.ld</text>
+<circle cx="575" cy="747" r="3.2" fill="#146876"/>
+<text x="564" y="752" class="pin data" text-anchor="end">-Wl,-Map=build/minimal.map</text>
+<circle cx="575" cy="776" r="3.2" fill="#146876"/>
+<text x="564" y="781" class="pin data" text-anchor="end">-o build/minimal.elf</text>
+</g>
+<g id="asm"><rect x="1473.3333333333333" y="26" width="360" height="139" rx="7" class="node tool"/>
+<text x="1490.3333333333333" y="56" class="name" text-anchor="start">预处理与汇编 startup.S</text>
+<text x="1490.3333333333333" y="81" class="detail" text-anchor="start">向量表和 Reset_Handler 进入启动对象</text>
+<path d="M1473.3333333333333 94h360" class="divider"/>
+<circle cx="1473.3333333333333" cy="110" r="3.2" fill="#146876"/>
+<text x="1484.3333333333333" y="115" class="pin data" text-anchor="start">startup.S</text>
+<circle cx="1473.3333333333333" cy="139" r="3.2" fill="#146876"/>
+<text x="1484.3333333333333" y="144" class="pin data" text-anchor="start">目标指令集</text>
+<circle cx="1833.3333333333333" cy="124.5" r="3.2" fill="#146876"/>
+<text x="1822.3333333333333" y="129.5" class="pin data" text-anchor="end">启动对象</text>
+</g>
+<g id="compiler"><rect x="1390" y="211" width="610" height="168" rx="7" class="node tool"/>
+<text x="1407" y="241" class="name" text-anchor="start">编译 main.c</text>
+<text x="1407" y="266" class="detail" text-anchor="start">独立运行环境，开启诊断、一级优化与调试信息</text>
+<path d="M1390 279h610" class="divider"/>
+<circle cx="1390" cy="295" r="3.2" fill="#146876"/>
+<text x="1401" y="300" class="pin data" text-anchor="start">main.c</text>
+<circle cx="1390" cy="324" r="3.2" fill="#146876"/>
+<text x="1401" y="329" class="pin data" text-anchor="start">-O1 -g3 -Wall -Wextra -ffreestanding -fno-builtin</text>
+<circle cx="1390" cy="353" r="3.2" fill="#146876"/>
+<text x="1401" y="358" class="pin data" text-anchor="start">目标及调用约定</text>
+<circle cx="2000" cy="324" r="3.2" fill="#146876"/>
+<text x="1989" y="329" class="pin data" text-anchor="end">应用对象</text>
+</g>
+<g id="cpu"><rect x="725" y="55" width="570" height="139" rx="7" class="node tool"/>
+<text x="742" y="85" class="name" text-anchor="start">目标 ABI</text>
+<text x="742" y="110" class="detail" text-anchor="start">生成 Cortex-M7 Thumb 代码，按 soft ABI 传参</text>
+<path d="M725 123h570" class="divider"/>
+<circle cx="725" cy="153.5" r="3.2" fill="#146876"/>
+<text x="736" y="158.5" class="pin data" text-anchor="start">-mcpu=cortex-m7 -mthumb -mfloat-abi=soft</text>
+<circle cx="1295" cy="139" r="3.2" fill="#146876"/>
+<text x="1284" y="144" class="pin data" text-anchor="end">目标指令集</text>
+<circle cx="1295" cy="168" r="3.2" fill="#146876"/>
+<text x="1284" y="173" class="pin data" text-anchor="end">目标及调用约定</text>
+</g>
+<g id="ld"><rect x="2095" y="319" width="490" height="197" rx="7" class="node tool"/>
+<text x="2112" y="349" class="name" text-anchor="start">GCC 调用链接器</text>
+<text x="2112" y="374" class="detail" text-anchor="start">按 minimal.ld 的 MEMORY 和 SECTIONS 安置输入段</text>
+<path d="M2095 387h490" class="divider"/>
+<circle cx="2095" cy="403" r="3.2" fill="#146876"/>
+<text x="2106" y="408" class="pin data" text-anchor="start">-nostdlib</text>
+<circle cx="2095" cy="432" r="3.2" fill="#146876"/>
+<text x="2106" y="437" class="pin data" text-anchor="start">启动对象</text>
+<circle cx="2095" cy="461" r="3.2" fill="#146876"/>
+<text x="2106" y="466" class="pin data" text-anchor="start">应用对象</text>
+<circle cx="2095" cy="490" r="3.2" fill="#146876"/>
+<text x="2106" y="495" class="pin data" text-anchor="start">段映射</text>
+<circle cx="2585" cy="432" r="3.2" fill="#146876"/>
+<text x="2574" y="437" class="pin data" text-anchor="end">布局报告</text>
+<circle cx="2585" cy="461" r="3.2" fill="#146876"/>
+<text x="2574" y="466" class="pin data" text-anchor="end">链接结果</text>
+</g>
+<g id="script"><rect x="800" y="428" width="420" height="110" rx="7" class="node file"/>
+<text x="817" y="458" class="name" text-anchor="start">minimal.ld</text>
+<text x="817" y="483" class="detail" text-anchor="start">规定向量、代码、已初始化数据和零初始化数据的地址</text>
+<path d="M800 496h420" class="divider"/>
+<circle cx="800" cy="512" r="3.2" fill="#146876"/>
+<text x="811" y="517" class="pin data" text-anchor="start">-T minimal.ld</text>
+<circle cx="1220" cy="512" r="3.2" fill="#146876"/>
+<text x="1209" y="517" class="pin data" text-anchor="end">段映射</text>
+</g>
+<g id="map"><rect x="2680" y="478" width="320" height="139" rx="7" class="node result"/>
+<text x="2697" y="508" class="name" text-anchor="start">build/minimal.map</text>
+<text x="2697" y="533" class="detail" text-anchor="start">核对输出段里各输入对象的贡献</text>
+<path d="M2680 546h320" class="divider"/>
+<circle cx="2680" cy="562" r="3.2" fill="#146876"/>
+<text x="2691" y="567" class="pin data" text-anchor="start">-Wl,-Map=build/minimal.map</text>
+<circle cx="2680" cy="591" r="3.2" fill="#146876"/>
+<text x="2691" y="596" class="pin data" text-anchor="start">布局报告</text>
+</g>
+<g id="elf"><rect x="2680" y="663" width="340" height="197" rx="7" class="node file"/>
+<text x="2697" y="693" class="name" text-anchor="start">build/minimal.elf</text>
+<text x="2697" y="718" class="detail" text-anchor="start">已链接的固件，保留符号和段表</text>
+<path d="M2680 731h340" class="divider"/>
+<circle cx="2680" cy="776" r="3.2" fill="#146876"/>
+<text x="2691" y="781" class="pin data" text-anchor="start">-o build/minimal.elf</text>
+<circle cx="2680" cy="805" r="3.2" fill="#146876"/>
+<text x="2691" y="810" class="pin data" text-anchor="start">链接结果</text>
+<circle cx="3020" cy="747" r="3.2" fill="#146876"/>
+<text x="3009" y="752" class="pin data" text-anchor="end">ELF 头</text>
+<circle cx="3020" cy="776" r="3.2" fill="#146876"/>
+<text x="3009" y="781" class="pin data" text-anchor="end">段表</text>
+<circle cx="3020" cy="805" r="3.2" fill="#146876"/>
+<text x="3009" y="810" class="pin data" text-anchor="end">向量表内容</text>
+<circle cx="3020" cy="834" r="3.2" fill="#146876"/>
+<text x="3009" y="839" class="pin data" text-anchor="end">符号表</text>
+</g>
+<g id="hdr"><rect x="3115" y="282" width="380" height="110" rx="7" class="node result"/>
+<text x="3132" y="312" class="name" text-anchor="start">arm-none-eabi-readelf -h</text>
+<text x="3132" y="337" class="detail" text-anchor="start">核对 Machine、Entry point</text>
+<path d="M3115 350h380" class="divider"/>
+<circle cx="3115" cy="366" r="3.2" fill="#146876"/>
+<text x="3126" y="371" class="pin data" text-anchor="start">ELF 头</text>
+</g>
+<g id="sec"><rect x="3115" y="438" width="380" height="110" rx="7" class="node result"/>
+<text x="3132" y="468" class="name" text-anchor="start">arm-none-eabi-objdump -h</text>
+<text x="3132" y="493" class="detail" text-anchor="start">核对 .data 的 VMA 和 LMA</text>
+<path d="M3115 506h380" class="divider"/>
+<circle cx="3115" cy="522" r="3.2" fill="#146876"/>
+<text x="3126" y="527" class="pin data" text-anchor="start">段表</text>
+</g>
+<g id="vec"><rect x="3115" y="594" width="590" height="110" rx="7" class="node result"/>
+<text x="3132" y="624" class="name" text-anchor="start">arm-none-eabi-objdump -s -j .isr_vector</text>
+<text x="3132" y="649" class="detail" text-anchor="start">按小端解读初始 MSP 和带 Thumb 位的复位入口</text>
+<path d="M3115 662h590" class="divider"/>
+<circle cx="3115" cy="678" r="3.2" fill="#146876"/>
+<text x="3126" y="683" class="pin data" text-anchor="start">向量表内容</text>
+</g>
+<g id="sym"><rect x="3115" y="750" width="350" height="110" rx="7" class="node result"/>
+<text x="3132" y="780" class="name" text-anchor="start">arm-none-eabi-nm -n</text>
+<text x="3132" y="805" class="detail" text-anchor="start">按地址定位 Reset_Handler 和 main</text>
+<path d="M3115 818h350" class="divider"/>
+<circle cx="3115" cy="834" r="3.2" fill="#146876"/>
+<text x="3126" y="839" class="pin data" text-anchor="start">符号表</text>
+</g>
+</g></svg>
