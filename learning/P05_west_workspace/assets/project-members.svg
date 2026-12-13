@@ -126,7 +126,7 @@
 <path class="wire" d="M2035 723 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
 <g class="block"><rect x="2120" y="668" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
 <text class="bold" x="2337" y="715" text-anchor="middle" style="fill:#995200">Update.set_new_manifest_rev</text>
-<text class="" x="2337" y="747" text-anchor="middle" style="fill:#142e49">确定目标提交并检出</text>
+<text class="" x="2337" y="747" text-anchor="middle" style="fill:#142e49">记录 v1 的目标提交</text>
 </g>
 <path class="wire" d="M2555 723 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
 <g class="block"><rect x="2640" y="652" width="435" height="142" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>

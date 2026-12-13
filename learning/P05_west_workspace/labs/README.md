@@ -22,7 +22,7 @@ P001 至 P007 用 prepare.py 生成仓库，用 show_manifest.py 对照 YAML、M
 | solutions/inventory_count.py | P012 添加计数选项后的对照实现 |
 | templates/commands/repo_audit.py | P012 完整展示并逐段解释的团队策略扩展；默认不登记，由读者增加 userdata 和描述文件条目后调用 |
 | verify_release.py | P013 正文完整展示的只读交付检查，核对声明、Git 提交及应用行为 |
-| test_workspace.py | P013 的维护回归参考，检查工作区定位、下载、版本及应用；前四章不要求提前理解测试编排 |
+| test_workspace.py | P013 的维护回归参考，检查工作区定位、下载、版本及应用。第 9 至 12 章可分别运行自己的实验 |
 | test_policy.py | 维护者回归，验证标准字段与 userdata 的规则差异、Git 执行、自定义策略成功与失败、命令登记和内建查询 |
 
 实验目录是 build/learning-tools/west/textbook-01，工具环境另放 west-textbook-tools。材料生成器拒绝覆盖已有同名实验，请换名复练。原件不保存读者的临时提交和本机配置。

@@ -1,0 +1,161 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="1090" viewBox="0 0 3200 1090" role="img" aria-labelledby="title desc">
+<title id="title">west lab-report --paths   ·   两层 YAML 如何决定使用哪个 Python 类</title>
+<desc id="desc">在 basic/ 运行。W 是工作区根，p 为清单仓库对象，spec 为这一条命令的规格。橙色给出文件位置，青色是读取者，紫色是对象属性，绿色是观察结果。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">west lab-report --paths   ·   两层 YAML 如何决定使用哪个 Python 类</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">在 basic/ 运行。W 是工作区根，p 为清单仓库对象，spec 为这一条命令的规格。橙色给出文件位置，青色是读取者，紫色是对象属性，绿色是观察结果。</text>
+<path d="M38 112 H3162" stroke="#bfd2dd" stroke-width="2"/>
+<text class="bold" x="257" y="158" text-anchor="middle" style="fill:#365674">实际命令</text>
+<text class="bold" x="777" y="158" text-anchor="middle" style="fill:#365674">文件或输入</text>
+<text class="bold" x="1297" y="158" text-anchor="middle" style="fill:#365674">读取者</text>
+<text class="bold" x="1817" y="158" text-anchor="middle" style="fill:#365674">Python 成员</text>
+<text class="bold" x="2337" y="158" text-anchor="middle" style="fill:#365674">决策与调用</text>
+<text class="bold" x="2857" y="158" text-anchor="middle" style="fill:#365674">可以检查的结果</text>
+<g class="block"><rect x="40" y="468" width="435" height="174" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="515" text-anchor="middle" style="fill:#2261a2">west lab-report --paths</text>
+<text class="" x="257" y="547" text-anchor="middle" style="fill:#142e49">.west/config</text>
+<text class="" x="257" y="579" text-anchor="middle" style="fill:#142e49">manifest.path = product</text>
+<text class="" x="257" y="611" text-anchor="middle" style="fill:#142e49">manifest.file = west.yml</text>
+</g>
+<path class="wire" d="M475 555 H517 M517 262 V954" fill="none" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M517 262 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="262" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 435 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="435" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 608 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="608" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 781 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="781" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 954 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="954" r="4.5" fill="#365674"/>
+<g class="block"><rect x="560" y="191" width="435" height="142" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="777" y="238" text-anchor="middle" style="fill:#995200">product/west.yml</text>
+<text class="" x="777" y="270" text-anchor="middle" style="fill:#142e49">self.west-commands</text>
+<text class="" x="777" y="302" text-anchor="middle" style="fill:#142e49">tools/commands.yml</text>
+</g>
+<path class="wire" d="M995 262 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="207" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="254" text-anchor="middle" style="fill:#007364">Manifest._load_self</text>
+<text class="" x="1297" y="286" text-anchor="middle" style="fill:#142e49">建立提供者 ManifestProject</text>
+</g>
+<path class="wire" d="M1515 262 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="207" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="254" text-anchor="middle" style="fill:#6047a8">p.west_commands</text>
+<text class="" x="1817" y="286" text-anchor="middle" style="fill:#142e49">[&quot;tools/commands.yml&quot;]</text>
+</g>
+<path class="wire" d="M2035 262 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="207" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="2337" y="254" text-anchor="middle" style="fill:#007364">extension_commands → _ext_specs</text>
+<text class="" x="2337" y="286" text-anchor="middle" style="fill:#142e49">按 p.abspath 找规格文件</text>
+</g>
+<path class="wire" d="M2555 262 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="207" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2857" y="254" text-anchor="middle" style="fill:#296637">W/product/tools/commands.yml</text>
+<text class="" x="2857" y="286" text-anchor="middle" style="fill:#142e49">按提供者根目录定位</text>
+</g>
+<g class="block"><rect x="560" y="364" width="435" height="142" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="777" y="411" text-anchor="middle" style="fill:#995200">commands.yml</text>
+<text class="" x="777" y="443" text-anchor="middle" style="fill:#142e49">west-commands[0].file</text>
+<text class="" x="777" y="475" text-anchor="middle" style="fill:#142e49">tools/report.py</text>
+</g>
+<path class="wire" d="M995 435 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="380" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="427" text-anchor="middle" style="fill:#007364">_ext_specs_from_desc</text>
+<text class="" x="1297" y="459" text-anchor="middle" style="fill:#142e49">拼接 p.abspath 与 file</text>
+</g>
+<path class="wire" d="M1515 435 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="380" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="427" text-anchor="middle" style="fill:#6047a8">spec.factory.py_file</text>
+<text class="" x="1817" y="459" text-anchor="middle" style="fill:#142e49">W/product/tools/report.py</text>
+</g>
+<path class="wire" d="M2035 435 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="380" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="2337" y="427" text-anchor="middle" style="fill:#007364">WestApp.run_extension</text>
+<text class="" x="2337" y="459" text-anchor="middle" style="fill:#142e49">spec.factory() 加载文件</text>
+</g>
+<path class="wire" d="M2555 435 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="380" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2857" y="427" text-anchor="middle" style="fill:#296637">实际装入 tools/report.py</text>
+<text class="" x="2857" y="459" text-anchor="middle" style="fill:#142e49">路径基准依然是 product/</text>
+</g>
+<g class="block"><rect x="560" y="537" width="435" height="142" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="777" y="584" text-anchor="middle" style="fill:#995200">commands[0].name = lab-report</text>
+<text class="" x="777" y="616" text-anchor="middle" style="fill:#142e49">commands[0].help</text>
+<text class="" x="777" y="648" text-anchor="middle" style="fill:#142e49">print manifest project names</text>
+</g>
+<path class="wire" d="M995 608 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="553" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="600" text-anchor="middle" style="fill:#007364">_ext_specs_from_desc</text>
+<text class="" x="1297" y="632" text-anchor="middle" style="fill:#142e49">创建 WestExtCommandSpec</text>
+</g>
+<path class="wire" d="M1515 608 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="553" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="600" text-anchor="middle" style="fill:#6047a8">spec.name · spec.help</text>
+<text class="" x="1817" y="632" text-anchor="middle" style="fill:#142e49">spec.project 指向 p</text>
+</g>
+<path class="wire" d="M2035 608 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="553" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="2337" y="600" text-anchor="middle" style="fill:#007364">WestApp.load_extension_specs</text>
+<text class="" x="2337" y="632" text-anchor="middle" style="fill:#142e49">按命令名登记</text>
+</g>
+<path class="wire" d="M2555 608 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="553" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2857" y="600" text-anchor="middle" style="fill:#296637">west help</text>
+<text class="" x="2857" y="632" text-anchor="middle" style="fill:#142e49">找到 lab-report 和短说明</text>
+</g>
+<g class="block"><rect x="560" y="726" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="777" y="773" text-anchor="middle" style="fill:#995200">commands[0].class = Report</text>
+<text class="" x="777" y="805" text-anchor="middle" style="fill:#142e49">Python 文件声明 class Report</text>
+</g>
+<path class="wire" d="M995 781 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="726" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="773" text-anchor="middle" style="fill:#007364">_ExtFactory</text>
+<text class="" x="1297" y="805" text-anchor="middle" style="fill:#142e49">保存要查找的类名</text>
+</g>
+<path class="wire" d="M1515 781 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="742" width="435" height="78" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="789" text-anchor="middle" style="fill:#6047a8">spec.factory.attr = Report</text>
+</g>
+<path class="wire" d="M2035 781 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="726" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="2337" y="773" text-anchor="middle" style="fill:#007364">getattr(module, attr)</text>
+<text class="" x="2337" y="805" text-anchor="middle" style="fill:#142e49">实例化 Report</text>
+</g>
+<path class="wire" d="M2555 781 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="726" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2857" y="773" text-anchor="middle" style="fill:#296637">west lab-report -h</text>
+<text class="" x="2857" y="805" text-anchor="middle" style="fill:#142e49">由 do_add_parser 登记 --paths</text>
+</g>
+<g class="block"><rect x="560" y="899" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="777" y="946" text-anchor="middle" style="fill:#2261a2">终端 --paths</text>
+<text class="" x="777" y="978" text-anchor="middle" style="fill:#142e49">本次请求显示相对路径</text>
+</g>
+<path class="wire" d="M995 954 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="899" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="946" text-anchor="middle" style="fill:#007364">Report.do_add_parser</text>
+<text class="" x="1297" y="978" text-anchor="middle" style="fill:#142e49">action=&quot;store_true&quot;</text>
+</g>
+<path class="wire" d="M1515 954 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="899" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="946" text-anchor="middle" style="fill:#6047a8">args.paths = True</text>
+<text class="" x="1817" y="978" text-anchor="middle" style="fill:#142e49">self.manifest.projects</text>
+</g>
+<path class="wire" d="M2035 954 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="899" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="2337" y="946" text-anchor="middle" style="fill:#007364">Report.do_run</text>
+<text class="" x="2337" y="978" text-anchor="middle" style="fill:#142e49">遍历每个项目的 name 和 path</text>
+</g>
+<path class="wire" d="M2555 954 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="899" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2857" y="946" text-anchor="middle" style="fill:#296637">manifest product · bus libs/bus</text>
+<text class="" x="2857" y="978" text-anchor="middle" style="fill:#142e49">trace trace</text>
+</g>
+</svg>
