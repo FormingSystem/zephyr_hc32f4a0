@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+cmake_minimum_required(VERSION 3.28.0)
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+project(flag_demo)
+target_sources(app PRIVATE src/main.c)
+set(DEMO_LEVEL "1" CACHE STRING "Verbosity from 0 to 2")
+if(NOT DEMO_LEVEL MATCHES "^[012]$")
+  message(FATAL_ERROR "DEMO_LEVEL must be 0, 1 or 2")
+endif()
+target_compile_definitions(app PRIVATE DEMO_LEVEL=${DEMO_LEVEL})
+target_compile_options(app PRIVATE -Wall)
