@@ -13,13 +13,14 @@ domains: [zephyr, build]
 在 AN386 练习里，板只要引用已有芯片，就能沿用它的启动代码和驱动。现在保留同一个官方 `samples/hello_world`，把板换成 `uyup_rpi_a`。如果搜索根里还没有 `hc32f4a0pitb`，连这个板目标都无法完整解析。先让型号可见，再逐项补齐可链接镜像依赖的输入。本实验在已有 Arm 架构上完成这条路径。自己写模块、型号与配置规则，再从配套原件引入有硬件依据的复位、时钟和驱动实现。
 
 ```mermaid
+%%{init: {"markdownAutoWrap": false, "flowchart": {"wrappingWidth": 240}}}%%
 flowchart LR
-    A["登记 hc32f4a0pitb"] --> B["板引用该 SoC"]
-    B --> D["设备树 · USART1 地址与板上连线"]
-    B --> K["Kconfig · Cortex-M4 与 UART 驱动"]
+    A["登记<br/>hc32f4a0pitb"] --> B["板引用该 SoC"]
+    B --> D["设备树<br/>USART1 地址<br/>与板上连线"]
+    B --> K["Kconfig<br/>Cortex-M4<br/>与 UART 驱动"]
     K --> C["编译与链接"]
     D --> C
-    C --> E["核对生成的设备树、编译清单与 ELF"]
+    C --> E["核对生成的设备树、<br/>编译清单与 ELF"]
 ```
 
 每写完一组文件，就用图中下一站判断能验证到哪一步。名称能被查询说明登记已生效；直到驱动出现在编译清单且应用成功链接，才得到了可以交给板子运行的固件。

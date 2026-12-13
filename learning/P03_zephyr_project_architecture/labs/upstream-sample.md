@@ -15,13 +15,14 @@ domains: [zephyr, build]
 动手前准备能构建 `mps2/an386` 的环境、QEMU、自己的 Zephyr fork，以及 [第 2 章 问候程序的三个源文件](../P002_从应用到固件的工程分工.md#first-standalone-app)。下面假设三个文件位于 `workspace/product/app/`，配置将固件命名为 `reader.elf`。
 
 ```mermaid
+%%{init: {"markdownAutoWrap": false, "flowchart": {"wrappingWidth": 240}}}%%
 flowchart LR
-    P["zephyr/samples/basic/ 下的示例目录"] --> C["CMakeLists.txt、prj.conf、src/main.c"]
+    P["zephyr/samples/basic/<br/>下的示例目录"] --> C["CMakeLists.txt<br/>prj.conf<br/>src/main.c"]
     P --> R["README.rst"]
     P --> T["tests.yaml"]
-    C --> E["CMake 与编译器生成 ELF"]
-    R --> S["Sphinx 生成样例说明"]
-    T --> Q["Twister 选择并运行测试"]
+    C --> E["CMake 与编译器<br/>生成 ELF"]
+    R --> S["Sphinx<br/>生成样例说明"]
+    T --> Q["Twister<br/>选择并运行测试"]
 ```
 
 先沿固件这条线证明应用可以运行；然后用测试场景比较实际输出，并检查同一份补丁是否带上读者所需的说明。

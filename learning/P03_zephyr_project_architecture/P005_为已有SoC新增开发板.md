@@ -47,12 +47,13 @@ python scripts/list_boards.py --board-root build/learning-tools/p003/new-board \
 ## 5.2 登记板名、选中芯片、描述接线
 
 ```mermaid
+%%{init: {"markdownAutoWrap": false, "flowchart": {"wrappingWidth": 240}}}%%
 flowchart LR
-    meta["board.yml · 板名与 SoC"] -->|list_boards.py 查询| choice["CMake 取得板目录及已选目标"]
+    meta["board.yml<br/>板名与 SoC"] -->|list_boards.py 查询| choice["CMake 取得板目录<br/>及已选目标"]
     choice --> rules["Kconfig.practice_mps2"]
     choice --> tree["practice_mps2_an386.dts"]
-    rules -->|Kconfig 求值| soft[".config · CONFIG_SOC_AN386=y"]
-    tree -->|预处理和设备树解析| hard["zephyr.dts · 控制台指向 uart0"]
+    rules -->|Kconfig 求值| soft[".config<br/>CONFIG_SOC_AN386=y"]
+    tree -->|预处理和设备树解析| hard["zephyr.dts<br/>控制台指向 uart0"]
 ```
 
 从左边的板声明向右追，板名查询已经通过，Kconfig 和设备树两条分支还需要各自的输入。可以趁板目录里只有 `board.yml` 时做一次配置，观察系统最先停在哪里。

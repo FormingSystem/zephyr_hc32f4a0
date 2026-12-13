@@ -15,13 +15,14 @@ domains: [zephyr, build]
 先准备 [P02 的 west、Python 环境、SDK 和构建工具](../../P02_zephyr_make_project/大纲.md)。
 
 ```mermaid
+%%{init: {"markdownAutoWrap": false, "flowchart": {"wrappingWidth": 240}}}%%
 flowchart LR
-    P["product/ · 自己提交的仓库"] --> W["west.yml 固定 Zephyr 修订"]
-    P --> A["app/ 保存问候程序"]
-    W --> U["west update 取回 zephyr/ 和 modules/"]
-    U --> C["将 app/ 构建给 mps2/an386"]
+    P["product/<br/>自己提交的仓库"] --> W["west.yml<br/>固定 Zephyr 修订"]
+    P --> A["app/<br/>保存问候程序"]
+    W --> U["west update<br/>取回 zephyr/<br/>和 modules/"]
+    U --> C["为 mps2/an386<br/>构建 app/"]
     A --> C
-    C --> E["编译清单内的 main.c 来自 product/app/"]
+    C --> E["编译清单中的 main.c<br/>来自 product/app/"]
 ```
 
 从图的左上角出发，第一次 Git 提交应该能独立保存问候程序；沿另一条支路读完 `west.yml`，才知道随后会在相邻目录取得哪些外部仓库。这两类输入会合的位置是构建目录。
