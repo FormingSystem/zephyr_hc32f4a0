@@ -512,7 +512,7 @@ cat ../zephyr-sdk-1.0.1/sdk_version
 
 ## 1.10\_给同一应用增加 HC32 板配置
 
-第一次完成 MPS2 构建后，再为同一个应用增加 `ide-hc32`。这次换板需要两项额外输入：`hal_xhsc` 提供芯片头文件和厂商 DDL，`hc32_port` 提供 Zephyr 认识这块板所需的板、SoC、设备树和驱动。按 [P03 P005 建立适配工作副本](../P03_zephyr_project_architecture/labs/核对HC32适配驱动与厂商源码.md#section-4-6-1)，逐层实现见 [P03 的板与芯片适配](../P03_zephyr_project_architecture/P007_把新SoC接入已有架构.md)。
+第一次完成 MPS2 构建后，再为同一个应用增加 `ide-hc32`。这次换板需要两项额外输入：`hal_xhsc` 提供芯片头文件和厂商 DDL，`hc32_port` 提供 Zephyr 认识这块板所需的板、SoC、设备树和驱动。按 [P03 P008 建立适配工作副本](../P03_zephyr_project_architecture/labs/核对HC32适配驱动与厂商源码.md#section-4-6-1)，逐层实现见 [P03 的板与芯片适配](../P03_zephyr_project_architecture/P010_把新SoC接入已有架构.md)。
 
 ![同一应用切换到 HC32 后，CMSIS、厂商 HAL 与树外适配模块的汇合位置](assets/hc32-inputs.svg)
 
@@ -520,7 +520,7 @@ cat ../zephyr-sdk-1.0.1/sdk_version
 
 ### 1.10.1\_取得清单外的厂商模块
 
-换到 HC32 时，清单外的厂商模块 `hal_xhsc` 要单独准备。本系列采用上游修订 `a84e04900616f68097d80cda2e89eaa8af3afadd`。下载目录可以名为 `hal_xhsc` 或 `hal_xhsc-zephyr`；归档解压后缺少 `.git` 时，用归档来源和内容核对版本。[P03 P005 获取与固定 HAL](../P03_zephyr_project_architecture/labs/核对厂商仓库与上游清单.md#hal-origin) · [hal_xhsc 上游仓库](https://github.com/zephyrproject-rtos/hal_xhsc)
+换到 HC32 时，清单外的厂商模块 `hal_xhsc` 要单独准备。本系列采用上游修订 `a84e04900616f68097d80cda2e89eaa8af3afadd`。下载目录可以名为 `hal_xhsc` 或 `hal_xhsc-zephyr`；归档解压后缺少 `.git` 时，用归档来源和内容核对版本。[P03 P008 获取与固定 HAL](../P03_zephyr_project_architecture/labs/核对厂商仓库与上游清单.md#hal-origin) · [hal_xhsc 上游仓库](https://github.com/zephyrproject-rtos/hal_xhsc)
 
 以 `G:/zephyr_practice/hal_xhsc-zephyr/zephyr/module.yml` 为例，构建读取以下声明。
 
@@ -660,4 +660,4 @@ Zephyr 源码依据为本次实验树 `25c8f4a23988dd3b2cfb463613622738298c2d6c`
 
 查设置键、默认值和 Runner 字段时，使用[插件配置参考](CONFIGURATION_REFERENCE.md)。可复制的命令和 JSON 示例集中在[附件索引](commands/README.md)。
 
-需要对照原生工程时，可按依赖、工程分层、HC32 接入的顺序阅读。[P005 源码依赖](../P02_zephyr_make_project/P005_源码依赖与离线准备.md) · [P03 P002 从应用到固件的工程分工](../P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md) · [P03 P005 外部模块接入](../P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md)
+需要对照原生工程时，可按依赖、工程分层、HC32 接入的顺序阅读。[P005 源码依赖](../P02_zephyr_make_project/P005_源码依赖与离线准备.md) · [P03 P002 从应用到固件的工程分工](../P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md) · [P03 P008 外部模块接入](../P03_zephyr_project_architecture/P008_HC32与外部源码模块接入.md)

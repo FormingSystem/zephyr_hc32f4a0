@@ -10,7 +10,7 @@ domains: [zephyr, drivers, uart]
 
 # 从 MPS2 设备实例追到 UART 发送寄存器
 
-如果已经在第 8 章看到控制台从 `&uart0` 改到 `&uart1`，可以继续追问，为什么编译器只需要编译一次驱动。用 [MPS2 公共设备树](../../../zephyr/boards/arm/mps2/mps2_base.dtsi) 与 [CMSDK UART 驱动](../../../zephyr/drivers/serial/uart_cmsdk_apb.c) 对照阅读，沿相同的兼容串找到地址、设备对象、操作表和最终写寄存器的那一行。第 8 章留下了两份 `mps2/an386` 构建。先打开保留默认 UART0 的那份，下文第一个字符 `H` 的地址取自这里。等找到写寄存器的语句，再换到带 UART1 overlay 的构建，观察同一句 C 代码里的哪个值会变。两份目录中都要能找到 `zephyr/.config`、`zephyr/include/generated/zephyr/devicetree_generated.h` 和 `compile_commands.json`。
+如果已经在第 11 章看到控制台从 `&uart0` 改到 `&uart1`，可以继续追问，为什么编译器只需要编译一次驱动。用 [MPS2 公共设备树](../../../zephyr/boards/arm/mps2/mps2_base.dtsi) 与 [CMSDK UART 驱动](../../../zephyr/drivers/serial/uart_cmsdk_apb.c) 对照阅读，沿相同的兼容串找到地址、设备对象、操作表和最终写寄存器的那一行。第 11 章留下了两份 `mps2/an386` 构建。先打开保留默认 UART0 的那份，下文第一个字符 `H` 的地址取自这里。等找到写寄存器的语句，再换到带 UART1 overlay 的构建，观察同一句 C 代码里的哪个值会变。两份目录中都要能找到 `zephyr/.config`、`zephyr/include/generated/zephyr/devicetree_generated.h` 和 `compile_commands.json`。
 
 <a id="section-10-3-5"></a>
 
@@ -182,7 +182,7 @@ DTS 构建生成 `zephyr/include/generated/zephyr/devicetree_generated.h`；`inc
 | 标准操作表 | 共享的 `uart_cmsdk_apb_driver_api` | 同种 IP 的实例共享收发函数，函数通过传入的 `dev` 区分当前实例 |
 | 设备对象与初始化记录 | `DEVICE_DT_INST_DEFINE(...)` | 将本实例的 config、data、初始化函数与操作表关联，并指定初始化等级/优先级 |
 
-在第 8 章的单字符发送路径中，控制台通过设备指针访问 UART 操作表。先在下面第一段找 `poll_out`：这是 Zephyr 在 `struct uart_driver_api` 中为轮询发送约定的成员，类型是函数指针。CMSDK 驱动在定义操作表时，把自己的发送函数填进这一项。再读第二段最后一个参数：每个设备实例都引用这张表，同时保留前几行传入的本实例配置和运行数据。`##n` 把实例编号拼进名字。
+在第 11 章的单字符发送路径中，控制台通过设备指针访问 UART 操作表。先在下面第一段找 `poll_out`：这是 Zephyr 在 `struct uart_driver_api` 中为轮询发送约定的成员，类型是函数指针。CMSDK 驱动在定义操作表时，把自己的发送函数填进这一项。再读第二段最后一个参数：每个设备实例都引用这张表，同时保留前几行传入的本实例配置和运行数据。`##n` 把实例编号拼进名字。
 
 ```c
 /* 只读：操作表中的两个成员；其他已支持成员省略。 */
@@ -256,4 +256,4 @@ dev_cfg->uart->data = (uint32_t)c;
 
 官方对照：[Device Driver Model / Driver Data Structures](../../../zephyr/doc/kernel/drivers/index.rst)；源码原件为 `doc/kernel/drivers/index.rst`，结构定义在 `include/zephyr/device.h`。可据此核对 `config`、`data` 和 `api` 的字段定义。
 
-[返回第 8 章的 UART 控制台实验](../P008_从配置产物追到驱动实例.md#console-overlay-check) · [同一操作在 HC32 驱动与厂商库中的实现](从UART配置追到HC32厂商DDL.md)
+[返回第 11 章的 UART 控制台实验](../P011_从配置产物追到驱动实例.md#console-overlay-check) · [同一操作在 HC32 驱动与厂商库中的实现](从UART配置追到HC32厂商DDL.md)

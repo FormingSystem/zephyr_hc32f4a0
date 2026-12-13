@@ -26,7 +26,7 @@
 
 ### 10.3.3\_构建 AN386 控制台示例
 
-以下使用本页 10.3.3 的目录布局。第一次单独做本实验时，先设置环境，再按持有的材料选择一条构建路线。检查命令应列出应用入口、板清单、模块声明和 Cortex-M4 头文件。[复制环境准备与材料检查命令](../commands/current/P008_从配置产物追到驱动实例/complete/check-baseline-inputs.txt)
+以下使用本页 10.3.3 的目录布局。第一次单独做本实验时，先设置环境，再按持有的材料选择一条构建路线。检查命令应列出应用入口、板清单、模块声明和 Cortex-M4 头文件。[复制环境准备与材料检查命令](../commands/current/P011_从配置产物追到驱动实例/complete/check-baseline-inputs.txt)
 
 ```bash
 # UCRT64；进入源码根，激活项目环境，检查两条路线共用的材料。
@@ -38,7 +38,7 @@ ls samples/hello_world/src/main.c boards/arm/mps2/board.yml
 ls ../modules/hal/cmsis/zephyr/module.yml ../modules/hal/cmsis_6/CMSIS/Core/Include/core_cm4.h
 ```
 
-**west 工作区。** 清单中的模块已在本机时，`west build` 取得它们的位置，随后调用 CMake 为应用和 AN386 生成固件。[复制 west 构建命令](../commands/current/P008_从配置产物追到驱动实例/complete/build-baseline-west.txt)
+**west 工作区。** 清单中的模块已在本机时，`west build` 取得它们的位置，随后调用 CMake 为应用和 AN386 生成固件。[复制 west 构建命令](../commands/current/P011_从配置产物追到驱动实例/complete/build-baseline-west.txt)
 
 ```bash
 # UCRT64；在上述环境中使用已有的 west 工作区。
@@ -48,7 +48,7 @@ west build -b mps2/an386 -d "$AN386_BUILD_DIR" samples/hello_world -- \
   -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 ```
 
-**本地源码归档。** 两个 CMSIS 根目录由 `ZEPHYR_MODULES` 传入。第一条 CMake 命令生成构建规则，第二条执行编译和链接。[复制直接 CMake 构建命令](../commands/current/P008_从配置产物追到驱动实例/complete/build-baseline-cmake.txt)
+**本地源码归档。** 两个 CMSIS 根目录由 `ZEPHYR_MODULES` 传入。第一条 CMake 命令生成构建规则，第二条执行编译和链接。[复制直接 CMake 构建命令](../commands/current/P011_从配置产物追到驱动实例/complete/build-baseline-cmake.txt)
 
 ```bash
 # UCRT64；在上述环境中使用本地 CMSIS 目录。
@@ -129,7 +129,7 @@ GPIO 不是遗漏的一份 DDL：`gpio_cmsdk_ahb.c` 也从设备树取得寄存�
 
 ### 10.3.7\_反查同一次构建的记录
 
-四条查询依次读取所选输出目录中的配置符号、驱动源文件、CMSIS 头文件目录和控制台节点。[复制四项查询](../commands/current/P008_从配置产物追到驱动实例/complete/trace-baseline-build.txt)
+四条查询依次读取所选输出目录中的配置符号、驱动源文件、CMSIS 头文件目录和控制台节点。[复制四项查询](../commands/current/P011_从配置产物追到驱动实例/complete/trace-baseline-build.txt)
 
 ```bash
 # UCRT64；在源码根读取 10.3.3 选定的 AN386 输出目录。
@@ -164,7 +164,7 @@ grep -E 'zephyr,console|arm,cmsdk-uart' "$AN386_BUILD_DIR/zephyr/zephyr.dts"
 
 打开 Zephyr 源码根自带的 `west.yml`。`projects` 条目的 `name` 标识项目，`revision` 指定版本，`path` 给出工作区中的落盘位置。归档路线可直接在文件中读取 `cmsis_6` 条目。已有 west 工作区时还可以运行下面的查询，查看解析导入文件后的结果。
 
-本块附件：[复制完整命令](../commands/current/P008_从配置产物追到驱动实例/006-bash.txt)。
+本块附件：[复制完整命令](../commands/current/P011_从配置产物追到驱动实例/006-bash.txt)。
 
 ```bash
 # UCRT64；使用 west 工作区时，从 Zephyr 源码根查询清单。
@@ -209,11 +209,11 @@ west list cmsis_6 -f '{name} {revision} {path} {url}'
 
 **读图**　从模块根向右追，先经过配置和选源，再到设备实例和初始化记录。启动以后，应用调用经实例操作表到达硬件。生成步骤只在构建期间执行。
 
-**图中的阶段分界是“编译、链接为固件”节点**：从“源码位置”进入各配置与选源节点的过程发生在电脑构建时；从固件进入“启动：初始化选中的设备实例”，再进入“调用：标准 API → 实例操作表 → 具体硬件实现”，才是目标处理器运行时的过程。下载 HAL 并不会执行芯片初始化；Kconfig 文件中有驱动名字并不表示它被编译；编译成功也不表示本应用实际调用过全部设备。对 MPS2，具体 UART 实现已经位于主仓；对 HC32，第 5 章会同时引入树外适配和所需 DDL 源码，之后仍进入相同的实例/操作表链。
+**图中的阶段分界是“编译、链接为固件”节点**：从“源码位置”进入各配置与选源节点的过程发生在电脑构建时；从固件进入“启动：初始化选中的设备实例”，再进入“调用：标准 API → 实例操作表 → 具体硬件实现”，才是目标处理器运行时的过程。下载 HAL 并不会执行芯片初始化；Kconfig 文件中有驱动名字并不表示它被编译；编译成功也不表示本应用实际调用过全部设备。对 MPS2，具体 UART 实现已经位于主仓；对 HC32，第 8 章会同时引入树外适配和所需 DDL 源码，之后仍进入相同的实例/操作表链。
 
 最后对照 `AN386_BUILD_DIR` 中的 Kconfig 配置来源、生成头和编译命令。下面的命令只读取构建记录。
 
-本块附件：[复制完整命令](../commands/current/P008_从配置产物追到驱动实例/007-bash.txt)。
+本块附件：[复制完整命令](../commands/current/P011_从配置产物追到驱动实例/007-bash.txt)。
 
 ```bash
 # UCRT64；在源码根读取同一输出目录的驱动配置和编译清单。
@@ -243,4 +243,4 @@ print('设备树生成头存在:',
 PY
 ```
 
-本章已有 baseline 的两个 UART 符号均为开启；配置文件显示 y，生成头显示 1；配置来源记录包含 `Kconfig.cmsdk_apb`，编译数据库有该驱动且命令读取 autoconf.h，设备树生成头存在。如果第一个文件就缺失，先确认 baseline 是否成功和输出目录是否一致；如果配置为 n，不应把它当成编译器漏文件，而应回到 10.3.5.2 检查最终配置依据。该检查证明构建输入和生成记录，模拟运行结果在 [第 3 章 3.4.2](../P004_Kconfig配置开关与条件编译.md#section-4-4-2) 的独立记录中说明。
+本章已有 baseline 的两个 UART 符号均为开启；配置文件显示 y，生成头显示 1；配置来源记录包含 `Kconfig.cmsdk_apb`，编译数据库有该驱动且命令读取 autoconf.h，设备树生成头存在。如果第一个文件就缺失，先确认 baseline 是否成功和输出目录是否一致；如果配置为 n，不应把它当成编译器漏文件，而应回到 10.3.5.2 检查最终配置依据。该检查证明构建输入和生成记录，模拟运行结果在 [P04 第 4 章的开关实验](../../P04_kconfig/P004_Kconfig配置开关与条件编译.md#section-4-4-2) 的独立记录中说明。

@@ -1,0 +1,216 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="3360" height="1240" viewBox="0 0 3360 1240" role="img" aria-labelledby="title desc">
+<title id="title">west 的清单解析与执行边界  ·  哪个值交给哪条命令</title>
+<desc id="desc">W 代表工作区根。蓝色为清单输入，青色为 west 读取或合并，黄色为中间结果，紫色为命令，绿色为可核对的输出。红色说明冲突发生在哪一步。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">west 的清单解析与执行边界  ·  哪个值交给哪条命令</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">W 代表工作区根。蓝色为清单输入，青色为 west 读取或合并，黄色为中间结果，紫色为命令，绿色为可核对的输出。红色说明冲突发生在哪一步。</text>
+<path d="M38 112 H3322" stroke="#bfd2dd" stroke-width="2"/>
+<text class="bold" x="242" y="158" text-anchor="middle" style="fill:#365674">01   选中一份清单</text>
+<text class="bold" x="780" y="158" text-anchor="middle" style="fill:#365674">02   manifest 下的字段</text>
+<text class="bold" x="1300" y="158" text-anchor="middle" style="fill:#365674">03   west.manifest</text>
+<text class="bold" x="1865" y="158" text-anchor="middle" style="fill:#365674">04   解析结果</text>
+<text class="bold" x="2460" y="158" text-anchor="middle" style="fill:#365674">05   哪一步使用</text>
+<text class="bold" x="3054" y="158" text-anchor="middle" style="fill:#365674">06   观察结果或下游用途</text>
+<g class="block"><rect x="38" y="500" width="420" height="328" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="248" y="560" text-anchor="middle" style="fill:#2261a2">west 命令从所在目录向上找</text>
+<text class="" x="248" y="592" text-anchor="middle" style="fill:#142e49">W/.west/config</text>
+<text class="" x="248" y="624" text-anchor="middle" style="fill:#142e49">[manifest]</text>
+<text class="" x="248" y="656" text-anchor="middle" style="fill:#142e49">path = 清单仓库目录</text>
+<text class="" x="248" y="688" text-anchor="middle" style="fill:#142e49">file = 清单文件名</text>
+<text class="" x="248" y="720" text-anchor="middle" style="fill:#142e49">↓</text>
+<text class="" x="248" y="752" text-anchor="middle" style="fill:#142e49">W / path / file</text>
+<text class="" x="248" y="784" text-anchor="middle" style="fill:#142e49">进入顶层 manifest 映射</text>
+</g>
+<path class="wire" d="M458 664 H496 M496 244 V1084" fill="none" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M496 244 H535" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="496" cy="244" r="4.5" fill="#365674"/>
+<path class="wire" d="M496 384 H535" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="496" cy="384" r="4.5" fill="#365674"/>
+<path class="wire" d="M496 524 H535" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="496" cy="524" r="4.5" fill="#365674"/>
+<path class="wire" d="M496 664 H535" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="496" cy="664" r="4.5" fill="#365674"/>
+<path class="wire" d="M496 804 H535" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="496" cy="804" r="4.5" fill="#365674"/>
+<path class="wire" d="M496 944 H535" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="496" cy="944" r="4.5" fill="#365674"/>
+<path class="wire" d="M496 1084 H535" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="496" cy="1084" r="4.5" fill="#365674"/>
+<g class="block"><rect x="535" y="186" width="480" height="116" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="775" y="236" text-anchor="middle" style="fill:#2261a2">version</text>
+<text class="" x="775" y="268" text-anchor="middle" style="fill:#142e49">字符串形式的清单格式版本</text>
+</g>
+<path class="wire" d="M1015 244 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="186" width="462" height="116" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1311" y="236" text-anchor="middle" style="fill:#007364">检查所需格式是否受支持</text>
+<text class="" x="1311" y="268" text-anchor="middle" style="fill:#142e49">按该格式解释后续字段</text>
+</g>
+<path class="wire" d="M1542 244 H1610" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1610" y="186" width="514" height="116" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1867" y="236" text-anchor="middle" style="fill:#995200">可继续解析的清单</text>
+<text class="" x="1867" y="268" text-anchor="middle" style="fill:#142e49">类型或版本不合法会停止</text>
+</g>
+<path class="wire" d="M2124 244 H2190" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2190" y="186" width="538" height="116" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2459" y="236" text-anchor="middle" style="fill:#6047a8">west manifest --validate</text>
+<text class="" x="2459" y="268" text-anchor="middle" style="fill:#142e49">还要能读到被导入的文件</text>
+</g>
+<path class="wire" d="M2728 244 H2790" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2790" y="186" width="530" height="116" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3055" y="236" text-anchor="middle" style="fill:#296637">检查退出状态</text>
+<text class="" x="3055" y="268" text-anchor="middle" style="fill:#142e49">失败时加 -vv 观察具体位置</text>
+</g>
+<g class="block"><rect x="535" y="326" width="480" height="116" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="775" y="376" text-anchor="middle" style="fill:#2261a2">self.import 及 projects[].import</text>
+<text class="" x="775" y="408" text-anchor="middle" style="fill:#142e49">文件、目录、列表或过滤映射</text>
+</g>
+<path class="wire" d="M1015 384 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="326" width="462" height="116" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1311" y="376" text-anchor="middle" style="fill:#007364">先本仓导入，再本层，后项目导入</text>
+<text class="" x="1311" y="408" text-anchor="middle" style="fill:#142e49">同名项目保留第一份完整定义</text>
+</g>
+<path class="wire" d="M1542 384 H1610" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1610" y="326" width="514" height="116" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1867" y="376" text-anchor="middle" style="fill:#995200">按 name 唯一的项目集</text>
+<text class="" x="1867" y="408" text-anchor="middle" style="fill:#142e49">导入过滤和 path-prefix 已生效</text>
+</g>
+<path class="wire" d="M2124 384 H2190" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2190" y="326" width="538" height="116" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2459" y="376" text-anchor="middle" style="fill:#6047a8">west manifest --resolve</text>
+<text class="" x="2459" y="408" text-anchor="middle" style="fill:#142e49">展开导入及默认值</text>
+</g>
+<path class="wire" d="M2728 384 H2790" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2790" y="326" width="530" height="116" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3055" y="376" text-anchor="middle" style="fill:#296637">查看每个项目最终来自哪里</text>
+<text class="" x="3055" y="408" text-anchor="middle" style="fill:#142e49">本仓工作树和项目提交的来源不同</text>
+</g>
+<g class="block"><rect x="535" y="466" width="480" height="116" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="775" y="516" text-anchor="middle" style="fill:#2261a2">defaults.remote 与 remotes[]</text>
+<text class="" x="775" y="548" text-anchor="middle" style="fill:#142e49">项目选 url 或 remote + repo-path</text>
+</g>
+<path class="wire" d="M1015 524 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="466" width="462" height="116" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1311" y="516" text-anchor="middle" style="fill:#007364">按 remote 名寻找 url-base</text>
+<text class="" x="1311" y="548" text-anchor="middle" style="fill:#142e49">直写 url 时跳过拼接</text>
+</g>
+<path class="wire" d="M1542 524 H1610" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1610" y="466" width="514" height="116" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1867" y="516" text-anchor="middle" style="fill:#995200">每个项目的 url</text>
+<text class="" x="1867" y="548" text-anchor="middle" style="fill:#142e49">没有 repo-path 时用项目名拼接</text>
+</g>
+<path class="wire" d="M2124 524 H2190" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2190" y="466" width="538" height="116" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2459" y="516" text-anchor="middle" style="fill:#6047a8">west list -f &quot;{name} {url}&quot;</text>
+<text class="" x="2459" y="548" text-anchor="middle" style="fill:#142e49">west update 再让 Git 访问地址</text>
+</g>
+<path class="wire" d="M2728 524 H2790" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2790" y="466" width="530" height="116" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3055" y="516" text-anchor="middle" style="fill:#296637">核对来源仓库</text>
+<text class="" x="3055" y="548" text-anchor="middle" style="fill:#142e49">只有解析成功尚不能证明仓库可取</text>
+</g>
+<g class="block"><rect x="535" y="606" width="480" height="116" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="775" y="656" text-anchor="middle" style="fill:#2261a2">defaults.revision 与 projects[]</text>
+<text class="" x="775" y="688" text-anchor="middle" style="fill:#142e49">revision、clone-depth、submodules</text>
+</g>
+<path class="wire" d="M1015 664 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="606" width="462" height="116" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1311" y="656" text-anchor="middle" style="fill:#007364">项目修订优先于默认修订</text>
+<text class="" x="1311" y="688" text-anchor="middle" style="fill:#142e49">历史深度、子模块分别处理</text>
+</g>
+<path class="wire" d="M1542 664 H1610" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1610" y="606" width="514" height="116" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1867" y="656" text-anchor="middle" style="fill:#995200">取回策略与目标修订</text>
+<text class="" x="1867" y="688" text-anchor="middle" style="fill:#142e49">分支、标签或提交 ID</text>
+</g>
+<path class="wire" d="M2124 664 H2190" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2190" y="606" width="538" height="116" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2459" y="656" text-anchor="middle" style="fill:#6047a8">west update</text>
+<text class="" x="2459" y="688" text-anchor="middle" style="fill:#142e49">Git 取回对象并检出目标版本</text>
+</g>
+<path class="wire" d="M2728 664 H2790" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2790" y="606" width="530" height="116" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3055" y="656" text-anchor="middle" style="fill:#296637">项目里的 manifest-rev</text>
+<text class="" x="3055" y="688" text-anchor="middle" style="fill:#142e49">west manifest --freeze 输出提交 ID</text>
+</g>
+<g class="block"><rect x="535" y="746" width="480" height="116" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="775" y="796" text-anchor="middle" style="fill:#2261a2">projects[].name 与 path</text>
+<text class="" x="775" y="828" text-anchor="middle" style="fill:#142e49">项目标识和工作区相对位置</text>
+</g>
+<path class="wire" d="M1015 804 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="746" width="462" height="116" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1311" y="796" text-anchor="middle" style="fill:#007364">叠加导入前缀，检查路径冲突</text>
+<text class="" x="1311" y="828" text-anchor="middle" style="fill:#142e49">未给 path 时用项目名</text>
+</g>
+<path class="wire" d="M1542 804 H1610" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1610" y="746" width="514" height="116" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1867" y="796" text-anchor="middle" style="fill:#995200">项目路径 W / 有效 path</text>
+<text class="" x="1867" y="828" text-anchor="middle" style="fill:#142e49">当前清单仓库由 .west/config 定位</text>
+</g>
+<path class="wire" d="M2124 804 H2190" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2190" y="746" width="538" height="116" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2459" y="796" text-anchor="middle" style="fill:#6047a8">west list -f &quot;{name} {abspath}&quot;</text>
+<text class="" x="2459" y="828" text-anchor="middle" style="fill:#142e49">west update 创建或更新本地目录</text>
+</g>
+<path class="wire" d="M2728 804 H2790" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2790" y="746" width="530" height="116" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3055" y="796" text-anchor="middle" style="fill:#296637">Zephyr 可取活动项目目录作为候选</text>
+<text class="" x="3055" y="828" text-anchor="middle" style="fill:#142e49">再由 zephyr_module.py 读模块声明</text>
+</g>
+<g class="block"><rect x="535" y="886" width="480" height="116" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="775" y="936" text-anchor="middle" style="fill:#2261a2">projects[].groups 与 group-filter</text>
+<text class="" x="775" y="968" text-anchor="middle" style="fill:#142e49">组列表、启用或停用规则</text>
+</g>
+<path class="wire" d="M1015 944 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="886" width="462" height="116" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1311" y="936" text-anchor="middle" style="fill:#007364">叠加本地配置和当次过滤</text>
+<text class="" x="1311" y="968" text-anchor="middle" style="fill:#142e49">判断是否活动</text>
+</g>
+<path class="wire" d="M1542 944 H1610" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1610" y="886" width="514" height="116" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1867" y="936" text-anchor="middle" style="fill:#995200">默认参与更新的项目集合</text>
+<text class="" x="1867" y="968" text-anchor="middle" style="fill:#142e49">未启用的项目仍可列出</text>
+</g>
+<path class="wire" d="M2124 944 H2190" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2190" y="886" width="538" height="116" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2459" y="936" text-anchor="middle" style="fill:#6047a8">west list 与 west list --all</text>
+<text class="" x="2459" y="968" text-anchor="middle" style="fill:#142e49">对比默认与全部项目</text>
+</g>
+<path class="wire" d="M2728 944 H2790" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2790" y="886" width="530" height="116" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3055" y="936" text-anchor="middle" style="fill:#296637">核对项目是否参与默认更新</text>
+<text class="" x="3055" y="968" text-anchor="middle" style="fill:#142e49">项目过滤与应用选源分属不同步骤</text>
+</g>
+<g class="block"><rect x="535" y="1026" width="480" height="116" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="775" y="1076" text-anchor="middle" style="fill:#2261a2">self 或项目的 west-commands</text>
+<text class="" x="775" y="1108" text-anchor="middle" style="fill:#142e49">以及 userdata、项目 description</text>
+</g>
+<path class="wire" d="M1015 1084 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="1026" width="462" height="116" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1311" y="1076" text-anchor="middle" style="fill:#007364">读扩展声明路径，保留附加数据</text>
+<text class="" x="1311" y="1108" text-anchor="middle" style="fill:#142e49">路径以提供声明的仓库为基准</text>
+</g>
+<path class="wire" d="M1542 1084 H1610" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1610" y="1026" width="514" height="116" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1867" y="1076" text-anchor="middle" style="fill:#995200">扩展入口及项目元数据</text>
+<text class="" x="1867" y="1108" text-anchor="middle" style="fill:#142e49">命令实现仍在对应项目中</text>
+</g>
+<path class="wire" d="M2124 1084 H2190" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2190" y="1026" width="538" height="116" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2459" y="1076" text-anchor="middle" style="fill:#6047a8">west help 与使用元数据的工具</text>
+<text class="" x="2459" y="1108" text-anchor="middle" style="fill:#142e49">扩展由已取得的项目提供</text>
+</g>
+<path class="wire" d="M2728 1084 H2790" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2790" y="1026" width="530" height="116" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3055" y="1076" text-anchor="middle" style="fill:#296637">例如 Zephyr 的 build 命令</text>
+<text class="" x="3055" y="1108" text-anchor="middle" style="fill:#142e49">调用后再由构建扩展启动 CMake</text>
+</g>
+<text class="bold" x="40" y="1190" text-anchor="start" style="fill:#b53730">同一文件内重复定义项目名、同时指定 url 和 remote、把 path 指到工作区外，都会在项目解析时失败。</text>
+</svg>

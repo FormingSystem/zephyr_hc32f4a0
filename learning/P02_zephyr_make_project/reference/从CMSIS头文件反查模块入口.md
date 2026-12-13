@@ -43,7 +43,7 @@ build:
 
 `modules/modules.cmake` 为这些外置接入目录设置相应 CMake/Kconfig 位置。模块发现记录和后续调用最终把 CMSIS 库根交给接入脚本；其中按 `CONFIG_CPU_CORTEX_M` 条件加入 `${ZEPHYR_CURRENT_MODULE_DIR}/CMSIS/Core/Include`。因此没有必要把下载的 CMSIS 整包复制进应用，或把两处同名 modules 目录混为一谈。当前 `soc/arm/mps2/soc.h:10` 先包含 Zephyr 适配头，`modules/cmsis_6/cmsis_core_m_defaults.h:132` 的 Cortex-M4 分支再包含外部 `core_cm4.h`；这条头文件链解释了 CMSIS_6 为什么仍是本目标的外部依赖。
 
-另外一种模块会在 module.yml 写 `build.cmake: zephyr` 和 `build.kconfig: zephyr/Kconfig`，含义是入口位于模块自身；这些路径相对模块根。后面的 [P03 P003](../../P03_zephyr_project_architecture/P003_自定义源码模块与配置开关.md) 用普通组件演示模块内入口，[P03 P005](../../P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) 再对照厂商 HAL 的完整目录，不能把一个项目的内部布局猜成所有模块的固定布局。依据：[外部项目模块说明](https://docs.zephyrproject.org/latest/develop/modules.html)（原件 `doc/develop/modules.rst`，第 3 行附近）；[外置模块接入文件选择（第 5 行）](../../../zephyr/modules/modules.cmake)（原件 `modules/modules.cmake`，第 5 行附近）；[CMSIS 头文件接入实现（第 4 行）](../../../zephyr/modules/cmsis_6/CMakeLists.txt)（原件 `modules/cmsis_6/CMakeLists.txt`，第 4 行附近）。
+另外一种模块会在 module.yml 写 `build.cmake: zephyr` 和 `build.kconfig: zephyr/Kconfig`，含义是入口位于模块自身；这些路径相对模块根。后面的 [P03 P003](../../P03_zephyr_project_architecture/P003_自定义源码模块与配置开关.md) 用普通组件演示模块内入口，[P03 P008](../../P03_zephyr_project_architecture/P008_HC32与外部源码模块接入.md) 再对照厂商 HAL 的完整目录，不能把一个项目的内部布局猜成所有模块的固定布局。依据：[外部项目模块说明](https://docs.zephyrproject.org/latest/develop/modules.html)（原件 `doc/develop/modules.rst`，第 3 行附近）；[外置模块接入文件选择（第 5 行）](../../../zephyr/modules/modules.cmake)（原件 `modules/modules.cmake`，第 5 行附近）；[CMSIS 头文件接入实现（第 4 行）](../../../zephyr/modules/cmsis_6/CMakeLists.txt)（原件 `modules/cmsis_6/CMakeLists.txt`，第 4 行附近）。
 
 <a id="section-9-3-3"></a>
 

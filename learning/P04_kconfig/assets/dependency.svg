@@ -1,0 +1,89 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="2856" height="653" viewBox="0 0 2856 653" role="img" aria-labelledby="title desc">
+<title id="title">为什么 prj.conf 请求了 y，SENSOR 却没有开启</title>
+<desc id="desc">两个文件按命令顺序读入。下面的三个符号属于同一棵定义树。沿第 1 行得到的 BUS 值决定第 2 行的可见性。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">为什么 prj.conf 请求了 y，SENSOR 却没有开启</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">两个文件按命令顺序读入。下面的三个符号属于同一棵定义树。沿第 1 行得到的 BUS 值决定第 2 行的可见性。</text>
+<path d="M38 112 H2818" stroke="#bfd2dd" stroke-width="2"/>
+<text class="bold" x="240" y="158" text-anchor="middle" style="fill:#365674">01   本次输入</text>
+<g class="block"><rect x="34" y="336" width="424" height="144" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="246" y="384" text-anchor="middle" style="fill:#2261a2">python read_config.py</text>
+<text class="" x="246" y="416" text-anchor="middle" style="fill:#142e49">&lt;Zephyr 源码根&gt;</text>
+<text class="" x="246" y="448" text-anchor="middle" style="fill:#142e49">prj.conf no-bus.conf</text>
+</g>
+<path class="wire" d="M458 408 H491 M491 257 V559" fill="none" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M491 257 H524" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="491" cy="257" r="4.5" fill="#365674"/>
+<path class="wire" d="M491 408 H524" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="491" cy="408" r="4.5" fill="#365674"/>
+<path class="wire" d="M491 559 H524" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="491" cy="559" r="4.5" fill="#365674"/>
+<text class="bold" x="780" y="158" text-anchor="middle" style="fill:#365674">02   片段中的值</text>
+<g class="block"><rect x="524" y="195" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="780" y="249" text-anchor="middle" style="fill:#2261a2">no-bus.conf</text>
+<text class="" x="780" y="281" text-anchor="middle" style="fill:#142e49">CONFIG_BUS=n</text>
+</g>
+<g class="block"><rect x="524" y="346" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="780" y="400" text-anchor="middle" style="fill:#2261a2">prj.conf</text>
+<text class="" x="780" y="432" text-anchor="middle" style="fill:#142e49">CONFIG_SENSOR=y</text>
+</g>
+<g class="block"><rect x="524" y="497" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="780" y="567" text-anchor="middle" style="fill:#2261a2">未提交 ACTIVE 的请求</text>
+</g>
+<text class="bold" x="1364" y="158" text-anchor="middle" style="fill:#365674">03   符号规则</text>
+<path class="wire" d="M1036 257 H1108" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1108" y="195" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1364" y="249" text-anchor="middle" style="fill:#007364">BUS 有提示</text>
+<text class="" x="1364" y="281" text-anchor="middle" style="fill:#142e49">显式值覆盖 default y</text>
+</g>
+<path class="wire" d="M1036 408 H1108" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1108" y="346" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1364" y="400" text-anchor="middle" style="fill:#007364">SENSOR 依赖 BUS</text>
+<text class="" x="1364" y="432" text-anchor="middle" style="fill:#142e49">BUS=n，提示不可见</text>
+</g>
+<path class="wire" d="M1036 559 H1108" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1108" y="497" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1364" y="551" text-anchor="middle" style="fill:#007364">default y if SENSOR</text>
+<text class="" x="1364" y="583" text-anchor="middle" style="fill:#142e49">此时条件不成立</text>
+</g>
+<text class="bold" x="1948" y="158" text-anchor="middle" style="fill:#365674">04   求值结果</text>
+<path class="wire" d="M1620 257 H1692" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1692" y="195" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1948" y="249" text-anchor="middle" style="fill:#6047a8">BUS = n</text>
+<text class="" x="1948" y="281" text-anchor="middle" style="fill:#142e49">本身仍可由用户选择</text>
+</g>
+<path class="wire" d="M1620 408 H1692" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1692" y="346" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1948" y="400" text-anchor="middle" style="fill:#6047a8">SENSOR = n</text>
+<text class="" x="1948" y="432" text-anchor="middle" style="fill:#142e49">无法满足请求</text>
+</g>
+<path class="wire" d="M1620 559 H1692" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1692" y="497" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1948" y="551" text-anchor="middle" style="fill:#6047a8">ACTIVE = n</text>
+<text class="" x="1948" y="583" text-anchor="middle" style="fill:#142e49">无提示，无法直接选择</text>
+</g>
+<text class="bold" x="2532" y="158" text-anchor="middle" style="fill:#365674">05   生成物</text>
+<path class="wire" d="M2204 257 H2276" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2276" y="195" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2532" y="249" text-anchor="middle" style="fill:#296637">.config 中出现</text>
+<text class="" x="2532" y="281" text-anchor="middle" style="fill:#142e49"># CONFIG_BUS is not set</text>
+</g>
+<path class="wire" d="M2204 408 H2276" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2276" y="346" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2532" y="400" text-anchor="middle" style="fill:#296637">本次 .config 省略 SENSOR</text>
+<text class="" x="2532" y="432" text-anchor="middle" style="fill:#142e49">生成头也没有对应宏</text>
+</g>
+<path class="wire" d="M2204 559 H2276" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2276" y="497" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2532" y="551" text-anchor="middle" style="fill:#296637">生成头省略 CONFIG_ACTIVE</text>
+<text class="" x="2532" y="583" text-anchor="middle" style="fill:#142e49">依赖产生的变化继续传递</text>
+</g>
+</svg>

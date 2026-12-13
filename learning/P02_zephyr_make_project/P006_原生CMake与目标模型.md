@@ -397,7 +397,7 @@ message(STATUS "sources=${sources}")
 
 同样的区别也适用于 Zephyr。`cmake -DBOARD=mps2/an386` 中的 `-D` 给 CMake 设置名为 `BOARD` 的缓存项。这个名字的含义来自 Zephyr 的选板规则，编译器能使用的板配置宏则由 Zephyr 在配置阶段生成。
 
-以问候组件 `app_greeting` 为例，Kconfig 算出 `CONFIG_APP_GREETING` 的有效值。组件的 `CMakeLists.txt` 读取这个值，决定是否把 `src/greeting.c` 加入库。应用自己的 `main.c` 仍由应用的构建规则加入 `app`。查看一个配置开关的作用，可以先找到它在哪里求值，再找到哪个构建目标使用了它。[问候组件的 CMake 规则](../P03_zephyr_project_architecture/labs/p006/components/app_greeting/CMakeLists.txt)
+以问候组件 `app_greeting` 为例，Kconfig 算出 `CONFIG_APP_GREETING` 的有效值。组件的 `CMakeLists.txt` 读取这个值，决定是否把 `src/greeting.c` 加入库。应用自己的 `main.c` 仍由应用的构建规则加入 `app`。查看一个配置开关的作用，可以先找到它在哪里求值，再找到哪个构建目标使用了它。[问候组件的 CMake 规则](../P04_kconfig/labs/p006/components/app_greeting/CMakeLists.txt)
 
 到这里，读者应能分别指出项目入口、源码目录、构建目录、目标、目标属性、生成器、后端和编译器。下一章只新增一个问题：**Zephyr 的配置包替应用建立了哪些规则和目标？**
 

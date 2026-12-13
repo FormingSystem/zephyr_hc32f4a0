@@ -1,0 +1,145 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="3440" height="955" viewBox="0 0 3440 955" role="img" aria-labelledby="title desc">
+<title id="title">一个符号的名字如何进入三个文件</title>
+<desc id="desc">从左侧选择配置片段。蓝色是输入，青色为定义，紫色为求值，黄色为配置结果。生成头只输出有效的定义。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">一个符号的名字如何进入三个文件</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">从左侧选择配置片段。蓝色是输入，青色为定义，紫色为求值，黄色为配置结果。生成头只输出有效的定义。</text>
+<path d="M38 112 H3402" stroke="#bfd2dd" stroke-width="2"/>
+<text class="bold" x="240" y="158" text-anchor="middle" style="fill:#365674">01   本次输入</text>
+<g class="block"><rect x="34" y="487" width="424" height="144" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="246" y="535" text-anchor="middle" style="fill:#2261a2">python read_config.py</text>
+<text class="" x="246" y="567" text-anchor="middle" style="fill:#142e49">&lt;Zephyr 源码根&gt; prj.conf</text>
+<text class="" x="246" y="599" text-anchor="middle" style="fill:#142e49">读取当前目录的 Kconfig</text>
+</g>
+<path class="wire" d="M458 559 H491 M491 257 V861" fill="none" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M491 257 H524" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="491" cy="257" r="4.5" fill="#365674"/>
+<path class="wire" d="M491 408 H524" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="491" cy="408" r="4.5" fill="#365674"/>
+<path class="wire" d="M491 559 H524" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="491" cy="559" r="4.5" fill="#365674"/>
+<path class="wire" d="M491 710 H524" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="491" cy="710" r="4.5" fill="#365674"/>
+<path class="wire" d="M491 861 H524" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="491" cy="861" r="4.5" fill="#365674"/>
+<text class="bold" x="780" y="158" text-anchor="middle" style="fill:#365674">02   prj.conf 请求</text>
+<g class="block"><rect x="524" y="195" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="780" y="249" text-anchor="middle" style="fill:#2261a2">省略 BUS</text>
+<text class="" x="780" y="281" text-anchor="middle" style="fill:#142e49">没有用户值</text>
+</g>
+<g class="block"><rect x="524" y="346" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="780" y="400" text-anchor="middle" style="fill:#2261a2">CONFIG_SENSOR=y</text>
+<text class="" x="780" y="432" text-anchor="middle" style="fill:#142e49">带 CONFIG_ 前缀</text>
+</g>
+<g class="block"><rect x="524" y="497" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="780" y="567" text-anchor="middle" style="fill:#2261a2">没有 ACTIVE 请求</text>
+</g>
+<g class="block"><rect x="524" y="648" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="780" y="718" text-anchor="middle" style="fill:#2261a2">CONFIG_PERIOD=15</text>
+</g>
+<g class="block"><rect x="524" y="799" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="780" y="869" text-anchor="middle" style="fill:#2261a2">CONFIG_LABEL=&quot;window&quot;</text>
+</g>
+<text class="bold" x="1364" y="158" text-anchor="middle" style="fill:#365674">03   Kconfig 声明</text>
+<path class="wire" d="M1036 257 H1108" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1108" y="195" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1364" y="249" text-anchor="middle" style="fill:#007364">config BUS</text>
+<text class="" x="1364" y="281" text-anchor="middle" style="fill:#142e49">bool，default y</text>
+</g>
+<path class="wire" d="M1036 408 H1108" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1108" y="346" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1364" y="400" text-anchor="middle" style="fill:#007364">config SENSOR</text>
+<text class="" x="1364" y="432" text-anchor="middle" style="fill:#142e49">bool，depends on BUS</text>
+</g>
+<path class="wire" d="M1036 559 H1108" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1108" y="497" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1364" y="551" text-anchor="middle" style="fill:#007364">config ACTIVE</text>
+<text class="" x="1364" y="583" text-anchor="middle" style="fill:#142e49">无提示，default y if SENSOR</text>
+</g>
+<path class="wire" d="M1036 710 H1108" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1108" y="648" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1364" y="702" text-anchor="middle" style="fill:#007364">config PERIOD</text>
+<text class="" x="1364" y="734" text-anchor="middle" style="fill:#142e49">int，range 1 60</text>
+</g>
+<path class="wire" d="M1036 861 H1108" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1108" y="799" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1364" y="853" text-anchor="middle" style="fill:#007364">config LABEL</text>
+<text class="" x="1364" y="885" text-anchor="middle" style="fill:#142e49">string，默认值 desk</text>
+</g>
+<text class="bold" x="1948" y="158" text-anchor="middle" style="fill:#365674">04   Kconfiglib 计算</text>
+<path class="wire" d="M1620 257 H1692" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1692" y="195" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1948" y="249" text-anchor="middle" style="fill:#6047a8">使用首个生效的默认值</text>
+<text class="" x="1948" y="281" text-anchor="middle" style="fill:#142e49">BUS = y</text>
+</g>
+<path class="wire" d="M1620 408 H1692" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1692" y="346" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1948" y="400" text-anchor="middle" style="fill:#6047a8">BUS 已开启</text>
+<text class="" x="1948" y="432" text-anchor="middle" style="fill:#142e49">接受请求 y</text>
+</g>
+<path class="wire" d="M1620 559 H1692" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1692" y="497" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1948" y="551" text-anchor="middle" style="fill:#6047a8">由 SENSOR 推导</text>
+<text class="" x="1948" y="583" text-anchor="middle" style="fill:#142e49">ACTIVE = y</text>
+</g>
+<path class="wire" d="M1620 710 H1692" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1692" y="648" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1948" y="702" text-anchor="middle" style="fill:#6047a8">值在范围内</text>
+<text class="" x="1948" y="734" text-anchor="middle" style="fill:#142e49">接受 15</text>
+</g>
+<path class="wire" d="M1620 861 H1692" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1692" y="799" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1948" y="853" text-anchor="middle" style="fill:#6047a8">显式字符串优先</text>
+<text class="" x="1948" y="885" text-anchor="middle" style="fill:#142e49">取 window</text>
+</g>
+<text class="bold" x="2532" y="158" text-anchor="middle" style="fill:#365674">05   输出 .config</text>
+<path class="wire" d="M2204 257 H2276" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2276" y="195" width="512" height="124" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2532" y="265" text-anchor="middle" style="fill:#995200">CONFIG_BUS=y</text>
+</g>
+<path class="wire" d="M2204 408 H2276" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2276" y="346" width="512" height="124" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2532" y="416" text-anchor="middle" style="fill:#995200">CONFIG_SENSOR=y</text>
+</g>
+<path class="wire" d="M2204 559 H2276" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2276" y="497" width="512" height="124" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2532" y="567" text-anchor="middle" style="fill:#995200">CONFIG_ACTIVE=y</text>
+</g>
+<path class="wire" d="M2204 710 H2276" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2276" y="648" width="512" height="124" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2532" y="718" text-anchor="middle" style="fill:#995200">CONFIG_PERIOD=15</text>
+</g>
+<path class="wire" d="M2204 861 H2276" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2276" y="799" width="512" height="124" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2532" y="869" text-anchor="middle" style="fill:#995200">CONFIG_LABEL=&quot;window&quot;</text>
+</g>
+<text class="bold" x="3116" y="158" text-anchor="middle" style="fill:#365674">06   输出 autoconf.h</text>
+<path class="wire" d="M2788 257 H2860" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2860" y="195" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3116" y="265" text-anchor="middle" style="fill:#296637">#define CONFIG_BUS 1</text>
+</g>
+<path class="wire" d="M2788 408 H2860" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2860" y="346" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3116" y="416" text-anchor="middle" style="fill:#296637">#define CONFIG_SENSOR 1</text>
+</g>
+<path class="wire" d="M2788 559 H2860" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2860" y="497" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3116" y="567" text-anchor="middle" style="fill:#296637">#define CONFIG_ACTIVE 1</text>
+</g>
+<path class="wire" d="M2788 710 H2860" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2860" y="648" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3116" y="718" text-anchor="middle" style="fill:#296637">#define CONFIG_PERIOD 15</text>
+</g>
+<path class="wire" d="M2788 861 H2860" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2860" y="799" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3116" y="869" text-anchor="middle" style="fill:#296637">#define CONFIG_LABEL &quot;window&quot;</text>
+</g>
+</svg>

@@ -58,10 +58,10 @@ flowchart LR
 
 **打开下游。** 在第 5.4.1 节建好的工作区中，用 VS Code 打开 `hc32-workspace/hc32-downstream/`，执行命令面板的 **打开 Zephyr 调试目标**。核对源码根是同级的 `zephyr/`。应用选择器应能列出 `apps/bringup`、`apps/usb_console`、`apps/usb_stdio`。选择 `apps/bringup` 和 `uyup_rpi_a/hc32f4a0pitb`，预览应指到 `hc32/boards/uyup/uyup_rpi_a/uyup_rpi_a_hc32f4a0pitb.dts`。直接打开某个应用目录也可以；在本仓记录的插件版本中，只打开最外层工作区会找到 Zephyr，但选择器未列出这三个候选。
 
-**打开上游。** 在装有源码的工作区直接打开 `zephyr/samples/hello_world/`，选择 `mps2/an386`。预览应指向 `boards/arm/mps2/mps2_an386.dts`。若像第 8 章那样给构建追加 UART1 overlay，板源文件仍显示自己的默认配置。此时应打开实际构建目录的 `zephyr/zephyr.dts` 看合并结果。这样既能辨认插件当前预览的是哪块板，也能辨认烧录镜像所用的控制台。
+**打开上游。** 在装有源码的工作区直接打开 `zephyr/samples/hello_world/`，选择 `mps2/an386`。预览应指向 `boards/arm/mps2/mps2_an386.dts`。若像第 11 章那样给构建追加 UART1 overlay，板源文件仍显示自己的默认配置。此时应打开实际构建目录的 `zephyr/zephyr.dts` 看合并结果。这样既能辨认插件当前预览的是哪块板，也能辨认烧录镜像所用的控制台。
 
 **离线打开。** 若下游、Zephyr 和模块都是配套的解包目录，在它们新的共同父目录先执行 `west init -l hc32-downstream`，然后在 VS Code 打开下游仓库根。`init -l` 只登记本地清单，目录内容来自已经放好的源码。已有 `.west/config` 的工作区直接用 `west topdir` 和 `west list` 核对。缺少这份位置信息时，插件可能找到下游应用，却无法从应用所在目录推定另一份独立源码包的位置。树内样例的记录来自 VS Code 1.149.0、Zephyr View 0.5.72；三个下游应用及现行板目录另在 0.5.73 核对过。[插件实际识别记录与目录说明](../../../doc/zephyr-view.md)
 
 用编译清单中的 main.c 路径确认工程身份，用本次构建的 zephyr.dts 核对硬件选择。
 
-[返回第 10 章](../P010_树外下游与树内贡献工程.md#project-discovery)
+[返回第 13 章](../P013_树外下游与树内贡献工程.md#project-discovery)

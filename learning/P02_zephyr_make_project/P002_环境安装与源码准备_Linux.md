@@ -220,9 +220,9 @@ cat ../modules/hal/cmsis_6/zephyr/module.yml
 
 **对应模块准备块：** 第 3 行 `west topdir` 应输出 `~/zephyrproject` 的实际绝对路径；第 4 行 `west list` 按 `{url} {revision} {abspath}` 输出来源、修订和落盘位置；第 5 行 `west update cmsis cmsis_6` 才获取模块；第 6—7 行核对本例实际采用的 Core 头及其模块声明。`test -f` 成功时没有文本输出，后续 `cat` 应显示 `name: cmsis_6`。
 
-MPS2 的硬件支持并非只由下载包提供。Zephyr 主仓已有它的板、SoC、ARM 启动架构和所需驱动；这些代码共同实现当前 Zephyr 路线的硬件抽象。Arm Keil 也另外发布 MPS2 BSP/Pack，但本次构建不消费该包，不能将“当前不用外部厂商包”理解为“平台没有 HAL”。设备树、标准驱动接口、具体 IP 实现和独立 HAL 的边界在 [P03 P008 驱动模型](../P03_zephyr_project_architecture/P008_从配置产物追到驱动实例.md) 展开。
+MPS2 的硬件支持并非只由下载包提供。Zephyr 主仓已有它的板、SoC、ARM 启动架构和所需驱动；这些代码共同实现当前 Zephyr 路线的硬件抽象。Arm Keil 也另外发布 MPS2 BSP/Pack，但本次构建不消费该包，不能将“当前不用外部厂商包”理解为“平台没有 HAL”。设备树、标准驱动接口、具体 IP 实现和独立 HAL 的边界在 [P03 P011 驱动模型](../P03_zephyr_project_architecture/P011_从配置产物追到驱动实例.md) 展开。
 
-这条路线为什么还需要 CMSIS？本源码的 `boards/arm/mps2/board.yml` 提供 AN386 目标，`soc/arm/mps2/Kconfig` 选择 Cortex-M4，`modules/cmsis_6/CMakeLists.txt` 为它加入 CMSIS Core 头文件。MPS2 的 UART 则由树内 `drivers/serial/uart_cmsdk_apb.c` 支持；它不是 HC32 外设，华大 DDL 不参与这个应用。可对照 [官方 MPS2 板说明](https://docs.zephyrproject.org/latest/boards/arm/mps2/doc/index.html) 和本地上述文件；真正转向 HC32 时才按 [P03 P005](../P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) 查其设备头与 HAL 来源。
+这条路线为什么还需要 CMSIS？本源码的 `boards/arm/mps2/board.yml` 提供 AN386 目标，`soc/arm/mps2/Kconfig` 选择 Cortex-M4，`modules/cmsis_6/CMakeLists.txt` 为它加入 CMSIS Core 头文件。MPS2 的 UART 则由树内 `drivers/serial/uart_cmsdk_apb.c` 支持；它不是 HC32 外设，华大 DDL 不参与这个应用。可对照 [官方 MPS2 板说明](https://docs.zephyrproject.org/latest/boards/arm/mps2/doc/index.html) 和本地上述文件；真正转向 HC32 时才按 [P03 P008](../P03_zephyr_project_architecture/P008_HC32与外部源码模块接入.md) 查其设备头与 HAL 来源。
 
 这次 `west update` 按 `~/zephyrproject/zephyr/west.yml` 取得 CMSIS 源码。到了构建的配置阶段，Zephyr 的模块发现脚本 `scripts/zephyr_module.py` 从工作区取得候选项目的本地路径，再读 CMSIS_6 目录里的 `zephyr/module.yml`。其中的 `cmake-ext: true` 表示 CMake 接入规则放在模块外，本例由 Zephyr 主仓的 `modules/cmsis_6/CMakeLists.txt` 把 Core 头文件目录加入编译路径。板目录里的 `board.yml` 供 Zephyr 的板发现脚本核对硬件目标，与获取哪一版 CMSIS 分属两个步骤。[Zephyr 模块与 west 项目](https://docs.zephyrproject.org/latest/develop/modules.html#modules-vs-west-projects) · [板目标的命名](https://docs.zephyrproject.org/latest/hardware/porting/board_porting.html#board-terminology)
 

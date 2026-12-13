@@ -30,9 +30,9 @@ test -f "$HC32_PORT_SOURCE/zephyr/module.yml" &&
 printf '源码根 %s；原件 %s\n' "$ZEPHYR_BASE" "$HC32_PORT_SOURCE"
 ```
 
-保持该终端打开。下面四组复制共用 `build/learning-tools/p003/hc32_port`。第一次运行时从不存在的目标目录开始。如果已有第 5 章建好的完整模块，跳到[末尾的只读比较](#section-6-6-5)。中断后先检查差异；已有且改过的文件保留在原处，补齐时逐项核对。
+保持该终端打开。下面四组复制共用 `build/learning-tools/p003/hc32_port`。第一次运行时从不存在的目标目录开始。如果已有第 8 章建好的完整模块，跳到[末尾的只读比较](#section-6-6-5)。中断后先检查差异；已有且改过的文件保留在原处，补齐时逐项核对。
 
-逐文件比较和板查询只使用源码与项目 Python。此后要编译固件，再检查[已注册的 SDK、west 工作区与 CMSIS_6](p015/构建AN386基准.md#section-8-2-1)，并在同一终端[选定并核对 HAL_XHSC_DIR](../P009_用同一应用核验不同板目标.md#section-8-5-1)。厂商库内应有 `zephyr/module.yml` 和 `hc32_ddl/hc32f4a0/soc/hc32f4a0.h`。
+逐文件比较和板查询只使用源码与项目 Python。此后要编译固件，再检查[已注册的 SDK、west 工作区与 CMSIS_6](p015/构建AN386基准.md#section-8-2-1)，并在同一终端[选定并核对 HAL_XHSC_DIR](../P012_用同一应用核验不同板目标.md#section-8-5-1)。厂商库内应有 `zephyr/module.yml` 和 `hc32_ddl/hc32f4a0/soc/hc32f4a0.h`。
 
 <a id="section-6-6-1"></a>
 
@@ -107,7 +107,7 @@ SoC 的 `dts/arm/xhsc/hc32f4a0.dtsi` 定义片上资源，型号文件 `hc32f4a0
 
 板目录中另有 `uyup_rpi_a_hc32f4a0pitb.yaml`，供测试工具 Twister 读取。`identifier` 对应已有板目标，`supported` 列出 `gpio`、`uart`，用于与测试用例要求的能力匹配。要改控制台波特率，请改上一段的板 DTS。要告诉测试工具这块板支持哪些功能，则改这份平台元数据。[Twister 的 Board Configuration](https://docs.zephyrproject.org/latest/develop/twister/index.html#board-configuration) · [本例的测试平台元数据](../../board/labs/hc32_port/boards/uyup/uyup_rpi_a/uyup_rpi_a_hc32f4a0pitb.yaml)
 
-本例实装 12 MHz 晶振，USART1 为 PA9/PA10，蓝 LED3 为 PD10。内存、ICG 和封装约束须按第 5 章指出的 HC32F4A0 文档核对；<span style="color:var(--typora-code-color-b54708, #b54708)">不能复制 F460 的启动/烧录资料</span>。完成身份登记后可查询：
+本例实装 12 MHz 晶振，USART1 为 PA9/PA10，蓝 LED3 为 PD10。内存、ICG 和封装约束须按第 8 章指出的 HC32F4A0 文档核对；<span style="color:var(--typora-code-color-b54708, #b54708)">不能复制 F460 的启动/烧录资料</span>。完成身份登记后可查询：
 
 ```bash
 cd "${ZEPHYR_BASE:?请先准备源码根}" &&  # UCRT64；源码根；查询只检查发现关系，不编译驱动。
@@ -142,9 +142,9 @@ cp "$HC32_PORT_SOURCE"/soc/xhsc/hc32f4a0/{CMakeLists.txt,soc.c,soc.h,reset_hook.
 )
 ```
 
-`reset_hook.S` 负责芯片早期入口需要的处理，`soc.c` 完成当前 12 MHz 晶振直驱初始化，`icg.ld` 放置芯片配置字；它们不是把 AN386 文件改名得到的。保留 Zephyr 的向量/复位框架，不重复链接厂商 startup。SoC CMake 使用原生生成的 `ZEPHYR_HAL_XHSC_MODULE_DIR` 引用第 5 章准备并在本次终端核验的 HAL，编译所需 system 与 DDL 源文件，并提供设备头 include；此变量由模块名产生，不需要读者 export。
+`reset_hook.S` 负责芯片早期入口需要的处理，`soc.c` 完成当前 12 MHz 晶振直驱初始化，`icg.ld` 放置芯片配置字；它们不是把 AN386 文件改名得到的。保留 Zephyr 的向量/复位框架，不重复链接厂商 startup。SoC CMake 使用原生生成的 `ZEPHYR_HAL_XHSC_MODULE_DIR` 引用第 8 章准备并在本次终端核验的 HAL，编译所需 system 与 DDL 源文件，并提供设备头 include；此变量由模块名产生，不需要读者 export。
 
-HAL 仓库来源、上游申请与清单尚未收录的原因见 [第 5 章 HAL 来源与下载](p014/核验厂商HAL.md#section-4-3)。本系列没有启用 HAL 根 CMake 的 `CONFIG_HAS_HC32_DDL` 分支，而由这里的 SoC CMake 显式选择 DDL 源文件；模块发现与源文件选择是两个阶段，不能同时启用两条路径造成重复编译。`ZEPHYR_HAL_XHSC_MODULE_DIR` 仍是 Zephyr 根据模块名生成的原生变量，定位的就是本次已识别的 HAL 模块实际根目录。
+HAL 仓库来源、上游申请与清单尚未收录的原因见 [第 8 章 HAL 来源与下载](p014/核验厂商HAL.md#section-4-3)。本系列没有启用 HAL 根 CMake 的 `CONFIG_HAS_HC32_DDL` 分支，而由这里的 SoC CMake 显式选择 DDL 源文件；模块发现与源文件选择是两个阶段，不能同时启用两条路径造成重复编译。`ZEPHYR_HAL_XHSC_MODULE_DIR` 仍是 Zephyr 根据模块名生成的原生变量，定位的就是本次已识别的 HAL 模块实际根目录。
 
 检查 CMake 中的 `XTAL_VALUE=12000000UL`、HAL 的 hc32f4a0 目录和链接入口，再对照 `soc.c` 的等待周期与时钟切换。此快照尚不含后续 PLL、USB/HWINFO 实验；相同板名不表示所有阶段外设能力都相同。
 
@@ -152,7 +152,7 @@ HAL 仓库来源、上游申请与清单尚未收录的原因见 [第 5 章 HAL 
 
 ### 设备头与通用 Core 在这里接起来
 
-先打开刚复制到工作模块的 `soc/xhsc/hc32f4a0/soc.h` 与同目录 `CMakeLists.txt`。它们是**本系列的 SoC 适配文件**，不是芯片厂商包原有的 Zephyr 文件。`soc.h` 包含 `hc32f4a0.h` 和 `system_hc32f4a0.h`；SoC CMake 把第 5 章下载并已核验的 HAL 中 `hc32_ddl/hc32f4a0/soc` 加到头文件路径，并按需编译 `system_hc32f4a0.c` 与 DDL。厂商设备头引用的 `core_cm4.h` 则由 Zephyr 当前 CMSIS 模块提供。
+先打开刚复制到工作模块的 `soc/xhsc/hc32f4a0/soc.h` 与同目录 `CMakeLists.txt`。它们是**本系列的 SoC 适配文件**，不是芯片厂商包原有的 Zephyr 文件。`soc.h` 包含 `hc32f4a0.h` 和 `system_hc32f4a0.h`；SoC CMake 把第 8 章下载并已核验的 HAL 中 `hc32_ddl/hc32f4a0/soc` 加到头文件路径，并按需编译 `system_hc32f4a0.c` 与 DDL。厂商设备头引用的 `core_cm4.h` 则由 Zephyr 当前 CMSIS 模块提供。
 
 ![从 soc.h 的包含关系找到两个头文件搜索目录](../assets/hc32-device-headers.svg)
 
@@ -222,4 +222,4 @@ PY
 
 脚本先确认原件和工作副本各自含有模块入口，再逐个比较原件中的工程文件。`missing: []` 表示文件齐全，`changed: []` 表示对应内容一致，`extra: []` 表示副本没有额外的工程文件。教材根的 `README.md` 不参与比较。修改练习板参数后，`changed` 会列出这些改动涉及的文件。
 
-模块文件对照一致后，[使用同一应用构建并核对固件](p015/组装并验证HC32支持.md#hc32-build)。[返回 P03 的 SoC 文件分工](../P007_把新SoC接入已有架构.md)。
+模块文件对照一致后，[使用同一应用构建并核对固件](p015/组装并验证HC32支持.md#hc32-build)。[返回 P03 的 SoC 文件分工](../P010_把新SoC接入已有架构.md)。

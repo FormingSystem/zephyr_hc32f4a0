@@ -1,0 +1,111 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="3018" height="804" viewBox="0 0 3018 804" role="img" aria-labelledby="title desc">
+<title id="title">cmake -S samples/hello_world  ·  谁把串口驱动加到目标中</title>
+<desc id="desc">以 mps2/an386 的实际配置为输入。沿前三行顺次跟踪目录、建库和选源，最后一行说明编译数据库由谁生成。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">cmake -S samples/hello_world  ·  谁把串口驱动加到目标中</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">以 mps2/an386 的实际配置为输入。沿前三行顺次跟踪目录、建库和选源，最后一行说明编译数据库由谁生成。</text>
+<path d="M38 112 H2980" stroke="#bfd2dd" stroke-width="2"/>
+<text class="bold" x="317" y="158" text-anchor="middle" style="fill:#365674">01   本次输入</text>
+<g class="block"><rect x="34" y="378" width="578" height="210" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="323" y="427" text-anchor="middle" style="fill:#2261a2">cmake -S samples/hello_world</text>
+<text class="" x="323" y="459" text-anchor="middle" style="fill:#142e49">-B build/driver -G Ninja</text>
+<text class="" x="323" y="491" text-anchor="middle" style="fill:#142e49">-DBOARD=mps2/an386</text>
+<text class="" x="323" y="523" text-anchor="middle" style="fill:#142e49">-DZEPHYR_MODULES=…/cmsis_6</text>
+<text class="" x="323" y="555" text-anchor="middle" style="fill:#142e49">-DCMAKE_EXPORT_COMPILE_COMMANDS=ON</text>
+</g>
+<path class="wire" d="M612 483 H649 M649 257 V710" fill="none" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M649 257 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="257" r="4.5" fill="#365674"/>
+<path class="wire" d="M649 408 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="408" r="4.5" fill="#365674"/>
+<path class="wire" d="M649 559 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="559" r="4.5" fill="#365674"/>
+<path class="wire" d="M649 710 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="710" r="4.5" fill="#365674"/>
+<text class="bold" x="942" y="158" text-anchor="middle" style="fill:#365674">02   配置或命令</text>
+<g class="block"><rect x="686" y="195" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="249" text-anchor="middle" style="fill:#2261a2">CONFIG_SERIAL=y</text>
+<text class="" x="942" y="281" text-anchor="middle" style="fill:#142e49">已从 .config 导入</text>
+</g>
+<g class="block"><rect x="686" y="346" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="416" text-anchor="middle" style="fill:#2261a2">当前目录 drivers/serial</text>
+</g>
+<g class="block"><rect x="686" y="497" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="551" text-anchor="middle" style="fill:#2261a2">CONFIG_UART_CMSDK_APB=y</text>
+<text class="" x="942" y="583" text-anchor="middle" style="fill:#142e49">已从 .config 导入</text>
+</g>
+<g class="block"><rect x="686" y="648" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="718" text-anchor="middle" style="fill:#2261a2">导出编译命令为 ON</text>
+</g>
+<text class="bold" x="1526" y="158" text-anchor="middle" style="fill:#365674">03   哪一份 CMakeLists.txt</text>
+<path class="wire" d="M1198 257 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="195" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="249" text-anchor="middle" style="fill:#007364">Zephyr 根进入 drivers</text>
+<text class="" x="1526" y="281" text-anchor="middle" style="fill:#142e49">drivers/CMakeLists.txt</text>
+</g>
+<path class="wire" d="M1198 408 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="346" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="400" text-anchor="middle" style="fill:#007364">drivers/serial/CMakeLists.txt</text>
+<text class="" x="1526" y="432" text-anchor="middle" style="fill:#142e49">调用 zephyr_library()</text>
+</g>
+<path class="wire" d="M1198 559 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="497" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="551" text-anchor="middle" style="fill:#007364">drivers/serial/CMakeLists.txt</text>
+<text class="" x="1526" y="583" text-anchor="middle" style="fill:#142e49">zephyr_library_sources_ifdef</text>
+</g>
+<path class="wire" d="M1198 710 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="648" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="702" text-anchor="middle" style="fill:#007364">CMake 生成阶段</text>
+<text class="" x="1526" y="734" text-anchor="middle" style="fill:#142e49">读取目标的源文件与属性</text>
+</g>
+<text class="bold" x="2110" y="158" text-anchor="middle" style="fill:#365674">04   Zephyr 执行的操作</text>
+<path class="wire" d="M1782 257 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="195" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="249" text-anchor="middle" style="fill:#6047a8">add_subdirectory_ifdef</text>
+<text class="" x="2110" y="281" text-anchor="middle" style="fill:#142e49">CONFIG_SERIAL serial</text>
+</g>
+<path class="wire" d="M1782 408 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="346" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="400" text-anchor="middle" style="fill:#6047a8">按目录计算库名</text>
+<text class="" x="2110" y="432" text-anchor="middle" style="fill:#142e49">zephyr_library_named</text>
+</g>
+<path class="wire" d="M1782 559 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="497" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="551" text-anchor="middle" style="fill:#6047a8">条件通过，调用 zephyr_library_sources</text>
+<text class="" x="2110" y="583" text-anchor="middle" style="fill:#142e49">为当前库登记 uart_cmsdk_apb.c</text>
+</g>
+<path class="wire" d="M1782 710 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="648" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="702" text-anchor="middle" style="fill:#6047a8">Ninja 生成器导出命令记录</text>
+<text class="" x="2110" y="734" text-anchor="middle" style="fill:#142e49">Ninja 构建时执行规则</text>
+</g>
+<text class="bold" x="2694" y="158" text-anchor="middle" style="fill:#365674">05   结果</text>
+<path class="wire" d="M2366 257 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="195" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2694" y="249" text-anchor="middle" style="fill:#296637">继续读取 drivers/serial/</text>
+<text class="" x="2694" y="281" text-anchor="middle" style="fill:#142e49">CMakeLists.txt</text>
+</g>
+<path class="wire" d="M2366 408 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="346" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2694" y="400" text-anchor="middle" style="fill:#296637">ZEPHYR_CURRENT_LIBRARY</text>
+<text class="" x="2694" y="432" text-anchor="middle" style="fill:#142e49">drivers__serial</text>
+</g>
+<path class="wire" d="M2366 559 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="497" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2694" y="551" text-anchor="middle" style="fill:#296637">drivers__serial.dir/</text>
+<text class="" x="2694" y="583" text-anchor="middle" style="fill:#142e49">uart_cmsdk_apb.c.obj</text>
+</g>
+<path class="wire" d="M2366 710 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="648" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2694" y="702" text-anchor="middle" style="fill:#296637">compile_commands.json</text>
+<text class="" x="2694" y="734" text-anchor="middle" style="fill:#142e49">按 file 字段核对驱动路径</text>
+</g>
+</svg>

@@ -1,0 +1,93 @@
+---
+id: west-manifest-topic
+title: west 工作区与清单入口
+kind: tutorial
+status: maintained
+domains: [west, git]
+---
+
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+# 第 1 章　west 工作区与清单入口
+
+两个人拿到同一份应用，其中一人更新了底层库，另一人仍在用旧版。要让他们获得同一套源码，需要共同约定仓库的地址、修订和本地位置。把这些约定写进 Git 管理的清单，west 就可以据此组织多个仓库。即使仓库里没有任何 Zephyr 文件，这套机制也能独立工作。
+
+## 1.1 哪个文件在决定什么
+
+![从工作区选择到清单解析、项目选择、Git 检出与下游使用](assets/west-manifest-map.svg)
+
+沿总图先找 `path`。工作区根下 `.west/config` 的 `manifest.path` 找到**清单仓库**，`manifest.file` 在里面选文件，文件名默认 `west.yml`。进入这个文件后，`manifest.projects[].path` 决定**其他项目**在工作区中的位置。两个起点都在工作区根，却回答两个不同的问题。
+
+再沿 `revision` 看。`west list` 展示清单要求的修订。`west update` 才让 Git 获取并检出相应提交。清单能规定项目放在哪里，项目里是否有构建规则仍要由下一层判断。沿图右侧的项目目录接到 [Zephyr 模块发现](../P03_zephyr_project_architecture/P003_自定义源码模块与配置开关.md#section-3-1-2)，就能看清两个工具交接的值。
+
+## 1.2 west.yml 支持哪些写法
+
+以下按 [west 1.5.0 的清单结构](https://github.com/zephyrproject-rtos/west/blob/v1.5.0/src/west/manifest-schema.yml)与[实际解析程序](https://github.com/zephyrproject-rtos/west/blob/v1.5.0/src/west/manifest.py)讲解。键名下的点表示向内走一级，`[]` 表示列表中的一项。写文件时用空格缩进表达层次。工具版本可用 `west --version` 查询。
+
+| `manifest` 下的键 | 类型、缺省与使用时机 |
+| --- | --- |
+| `version` | 可选。建议用带引号的字符串声明所需清单格式。此版支持 `"0.6.99"`、`"0.7"`、`"0.8"`、`"0.9"`、`"0.10"`、`"0.12"`、`"0.13"`、`"1.0"`、`"1.2"`。省略时按工具支持的当前规则解析。旧格式的组过滤语义有差异 |
+| `remotes`、`defaults` | 可选的来源列表、默认值映射。仅对各自所在清单中的项目生效。[第 2 章](P002_项目来源与检出路径.md#sources) |
+| `projects` | 项目对象列表，可以省略。每个项目由 `name` 标识，必须能解析出来源。[地址、版本与路径](P002_项目来源与检出路径.md#sources) · [获取选项](P003_项目分组与更新策略.md#project-options) |
+| `group-filter` | 可选的带正负号的组名列表。省略表示本文件不增加组过滤规则。[第 3 章](P003_项目分组与更新策略.md) |
+| `self` | 可选映射。描述装着本清单的仓库，可设 `path`、`import`、`west-commands`、`userdata`。[第 4 章](P004_清单导入与版本固定.md#self-fields) |
+
+最小文件可以只写 `manifest: {}`。这时没有额外项目可取。`version: "1.2"` 描述文件格式，`revision: v1` 指一个项目的 Git 修订，`west --version` 显示工具版本。三个值可以各自变化。
+
+<a id="setup"></a>
+
+## 1.3 实验准备　给 west 几个可以真实检出的本地仓库
+
+准备 Python 3、Git 和已安装 west 的终端。用 `python --version`、`git --version`、`west --version` 分别确认命令可执行。若还没有 west，可以在一个独立 Python 虚拟环境中执行 `python -m pip install west==1.5.0`，这一步需要可用的软件包来源。选一个**位于所有现有 west 工作区之外**的空目录。若 `west topdir` 在那里仍能找到其他工作区，先换目录。如果是 `ZEPHYR_BASE` 引起的回退，换用未设置该变量的终端并激活所需的 Python 环境。已有工作区的 `.west` 应当保留。
+
+将 [prepare.py](labs/prepare.py) 单独保存到空目录中。它用 Git 创建五个有标签的本地源仓库和两份独立的产品清单，使用当前目录生成 `file:///…` 地址。脚本只准备输入，初始化、解析和检出由你接下来运行的 west 命令完成。也可以先打开脚本，查看 `seed` 怎样把文件提交并打上 `v1` 标签。
+
+```text
+# PowerShell、UCRT64 或 Linux，在保存 prepare.py 的空目录执行
+python prepare.py
+```
+
+```text
+west-lab/
+├── sources/                 本地 Git 来源，地址取脚本打印的 URI
+│   ├── BusCore/             标签 v1、v2 各有一份 version.txt
+│   ├── trace/               用于观察组过滤
+│   ├── catalog/west.yml     提供另外一份项目清单
+│   ├── codec/               允许导入
+│   └── bench/               排除在允许名单外
+├── basic/product/west.yml   第 2、3 章
+└── combined/product/        第 4 章
+    ├── west.yml
+    └── pins.yml
+```
+
+下文命令在上述三种终端通用。`python` 若对应其他环境，请改用安装 west 的解释器。准备只做一次，已有 `west-lab` 时脚本会停止。若更换存放位置，请在新的空目录重新准备，保证清单中写入的源地址仍有效。
+
+## 1.4 初始化工作区，核对当前清单
+
+`west init` 把一个目录登记为工作区。若已经有清单仓库，`-l` 后传现成目录。若从远端开始，`west init -m <清单仓库地址> --mr <分支或标签> <新工作区>` 先获取清单仓库。使用不同文件名时可以加 `--mf` 指定。这里采用本地方式。现在从保存 `prepare.py` 的目录执行。
+
+```text
+cd west-lab/basic
+# 已有 product/west.yml，就地登记清单仓库
+west init -l product
+# 下列查询只读取刚生成的工作区配置
+west topdir
+west config manifest.path
+west config manifest.file
+west manifest --path
+```
+
+比较四个结果。第一个是 `basic` 的绝对路径，记为 `W`。中间两项分别是 `product` 和 `west.yml`。最后一个应指向 `W/product/west.yml`。此时 `W/.west/config` 的相关部分如下。
+
+```ini
+[manifest]
+path = product
+file = west.yml
+```
+
+从 `product` 内再运行 `west topdir`，仍会回到 `W`。原因是 west 从当前目录向上找 `.west`，在这里读本地配置。未命中时还可能沿环境中的 `ZEPHYR_BASE` 回退。因此先查 `west topdir`，不要用终端所在目录猜测工作区。`west config --local` 操作当前工作区的配置。系统级、用户级、工作区级的同名配置通常由后者覆盖前者，查询各层可以分别使用 `--system`、`--global`、`--local`。
+
+打开 `product/west.yml` 后可以读到 `bus`，磁盘上还没有它的工作副本。下一章就从这里开始。
+
+[下一章　项目来源与检出路径](P002_项目来源与检出路径.md) · [专题大纲](大纲.md) · [本版清单规范](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/develop/west/manifest.rst)

@@ -69,6 +69,6 @@ west 分支改用 `first-ucrt-west`，不要把 Linux 的构建目录拿来复�
 
 依据：[Zephyr 交互配置](https://docs.zephyrproject.org/latest/build/kconfig/menuconfig.html)与[配置合并](https://docs.zephyrproject.org/latest/build/kconfig/setting.html)，本地为 `doc/build/kconfig/menuconfig.rst`、`setting.rst`；实现为 `cmake/modules/kconfig.cmake` 调用 `scripts/kconfig/kconfig.py`，菜单目标调用 `scripts/kconfig/menuconfig.py`。[Linux 配置目标](https://docs.kernel.org/kbuild/kconfig.html)与[Kbuild Makefiles](https://docs.kernel.org/kbuild/makefiles.html)分别对应内核源码的 `Documentation/kbuild/kconfig.rst`、`makefiles.rst`。两套实现应按各自版本查证。
 
-**检查结果**　能从菜单找到 PRINTK 的定义位置与依赖条件，并退出而不保存，就完成了这次查询。若要长期改变一个功能，转到[应用配置开关实验](../../../P03_zephyr_project_architecture/P004_Kconfig配置开关与条件编译.md)。
+**检查结果**　能从菜单找到 PRINTK 的定义位置与依赖条件，并退出而不保存，就完成了这次查询。若要长期改变一个功能，转到[应用配置开关实验](../../../P04_kconfig/P004_Kconfig配置开关与条件编译.md)。
 
 [回到第 7 章](../../labs/p008/用menuconfig查找配置依赖.md#menuconfig-and-kbuild)

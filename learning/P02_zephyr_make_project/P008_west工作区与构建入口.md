@@ -154,7 +154,7 @@ file = west.yml
 2. **清单含有 `import`。** 顶层若只把 Zephyr 指向内部 Git，导入项目中未覆盖的 CMSIS 地址仍可能指向 GitHub。顶层为同名项目提供的完整定义优先，核对其 `url`、`path` 和 `revision`。
 3. **解析出的版本与预想不同。** 从项目导入时，west 通常读项目 `manifest-rev` 所指提交中的清单。编辑该项目工作树内的文件未必改变导入结果。补齐允许来源的 Git 对象后，用 `west manifest --resolve` 检查最终项目定义。
 
-要自己建立产品仓库、固定上游并管理这些定义，参见 [P03 的下游工作区](../P03_zephyr_project_architecture/P010_树外下游与树内贡献工程.md#downstream-workspace)。使用归档时，可将与清单修订相符的模块目录交给 P007 的 CMake 路线。
+要自己建立产品仓库、固定上游并管理这些定义，参见 [P03 的下游工作区](../P03_zephyr_project_architecture/P013_树外下游与树内贡献工程.md#downstream-workspace)。使用归档时，可将与清单修订相符的模块目录交给 P007 的 CMake 路线。
 
 <a id="west-download"></a>
 
@@ -162,7 +162,9 @@ file = west.yml
 
 ## 8.3 清单怎样决定下载什么
 
-这里沿 MPS2 对照查询 `cmsis` 和 `cmsis_6` 两个配套项目。它们的名字可用于 west 查询和下载，是因为当前清单声明了这些项目。当前 Core 头由 cmsis_6 提供，不意味着准备材料时省略 cmsis。随后再查 `hal_xhsc`，用一次缺项查询理解清单的边界：它没有列出某个厂商仓库，不代表这个芯片永远无法使用 Zephyr，而是当前不能按该名字执行 `west update`。HC32 的清单外 HAL 分支在 [P03 P005](../P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) 核对来源、取得固定版本，再按模块规则接入。
+这一节只需从现有项目认出来源、修订和放置目录。自己写清单时，[P05 的工作区和清单](../P05_west_workspace/P001_west工作区与清单入口.md)从空目录开始，分别验证默认值、项目组和导入优先级。
+
+这里沿 MPS2 对照查询 `cmsis` 和 `cmsis_6` 两个配套项目。它们的名字可用于 west 查询和下载，是因为当前清单声明了这些项目。当前 Core 头由 cmsis_6 提供，不意味着准备材料时省略 cmsis。随后再查 `hal_xhsc`，用一次缺项查询理解清单的边界：它没有列出某个厂商仓库，不代表这个芯片永远无法使用 Zephyr，而是当前不能按该名字执行 `west update`。HC32 的清单外 HAL 分支在 [P03 P008](../P03_zephyr_project_architecture/P008_HC32与外部源码模块接入.md) 核对来源、取得固定版本，再按模块规则接入。
 
 `west list --all` 可以查看包括非活动组在内的清单项目，但它不是“这个应用所需全部库”的计算结果。是否需要项目，要继续对照板、SoC、功能和源代码；下载以后有没有被采用，还要看本次构建产物。
 
@@ -216,7 +218,7 @@ fi
 
 本块先排除 Bash 别名/函数遮蔽，再由当前 Windows Python 查询 Git。只允许 P003 已核对来源的 `ucrt64/bin/git.exe` 或 Git for Windows `cmd/git.exe` 入口；路径比较忽略扩展名大小写，因此 `git.EXE` 也能通过。路径检查不代替安装来源核对；`None`、`usr/bin` 或其他尚未确认的入口都会阻止更新，应回到 P003 修复。版本字符串是否带 `.windows.` 不再作为门槛。HEAD 和 manifest-rev 应与本次清单要求一致；目录存在不代表版本已经更新成功。`west update` 不带项目名会更新当前清单中适用的项目集合，可能下载很多仓库；本例只请求 cmsis 与 cmsis_6。它不会自动拉取 Zephyr 清单仓库的最新提交，更不会更新 SDK。先选 Zephyr 版本，再让 update 匹配其依赖，才有可复现的组合。
 
-如果出现 `not a valid SHA1`，仅凭该行不能判定是上游删了提交。停止构建，回 P005 核对活动清单、west 实际调用的 Git、下载日志、仓库来源和修订是否可取得；不删除 `.west`，不擅自换成最新 ZIP，不关闭证书检查。清单没有 hal_xhsc 时，`west update hal_xhsc` 无法凭仓库存在就发现它；按 [P03 P005 的厂商模块步骤](../P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) 下载并接入。
+如果出现 `not a valid SHA1`，仅凭该行不能判定是上游删了提交。停止构建，回 P005 核对活动清单、west 实际调用的 Git、下载日志、仓库来源和修订是否可取得；不删除 `.west`，不擅自换成最新 ZIP，不关闭证书检查。清单没有 hal_xhsc 时，`west update hal_xhsc` 无法凭仓库存在就发现它；按 [P03 P008 的厂商模块步骤](../P03_zephyr_project_architecture/P008_HC32与外部源码模块接入.md) 下载并接入。
 
 依据：[清单](https://docs.zephyrproject.org/latest/develop/west/manifest.html)、[west update](https://docs.zephyrproject.org/latest/develop/west/built-in.html#west-update)；原件 `doc/develop/west/manifest.rst`、`built-in.rst`。源码模块是否参加 CMake 构建还取决于模块发现与功能选择，详见 P009；被 west 下载不等于其所有源码都参与当前固件。
 
@@ -454,7 +456,7 @@ west 的 `.west/config` 和 CMake 的 `CMakeCache.txt` 也不同：前者保存�
 | 配置成功后编译错误 | 首个编译/链接失败与有效配置 | 反复执行 west init/update |
 | 换板后缓存不一致 | 新 -d 完整配置；P010 解释清理 | 只省略旧 -b 参数 |
 
-flash/debug 属于 Zephyr 扩展，通过所选板与生成的 runner 配置调用具体下载/调试工具；并不是 west 自己实现所有探针协议。本章不执行实板命令，[P03 P005](../P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) 再结合目标板和已验证配置讲解。
+flash/debug 属于 Zephyr 扩展，通过所选板与生成的 runner 配置调用具体下载/调试工具；并不是 west 自己实现所有探针协议。本章不执行实板命令，[P03 P008](../P03_zephyr_project_architecture/P008_HC32与外部源码模块接入.md) 再结合目标板和已验证配置讲解。
 
 完成本章后，读者应能指出：west 程序装在哪里；`.west/config` 怎样选中官方清单；CMSIS 落在哪个目录；build 命令从哪个源码文件来；一条 west build 怎样成为 CMake configure/generate 和 build；为什么原来的 SDK 查找错误不会因为换入口自动消失。接着读 [P009 输入与依赖发现](P009_Zephyr的CMake输入与依赖发现.md)，深入工程怎样消费已经准备好的对象。
 

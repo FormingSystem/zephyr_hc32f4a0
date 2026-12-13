@@ -316,7 +316,7 @@ python -c "import shutil; print(shutil.which('git'))"
 
 前一次终端中的 `export PATH` 不会自动传到这次新终端。
 
-这里只恢复 Python 工具环境；接着在 P004 准备 SDK，P005 确定并下载 CMSIS，[P03 第 2 章](../P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md) 解释工程与驱动模型，[P03 P005](../P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) 再接入 HC32 DDL 和外部模块。工程怎样发现这些输入在后续 P009 展开，不是当前安装的前提。虚拟环境不会替你选择板卡，也不会自动下载清单中的源码。
+这里只恢复 Python 工具环境；接着在 P004 准备 SDK，P005 确定并下载 CMSIS，[P03 第 2 章](../P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md) 解释工程与驱动模型，[P03 P008](../P03_zephyr_project_architecture/P008_HC32与外部源码模块接入.md) 再接入 HC32 DDL 和外部模块。工程怎样发现这些输入在后续 P009 展开，不是当前安装的前提。虚拟环境不会替你选择板卡，也不会自动下载清单中的源码。
 
 基础 Python 依赖来自当前源码，下面截图仅用于定位，实际内容以当前 checkout 为准。
 

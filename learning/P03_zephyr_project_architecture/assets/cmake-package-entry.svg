@@ -1,0 +1,160 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="3602" height="955" viewBox="0 0 3602 955" role="img" aria-labelledby="title desc">
+<title id="title">CMake 从命令行读到 app 目标  ·  hello_world 的单镜像配置</title>
+<desc id="desc">A 是 samples/hello_world，B 是本次构建目录，Z 是 Zephyr 源码根。中间一行按调用顺序展开包入口，下面各行显示其他参数作用在何处。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">CMake 从命令行读到 app 目标  ·  hello_world 的单镜像配置</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">A 是 samples/hello_world，B 是本次构建目录，Z 是 Zephyr 源码根。中间一行按调用顺序展开包入口，下面各行显示其他参数作用在何处。</text>
+<path d="M38 112 H3564" stroke="#bfd2dd" stroke-width="2"/>
+<text class="bold" x="317" y="158" text-anchor="middle" style="fill:#365674">01   本次输入</text>
+<g class="block"><rect x="34" y="454" width="578" height="210" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="323" y="503" text-anchor="middle" style="fill:#2261a2">cmake -S samples/hello_world</text>
+<text class="" x="323" y="535" text-anchor="middle" style="fill:#142e49">-B build/learning-tools/p010/cmake-an386</text>
+<text class="" x="323" y="567" text-anchor="middle" style="fill:#142e49">-G Ninja -DBOARD=mps2/an386</text>
+<text class="" x="323" y="599" text-anchor="middle" style="fill:#142e49">-DZEPHYR_MODULES=…</text>
+<text class="" x="323" y="631" text-anchor="middle" style="fill:#142e49">-DCMAKE_EXPORT_COMPILE_COMMANDS=ON</text>
+</g>
+<path class="wire" d="M612 559 H649 M649 257 V861" fill="none" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M649 257 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="257" r="4.5" fill="#365674"/>
+<path class="wire" d="M649 408 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="408" r="4.5" fill="#365674"/>
+<path class="wire" d="M649 559 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="559" r="4.5" fill="#365674"/>
+<path class="wire" d="M649 710 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="710" r="4.5" fill="#365674"/>
+<path class="wire" d="M649 861 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="861" r="4.5" fill="#365674"/>
+<text class="bold" x="942" y="158" text-anchor="middle" style="fill:#365674">02   输入具体落点</text>
+<g class="block"><rect x="686" y="195" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="249" text-anchor="middle" style="fill:#2261a2">-S 指向 A</text>
+<text class="" x="942" y="281" text-anchor="middle" style="fill:#142e49">打开 A/CMakeLists.txt</text>
+</g>
+<g class="block"><rect x="686" y="346" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="400" text-anchor="middle" style="fill:#2261a2">应用中的后续语句</text>
+<text class="" x="942" y="432" text-anchor="middle" style="fill:#142e49">在 find_package 返回后执行</text>
+</g>
+<g class="block"><rect x="686" y="497" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="551" text-anchor="middle" style="fill:#2261a2">-DBOARD=mps2/an386</text>
+<text class="" x="942" y="583" text-anchor="middle" style="fill:#142e49">板与 SoC 限定符</text>
+</g>
+<g class="block"><rect x="686" y="648" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="702" text-anchor="middle" style="fill:#2261a2">-DZEPHYR_MODULES</text>
+<text class="" x="942" y="734" text-anchor="middle" style="fill:#142e49">cmsis 与 cmsis_6 两个根</text>
+</g>
+<g class="block"><rect x="686" y="799" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="853" text-anchor="middle" style="fill:#2261a2">-B 指向 B，-G Ninja</text>
+<text class="" x="942" y="885" text-anchor="middle" style="fill:#142e49">导出编译命令为 ON</text>
+</g>
+<text class="bold" x="1526" y="158" text-anchor="middle" style="fill:#365674">03   CMake 载入文件</text>
+<path class="wire" d="M1198 257 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="195" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="249" text-anchor="middle" style="fill:#007364">find_package(Zephyr REQUIRED …)</text>
+<text class="" x="1526" y="281" text-anchor="middle" style="fill:#142e49">ZephyrConfig.cmake</text>
+</g>
+<path class="wire" d="M1198 408 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="346" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="400" text-anchor="middle" style="fill:#007364">project(hello_world)</text>
+<text class="" x="1526" y="432" text-anchor="middle" style="fill:#142e49">工程名为 hello_world</text>
+</g>
+<path class="wire" d="M1198 559 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="497" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="551" text-anchor="middle" style="fill:#007364">zephyr_default.cmake</text>
+<text class="" x="1526" y="583" text-anchor="middle" style="fill:#142e49">装入板和硬件查找规则</text>
+</g>
+<path class="wire" d="M1198 710 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="648" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="702" text-anchor="middle" style="fill:#007364">include(zephyr_module)</text>
+<text class="" x="1526" y="734" text-anchor="middle" style="fill:#142e49">zephyr_module.cmake</text>
+</g>
+<path class="wire" d="M1198 861 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="799" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="853" text-anchor="middle" style="fill:#007364">CMake 缓存与 Ninja 生成器</text>
+<text class="" x="1526" y="885" text-anchor="middle" style="fill:#142e49">完成配置后生成规则</text>
+</g>
+<text class="bold" x="2110" y="158" text-anchor="middle" style="fill:#365674">04   调用或传值</text>
+<path class="wire" d="M1782 257 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="195" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="249" text-anchor="middle" style="fill:#6047a8">include(zephyr_default)</text>
+<text class="" x="2110" y="281" text-anchor="middle" style="fill:#142e49">执行 zephyr_default.cmake</text>
+</g>
+<path class="wire" d="M1782 408 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="346" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="400" text-anchor="middle" style="fill:#6047a8">target_sources(app PRIVATE …)</text>
+<text class="" x="2110" y="432" text-anchor="middle" style="fill:#142e49">取 A/src/main.c</text>
+</g>
+<path class="wire" d="M1782 559 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="497" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="551" text-anchor="middle" style="fill:#6047a8">定位 mps2 的 an386 定义</text>
+<text class="" x="2110" y="583" text-anchor="middle" style="fill:#142e49">配置与设备树分别处理</text>
+</g>
+<path class="wire" d="M1782 710 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="648" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="702" text-anchor="middle" style="fill:#6047a8">zephyr_module.py</text>
+<text class="" x="2110" y="734" text-anchor="middle" style="fill:#142e49">读取各根的声明</text>
+</g>
+<path class="wire" d="M1782 861 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="799" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="853" text-anchor="middle" style="fill:#6047a8">B/build.ninja</text>
+<text class="" x="2110" y="885" text-anchor="middle" style="fill:#142e49">B/compile_commands.json</text>
+</g>
+<text class="bold" x="2694" y="158" text-anchor="middle" style="fill:#365674">05   写入哪个目标或文件</text>
+<path class="wire" d="M2366 257 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="195" width="512" height="124" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2694" y="249" text-anchor="middle" style="fill:#995200">include(kernel)</text>
+<text class="" x="2694" y="281" text-anchor="middle" style="fill:#142e49">kernel.cmake 建立 app</text>
+</g>
+<path class="wire" d="M2366 408 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="346" width="512" height="124" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2694" y="400" text-anchor="middle" style="fill:#995200">源文件加入既有 app</text>
+<text class="" x="2694" y="432" text-anchor="middle" style="fill:#142e49">生成相应编译规则</text>
+</g>
+<path class="wire" d="M2366 559 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="497" width="512" height="124" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2694" y="551" text-anchor="middle" style="fill:#995200">生成 .config、zephyr.dts</text>
+<text class="" x="2694" y="583" text-anchor="middle" style="fill:#142e49">按配置决定驱动源码</text>
+</g>
+<path class="wire" d="M2366 710 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="648" width="512" height="124" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2694" y="702" text-anchor="middle" style="fill:#995200">B/zephyr_modules.txt</text>
+<text class="" x="2694" y="734" text-anchor="middle" style="fill:#142e49">按入口加载对应的规则</text>
+</g>
+<path class="wire" d="M2366 861 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="799" width="512" height="124" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2694" y="853" text-anchor="middle" style="fill:#995200">cmake --build B</text>
+<text class="" x="2694" y="885" text-anchor="middle" style="fill:#142e49">Ninja 调用编译器与链接器</text>
+</g>
+<text class="bold" x="3278" y="158" text-anchor="middle" style="fill:#365674">06   实际证据</text>
+<path class="wire" d="M2950 257 H3022" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="3022" y="195" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3278" y="249" text-anchor="middle" style="fill:#296637">zephyr_library_named(app)</text>
+<text class="" x="3278" y="281" text-anchor="middle" style="fill:#142e49">随后进入 Z/CMakeLists.txt</text>
+</g>
+<path class="wire" d="M2950 408 H3022" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="3022" y="346" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3278" y="400" text-anchor="middle" style="fill:#296637">app/libapp.a</text>
+<text class="" x="3278" y="432" text-anchor="middle" style="fill:#142e49">包含 main.c 的目标文件</text>
+</g>
+<path class="wire" d="M2950 559 H3022" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="3022" y="497" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3278" y="551" text-anchor="middle" style="fill:#296637">B/zephyr/.config</text>
+<text class="" x="3278" y="583" text-anchor="middle" style="fill:#142e49">CONFIG_SOC_AN386=y</text>
+</g>
+<path class="wire" d="M2950 710 H3022" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="3022" y="648" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3278" y="702" text-anchor="middle" style="fill:#296637">编译命令中出现</text>
+<text class="" x="3278" y="734" text-anchor="middle" style="fill:#142e49">CMSIS Core 头文件路径</text>
+</g>
+<path class="wire" d="M2950 861 H3022" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="3022" y="799" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="3278" y="853" text-anchor="middle" style="fill:#296637">B/zephyr/zephyr.elf</text>
+<text class="" x="3278" y="885" text-anchor="middle" style="fill:#142e49">编译记录与最终链接可分开检查</text>
+</g>
+</svg>

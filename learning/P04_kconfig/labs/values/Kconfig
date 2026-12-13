@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+mainmenu "Small configuration"
+
+config BUS
+	bool "Enable the bus"
+	default y
+
+config SENSOR
+	bool "Enable the sensor"
+	depends on BUS
+	default n
+
+config PERIOD
+	int "Sample interval"
+	range 1 60
+	default 10
+
+config LABEL
+	string "Device label"
+	default "desk"
+
+config ACTIVE
+	bool
+	default y if SENSOR

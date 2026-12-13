@@ -166,7 +166,7 @@ C 源码用的同名宏则由 Kconfig 写入生成的 `autoconf.h`。这解释�
 
 回到开头的 `soc.c`，在同一目录的 `compile_commands.json` 中搜索 `soc/arm/mps2/soc.c`。板和 SoC 的配置确定了子目录，子目录中的 `zephyr_sources(soc.c)` 才让编译器收到这份源文件。[板级选择源码（第 8 行）](../../zephyr/boards/arm/mps2/Kconfig.mps2) · [SoC 选入源码（第 3 行）](../../zephyr/soc/arm/mps2/CMakeLists.txt)
 
-官方板位于默认源码搜索范围内，通常不需要 `BOARD_ROOT`。当 [P03 P006](../P03_zephyr_project_architecture/P006_为已有SoC新增开发板.md) 创建树外练习板时，`BOARD_ROOT` 才用于增加搜索根；它应指向**下面包含 boards 目录的上层目录**，而不是 `board.yml` 文件。模块的 `build.settings.board_root` 也能提供搜索根，这是前面先发现模块再找板的原因。
+官方板位于默认源码搜索范围内，通常不需要 `BOARD_ROOT`。当 [P03 P009](../P03_zephyr_project_architecture/P009_为已有SoC新增开发板.md) 创建树外练习板时，`BOARD_ROOT` 才用于增加搜索根；它应指向**下面包含 boards 目录的上层目录**，而不是 `board.yml` 文件。模块的 `build.settings.board_root` 也能提供搜索根，这是前面先发现模块再找板的原因。
 
 `SOC_ROOT`、`DTS_ROOT` 分别扩展 SoC 和设备树相关文件的查找范围，各有目录约定。新增驱动、板、SoC 是不同工作，不能只增加 BOARD_ROOT 就声称芯片已完成支持。依据：[BOARD 变量参考](https://docs.zephyrproject.org/latest/build/cmake-ref/variable/BOARD.html)（原件 `doc/build/cmake-ref/variable/BOARD.rst`，第 4 行附近）；[BOARD_ROOT 变量参考](https://docs.zephyrproject.org/latest/build/cmake-ref/variable/BOARD_ROOT.html)（原件 `doc/build/cmake-ref/variable/BOARD_ROOT.rst`，第 4 行附近）；[板选择的说明与实现（第 6 行）](../../zephyr/cmake/modules/boards.cmake)（原件 `cmake/modules/boards.cmake`，第 6 行附近）；[外部项目模块说明](https://docs.zephyrproject.org/latest/develop/modules.html)（原件 `doc/develop/modules.rst`，第 3 行附近）。
 
@@ -235,7 +235,7 @@ MPS2 另外也有 [Arm Keil 独立 BSP Pack](https://www.keil.arm.com/packs/v2m-
 
 打开同一输出目录，在 `zephyr/zephyr.dts` 中核对控制台节点的 `compatible` 和 `status`，在 `zephyr/.config` 中查 `CONFIG_UART_CMSDK_APB=y`，然后在 `compile_commands.json` 中找 `uart_cmsdk_apb.c`。
 
-若最终 DTS 中能找到 UART，编译清单中却没有相应驱动，先查配置开关及其依赖，再查 `drivers/serial/CMakeLists.txt` 的选源条件。想区分“驱动编进来了”和“该节点生成了可用的设备实例”，可跟着 [P03 的双串口实验](../P03_zephyr_project_architecture/P008_从配置产物追到驱动实例.md#console-overlay-check)核对两个目标地址。[构建与配置阶段](../../zephyr/doc/build/cmake/index.rst) · [设备树产物和生成头文件](../../zephyr/doc/build/dts/howtos.rst)
+若最终 DTS 中能找到 UART，编译清单中却没有相应驱动，先查配置开关及其依赖，再查 `drivers/serial/CMakeLists.txt` 的选源条件。想区分“驱动编进来了”和“该节点生成了可用的设备实例”，可跟着 [P03 的双串口实验](../P03_zephyr_project_architecture/P011_从配置产物追到驱动实例.md#console-overlay-check)核对两个目标地址。[构建与配置阶段](../../zephyr/doc/build/cmake/index.rst) · [设备树产物和生成头文件](../../zephyr/doc/build/dts/howtos.rst)
 
 <a id="toolchain-contract"></a>
 

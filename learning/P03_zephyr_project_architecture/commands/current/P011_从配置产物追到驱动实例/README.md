@@ -1,4 +1,4 @@
-# P008_从配置产物追到驱动实例：当前命令索引
+# P011_从配置产物追到驱动实例：当前命令索引
 
 按[第 2 章的构建命令树](../../../P002_从应用到固件的工程分工.md#west-command-tree)设置终端后，选择 [west 工作区构建](001-bash.txt)或[本地归档的 CMake 配置与构建](complete/build-an386-local-cmake.txt)。两条命令路线均从 Zephyr 源码根选取 `samples/hello_world`。
 

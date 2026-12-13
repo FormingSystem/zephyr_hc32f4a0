@@ -64,7 +64,7 @@ manifest:
 
 ### 用 zephyr/module.yml 登记目录
 
-清单解决了取源码的问题。若以后在产品仓库中新增板卡，还要让配置过程知道去哪里搜。把下面的描述写进 `product/zephyr/module.yml`。`board_root: .` 的点相对于模块根 `product/`，因此读者以后创建的是 `product/boards/`。眼下使用的 AN386 仍由上游提供；把模块取名为 `p03_product` 的好处是构建后能在 `zephyr_modules.txt` 中直接认出它。[给模块中的已有 SoC 新增板卡](../P006_为已有SoC新增开发板.md#board-port-files)
+清单解决了取源码的问题。若以后在产品仓库中新增板卡，还要让配置过程知道去哪里搜。把下面的描述写进 `product/zephyr/module.yml`。`board_root: .` 的点相对于模块根 `product/`，因此读者以后创建的是 `product/boards/`。眼下使用的 AN386 仍由上游提供；把模块取名为 `p03_product` 的好处是构建后能在 `zephyr_modules.txt` 中直接认出它。[给模块中的已有 SoC 新增板卡](../P009_为已有SoC新增开发板.md#board-port-files)
 
 ```yaml
 name: p03_product
@@ -105,4 +105,4 @@ west build -b mps2/an386 -d build/tree-out product/app -- -DCMAKE_EXPORT_COMPILE
 
 从 `workspace/` 执行 `git -C product status --short`，应该能看到自有的 `app/`、`west.yml` 和模块描述所在的 `zephyr/`。最后这一个目录属于 `product/`，里面只有模块描述；真正的上游在与 `product/` 同级的 `workspace/zephyr/`，有自己的 Git 根。这样检查过再提交产品文件，另一台机器就能凭同一份清单复原依赖。
 
-[返回树外下游的工作区布局](../P010_树外下游与树内贡献工程.md#downstream-workspace) · [返回专题大纲](../大纲.md)
+[返回树外下游的工作区布局](../P013_树外下游与树内贡献工程.md#downstream-workspace) · [返回专题大纲](../大纲.md)

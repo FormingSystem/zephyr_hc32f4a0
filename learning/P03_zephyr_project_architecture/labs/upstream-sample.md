@@ -137,8 +137,8 @@ git -C zephyr diff --cached -- samples/basic/p03_hello
 | 要向上游交付的功能 | 路径与直接读者 | 作者需要提供的内容 |
 | --- | --- | --- |
 | 可复用的功能示例 | `samples/<类别>/<名称>/CMakeLists.txt`、`prj.conf`、`src/` 供构建使用；同目录 `README.rst` 供 Sphinx，`tests.yaml` 供 Twister | 选择与已有示例匹配的类别；写清所需板、构建方法和预期输出，给测试一个唯一场景名。回归测试放 `tests/<子系统>/…` |
-| 一块新 PCB | `boards/<vendor>/<board>/`；`board.yml` 给板发现脚本，`*.dts` 给设备树流程，`Kconfig.<board>` 给 Kconfig，板文档给 Sphinx | 板标识、SoC、真实接线、默认能力及验证方法。够用时复用已有 SoC；完整文件清单见 [P006](../P006_为已有SoC新增开发板.md#board-port-files) |
-| 上游尚未支持的芯片 | `soc/<vendor>/…/soc.yml`、`Kconfig.soc` 等分别给 SoC 发现脚本及 Kconfig；`dts/<arch>/<vendor>/…dtsi` 给设备树流程 | 系列和型号、内核、片上地址、中断与初始化。按硬件实际情况增补 binding、驱动、厂商 HAL；见 [P007](../P007_把新SoC接入已有架构.md#soc-port-assemble) |
+| 一块新 PCB | `boards/<vendor>/<board>/`；`board.yml` 给板发现脚本，`*.dts` 给设备树流程，`Kconfig.<board>` 给 Kconfig，板文档给 Sphinx | 板标识、SoC、真实接线、默认能力及验证方法。够用时复用已有 SoC；完整文件清单见 [P009](../P009_为已有SoC新增开发板.md#board-port-files) |
+| 上游尚未支持的芯片 | `soc/<vendor>/…/soc.yml`、`Kconfig.soc` 等分别给 SoC 发现脚本及 Kconfig；`dts/<arch>/<vendor>/…dtsi` 给设备树流程 | 系列和型号、内核、片上地址、中断与初始化。按硬件实际情况增补 binding、驱动、厂商 HAL；见 [P010](../P010_把新SoC接入已有架构.md#soc-port-assemble) |
 | 一项新外设驱动 | `dts/bindings/<类别>/*.yaml` 给设备树绑定解析器；`drivers/<类别>/` 的 Kconfig、CMakeLists 和 `*.c` 分别给配置系统、构建系统及编译器 | 描述兼容串与属性，接入所属子系统的 Kconfig 与 CMake 条件，使驱动随配置被选入，并给出可执行的验证 |
 
-[返回仓库归属与上游贡献](../P010_树外下游与树内贡献工程.md#upstream-contribution) · [返回专题大纲](../大纲.md)
+[返回仓库归属与上游贡献](../P013_树外下游与树内贡献工程.md#upstream-contribution) · [返回专题大纲](../大纲.md)

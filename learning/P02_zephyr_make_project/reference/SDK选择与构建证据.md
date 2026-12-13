@@ -6,7 +6,7 @@
 
 ## 1. 显式指定 SDK 根
 
-示例使用当前官方源码已有的 `samples/hello_world` 与 `mps2/an386`：MPS2 的 AN386 目标，Cortex-M4，适合后续 QEMU 演示。它不是 HC32 实板；HC32 的适配在 [P03 P005](../../P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) 完成。执行前确认源码中有 `samples/hello_world/CMakeLists.txt`、`boards/arm/mps2`，P003 的 `.venv` 及依赖可用，P005 中清单指定的 cmsis 与 cmsis_6 均已取得，MPS2 的外设底层由树内 CMSDK 驱动提供，并使用尚未配置的新 `-B` 目录。
+示例使用当前官方源码已有的 `samples/hello_world` 与 `mps2/an386`：MPS2 的 AN386 目标，Cortex-M4，适合后续 QEMU 演示。它不是 HC32 实板；HC32 的适配在 [P03 P008](../../P03_zephyr_project_architecture/P008_HC32与外部源码模块接入.md) 完成。执行前确认源码中有 `samples/hello_world/CMakeLists.txt`、`boards/arm/mps2`，P003 的 `.venv` 及依赖可用，P005 中清单指定的 cmsis 与 cmsis_6 均已取得，MPS2 的外设底层由树内 CMSDK 驱动提供，并使用尚未配置的新 `-B` 目录。
 
 ```bash
 # UCRT64；已按 P007 激活环境，应用及两个 CMSIS 模块均已就绪。
@@ -76,6 +76,6 @@ grep -E '^CONFIG_(ARCH|CPU_CORTEX_M4|FPU|ARM)' zephyr/.config
 - `compile_commands.json` <span style="color:var(--typora-code-color-18794e, #18794e)">包含计划执行的编译命令和目标参数</span>。
 - `zephyr/.config` 记录板 / SoC 配置。
 
-若执行的是 本页第 2 节的独立工具链配置，把查看位置换为 `/g/zephyr_practice/zephyr-main/build/learning-tools/p003/arm-standalone`，再读取相同的三个相对路径，对照独立工具链前缀。`compile_commands.json` 可以在生成阶段产生，不证明命令已经执行；实际构建、固件和 QEMU 运行继续在 P007 / [P03 P009](../../P03_zephyr_project_architecture/P009_用同一应用核验不同板目标.md) 验证。
+若执行的是 本页第 2 节的独立工具链配置，把查看位置换为 `/g/zephyr_practice/zephyr-main/build/learning-tools/p003/arm-standalone`，再读取相同的三个相对路径，对照独立工具链前缀。`compile_commands.json` 可以在生成阶段产生，不证明命令已经执行；实际构建、固件和 QEMU 运行继续在 P007 / [P03 P012](../../P03_zephyr_project_architecture/P012_用同一应用核验不同板目标.md) 验证。
 
 配套命令索引中标为“构建后参考”的条目对应本页：[SDK 命令索引](../commands/current/P004_SDK准备与编译器选型/README.md)。

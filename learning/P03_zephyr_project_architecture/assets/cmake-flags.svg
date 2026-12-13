@@ -1,0 +1,90 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="3018" height="653" viewBox="0 0 3018 653" role="img" aria-labelledby="title desc">
+<title id="title">cmake -S ../cmake-lab/flags  ·  两次配置与一次越界检查</title>
+<desc id="desc">共同参数为 -G Ninja、-DBOARD=mps2/an386、显式 CMSIS_6 根和编译数据库开关。三次只改 DEMO_LEVEL 与输出目录。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">cmake -S ../cmake-lab/flags  ·  两次配置与一次越界检查</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">共同参数为 -G Ninja、-DBOARD=mps2/an386、显式 CMSIS_6 根和编译数据库开关。三次只改 DEMO_LEVEL 与输出目录。</text>
+<path d="M38 112 H2980" stroke="#bfd2dd" stroke-width="2"/>
+<text class="bold" x="317" y="158" text-anchor="middle" style="fill:#365674">01   本次输入</text>
+<g class="block"><rect x="34" y="336" width="578" height="144" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="323" y="384" text-anchor="middle" style="fill:#2261a2">cmake -S ../cmake-lab/flags</text>
+<text class="" x="323" y="416" text-anchor="middle" style="fill:#142e49">-DDEMO_LEVEL=值</text>
+<text class="" x="323" y="448" text-anchor="middle" style="fill:#142e49">-B 独立目录</text>
+</g>
+<path class="wire" d="M612 408 H649 M649 257 V559" fill="none" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M649 257 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="257" r="4.5" fill="#365674"/>
+<path class="wire" d="M649 408 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="408" r="4.5" fill="#365674"/>
+<path class="wire" d="M649 559 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="559" r="4.5" fill="#365674"/>
+<text class="bold" x="942" y="158" text-anchor="middle" style="fill:#365674">02   命令行缓存值</text>
+<g class="block"><rect x="686" y="195" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="249" text-anchor="middle" style="fill:#2261a2">-DDEMO_LEVEL=0</text>
+<text class="" x="942" y="281" text-anchor="middle" style="fill:#142e49">-B build/level0</text>
+</g>
+<g class="block"><rect x="686" y="346" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="400" text-anchor="middle" style="fill:#2261a2">-DDEMO_LEVEL=2</text>
+<text class="" x="942" y="432" text-anchor="middle" style="fill:#142e49">-B build/level2</text>
+</g>
+<g class="block"><rect x="686" y="497" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="551" text-anchor="middle" style="fill:#2261a2">-DDEMO_LEVEL=3</text>
+<text class="" x="942" y="583" text-anchor="middle" style="fill:#142e49">-B build/level3</text>
+</g>
+<text class="bold" x="1526" y="158" text-anchor="middle" style="fill:#365674">03   CMakeLists.txt 校验</text>
+<path class="wire" d="M1198 257 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="195" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="249" text-anchor="middle" style="fill:#007364">字符串 0 匹配 ^[012]$</text>
+<text class="" x="1526" y="281" text-anchor="middle" style="fill:#142e49">保留命令行的值</text>
+</g>
+<path class="wire" d="M1198 408 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="346" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="400" text-anchor="middle" style="fill:#007364">字符串 2 匹配 ^[012]$</text>
+<text class="" x="1526" y="432" text-anchor="middle" style="fill:#142e49">保留命令行的值</text>
+</g>
+<path class="wire" d="M1198 559 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="497" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="551" text-anchor="middle" style="fill:#007364">字符串 3 不满足正则</text>
+<text class="" x="1526" y="583" text-anchor="middle" style="fill:#142e49">message(FATAL_ERROR …)</text>
+</g>
+<text class="bold" x="2110" y="158" text-anchor="middle" style="fill:#365674">04   app 的私有定义</text>
+<path class="wire" d="M1782 257 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="195" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="249" text-anchor="middle" style="fill:#6047a8">target_compile_definitions</text>
+<text class="" x="2110" y="281" text-anchor="middle" style="fill:#142e49">DEMO_LEVEL=0</text>
+</g>
+<path class="wire" d="M1782 408 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="346" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="400" text-anchor="middle" style="fill:#6047a8">target_compile_definitions</text>
+<text class="" x="2110" y="432" text-anchor="middle" style="fill:#142e49">DEMO_LEVEL=2</text>
+</g>
+<path class="wire" d="M1782 559 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="497" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="551" text-anchor="middle" style="fill:#6047a8">配置在这里终止</text>
+<text class="" x="2110" y="583" text-anchor="middle" style="fill:#142e49">没有执行目标宏定义语句</text>
+</g>
+<text class="bold" x="2694" y="158" text-anchor="middle" style="fill:#365674">05   预处理与 QEMU 输出</text>
+<path class="wire" d="M2366 257 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="195" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2694" y="249" text-anchor="middle" style="fill:#296637">main.c 命令有 -DDEMO_LEVEL=0</text>
+<text class="" x="2694" y="281" text-anchor="middle" style="fill:#142e49">串口输出 level=0</text>
+</g>
+<path class="wire" d="M2366 408 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="346" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2694" y="400" text-anchor="middle" style="fill:#296637">main.c 命令有 -DDEMO_LEVEL=2</text>
+<text class="" x="2694" y="432" text-anchor="middle" style="fill:#142e49">串口输出 level=2</text>
+</g>
+<path class="wire" d="M2366 559 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="497" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2694" y="551" text-anchor="middle" style="fill:#296637">没有本次可执行镜像</text>
+<text class="" x="2694" y="583" text-anchor="middle" style="fill:#142e49">先修正命令行参数</text>
+</g>
+</svg>

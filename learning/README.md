@@ -11,9 +11,9 @@ domains: [documentation]
 
 # 学习中心
 
-同一行 C 代码，从谁来编译、在哪颗芯片上执行，到从哪个串口输出，可以沿这三本教材一路追下去。
+同一行 C 代码，从谁来编译、在哪颗芯片上执行，到从哪个串口输出，可以沿这五个专题一路追下去。
 
-## 三个专题
+## 五个专题
 
 ### P01　计算机组成与 MCU 架构
 
@@ -23,11 +23,19 @@ domains: [documentation]
 
 用官方样例 `hello_world` 为 `mps2/an386` 生成第一份固件。还在选型时，先读[为什么采用 Zephyr](P02_zephyr_make_project/P001_认识Zephyr与技术选型.md)；环境已经就绪，就从[选定应用和板目标](P02_zephyr_make_project/P007_选择应用与硬件目标并构建.md)开始，到构建目录核对实际编译了哪些文件，最后读懂固件镜像怎样启动。[P02 章节与终端入口](P02_zephyr_make_project/大纲.md)
 
-### P03　Zephyr 工程架构
+### P03　Zephyr 的 CMake 构建机制与工程架构
 
-从[一次构建的工程布局](P03_zephyr_project_architecture/P001_一次构建的工程布局.md)认识应用、模块、板、SoC 与驱动各自的位置，再用[三个文件建立自己的应用](P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md#first-standalone-app)，接着先验证[普通模块发现](P03_zephyr_project_architecture/P003_自定义源码模块与配置开关.md)，再单独实验[Kconfig 开关](P03_zephyr_project_architecture/P004_Kconfig配置开关与条件编译.md)。随后接入厂商 HAL、新板和新芯片。准备交付自己的工程时，可以直接比较[独立下游仓库与树内贡献](P03_zephyr_project_architecture/P010_树外下游与树内贡献工程.md)。[P03 工程搭建与文件索引](P03_zephyr_project_architecture/大纲.md)
+从[应用入口](P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md#cmake-entry)找到 `app` 在哪里创建。再看如何[加入模块](P03_zephyr_project_architecture/P003_自定义源码模块与配置开关.md)、登记文件、链接库、选择驱动，最后从编译命令核对目标属性。[P03 正文与工程案例](P03_zephyr_project_architecture/大纲.md)
 
-**阅读源码。** 教材里的文件名可以直接打开本仓库 `zephyr/` 下的实现。使用 west 的同级目录布局时，先接好[本地源码阅读入口](../doc/source-baseline.md#reading-source-links)。查接口、板卡和版本说明可用 [Zephyr 官方文档](https://docs.zephyrproject.org/latest/index.html)。
+### P04　Kconfig 的定义、求值与输出
+
+先用一棵小型定义树观察请求值和实际值，逐个改变依赖和片段顺序。最后用同一份应用比较两份固件。[P04 正文与实验](P04_kconfig/大纲.md)
+
+### P05　west 工作区、项目清单与命令扩展
+
+用本地 Git 仓库验证清单怎样决定项目来源、修订、检出目录、组和导入顺序，再亲手增加一个 west 命令。[P05 正文与实验](P05_west_workspace/大纲.md)
+
+掌握三套机制后，回到 [HC32 外部源码接入](P03_zephyr_project_architecture/P008_HC32与外部源码模块接入.md)和[下游交付](P03_zephyr_project_architecture/P013_树外下游与树内贡献工程.md)，检查同一套工程的来源、配置和编译证据。
 
 ## 从哪里开始
 
@@ -49,12 +57,12 @@ domains: [documentation]
 
 | 你遇到的问题 | 阅读路线 | 完成标志 |
 | --- | --- | --- |
-| 怎样在独立下游仓库或 Zephyr 树内建立应用 | [P03 树外下游与树内贡献工程](P03_zephyr_project_architecture/P010_树外下游与树内贡献工程.md) | 用同一个应用确认所选 Zephyr、板目标和编译源码的实际路径 |
-| 应用与芯片配置怎样接上驱动 | [P03 · 从配置产物追到驱动实例](P03_zephyr_project_architecture/P008_从配置产物追到驱动实例.md) | 用 MPS2 追踪 DTS、Kconfig、CMake、设备实例与寄存器操作 |
+| 怎样在独立下游仓库或 Zephyr 树内建立应用 | [P03 树外下游与树内贡献工程](P03_zephyr_project_architecture/P013_树外下游与树内贡献工程.md) | 用同一个应用确认所选 Zephyr、板目标和编译源码的实际路径 |
+| 应用与芯片配置怎样接上驱动 | [P03 · 从配置产物追到驱动实例](P03_zephyr_project_architecture/P011_从配置产物追到驱动实例.md) | 用 MPS2 追踪 DTS、Kconfig、CMake、设备实例与寄存器操作 |
 | 怎样确认芯片型号及 CMSIS/HAL 下载依据 | [型号与依赖选择](P02_zephyr_make_project/环境与依赖导航.md#chip-selection) | 丝印/BOM/手册对应 board/SoC，区分官方清单依赖与新增移植依赖 |
-| 同一个应用换板后，怎样确认编的是哪块板 | [P03 · 核验不同板目标](P03_zephyr_project_architecture/P009_用同一应用核验不同板目标.md) | 比较构建缓存、最终设备树和固件 |
+| 同一个应用换板后，怎样确认编的是哪块板 | [P03 · 核验不同板目标](P03_zephyr_project_architecture/P012_用同一应用核验不同板目标.md) | 比较构建缓存、最终设备树和固件 |
 | 怎样为已支持的 SoC 新增一块板 | [P03 · 创建树外练习板](P03_zephyr_project_architecture/labs/practice-mps2-board.md) | 从板名登记到用同一个应用生成 ELF |
-| 为什么引入 HC32 DDL，怎样加入工程 | [P03 P005 HC32 与外部源码模块](P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) | 厂商库与适配层分工、下载、模块发现及自建组件实验 |
+| 为什么引入 HC32 DDL，怎样加入工程 | [P03 P008 HC32 与外部源码模块](P03_zephyr_project_architecture/P008_HC32与外部源码模块接入.md) | 厂商库与适配层分工、下载、模块发现及自建组件实验 |
 | 怎样选芯片、适配 PCB 接线并验证 | [板级配置大纲](board/大纲.md) | 找到 Kconfig/DTS 输入，区分编译、模拟与实板证据 |
 
 ### 配置开发工具与调试环境
@@ -62,8 +70,8 @@ domains: [documentation]
 | 你遇到的问题 | 阅读路线 | 完成标志 |
 | --- | --- | --- |
 | 不同项目需要不同 Python 包版本 | [venv 大纲](python/venv/大纲.md) | 两个环境同时运行不同版本，第三个环境可重建 |
-| 多个代码仓库必须使用配套版本 | [west 大纲](west/大纲.md) | 自建多仓库清单并写一个可运行的新命令 |
-| 新增 C 文件或可复用模块怎样参与编译 | [CMake 大纲](cmake/大纲.md) | 定位漏实现链接错误，验证模块开关 |
+| 多个代码仓库必须使用配套版本 | [P05 正文](P05_west_workspace/大纲.md) · [更多练习](west/大纲.md) | 自建多仓库清单并写一个可运行的新命令 |
+| 新增 C 文件或可复用模块怎样参与编译 | [P03 正文](P03_zephyr_project_architecture/大纲.md) · [更多练习](cmake/大纲.md) | 定位漏实现链接错误，验证模块开关 |
 | VS Code 怎样构建、打断点和单步 | [编辑器与调试大纲](vscode/大纲.md) | 用 GDB 观察变量变化，理解实板调试链路 |
 | 用 Zephyr View 应当打开哪个目录 | [Zephyr View 工程识别](../doc/zephyr-view.md) | 看到三个下游应用，选中 HC32 板并核对其 DTS |
 | 已有实验环境怎样接入 Zephyr IDE 插件 | [Zephyr IDE 手把手教程](zephyr_vscode/README.md) | 复用 SDK/venv、添加应用与 Build、构建并配置源码浏览 |
@@ -87,6 +95,8 @@ learning/
   P01_computer_architecture/  计算机组成、H743 架构、中断、汇编与启动实验
   P02_zephyr_make_project/  Windows/Linux 环境、CMake/west 构建、镜像与演示文稿资产
   P03_zephyr_project_architecture/  工程布局与分工、模块与厂商库接入、板/SoC 移植、驱动实例与交付
+  P04_kconfig/          符号定义、依赖、配置片段和开关实验
+  P05_west_workspace/   工作区、清单、导入、版本固定与命令扩展
   download_zephyr/      下载方案参考草稿，版本与命令待进一步核验
   python/venv/          教程、大纲、labs 实验源码
   west/                教程、大纲、labs 实验源码
@@ -98,4 +108,4 @@ learning/
   check_labs.py        自动验收主线及关键失败场景
 ```
 
-源码、SDK 和输出目录分别放置。按[实验准备](P000_实验准备.md)把所需材料放到实验源码目录的 `learning/`，在正文指定的工作目录运行命令。练习副本与输出写入实验源码根的 `build/learning-tools/`，SDK 安装在源码以外。主机检查、编译、模拟和实板运行各有自己的验证结果。
+源码、SDK 和输出目录分别放置。按[实验准备](P000_实验准备.md)把所需材料放到实验源码目录的 `learning/`，在正文指定的工作目录运行命令。P05 的独立工作区在既有 west 工作区外建立。其他构建练习遵循各章的目录说明，通用练习副本与输出写入实验源码根的 `build/learning-tools/`，SDK 安装在源码以外。主机检查、编译、模拟和实板运行各有自己的验证结果。

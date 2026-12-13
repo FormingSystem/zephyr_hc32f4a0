@@ -33,7 +33,7 @@ YAML 用缩进表达层级。下文 `build.cmake` 表示先进入 `build:`，再
 | `build.cmake` | 字符串目录，常用 `.`、`port`。省略探测 `zephyr/CMakeLists.txt` | `process_cmake` 检查目录中的 `CMakeLists.txt`。显式指定却找不到会报错，默认位置缺失则记录空入口 |
 | `build.kconfig` | 字符串文件名，如 `Kconfig` 或 `port/Kconfig.radio`。省略探测 `zephyr/Kconfig` | `process_kconfig` 为配置系统生成引入语句。显式文件必须存在，缺少默认文件时仍可登记模块身份 |
 | `build.depends` | 模块名字符串列表，默认无。例 `depends: [bus, codec]` | 两个依赖都要能发现。按依赖先后排序，缺项或环会停止配置。下载版本仍由项目管理者决定 |
-| `build.cmake-ext`、`build.kconfig-ext` | 两个独立布尔量，默认 `false` | `true` 时相应入口转到外置规则，优先于同类本地路径。按[外置接入示例](../P005_HC32与外部源码模块接入.md#section-4-5-1)核对 `modules/modules.cmake` |
+| `build.cmake-ext`、`build.kconfig-ext` | 两个独立布尔量，默认 `false` | `true` 时相应入口转到外置规则，优先于同类本地路径。按[外置接入示例](../P008_HC32与外部源码模块接入.md#section-4-5-1)核对 `modules/modules.cmake` |
 | `build.sysbuild-cmake`、`build.sysbuild-kconfig` | 分别为目录字符串和文件路径字符串，省略不额外引入对应的 sysbuild 文件 | 交给组织多个镜像的上层构建，各镜像内的常规入口仍由前两项指定 |
 | `build.sysbuild-cmake-ext`、`build.sysbuild-kconfig-ext` | 各为布尔量，默认 `false` | 对应的 sysbuild 入口改用外置规则 |
 | `build.settings` | 可选映射。一个搜索根也不提供时整段省略 | `process_settings` 只输出认识的根，供后面的查找步骤追加 |
@@ -54,7 +54,7 @@ build:
     board_root: hw
 ```
 
-`process_settings` 遍历下面七个已知键。**键名由 Zephyr 约定，值由目录布局决定。** 每项可省略，每项只填一个路径字符串。给路径加引号仍是字符串。相对路径按 `R / 值` 拼接，绝对路径会让模块依赖本机目录。脚本不会在这里执行 CMake 或展开 `${变量}`、`~`。多个模块可以各交一个同类根，同一工程的多个根也可以从 [CMake 的列表输入](../P007_把新SoC接入已有架构.md#hc32-settings)追加。
+`process_settings` 遍历下面七个已知键。**键名由 Zephyr 约定，值由目录布局决定。** 每项可省略，每项只填一个路径字符串。给路径加引号仍是字符串。相对路径按 `R / 值` 拼接，绝对路径会让模块依赖本机目录。脚本不会在这里执行 CMake 或展开 `${变量}`、`~`。多个模块可以各交一个同类根，同一工程的多个根也可以从 [CMake 的列表输入](../P010_把新SoC接入已有架构.md#hc32-settings)追加。
 
 | `build.settings` 下面的键 | 生成的 CMake 列表 | 若值为 `hw`，后续从哪里找 |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ build:
 | `module_ext_root` | `MODULE_EXT_ROOT` | `R/hw/modules/modules.cmake` 登记的外部模块接入规则 |
 | `sca_root` | `SCA_ROOT` | `R/hw/sca/<工具名>/` 下的静态分析工具集成 |
 
-**反向核对。** 看见 `R/company/boards/厂商/板名/board.yml`，把 `boards/` 连同后面部分去掉，再把开头 `R/` 去掉，剩下 `company`。看见 `R/boards/…` 就填 `.`。只移动板时只改板根。[两份可对照的布局](../P007_把新SoC接入已有架构.md#hc32-settings)展示板、芯片和设备树各自的落点。
+**反向核对。** 看见 `R/company/boards/厂商/板名/board.yml`，把 `boards/` 连同后面部分去掉，再把开头 `R/` 去掉，剩下 `company`。看见 `R/boards/…` 就填 `.`。只移动板时只改板根。[两份可对照的布局](../P010_把新SoC接入已有架构.md#hc32-settings)展示板、芯片和设备树各自的落点。
 
 ## 3. 哪些字段交给构建之外的工具
 

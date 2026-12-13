@@ -82,4 +82,4 @@ ls build/offline/zephyr/reader.elf
 
 这次直接启动了 CMake。应用的 `find_package` 加载 Zephyr 包之后，板枚举和模块发现脚本仍分别读取 `board.yml` 与 `module.yml`；应用照常取得 `CONFIG_BOARD_TARGET`。日后运行 Twister，它才会解释 `tests.yaml`。要辨认一份 YAML 的用途，先查哪个程序打开它。[P002 的文件分工](../P002_从应用到固件的工程分工.md#project-files)
 
-[返回源码包和搜索路径的分工](../P010_树外下游与树内贡献工程.md#offline-zephyr) · [返回专题大纲](../大纲.md)
+[返回源码包和搜索路径的分工](../P013_树外下游与树内贡献工程.md#offline-zephyr) · [返回专题大纲](../大纲.md)

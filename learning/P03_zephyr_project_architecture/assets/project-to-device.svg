@@ -159,7 +159,7 @@
 </g>
 <g id="y"><rect x="2515" y="862.5" width="670" height="158" rx="7" class="node file"/>
 <text x="2532" y="892.5" class="name" text-anchor="start">本地模块的 zephyr/module.yml</text>
-<text x="2532" y="917.5" class="detail" text-anchor="start">本课模板在 labs/p006/components/app_greeting/zephyr/module.yml</text>
+<text x="2532" y="917.5" class="detail" text-anchor="start">P04 例子在 labs/p006/components/app_greeting/zephyr/module.yml</text>
 <text x="2532" y="941.5" class="detail" text-anchor="start">按 R 读取模板或工作副本，其入口指向本模块的 CMakeLists.txt 与 Kconfig</text>
 <text x="2532" y="965.5" class="detail" text-anchor="start">hc32_port 还声明 board_root、soc_root、dts_root 为 .</text>
 <path d="M2515 978.5h670" class="divider"/>
