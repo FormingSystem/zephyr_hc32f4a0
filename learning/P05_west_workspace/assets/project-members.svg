@@ -1,0 +1,184 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="3160" height="1140" viewBox="0 0 3160 1140" role="img" aria-labelledby="title desc">
+<title id="title">west list bus 和 west update bus   ·   同一份清单，两种观察</title>
+<desc id="desc">basic/ 里执行。S 表示 prepare.py 输出的源目录地址。青色是 west/manifest.py 的解析步骤，紫色是内存对象，右侧是命令可观察到的结果。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">west list bus 和 west update bus   ·   同一份清单，两种观察</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">basic/ 里执行。S 表示 prepare.py 输出的源目录地址。青色是 west/manifest.py 的解析步骤，紫色是内存对象，右侧是命令可观察到的结果。</text>
+<path d="M38 112 H3122" stroke="#bfd2dd" stroke-width="2"/>
+<text class="bold" x="257" y="158" text-anchor="middle" style="fill:#365674">命令与入口</text>
+<text class="bold" x="777" y="158" text-anchor="middle" style="fill:#365674">原始字段</text>
+<text class="bold" x="1297" y="158" text-anchor="middle" style="fill:#365674">读取与合并</text>
+<text class="bold" x="1817" y="158" text-anchor="middle" style="fill:#365674">解析结果</text>
+<text class="bold" x="2337" y="158" text-anchor="middle" style="fill:#365674">消费点</text>
+<text class="bold" x="2857" y="158" text-anchor="middle" style="fill:#365674">观察</text>
+<g class="block"><rect x="40" y="467" width="435" height="206" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="514" text-anchor="middle" style="fill:#2261a2">west list bus</text>
+<text class="" x="257" y="546" text-anchor="middle" style="fill:#142e49">west update bus</text>
+<text class="" x="257" y="578" text-anchor="middle" style="fill:#142e49">两者先读取 .west/config</text>
+<text class="" x="257" y="610" text-anchor="middle" style="fill:#142e49">manifest.path = product</text>
+<text class="" x="257" y="642" text-anchor="middle" style="fill:#142e49">manifest.file = west.yml</text>
+</g>
+<path class="wire" d="M475 570 H517 M517 255 V1035" fill="none" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M517 255 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="255" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 411 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="411" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 567 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="567" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 723 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="723" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 879 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="879" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 1035 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="1035" r="4.5" fill="#365674"/>
+<g class="block"><rect x="560" y="200" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="777" y="247" text-anchor="middle" style="fill:#2261a2">remotes[0].name = local</text>
+<text class="" x="777" y="279" text-anchor="middle" style="fill:#142e49">url-base = S</text>
+</g>
+<path class="wire" d="M995 255 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="200" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="247" text-anchor="middle" style="fill:#007364">_load_validated</text>
+<text class="" x="1297" y="279" text-anchor="middle" style="fill:#142e49">url_bases[&quot;local&quot;] = S</text>
+</g>
+<path class="wire" d="M1515 255 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="200" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="247" text-anchor="middle" style="fill:#6047a8">defaults.remote = local</text>
+<text class="" x="1817" y="279" text-anchor="middle" style="fill:#142e49">p.remote_name = local</text>
+</g>
+<path class="wire" d="M2035 255 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="200" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2337" y="247" text-anchor="middle" style="fill:#995200">Project.git</text>
+<text class="" x="2337" y="279" text-anchor="middle" style="fill:#142e49">使用该远端名</text>
+</g>
+<path class="wire" d="M2555 255 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="200" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2857" y="247" text-anchor="middle" style="fill:#296637">git -C libs/bus remote</text>
+<text class="" x="2857" y="279" text-anchor="middle" style="fill:#142e49">local</text>
+</g>
+<g class="block"><rect x="560" y="356" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="777" y="403" text-anchor="middle" style="fill:#2261a2">repo-path = BusCore</text>
+<text class="" x="777" y="435" text-anchor="middle" style="fill:#142e49">继承 defaults.remote</text>
+</g>
+<path class="wire" d="M995 411 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="356" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="403" text-anchor="middle" style="fill:#007364">_load_project</text>
+<text class="" x="1297" y="435" text-anchor="middle" style="fill:#142e49">拼接来源和仓库后缀</text>
+</g>
+<path class="wire" d="M1515 411 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="372" width="435" height="78" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="419" text-anchor="middle" style="fill:#6047a8">p.url = S + &quot;/BusCore&quot;</text>
+</g>
+<path class="wire" d="M2035 411 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="356" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2337" y="403" text-anchor="middle" style="fill:#995200">Update.fetch</text>
+<text class="" x="2337" y="435" text-anchor="middle" style="fill:#142e49">按解析后的 URL 获取</text>
+</g>
+<path class="wire" d="M2555 411 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="356" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2857" y="403" text-anchor="middle" style="fill:#296637">west list bus -f &quot;{url}&quot;</text>
+<text class="" x="2857" y="435" text-anchor="middle" style="fill:#142e49">S/BusCore</text>
+</g>
+<g class="block"><rect x="560" y="512" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="777" y="559" text-anchor="middle" style="fill:#2261a2">projects[0].name = bus</text>
+<text class="" x="777" y="591" text-anchor="middle" style="fill:#142e49">path = libs/bus</text>
+</g>
+<path class="wire" d="M995 567 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="512" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="559" text-anchor="middle" style="fill:#007364">_load_project</text>
+<text class="" x="1297" y="591" text-anchor="middle" style="fill:#142e49">项目名与检出路径分别确定</text>
+</g>
+<path class="wire" d="M1515 567 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="512" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="559" text-anchor="middle" style="fill:#6047a8">p.name = bus</text>
+<text class="" x="1817" y="591" text-anchor="middle" style="fill:#142e49">p.path = libs/bus</text>
+</g>
+<path class="wire" d="M2035 567 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="512" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2337" y="559" text-anchor="middle" style="fill:#995200">p.abspath</text>
+<text class="" x="2337" y="591" text-anchor="middle" style="fill:#142e49">工作区根加相对路径</text>
+</g>
+<path class="wire" d="M2555 567 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="512" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2857" y="559" text-anchor="middle" style="fill:#296637">west list bus -f &quot;{path}&quot;</text>
+<text class="" x="2857" y="591" text-anchor="middle" style="fill:#142e49">libs/bus</text>
+</g>
+<g class="block"><rect x="560" y="668" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="777" y="715" text-anchor="middle" style="fill:#2261a2">defaults.revision = v1</text>
+<text class="" x="777" y="747" text-anchor="middle" style="fill:#142e49">bus 未写 revision</text>
+</g>
+<path class="wire" d="M995 723 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="668" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="715" text-anchor="middle" style="fill:#007364">_load_defaults → _load_project</text>
+<text class="" x="1297" y="747" text-anchor="middle" style="fill:#142e49">取此文件的默认修订</text>
+</g>
+<path class="wire" d="M1515 723 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="684" width="435" height="78" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="731" text-anchor="middle" style="fill:#6047a8">p.revision = v1</text>
+</g>
+<path class="wire" d="M2035 723 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="668" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2337" y="715" text-anchor="middle" style="fill:#995200">Update.set_new_manifest_rev</text>
+<text class="" x="2337" y="747" text-anchor="middle" style="fill:#142e49">确定目标提交并检出</text>
+</g>
+<path class="wire" d="M2555 723 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="652" width="435" height="142" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2857" y="699" text-anchor="middle" style="fill:#296637">git -C libs/bus show</text>
+<text class="" x="2857" y="731" text-anchor="middle" style="fill:#142e49">HEAD:version.txt</text>
+<text class="" x="2857" y="763" text-anchor="middle" style="fill:#142e49">BusCore v1</text>
+</g>
+<g class="block"><rect x="560" y="824" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="777" y="871" text-anchor="middle" style="fill:#2261a2">只补 revision: v2</text>
+<text class="" x="777" y="903" text-anchor="middle" style="fill:#142e49">执行 west list bus</text>
+</g>
+<path class="wire" d="M995 879 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="824" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="871" text-anchor="middle" style="fill:#007364">_load_project</text>
+<text class="" x="1297" y="903" text-anchor="middle" style="fill:#142e49">项目内的值优先</text>
+</g>
+<path class="wire" d="M1515 879 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="840" width="435" height="78" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="887" text-anchor="middle" style="fill:#6047a8">p.revision = v2</text>
+</g>
+<path class="wire" d="M2035 879 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="824" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2337" y="871" text-anchor="middle" style="fill:#995200">List 读取对象</text>
+<text class="" x="2337" y="903" text-anchor="middle" style="fill:#142e49">本次没有 Git 检出</text>
+</g>
+<path class="wire" d="M2555 879 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="824" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2857" y="871" text-anchor="middle" style="fill:#296637">west list bus -f &quot;{revision}&quot;</text>
+<text class="" x="2857" y="903" text-anchor="middle" style="fill:#142e49">v2，工作树仍是 v1</text>
+</g>
+<g class="block"><rect x="560" y="980" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="777" y="1027" text-anchor="middle" style="fill:#2261a2">保留 revision: v2</text>
+<text class="" x="777" y="1059" text-anchor="middle" style="fill:#142e49">执行 west update bus</text>
+</g>
+<path class="wire" d="M995 1035 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="980" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="1027" text-anchor="middle" style="fill:#007364">_load_project</text>
+<text class="" x="1297" y="1059" text-anchor="middle" style="fill:#142e49">再次选中 v2</text>
+</g>
+<path class="wire" d="M1515 1035 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="996" width="435" height="78" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="1043" text-anchor="middle" style="fill:#6047a8">p.revision = v2</text>
+</g>
+<path class="wire" d="M2035 1035 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="980" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2337" y="1027" text-anchor="middle" style="fill:#995200">Update.update</text>
+<text class="" x="2337" y="1059" text-anchor="middle" style="fill:#142e49">更新 manifest-rev 和 HEAD</text>
+</g>
+<path class="wire" d="M2555 1035 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="964" width="435" height="142" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2857" y="1011" text-anchor="middle" style="fill:#296637">git -C libs/bus show</text>
+<text class="" x="2857" y="1043" text-anchor="middle" style="fill:#142e49">HEAD:version.txt</text>
+<text class="" x="2857" y="1075" text-anchor="middle" style="fill:#142e49">BusCore v2</text>
+</g>
+</svg>

@@ -33,7 +33,7 @@ domains: [documentation]
 
 ### P05　west 工作区、项目清单与命令扩展
 
-用本地 Git 仓库验证清单怎样决定项目来源、修订、检出目录、组和导入顺序，再亲手增加一个 west 命令。[P05 正文与实验](P05_west_workspace/大纲.md)
+从工作区和 YAML 清单追到 Python 对象、Git 检出与构建命令，再用团队工程验证版本重建和自定义检查。[P05 正文与实验](P05_west_workspace/大纲.md)
 
 掌握三套机制后，回到 [HC32 外部源码接入](P03_zephyr_project_architecture/P008_HC32与外部源码模块接入.md)和[下游交付](P03_zephyr_project_architecture/P013_树外下游与树内贡献工程.md)，检查同一套工程的来源、配置和编译证据。
 
@@ -70,7 +70,7 @@ domains: [documentation]
 | 你遇到的问题 | 阅读路线 | 完成标志 |
 | --- | --- | --- |
 | 不同项目需要不同 Python 包版本 | [venv 大纲](python/venv/大纲.md) | 两个环境同时运行不同版本，第三个环境可重建 |
-| 多个代码仓库必须使用配套版本 | [P05 正文](P05_west_workspace/大纲.md) · [更多练习](west/大纲.md) | 自建多仓库清单并写一个可运行的新命令 |
+| 多个代码仓库必须使用配套版本 | [P05 正文](P05_west_workspace/大纲.md) | 自建多仓库清单并写一个可运行的新命令 |
 | 新增 C 文件或可复用模块怎样参与编译 | [P03 正文](P03_zephyr_project_architecture/大纲.md) · [更多练习](cmake/大纲.md) | 定位漏实现链接错误，验证模块开关 |
 | VS Code 怎样构建、打断点和单步 | [编辑器与调试大纲](vscode/大纲.md) | 用 GDB 观察变量变化，理解实板调试链路 |
 | 用 Zephyr View 应当打开哪个目录 | [Zephyr View 工程识别](../doc/zephyr-view.md) | 看到三个下游应用，选中 HC32 板并核对其 DTS |
@@ -99,7 +99,6 @@ learning/
   P05_west_workspace/   工作区、清单、导入、版本固定与命令扩展
   download_zephyr/      下载方案参考草稿，版本与命令待进一步核验
   python/venv/          教程、大纲、labs 实验源码
-  west/                教程、大纲、labs 实验源码
   cmake/               源文件、普通库与 Zephyr 模块实验
   vscode/              主机调试工作区与 GDB 命令文件
   zephyr_vscode/       IDE for Zephyr 接入已有工程的图解教程、配置参考与命令附件

@@ -1,0 +1,135 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="3170" height="1060" viewBox="0 0 3170 1060" role="img" aria-labelledby="title desc">
+<title id="title">west build   ·   从命令参数读到构建规则和 ELF</title>
+<desc id="desc">在 Zephyr 源码根执行。上半部分是第一次命令参数的去向。下半部分分别表示生成规则、执行规则和增量检查。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">west build   ·   从命令参数读到构建规则和 ELF</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">在 Zephyr 源码根执行。上半部分是第一次命令参数的去向。下半部分分别表示生成规则、执行规则和增量检查。</text>
+<path d="M38 112 H3132" stroke="#bfd2dd" stroke-width="2"/>
+<text class="bold" x="257" y="158" text-anchor="middle" style="fill:#365674">调用</text>
+<text class="bold" x="777" y="158" text-anchor="middle" style="fill:#365674">输入</text>
+<text class="bold" x="1297" y="158" text-anchor="middle" style="fill:#365674">Build 成员</text>
+<text class="bold" x="1817" y="158" text-anchor="middle" style="fill:#365674">方法与参数</text>
+<text class="bold" x="2337" y="158" text-anchor="middle" style="fill:#365674">阶段</text>
+<text class="bold" x="2857" y="158" text-anchor="middle" style="fill:#365674">观察</text>
+<g class="block"><rect x="40" y="350" width="435" height="238" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="397" text-anchor="middle" style="fill:#2261a2">west -v build</text>
+<text class="" x="257" y="429" text-anchor="middle" style="fill:#142e49">-b mps2/an386</text>
+<text class="" x="257" y="461" text-anchor="middle" style="fill:#142e49">-d build/west-kw</text>
+<text class="" x="257" y="493" text-anchor="middle" style="fill:#142e49">--cmake-only samples/hello_world</text>
+<text class="" x="257" y="525" text-anchor="middle" style="fill:#142e49">-- -DCMAKE_EXPORT_COMPILE_</text>
+<text class="" x="257" y="557" text-anchor="middle" style="fill:#142e49">COMMANDS=ON</text>
+</g>
+<path class="wire" d="M475 469 H517 M517 252 V675" fill="none" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M517 252 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="252" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 393 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="393" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 534 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="534" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 675 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="675" r="4.5" fill="#365674"/>
+<g class="block"><rect x="560" y="213" width="435" height="78" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="777" y="260" text-anchor="middle" style="fill:#2261a2">-b mps2/an386</text>
+</g>
+<path class="wire" d="M995 252 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="213" width="435" height="78" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="260" text-anchor="middle" style="fill:#007364">args.board</text>
+</g>
+<path class="wire" d="M1515 252 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="197" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="244" text-anchor="middle" style="fill:#6047a8">_find_board</text>
+<text class="" x="1817" y="276" text-anchor="middle" style="fill:#142e49">-DBOARD=mps2/an386</text>
+</g>
+<g class="block"><rect x="560" y="354" width="435" height="78" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="777" y="401" text-anchor="middle" style="fill:#2261a2">-d build/west-kw</text>
+</g>
+<path class="wire" d="M995 393 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="354" width="435" height="78" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="401" text-anchor="middle" style="fill:#007364">self.build_dir</text>
+</g>
+<path class="wire" d="M1515 393 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="338" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="385" text-anchor="middle" style="fill:#6047a8">_setup_build_dir</text>
+<text class="" x="1817" y="417" text-anchor="middle" style="fill:#142e49">-B build/west-kw</text>
+</g>
+<g class="block"><rect x="560" y="495" width="435" height="78" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="777" y="542" text-anchor="middle" style="fill:#2261a2">samples/hello_world</text>
+</g>
+<path class="wire" d="M995 534 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="495" width="435" height="78" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="542" text-anchor="middle" style="fill:#007364">self.source_dir</text>
+</g>
+<path class="wire" d="M1515 534 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="479" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="526" text-anchor="middle" style="fill:#6047a8">_find_source_dir</text>
+<text class="" x="1817" y="558" text-anchor="middle" style="fill:#142e49">-S samples/hello_world</text>
+</g>
+<g class="block"><rect x="560" y="636" width="435" height="78" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="777" y="683" text-anchor="middle" style="fill:#2261a2">-- 后的 -D 选项</text>
+</g>
+<path class="wire" d="M995 675 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="636" width="435" height="78" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="683" text-anchor="middle" style="fill:#007364">args.cmake_opts</text>
+</g>
+<path class="wire" d="M1515 675 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="620" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="667" text-anchor="middle" style="fill:#6047a8">_parse_remainder</text>
+<text class="" x="1817" y="699" text-anchor="middle" style="fill:#142e49">导出编译数据库</text>
+</g>
+<path class="wire" d="M2035 252 H2077" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M2035 393 H2077" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M2035 534 H2077" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M2035 675 H2077" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M2077 252 V675" stroke="#365674" stroke-width="3"/><circle cx="2077" cy="469" r="4.5" fill="#365674"/>
+<path class="wire" d="M2077 469 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="398" width="435" height="142" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="2337" y="445" text-anchor="middle" style="fill:#007364">_run_cmake</text>
+<text class="" x="2337" y="477" text-anchor="middle" style="fill:#142e49">调用 CMake 配置和生成</text>
+<text class="" x="2337" y="509" text-anchor="middle" style="fill:#142e49">args.cmake_only 为真时返回</text>
+</g>
+<path class="wire" d="M2555 469 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="398" width="435" height="142" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2857" y="445" text-anchor="middle" style="fill:#995200">build.ninja · CMakeCache.txt</text>
+<text class="" x="2857" y="477" text-anchor="middle" style="fill:#142e49">compile_commands.json</text>
+<text class="" x="2857" y="509" text-anchor="middle" style="fill:#142e49">尚未生成 zephyr.elf</text>
+</g>
+<path d="M40 764 H3130" stroke="#aac3d4" stroke-width="2"/>
+<text class="bold" x="40" y="810" text-anchor="start" style="fill:#335a77">两个后续调用都省略 --cmake-only，继续进入 _run_build</text>
+<g class="block"><rect x="40" y="868" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="915" text-anchor="middle" style="fill:#2261a2">west -v build</text>
+<text class="" x="257" y="947" text-anchor="middle" style="fill:#142e49">-d build/west-kw</text>
+</g>
+<path class="wire" d="M475 923 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="868" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="915" text-anchor="middle" style="fill:#007364">_setup_build_dir</text>
+<text class="" x="777" y="947" text-anchor="middle" style="fill:#142e49">定位上次的构建目录</text>
+</g>
+<path class="wire" d="M995 923 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="868" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1297" y="915" text-anchor="middle" style="fill:#995200">CMakeCache.txt</text>
+<text class="" x="1297" y="947" text-anchor="middle" style="fill:#142e49">板、应用、生成器</text>
+</g>
+<path class="wire" d="M1515 923 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="868" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="915" text-anchor="middle" style="fill:#6047a8">_run_build → run_build</text>
+<text class="" x="1817" y="947" text-anchor="middle" style="fill:#142e49">cmake --build build/west-kw</text>
+</g>
+<path class="wire" d="M2035 923 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="868" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="2337" y="915" text-anchor="middle" style="fill:#007364">Ninja</text>
+<text class="" x="2337" y="947" text-anchor="middle" style="fill:#142e49">检查输入并执行必要命令</text>
+</g>
+<path class="wire" d="M2555 923 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="868" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2857" y="915" text-anchor="middle" style="fill:#296637">首次产生 zephyr/zephyr.elf</text>
+<text class="" x="2857" y="947" text-anchor="middle" style="fill:#142e49">无变化时再次执行无需重编</text>
+</g>
+</svg>

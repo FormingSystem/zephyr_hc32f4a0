@@ -119,8 +119,8 @@ def check_venv(root):
 
 def check_west(root):
     name = "check-" + uuid.uuid4().hex[:10]
-    run(sys.executable, LEARNING / "west" / "labs" / "seed_workspace.py", "--name", name)
-    run(sys.executable, LEARNING / "west" / "labs" / "seed_workspace.py", "--name", name, expected=1)
+    run(sys.executable, LEARNING / "P05_west_workspace" / "labs" / "seed_workspace.py", "--name", name)
+    run(sys.executable, LEARNING / "P05_west_workspace" / "labs" / "seed_workspace.py", "--name", name, expected=1)
     workspace = REPO / "build" / "learning-tools" / "west" / name / "workspace"
     ENV["WEST_CONFIG_SYSTEM"] = str(root / "empty-system.ini")
     ENV["WEST_CONFIG_GLOBAL"] = str(root / "global.ini")
@@ -129,21 +129,21 @@ def check_west(root):
     def west(*args, expected=0):
         return run(sys.executable, "-m", "west", *args, cwd=workspace, expected=expected)
 
-    run(sys.executable, LEARNING / "west/labs/init_workspace.py", "-l", "manifest", cwd=workspace)
-    reader_test = LEARNING / "west/labs/test_workspace.py"
+    run(sys.executable, LEARNING / "P05_west_workspace/labs/init_workspace.py", "-l", "manifest", cwd=workspace)
+    reader_test = LEARNING / "P05_west_workspace/labs/test_workspace.py"
     output = run(sys.executable, reader_test, "--workspace", workspace,
                  "--revision", "v1.0", expected=1)
     assert "An active project is missing" in output, output
     # 完整参考答案也必须保留错误路径：计数不能绕过未克隆检查。
     extension_copy = workspace / "manifest/commands/inventory.py"
-    shutil.copy2(LEARNING / "west/labs/solutions/inventory_count.py", extension_copy)
+    shutil.copy2(LEARNING / "P05_west_workspace/labs/solutions/inventory_count.py", extension_copy)
     assert west("inventory", "--count") == "2"
     assert "An active project is missing" in west(
         "inventory", "--count", "--require-cloned", expected=1)
-    shutil.copy2(LEARNING / "west/labs/templates/commands/inventory.py", extension_copy)
-    run(sys.executable, LEARNING / "west/labs/init_workspace.py", "-l", "manifest", cwd=workspace, expected=1)
+    shutil.copy2(LEARNING / "P05_west_workspace/labs/templates/commands/inventory.py", extension_copy)
+    run(sys.executable, LEARNING / "P05_west_workspace/labs/init_workspace.py", "-l", "manifest", cwd=workspace, expected=1)
     from_source = workspace.parent / "from-source"
-    run(sys.executable, LEARNING / "west/labs/init_workspace.py", "-m", "./workspace/manifest",
+    run(sys.executable, LEARNING / "P05_west_workspace/labs/init_workspace.py", "-m", "./workspace/manifest",
         "--mr", "main", "from-source", cwd=workspace.parent)
     ENV["WEST_CONFIG_LOCAL"] = str(from_source / ".west" / "config")
     run(sys.executable, "-m", "west", "update", cwd=from_source)
@@ -207,7 +207,7 @@ def check_west(root):
     run("git", "clone", workspace / "manifest", replay / "manifest")
     shutil.copy2(frozen_path, replay / "manifest" / "west.yml")
     ENV["WEST_CONFIG_LOCAL"] = str(replay / ".west" / "config")
-    run(sys.executable, LEARNING / "west/labs/init_workspace.py", "-l", "manifest", cwd=replay)
+    run(sys.executable, LEARNING / "P05_west_workspace/labs/init_workspace.py", "-l", "manifest", cwd=replay)
     run(sys.executable, "-m", "west", "update", cwd=replay)
     run(sys.executable, reader_test, "--workspace", replay, "--revision", "v2.0")
     assert run("git", "rev-parse", "HEAD", cwd=replay / "libs" / "arithmetic") == current

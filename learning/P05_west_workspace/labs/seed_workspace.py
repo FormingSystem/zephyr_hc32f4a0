@@ -100,7 +100,7 @@ print(f"2 + 3 = {add(2, 3)}")
     write(root, "revisions.json", json.dumps({"arithmetic_v1": v1, "arithmetic_v2": v2}, indent=2) + "\n")
     print(f"Prepared: {root.relative_to(REPO).as_posix()}")
     print(f"Next (from repository root): cd {manifest.parent.relative_to(REPO).as_posix()}")
-    print("Then: python ../../../../../learning/west/labs/init_workspace.py -l manifest")
+    print("Then: python ../../../../../learning/P05_west_workspace/labs/init_workspace.py -l manifest")
     print("Without an enclosing workspace, plain west init -l manifest also works.")
     print("Then: west update")
     return root

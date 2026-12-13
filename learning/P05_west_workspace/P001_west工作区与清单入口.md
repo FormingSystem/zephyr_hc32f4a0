@@ -40,7 +40,7 @@ domains: [west, git]
 
 准备 Python 3、Git 和已安装 west 的终端。用 `python --version`、`git --version`、`west --version` 分别确认命令可执行。若还没有 west，可以在一个独立 Python 虚拟环境中执行 `python -m pip install west==1.5.0`，这一步需要可用的软件包来源。选一个**位于所有现有 west 工作区之外**的空目录。若 `west topdir` 在那里仍能找到其他工作区，先换目录。如果是 `ZEPHYR_BASE` 引起的回退，换用未设置该变量的终端并激活所需的 Python 环境。已有工作区的 `.west` 应当保留。
 
-将 [prepare.py](labs/prepare.py) 单独保存到空目录中。它用 Git 创建五个有标签的本地源仓库和两份独立的产品清单，使用当前目录生成 `file:///…` 地址。脚本只准备输入，初始化、解析和检出由你接下来运行的 west 命令完成。也可以先打开脚本，查看 `seed` 怎样把文件提交并打上 `v1` 标签。
+把 [prepare.py](labs/prepare.py) 和 [show_manifest.py](labs/show_manifest.py) 保存到同一空目录，两个脚本与生成的 west-lab 平级。前者用 Git 创建五个有标签的本地源仓库和两份独立的产品清单，使用当前目录生成 `file:///…` 地址。脚本只准备输入，初始化、解析和检出由你接下来运行的 west 命令完成。也可以先打开脚本，查看 `seed` 怎样把文件提交并打上 `v1` 标签。
 
 ```text
 # PowerShell、UCRT64 或 Linux，在保存 prepare.py 的空目录执行
@@ -88,6 +88,50 @@ file = west.yml
 
 从 `product` 内再运行 `west topdir`，仍会回到 `W`。原因是 west 从当前目录向上找 `.west`，在这里读本地配置。未命中时还可能沿环境中的 `ZEPHYR_BASE` 回退。因此先查 `west topdir`，不要用终端所在目录猜测工作区。`west config --local` 操作当前工作区的配置。系统级、用户级、工作区级的同名配置通常由后者覆盖前者，查询各层可以分别使用 `--system`、`--global`、`--local`。
 
-打开 `product/west.yml` 后可以读到 `bus`，磁盘上还没有它的工作副本。下一章就从这里开始。
+打开 `product/west.yml` 后可以读到 `bus`，磁盘上还没有它的工作副本。先确认这份清单是怎样定位的。
+
+## 1.5 为什么改了 self.path，清单仍在原处
+
+保留刚才的 `basic/` 工作区。在 `product/west.yml` 的 `manifest:` 下与 `projects:` 平级添加两行。
+
+```yaml
+  self:
+    path: example
+```
+
+```bash
+# basic/。前两条问 west 当前正在读哪里，第三条同时打印文件声明与已解析对象
+west config manifest.path
+west manifest --path
+python ../../show_manifest.py manifest
+```
+
+会看到 `m.yaml_path = 'example'`，同时 `m.repo_path = 'product'`，名叫 `manifest` 的项目仍有 `p.path = 'product'`。练习后撤去这两行，重跑最后一条，只有声明值退回 `None`。
+
+**先后关系决定了这两个值的用途。** 从地址执行 `init -m` 时，工具先取得清单仓库，可用 `self.path` 确定其落点。这里用 `init -l product` 登记已有目录。后续命令必须先由 `.west/config` 找到文件，才能读到里面的 `self`。改文件中的声明不会替你搬迁已登记的仓库。若入口另取名为 `product.yaml`，必须在初始化或 `manifest.file` 中明确指定，工具不会遍历相邻的 YAML 文件。
+
+### 1.5.1 追到 Manifest 与代表清单仓库的那个项目
+
+打开 [show_manifest.py](labs/show_manifest.py)。它先用 west 读工作区，再用 PyYAML 单独显示**最外层文件的字段**，这样可以比较两种结果。后续每章沿用 `m` 表示整个清单，`p` 表示其中一个项目。
+
+```python
+# 在 basic/ 中启动同一环境的 python
+from west.manifest import Manifest
+m = Manifest.from_file()
+p = m.projects[0]
+print(m.relative_path, m.yaml_path, m.repo_path)
+print(type(p).__name__, p.name, p.path)
+```
+
+| 从哪里取 | west 1.5.0 在哪里处理 | 在脚本中看哪里 |
+| --- | --- | --- |
+| 当前目录和 `.west/config` 的 `manifest.path`、`manifest.file` | `Manifest.from_file()` 无参数时寻找工作区，初始化时以配置路径打开文件 | `m.topdir` 是工作区根，`m.repo_path` 是仓库相对路径，`m.relative_path` 包含文件名，`m.abspath` 指向完整文件 |
+| 顶层 `manifest` 与 `version` | `validate()` 对照模式并检查格式版本，`_load_validated()` 取出内层映射，版本也影响组过滤合并 | `m` 是解析结果。查询文件声明要读原文，不能用工具版本或某个项目的修订替代 |
+| `self.path`、`self.userdata` | `_load_self()` 取出声明，顶层 `_load_validated()` 创建 `ManifestProject` | `m.yaml_path`、`m.userdata`。`m.projects[0]` 固定代表清单仓库，`p.userdata` 随之传入 |
+| `projects` 列表 | `_load_projects()` 逐项建立普通 `Project` | `m.projects[1:]` 还可包含导入项目。`m.get_projects(["bus"])[0]` 按标识查找 |
+
+复查顺序是先看 [manifest-schema.yml](https://github.com/zephyrproject-rtos/west/blob/v1.5.0/src/west/manifest-schema.yml) 允许哪些键，再在 [manifest.py](https://github.com/zephyrproject-rtos/west/blob/v1.5.0/src/west/manifest.py) 搜表中的方法名。带下划线的方法用于读这一版源码，自己开发优先使用公开的 `Manifest` 与 `Project` 接口。终端执行 `python -c "import west.manifest as w; print(w.__file__)"` 就能定位当前版本。
+
+对照阅读 [安装west](https://docs.zephyrproject.org/latest/develop/west/install.html)、[工作区](https://docs.zephyrproject.org/latest/develop/west/workspaces.html)、[west的PythonAPI](https://docs.zephyrproject.org/latest/develop/west/west-apis.html)。
 
 [下一章　项目来源与检出路径](P002_项目来源与检出路径.md) · [专题大纲](大纲.md) · [本版清单规范](https://github.com/zephyrproject-rtos/zephyr/blob/25c8f4a23988dd3b2cfb463613622738298c2d6c/doc/develop/west/manifest.rst)

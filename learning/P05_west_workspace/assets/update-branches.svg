@@ -1,0 +1,111 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="2660" height="870" viewBox="0 0 2660 870" role="img" aria-labelledby="title desc">
+<title id="title">west update bus   ·   用两列提交数核对当前分支和清单版本</title>
+<desc id="desc">从 basic/ 执行。v1 的后代 feature 含一个本地提交，v2 是另一条线上增加的提交。计数左侧只在 manifest-rev，右侧只在待比较引用。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">west update bus   ·   用两列提交数核对当前分支和清单版本</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">从 basic/ 执行。v1 的后代 feature 含一个本地提交，v2 是另一条线上增加的提交。计数左侧只在 manifest-rev，右侧只在待比较引用。</text>
+<path d="M38 112 H2622" stroke="#bfd2dd" stroke-width="2"/>
+<text class="bold" x="257" y="158" text-anchor="middle" style="fill:#365674">命令</text>
+<text class="bold" x="777" y="158" text-anchor="middle" style="fill:#365674">project.revision</text>
+<text class="bold" x="1297" y="158" text-anchor="middle" style="fill:#365674">Git 引用</text>
+<text class="bold" x="1817" y="158" text-anchor="middle" style="fill:#365674">策略判定</text>
+<text class="bold" x="2337" y="158" text-anchor="middle" style="fill:#365674">可核对结果</text>
+<g class="block"><rect x="40" y="211" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="258" text-anchor="middle" style="fill:#2261a2">west update</text>
+<text class="" x="257" y="290" text-anchor="middle" style="fill:#142e49">--keep-descendants bus</text>
+</g>
+<path class="wire" d="M475 266 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="211" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="258" text-anchor="middle" style="fill:#007364">v1</text>
+<text class="" x="777" y="290" text-anchor="middle" style="fill:#142e49">当前分支 feature</text>
+</g>
+<path class="wire" d="M995 266 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="227" width="435" height="78" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1297" y="274" text-anchor="middle" style="fill:#995200">manifest-rev → v1</text>
+</g>
+<path class="wire" d="M1515 266 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="211" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="258" text-anchor="middle" style="fill:#6047a8">feature 包含 v1</text>
+<text class="" x="1817" y="290" text-anchor="middle" style="fill:#142e49">保留当前分支</text>
+</g>
+<path class="wire" d="M2035 266 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="211" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="258" text-anchor="middle" style="fill:#296637">HEAD 在 feature</text>
+<text class="" x="2337" y="290" text-anchor="middle" style="fill:#142e49">manifest-rev...HEAD = 0 1</text>
+</g>
+<g class="block"><rect x="40" y="392" width="435" height="78" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="439" text-anchor="middle" style="fill:#2261a2">west update bus</text>
+</g>
+<path class="wire" d="M475 431 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="376" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="423" text-anchor="middle" style="fill:#007364">v1</text>
+<text class="" x="777" y="455" text-anchor="middle" style="fill:#142e49">当前分支 feature</text>
+</g>
+<path class="wire" d="M995 431 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="392" width="435" height="78" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1297" y="439" text-anchor="middle" style="fill:#995200">manifest-rev → v1</text>
+</g>
+<path class="wire" d="M1515 431 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="376" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="423" text-anchor="middle" style="fill:#6047a8">默认分离检出</text>
+<text class="" x="1817" y="455" text-anchor="middle" style="fill:#142e49">feature 引用仍在</text>
+</g>
+<path class="wire" d="M2035 431 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="376" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="423" text-anchor="middle" style="fill:#296637">HEAD 在 v1</text>
+<text class="" x="2337" y="455" text-anchor="middle" style="fill:#142e49">manifest-rev...HEAD = 0 0</text>
+</g>
+<g class="block"><rect x="40" y="541" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="588" text-anchor="middle" style="fill:#2261a2">west update</text>
+<text class="" x="257" y="620" text-anchor="middle" style="fill:#142e49">--keep-descendants bus</text>
+</g>
+<path class="wire" d="M475 596 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="541" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="588" text-anchor="middle" style="fill:#007364">v2</text>
+<text class="" x="777" y="620" text-anchor="middle" style="fill:#142e49">已重新选中 feature</text>
+</g>
+<path class="wire" d="M995 596 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="557" width="435" height="78" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1297" y="604" text-anchor="middle" style="fill:#995200">manifest-rev → v2</text>
+</g>
+<path class="wire" d="M1515 596 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="541" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="588" text-anchor="middle" style="fill:#6047a8">feature 未包含 v2</text>
+<text class="" x="1817" y="620" text-anchor="middle" style="fill:#142e49">分离检出 v2</text>
+</g>
+<path class="wire" d="M2035 596 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="541" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="588" text-anchor="middle" style="fill:#296637">HEAD 在 v2</text>
+<text class="" x="2337" y="620" text-anchor="middle" style="fill:#142e49">manifest-rev...feature = 1 1</text>
+</g>
+<g class="block"><rect x="40" y="722" width="435" height="78" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="769" text-anchor="middle" style="fill:#2261a2">west update --rebase bus</text>
+</g>
+<path class="wire" d="M475 761 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="706" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="753" text-anchor="middle" style="fill:#007364">v2</text>
+<text class="" x="777" y="785" text-anchor="middle" style="fill:#142e49">已重新选中 feature</text>
+</g>
+<path class="wire" d="M995 761 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="722" width="435" height="78" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1297" y="769" text-anchor="middle" style="fill:#995200">manifest-rev → v2</text>
+</g>
+<path class="wire" d="M1515 761 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="706" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="753" text-anchor="middle" style="fill:#6047a8">重放本地提交</text>
+<text class="" x="1817" y="785" text-anchor="middle" style="fill:#142e49">feature 获得新的提交 ID</text>
+</g>
+<path class="wire" d="M2035 761 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="706" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="753" text-anchor="middle" style="fill:#296637">HEAD 在 feature</text>
+<text class="" x="2337" y="785" text-anchor="middle" style="fill:#142e49">manifest-rev...HEAD = 0 1</text>
+</g>
+</svg>

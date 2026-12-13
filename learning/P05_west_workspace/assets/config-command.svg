@@ -1,0 +1,112 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="2660" height="850" viewBox="0 0 2660 850" role="img" aria-labelledby="title desc">
+<title id="title">west 如何选择配置值并展开别名</title>
+<desc id="desc">在 basic/ 隔离全局文件。前两行共享局部键，第三行已删除该键。最后一行从自定义别名走到内置命令。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">west 如何选择配置值并展开别名</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">在 basic/ 隔离全局文件。前两行共享局部键，第三行已删除该键。最后一行从自定义别名走到内置命令。</text>
+<path d="M38 112 H2622" stroke="#bfd2dd" stroke-width="2"/>
+<text class="bold" x="257" y="158" text-anchor="middle" style="fill:#365674">命令</text>
+<text class="bold" x="777" y="158" text-anchor="middle" style="fill:#365674">配置来源</text>
+<text class="bold" x="1297" y="158" text-anchor="middle" style="fill:#365674">工作区设置</text>
+<text class="bold" x="1817" y="158" text-anchor="middle" style="fill:#365674">命令读取</text>
+<text class="bold" x="2337" y="158" text-anchor="middle" style="fill:#365674">结果</text>
+<g class="block"><rect x="40" y="224" width="435" height="78" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="271" text-anchor="middle" style="fill:#2261a2">west config update.fetch</text>
+</g>
+<path class="wire" d="M475 263 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="208" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="777" y="255" text-anchor="middle" style="fill:#995200">example.ini</text>
+<text class="" x="777" y="287" text-anchor="middle" style="fill:#142e49">update.fetch = always</text>
+</g>
+<path class="wire" d="M995 263 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="208" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="255" text-anchor="middle" style="fill:#007364">.west/config</text>
+<text class="" x="1297" y="287" text-anchor="middle" style="fill:#142e49">update.fetch = smart</text>
+</g>
+<path class="wire" d="M1515 263 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="208" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="255" text-anchor="middle" style="fill:#6047a8">Configuration.get</text>
+<text class="" x="1817" y="287" text-anchor="middle" style="fill:#142e49">局部值优先</text>
+</g>
+<path class="wire" d="M2035 263 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="224" width="435" height="78" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="271" text-anchor="middle" style="fill:#296637">smart</text>
+</g>
+<g class="block"><rect x="40" y="371" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="418" text-anchor="middle" style="fill:#2261a2">west -vv update</text>
+<text class="" x="257" y="450" text-anchor="middle" style="fill:#142e49">--fetch=always bus</text>
+</g>
+<path class="wire" d="M475 426 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="371" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="777" y="418" text-anchor="middle" style="fill:#995200">example.ini</text>
+<text class="" x="777" y="450" text-anchor="middle" style="fill:#142e49">update.fetch = always</text>
+</g>
+<path class="wire" d="M995 426 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="371" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="418" text-anchor="middle" style="fill:#007364">.west/config</text>
+<text class="" x="1297" y="450" text-anchor="middle" style="fill:#142e49">update.fetch = smart</text>
+</g>
+<path class="wire" d="M1515 426 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="371" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="418" text-anchor="middle" style="fill:#6047a8">Update.fetch_strategy</text>
+<text class="" x="1817" y="450" text-anchor="middle" style="fill:#142e49">args.fetch_strategy = always</text>
+</g>
+<path class="wire" d="M2035 426 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="371" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="418" text-anchor="middle" style="fill:#296637">self.fs = always</text>
+<text class="" x="2337" y="450" text-anchor="middle" style="fill:#142e49">执行 fetch</text>
+</g>
+<g class="block"><rect x="40" y="550" width="435" height="78" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="597" text-anchor="middle" style="fill:#2261a2">west config update.fetch</text>
+</g>
+<path class="wire" d="M475 589 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="534" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="777" y="581" text-anchor="middle" style="fill:#995200">example.ini</text>
+<text class="" x="777" y="613" text-anchor="middle" style="fill:#142e49">update.fetch = always</text>
+</g>
+<path class="wire" d="M995 589 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="534" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="581" text-anchor="middle" style="fill:#007364">--local -d update.fetch 后</text>
+<text class="" x="1297" y="613" text-anchor="middle" style="fill:#142e49">没有局部设置</text>
+</g>
+<path class="wire" d="M1515 589 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="534" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="581" text-anchor="middle" style="fill:#6047a8">Configuration.get</text>
+<text class="" x="1817" y="613" text-anchor="middle" style="fill:#142e49">回到全局文件</text>
+</g>
+<path class="wire" d="M2035 589 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="550" width="435" height="78" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="597" text-anchor="middle" style="fill:#296637">always</text>
+</g>
+<g class="block"><rect x="40" y="697" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="744" text-anchor="middle" style="fill:#2261a2">west buses</text>
+<text class="" x="257" y="776" text-anchor="middle" style="fill:#142e49">-f &quot;{name} {path}&quot;</text>
+</g>
+<path class="wire" d="M475 752 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="697" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="777" y="744" text-anchor="middle" style="fill:#995200">.west/config</text>
+<text class="" x="777" y="776" text-anchor="middle" style="fill:#142e49">alias.buses = list bus</text>
+</g>
+<path class="wire" d="M995 752 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="697" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="744" text-anchor="middle" style="fill:#007364">WestApp.load_aliases</text>
+<text class="" x="1297" y="776" text-anchor="middle" style="fill:#142e49">登记参数 list bus</text>
+</g>
+<path class="wire" d="M1515 752 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="697" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="744" text-anchor="middle" style="fill:#6047a8">run_command → run_builtin</text>
+<text class="" x="1817" y="776" text-anchor="middle" style="fill:#142e49">list bus -f &quot;{name} {path}&quot;</text>
+</g>
+<path class="wire" d="M2035 752 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="713" width="435" height="78" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="760" text-anchor="middle" style="fill:#296637">bus libs/bus</text>
+</g>
+</svg>
