@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="13185" height="2488" viewBox="0 0 13185 2488">
-<title id="title">问候组件怎样从两个构建入口进入同一份固件</title><desc id="desc">蓝底粗线和 A1–A6 标出 3.3.1 在新目录运行 west build 的开启路径。①–⑤ 展开模块发现。B 是直接调用 CMake 的入口，右端 QEMU 属于后续运行实验。</desc>
+<title id="title">问候组件怎样从两个构建入口进入同一份固件</title><desc id="desc">蓝底粗线和 A1–A6 标出 4.3.1 在新目录运行 west build 的开启路径。①–⑤ 展开模块发现。B 是直接调用 CMake 的入口，右端 QEMU 属于后续运行实验。</desc>
 <defs><marker id="a-data" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#146876"/></marker><marker id="a-call" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#74468b"/></marker><marker id="a-config" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ae4a19"/></marker><marker id="a-feedback" markerWidth="7" markerHeight="7" refX="7" refY="4" viewBox="0 0 8 8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#99592b"/></marker><style>text{font-family:Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#1e3648}.title{font-size:30px;font-weight:700}.intro{font-size:18px}.name{font-size:21px;font-weight:650}.detail{font-size:16px}.pin,.key{font-size:15px}.pin{font-weight:600}.pin.data{fill:#145d69}.pin.call{fill:#74468b}.pin.config{fill:#9a4014}.pin.feedback{fill:#955322}.node{stroke-width:1.7}.file{fill:#f1f6fc;stroke:#7495ae}.tool{fill:#edf7f4;stroke:#458377}.cmd{fill:#f6f2fa;stroke:#9078a7}.result{fill:#f3f7ed;stroke:#7d9461}.reg{fill:#fff4e7;stroke:#a97947}.divider{stroke:#c7d5dc;stroke-width:1}.net{fill:none;stroke-width:2.6;stroke-linejoin:round}.net.data{stroke:#146876}.net.call{stroke:#74468b;stroke-dasharray:8 5}.net.config{stroke:#ae4a19;stroke-width:3}.net.feedback{stroke:#99592b;stroke-dasharray:10 4 2 4}
-/* Pale-blue backing follows the west build in section 3.3.1. The centre stroke retains the port's data, call or configuration meaning. */
+/* Pale-blue backing follows the west build in section 4.3.1. The centre stroke retains the port's data, call or configuration meaning. */
 .route-band{fill:none;stroke:#a5d4fa;stroke-width:11;stroke-linejoin:round;stroke-linecap:round}
 .route-net{stroke-width:3.1}.route-net.config{stroke-width:3.5}
 .route-node>.node{stroke:#30658c;stroke-width:2.6}.stage-node>.node{stroke:#12436a;stroke-width:3.6}
@@ -10,9 +10,9 @@
 </style></defs>
 <rect width="13185" height="2488" fill="white"/>
 <text x="26" y="40" class="title" text-anchor="start">问候组件怎样从两个构建入口进入同一份固件</text>
-<text x="28" y="69" class="intro" text-anchor="start">蓝底粗线和 A1–A6 标出 3.3.1 在新目录运行 west build 的开启路径。①–⑤ 展开模块发现。B 是直接调用 CMake 的入口，右端 QEMU 属于后续运行实验。</text>
+<text x="28" y="69" class="intro" text-anchor="start">蓝底粗线和 A1–A6 标出 4.3.1 在新目录运行 west build 的开启路径。①–⑤ 展开模块发现。B 是直接调用 CMake 的入口，右端 QEMU 属于后续运行实验。</text>
 <path class="net data" d="M28 93h35" marker-end="url(#a-data)"/><text x="73" y="98" class="key" text-anchor="start">数据、文件或参数</text><path class="net call" d="M230 93h35" marker-end="url(#a-call)"/><text x="275" y="98" class="key" text-anchor="start">调用或控制</text><path class="net config" d="M387 93h35" marker-end="url(#a-config)"/><text x="432" y="98" class="key" text-anchor="start">开关求值结果</text>
-<g aria-label="3.3.1 的路径图例"><path class="route-band" d="M670 93h40"/><path class="net data route-net" d="M670 93h40" marker-end="url(#a-data)"/><text x="725" y="98" class="key">3.3.1 本次经过的连线</text><rect x="958" y="82" width="32" height="19" rx="3" fill="#194d74"/><text x="998" y="98" class="key">A1–A6 本次构建的六个定位点</text><rect x="1300" y="82" width="32" height="19" rx="3" fill="white" stroke="#80909c" stroke-dasharray="6 3"/><text x="1340" y="98" class="key">灰色虚边：其他路线、准备或后续操作</text></g>
+<g aria-label="4.3.1 的路径图例"><path class="route-band" d="M670 93h40"/><path class="net data route-net" d="M670 93h40" marker-end="url(#a-data)"/><text x="725" y="98" class="key">4.3.1 本次经过的连线</text><rect x="958" y="82" width="32" height="19" rx="3" fill="#194d74"/><text x="998" y="98" class="key">A1–A6 本次构建的六个定位点</text><rect x="1300" y="82" width="32" height="19" rx="3" fill="white" stroke="#80909c" stroke-dasharray="6 3"/><text x="1340" y="98" class="key">灰色虚边：其他路线、准备或后续操作</text></g>
 <g transform="translate(0 112)">
 <g aria-hidden="true">
 <path class="route-band" d="M335 148.5 H603.3333333333333"/>
@@ -291,7 +291,7 @@
 <g id="ks" class="route-node stage-node"><rect x="8268.57142857143" y="1019.5" width="530" height="250" rx="7" class="node tool"/><path class="stage-cap" d="M8275.57 1019.5h516q7 0 7 7v32h-530V1026.5q0 -7 7 -7Z"/>
 <text x="8285.57142857143" y="1049.5" class="name" text-anchor="start">A4　kconfig.py / Kconfiglib 求值</text>
 <text x="8285.57142857143" y="1074.5" class="detail" text-anchor="start">沿 Kconfig.modules 载入组件的 Kconfig，按片段求最终值</text>
-<text x="8285.57142857143" y="1098.5" class="detail" text-anchor="start">3.3.1 开启版得到 CONFIG_APP_GREETING=y</text>
+<text x="8285.57142857143" y="1098.5" class="detail" text-anchor="start">4.3.1 开启版得到 CONFIG_APP_GREETING=y</text>
 <path d="M8268.57142857143 1111.5h530" class="divider"/>
 <circle cx="8268.57142857143" cy="1127.5" r="3.2" fill="#74468b"/>
 <text x="8279.57142857143" y="1132.5" class="pin call" text-anchor="start">kconfig.cmake 启动脚本</text>
@@ -394,7 +394,7 @@
 </g>
 <g id="elf" class="route-node stage-node"><rect x="11520" y="880" width="740" height="158" rx="7" class="node result"/><path class="stage-cap" d="M11527 880h726q7 0 7 7v32h-740V887q0 -7 7 -7Z"/>
 <text x="11537" y="910" class="name" text-anchor="start">A6　构建交付的固件 zephyr/zephyr.elf</text>
-<text x="11537" y="935" class="detail" text-anchor="start">3.3.1：build/learning-tools/p006/component_hello/zephyr/zephyr.elf</text>
+<text x="11537" y="935" class="detail" text-anchor="start">4.3.1：build/learning-tools/p006/component_hello/zephyr/zephyr.elf</text>
 <text x="11537" y="959" class="detail" text-anchor="start">开启版已链接 app_greeting_message 的调用与实现</text>
 <text x="11537" y="983" class="detail" text-anchor="start">B 路及关闭版分别写入各自构建目录下的 zephyr/zephyr.elf</text>
 <path d="M11520 996h740" class="divider"/>

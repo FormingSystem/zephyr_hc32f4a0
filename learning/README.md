@@ -25,7 +25,7 @@ domains: [documentation]
 
 ### P03　Zephyr 工程架构
 
-从[一次构建的工程布局](P03_zephyr_project_architecture/P001_一次构建的工程布局.md)认识应用、模块、板、SoC 与驱动各自的位置，再用[三个文件建立自己的应用](P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md#first-standalone-app)，随后把普通模块、厂商 HAL、新板和新芯片一件件接进工程体系。准备交付自己的工程时，可以直接比较[独立下游仓库与树内贡献](P03_zephyr_project_architecture/P009_树外下游与树内贡献工程.md)。[P03 工程搭建与文件索引](P03_zephyr_project_architecture/大纲.md)
+从[一次构建的工程布局](P03_zephyr_project_architecture/P001_一次构建的工程布局.md)认识应用、模块、板、SoC 与驱动各自的位置，再用[三个文件建立自己的应用](P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md#first-standalone-app)，接着先验证[普通模块发现](P03_zephyr_project_architecture/P003_自定义源码模块与配置开关.md)，再单独实验[Kconfig 开关](P03_zephyr_project_architecture/P004_Kconfig配置开关与条件编译.md)。随后接入厂商 HAL、新板和新芯片。准备交付自己的工程时，可以直接比较[独立下游仓库与树内贡献](P03_zephyr_project_architecture/P010_树外下游与树内贡献工程.md)。[P03 工程搭建与文件索引](P03_zephyr_project_architecture/大纲.md)
 
 **阅读源码。** 教材里的文件名可以直接打开本仓库 `zephyr/` 下的实现。使用 west 的同级目录布局时，先接好[本地源码阅读入口](../doc/source-baseline.md#reading-source-links)。查接口、板卡和版本说明可用 [Zephyr 官方文档](https://docs.zephyrproject.org/latest/index.html)。
 
@@ -49,12 +49,12 @@ domains: [documentation]
 
 | 你遇到的问题 | 阅读路线 | 完成标志 |
 | --- | --- | --- |
-| 怎样在独立下游仓库或 Zephyr 树内建立应用 | [P03 树外下游与树内贡献工程](P03_zephyr_project_architecture/P009_树外下游与树内贡献工程.md) | 用同一个应用确认所选 Zephyr、板目标和编译源码的实际路径 |
-| 应用与芯片配置怎样接上驱动 | [P03 · 从配置产物追到驱动实例](P03_zephyr_project_architecture/P007_从配置产物追到驱动实例.md) | 用 MPS2 追踪 DTS、Kconfig、CMake、设备实例与寄存器操作 |
+| 怎样在独立下游仓库或 Zephyr 树内建立应用 | [P03 树外下游与树内贡献工程](P03_zephyr_project_architecture/P010_树外下游与树内贡献工程.md) | 用同一个应用确认所选 Zephyr、板目标和编译源码的实际路径 |
+| 应用与芯片配置怎样接上驱动 | [P03 · 从配置产物追到驱动实例](P03_zephyr_project_architecture/P008_从配置产物追到驱动实例.md) | 用 MPS2 追踪 DTS、Kconfig、CMake、设备实例与寄存器操作 |
 | 怎样确认芯片型号及 CMSIS/HAL 下载依据 | [型号与依赖选择](P02_zephyr_make_project/环境与依赖导航.md#chip-selection) | 丝印/BOM/手册对应 board/SoC，区分官方清单依赖与新增移植依赖 |
-| 同一个应用换板后，怎样确认编的是哪块板 | [P03 · 核验不同板目标](P03_zephyr_project_architecture/P008_用同一应用核验不同板目标.md) | 比较构建缓存、最终设备树和固件 |
+| 同一个应用换板后，怎样确认编的是哪块板 | [P03 · 核验不同板目标](P03_zephyr_project_architecture/P009_用同一应用核验不同板目标.md) | 比较构建缓存、最终设备树和固件 |
 | 怎样为已支持的 SoC 新增一块板 | [P03 · 创建树外练习板](P03_zephyr_project_architecture/labs/practice-mps2-board.md) | 从板名登记到用同一个应用生成 ELF |
-| 为什么引入 HC32 DDL，怎样加入工程 | [P03 P004 HC32 与外部源码模块](P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) | 厂商库与适配层分工、下载、模块发现及自建组件实验 |
+| 为什么引入 HC32 DDL，怎样加入工程 | [P03 P005 HC32 与外部源码模块](P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) | 厂商库与适配层分工、下载、模块发现及自建组件实验 |
 | 怎样选芯片、适配 PCB 接线并验证 | [板级配置大纲](board/大纲.md) | 找到 Kconfig/DTS 输入，区分编译、模拟与实板证据 |
 
 ### 配置开发工具与调试环境

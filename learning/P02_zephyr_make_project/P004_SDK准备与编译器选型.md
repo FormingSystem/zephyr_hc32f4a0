@@ -56,7 +56,7 @@ Minimal 自带 `cmake/Zephyr-sdkConfig.cmake`，因此可以被定位；但还�
 
 “多种工具链”指 ARM、RISC-V 等不同目标架构，不是同一个 GCC 的多个版本。`1.0.1` 是 SDK 发行版本，`14.3.0` 是该发行内 GCC 的版本。`Source code (zip/tar.gz)` 则是构建 SDK 的工程源码，不能当成上表的预编译工具包安装。[官方发行表](https://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v1.0.1)
 
-SDK 提供把源码变成目标指令的工具。MPS2 的板描述、芯片支持和驱动在 Zephyr 源码中；CMSIS_6 是下一章按 `west.yml` 清单取得的 ARM 配套源码模块；HC32 的厂商库与适配另在 [P03 P004](../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 准备。因此“SDK 安装成功”和“某块板所需源码已经齐全”是两个判断。工程各部分怎样连接，留到 [P03 第 2 章](../P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md) 展开。
+SDK 提供把源码变成目标指令的工具。MPS2 的板描述、芯片支持和驱动在 Zephyr 源码中；CMSIS_6 是下一章按 `west.yml` 清单取得的 ARM 配套源码模块；HC32 的厂商库与适配另在 [P03 P005](../P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) 准备。因此“SDK 安装成功”和“某块板所需源码已经齐全”是两个判断。工程各部分怎样连接，留到 [P03 第 2 章](../P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md) 展开。
 
 ### 4.1.1 三条路线分别走到哪里
 
@@ -125,7 +125,7 @@ cat SDK_VERSION
 
 ![Windows 设置中的 x64 主机架构](assets/p002-windows-x64.png)
 
-这里检查的是运行编译器的电脑。开发目标 **MPS2 / AN386（Cortex-M4）** 与后续实板 **HC32F4A0（Cortex-M4F）** 都选 `arm-zephyr-eabi`，但不因此改下载 ARM 主机包。HC32 的板与芯片适配在 [P03 P004](../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 准备，SDK 安装不会自动增加芯片支持。
+这里检查的是运行编译器的电脑。开发目标 **MPS2 / AN386（Cortex-M4）** 与后续实板 **HC32F4A0（Cortex-M4F）** 都选 `arm-zephyr-eabi`，但不因此改下载 ARM 主机包。HC32 的板与芯片适配在 [P03 P005](../P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) 准备，SDK 安装不会自动增加芯片支持。
 
 **最后在浏览器中下载所选路线的文件。** 打开 [SDK 1.0.1 发行页](https://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v1.0.1)，先确认页面标题为 `Zephyr SDK 1.0.1`，再向下找到 Downloads。按下表定位行列，点击交叉处的 **x86-64** 链接：
 
@@ -309,7 +309,7 @@ SDK 根决定使用哪一套发行包；板与 SoC 的配置给出目标架构�
 
 CPU 是处理器内核，FPU（Floating-Point Unit，浮点运算单元）是硬件浮点单元。ABI（Application Binary Interface，应用二进制接口）约定编译后如何传递参数和返回值。选择工具包以后，仍须核对这些目标参数。
 
-调用入口在官方源码 `cmake/toolchain/zephyr/target.cmake`，它加载 SDK 的目标规则；参数来源在 `cmake/compiler/gcc/target_arm.cmake`。对于 HC32F4A0 的 Cortex-M4F，需要 ARM 工具链与正确的 CPU/FPU 选择，而非下载一个叫 HC32 的专用 SDK。新增芯片的存储器、时钟、引脚与驱动属于 [P03 P004](../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 的板 / SoC 适配工作。其他架构的映射应看本版 SDK 文件，不能把 ARM 前缀套给 RISC-V。
+调用入口在官方源码 `cmake/toolchain/zephyr/target.cmake`，它加载 SDK 的目标规则；参数来源在 `cmake/compiler/gcc/target_arm.cmake`。对于 HC32F4A0 的 Cortex-M4F，需要 ARM 工具链与正确的 CPU/FPU 选择，而非下载一个叫 HC32 的专用 SDK。新增芯片的存储器、时钟、引脚与驱动属于 [P03 P005](../P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) 的板 / SoC 适配工作。其他架构的映射应看本版 SDK 文件，不能把 ARM 前缀套给 RISC-V。
 
 <a id="standalone-toolchain"></a>
 
@@ -369,7 +369,7 @@ cd /g/zephyr_practice/arm-zephyr-eabi
 
 按主线①或②读到这里，应得到一个含 `sdk_version` 的 SDK 根、能运行的 `arm-zephyr-eabi-gcc`，以及自己选定的 SDK 发现方式。选择③的读者得到的是独立 ARM 根，使用 `cross-compile` 输入。首次阅读还没有执行完整应用配置时，缓存和编译数据库不存在是正常状态；后续在 P007 完成首次构建，再用参考页中的产物核验确认工程确实选用了这套工具。
 
-下一章 [P005](P005_源码依赖与离线准备.md) 从已知芯片与当前架构规则确定 CMSIS-Core 需求，再按清单取得配套版本。[P03 P002 从应用到固件的工程分工](../P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md) 解释官方工程的设备树、配置、驱动和实例如何连接；[P03 P004 HC32 接入](../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 再取得 HC32 DDL 并接入适配模块。源码依赖不放入 SDK/gnu；SDK 安装成功也不会自动生成它们。
+下一章 [P005](P005_源码依赖与离线准备.md) 从已知芯片与当前架构规则确定 CMSIS-Core 需求，再按清单取得配套版本。[P03 P002 从应用到固件的工程分工](../P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md) 解释官方工程的设备树、配置、驱动和实例如何连接；[P03 P005 HC32 接入](../P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) 再取得 HC32 DDL 并接入适配模块。源码依赖不放入 SDK/gnu；SDK 安装成功也不会自动生成它们。
 
 以后补装 SDK 已发布的其他目标工具链，先核对 SDK 的 `sdk_gnu_toolchains` 与同版发行附件；SDK 根和发现机制不变。若是外部 GNU 编译器，按对应原生 variant 的官方接口使用；如果要制作 SDK 自己未发布的架构 / 编译器发行，则属于 sdk-ng 构建和兼容验证工作，不是编辑清单或复制一个 exe 就能完成。本章到此为止，接口体系见 P009，新增板与芯片见 P03 P004。
 

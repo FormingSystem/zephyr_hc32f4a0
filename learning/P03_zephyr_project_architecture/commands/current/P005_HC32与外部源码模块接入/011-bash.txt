@@ -1,0 +1,23 @@
+# P005 5.6.3：HC32 显式 CMSIS、HAL 与适配模块列表
+# 起点为当前终端 ZEPHYR_BASE 指向的 Zephyr 源码根。
+# Windows UCRT64；前提：copy-hc32-port.txt 已建立 hc32_port 副本，匹配HAL、CMSIS_6、SDK与venv已准备。
+(
+set -eu
+cd "$ZEPHYR_BASE"
+source .venv/Scripts/activate
+export ZEPHYR_BASE="$(cygpath -am .)"
+# 沿用文件和修订检查选定的唯一副本，不能按同名目录的先后顺序悄悄换库。
+test -f "${HAL_XHSC_DIR:?请先在本窗口完成 4.3 的文件核验}/zephyr/module.yml"
+HC32_PORT_DIR="$ZEPHYR_BASE/build/learning-tools/p003/hc32_port"
+test -f "$HC32_PORT_DIR/zephyr/module.yml"
+test -f "$HAL_XHSC_DIR/hc32_ddl/hc32f4a0/soc/hc32f4a0.h"
+# -S 选择 hello_world，-B 保存本次缓存，-G Ninja 生成构建规则。BOARD 选择 uyup_rpi_a/hc32f4a0pitb。
+# ZEPHYR_MODULES 完整列出 cmsis_6、HAL 和 hc32_port 三个根，分号列表保持为一个实参。
+# CMAKE_EXPORT_COMPILE_COMMANDS=ON 导出 compile_commands.json，可查 main.c 用的编译器和头文件路径。随后在同一目录执行构建。
+cmake -S samples/hello_world -G Ninja \
+  -B build/learning-tools/p006/hello_world-hc32-manual \
+  -DBOARD=uyup_rpi_a/hc32f4a0pitb \
+  "-DZEPHYR_MODULES=$ZEPHYR_BASE/../modules/hal/cmsis_6;$HAL_XHSC_DIR;$HC32_PORT_DIR" \
+  -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && \
+cmake --build build/learning-tools/p006/hello_world-hc32-manual
+)

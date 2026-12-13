@@ -236,7 +236,7 @@ port=build/learning-tools/p03/my-hc32-port
 
 ### 编译并链接这个模块
 
-接下来要有可用的 Arm 工具链、本例所需的 CMSIS_6 和带 HC32F4A0 DDL 的厂商 HAL。如果还缺少其中之一，分别按 [SDK 准备](../../P02_zephyr_make_project/P004_SDK准备与编译器选型.md)和[HC32 外部依赖接入](../P004_HC32与外部源码模块接入.md)取得。下面从本章的独立构建目录开始。命令用 `ZEPHYR_MODULES` 明确列出这个小实验使用的三个模块，`cygpath -am` 给 Windows 原生 CMake 提供绝对路径，分号分隔同一个 CMake 列表的成员。这里列入的是刚才亲手组装的 `my_hc32_port`。教学原件也登记了同名板和 SoC，同时加载两份会让同一个硬件身份出现两次。稍后要用 `zephyr_modules.txt` 的路径核实选中的是哪一份。
+接下来要有可用的 Arm 工具链、本例所需的 CMSIS_6 和带 HC32F4A0 DDL 的厂商 HAL。如果还缺少其中之一，分别按 [SDK 准备](../../P02_zephyr_make_project/P004_SDK准备与编译器选型.md)和[HC32 外部依赖接入](../P005_HC32与外部源码模块接入.md)取得。下面从本章的独立构建目录开始。命令用 `ZEPHYR_MODULES` 明确列出这个小实验使用的三个模块，`cygpath -am` 给 Windows 原生 CMake 提供绝对路径，分号分隔同一个 CMake 列表的成员。这里列入的是刚才亲手组装的 `my_hc32_port`。教学原件也登记了同名板和 SoC，同时加载两份会让同一个硬件身份出现两次。稍后要用 `zephyr_modules.txt` 的路径核实选中的是哪一份。
 
 ```bash
 # UCRT64；Zephyr SDK 已注册，或当前终端已按 P02 指定 SDK。
@@ -281,6 +281,6 @@ ls -l "$out/zephyr/zephyr.elf"
 - **板上连线。** `zephyr.dts` 的 USART1 节点应同时有 `0x4001cc00`、`status = "okay"` 与 `current-speed = < 0x1c200 >`（十进制 115200）。若地址正确但节点禁用，回查板 DTS 对 `&usart1` 的覆盖。
 - **目标代码。** 编译数据库中的两条源文件记录表明生成规则已包含复位钩子与 UART 驱动。构建命令成功并生成 ELF 才到达链接阶段。若配置和链接均通过，而实板仍无输出，继续在 [P011 的启动与运行验证](../../P02_zephyr_make_project/P011_从固件镜像到启动与运行验证.md) 核对复位入口、时钟和串口信号。
 
-模块记录应指向本节新建的 `my-hc32-port`。编译数据库中的 `reset_hook.S` 与 `uart_hc32.c` 路径也应落在该目录。下一章 [从配置产物追到驱动实例](../P007_从配置产物追到驱动实例.md) 继续从设备树节点查到运行时使用的设备对象。
+模块记录应指向本节新建的 `my-hc32-port`。编译数据库中的 `reset_hook.S` 与 `uart_hc32.c` 路径也应落在该目录。下一章 [从配置产物追到驱动实例](../P008_从配置产物追到驱动实例.md) 继续从设备树节点查到运行时使用的设备对象。
 
-[返回芯片文件分工](../P006_把新SoC接入已有架构.md#soc-port-files) · [返回专题大纲](../大纲.md)
+[返回芯片文件分工](../P007_把新SoC接入已有架构.md#soc-port-files) · [返回专题大纲](../大纲.md)

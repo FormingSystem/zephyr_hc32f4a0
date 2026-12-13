@@ -10,7 +10,7 @@ domains: [zephyr, tools]
 
 # 第5章\_从\_Zephyr\_源码版本选择\_SDK、下载\_ARM\_工具链并完成编译
 
-先按[准备专题 P004 4.1](../P02_zephyr_make_project/reference/CMSIS来源与历史排错.md#section-4-1) 从已知芯片查询当前仓库的 SoC、CPU 和 CMSIS 接入规则，再按 [P004 4.3](../P02_zephyr_make_project/reference/CMSIS来源与历史排错.md#section-4-3) 取得清单锁定的 CMSIS 修订。[P03 P002 从应用到固件的工程分工](../P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md) 用 MPS2 解释树内驱动如何连接芯片与板配置；[P03 P004 HC32 与外部源码模块接入](../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 再解释 HC32 为什么复用独立 DDL、从哪里获取及怎样接入。下文其他模块名称与布局示例不能替代这条实际操作路线。
+先按[准备专题 P004 4.1](../P02_zephyr_make_project/reference/CMSIS来源与历史排错.md#section-4-1) 从已知芯片查询当前仓库的 SoC、CPU 和 CMSIS 接入规则，再按 [P005 4.3](../P02_zephyr_make_project/reference/CMSIS来源与历史排错.md#section-4-3) 取得清单锁定的 CMSIS 修订。[P03 P002 从应用到固件的工程分工](../P03_zephyr_project_architecture/P002_从应用到固件的工程分工.md) 用 MPS2 解释树内驱动如何连接芯片与板配置；[P03 P005 HC32 与外部源码模块接入](../P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) 再解释 HC32 为什么复用独立 DDL、从哪里获取及怎样接入。下文其他模块名称与布局示例不能替代这条实际操作路线。
 
 上一章已经取得 Zephyr 源码和配套模块。现在先用原生 MPS2 目标把 C 程序编译成 ARM 固件，为后续 HC32 适配验证工具环境，读者还需要建立三条联系：**源码版本决定采用哪版 SDK；SDK 发布决定其中的编译器版本；芯片架构决定选用其中哪一套工具链。** 三条联系成立后，还要把路径和板级目标交给构建系统，不能以“下载完了”作为开发环境准备完成的标志。
 

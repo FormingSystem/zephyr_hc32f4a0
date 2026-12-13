@@ -1,14 +1,10 @@
-# P003 3.4.1 在 Windows UCRT64 中构建关闭版。ZEPHYR_BASE 指向 Zephyr 源码根。
-# 沿用开启版的应用、模块和项目 venv，确认 off.conf 与 prj.conf 位于同一应用目录。
-cd "$ZEPHYR_BASE"
+# UCRT64，在 Zephyr 源码根执行。上一级已备齐 modules/hal/cmsis_6 和 module-lab。
 source .venv/Scripts/activate
-export ZEPHYR_BASE="$PWD"
-# -b mps2/an386 和应用目录分别交给 CMake 的 BOARD 与 -S。-d 对应 -B，另存关闭版。
-# west 将 -- 后的三个 -D 转交给 CMake。EXTRA_ZEPHYR_MODULES 仍追加 app_greeting 根。
-# EXTRA_CONF_FILE 相对应用配置目录解析。先读 prj.conf 的 y，再用 off.conf 中的 n 覆盖。
-# CMAKE_EXPORT_COMPILE_COMMANDS=ON 导出编译数据库，核对其中有 main.c，且没有 greeting.c。
-west build -b mps2/an386 ../applications/component_hello \
-  -d build/learning-tools/p006/component_hello-off \
-  -- "-DEXTRA_ZEPHYR_MODULES=$PWD/../components/app_greeting" \
-  -DEXTRA_CONF_FILE=off.conf \
-  -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+export ZEPHYR_BASE="$(cygpath -am .)"
+module="$(cygpath -am ../module-lab/components/app_greeting)"
+cmsis="$(cygpath -am ../modules/hal/cmsis_6)"
+# 完整列表作为一个参数。配置成功后才用相同目录启动 Ninja。
+cmake -S ../module-lab/applications/component_hello \
+  -B build/learning-tools/module-direct -G Ninja -DBOARD=mps2/an386 \
+  "-DZEPHYR_MODULES=$cmsis;$module" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && \
+cmake --build build/learning-tools/module-direct

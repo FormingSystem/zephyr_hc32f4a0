@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4290" height="840" viewBox="0 0 4290 840" role="img" aria-labelledby="title desc">
+<title id="title">工作区保留清单，追加问候库</title><desc id="desc">从命令的实际参数追到应用、板、候选与本次配置结果。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="28" y="52" text-anchor="start" style="fill:#142e49">01   工作区保留清单，追加问候库</text>
+<text class="head" x="780" y="52" text-anchor="start" style="fill:#142e49">02   工具与入口</text>
+<text class="head" x="1540" y="52" text-anchor="start" style="fill:#142e49">03   本次配置读到的输入</text>
+<text class="head" x="2380" y="52" text-anchor="start" style="fill:#142e49">04   发现结果与使用者</text>
+<text class="head" x="3210" y="52" text-anchor="start" style="fill:#142e49">05   构建目录里的证据</text>
+<g class="block"><rect x="30" y="96" width="602" height="622" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="331" y="303" text-anchor="middle" style="fill:#2261a2">west build</text>
+<text class="" x="331" y="335" text-anchor="middle" style="fill:#142e49">../module-lab/applications/component_hello</text>
+<text class="" x="331" y="367" text-anchor="middle" style="fill:#142e49">-d build/learning-tools/module-west</text>
+<text class="" x="331" y="399" text-anchor="middle" style="fill:#142e49">-b mps2/an386</text>
+<text class="" x="331" y="431" text-anchor="middle" style="fill:#142e49">--</text>
+<text class="" x="331" y="463" text-anchor="middle" style="fill:#142e49">&quot;-DEXTRA_ZEPHYR_MODULES=$module&quot;</text>
+<text class="" x="331" y="527" text-anchor="middle" style="fill:#142e49">-DCMAKE_EXPORT_COMPILE_COMMANDS=ON</text>
+</g>
+<g class="block"><rect x="784" y="105" width="540" height="145" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1054" y="153" text-anchor="middle" style="fill:#6047a8">west build → CMake</text>
+<text class="" x="1054" y="185" text-anchor="middle" style="fill:#142e49">-S 定位应用 · -B 选定本次构建目录</text>
+<text class="" x="1054" y="217" text-anchor="middle" style="fill:#142e49">CMakeLists.txt → find_package(Zephyr)</text>
+</g>
+<g class="block"><rect x="784" y="314" width="540" height="114" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1054" y="363" text-anchor="middle" style="fill:#6047a8">BOARD=mps2/an386</text>
+<text class="" x="1054" y="395" text-anchor="middle" style="fill:#142e49">板目标固定，使用已有 AN386 支持</text>
+</g>
+<g class="block"><rect x="784" y="506" width="603" height="185" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="1085" y="574" text-anchor="middle" style="fill:#2261a2">本次使用的绝对路径</text>
+<text class="" x="1085" y="606" text-anchor="middle" style="fill:#142e49">$module → ../module-lab/components/app_greeting</text>
+<text class="" x="1085" y="638" text-anchor="middle" style="fill:#142e49">清单项目已在工作区检出</text>
+</g>
+<path class="wire" d="M632 177 H784" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<text class="label" x="708" y="163" text-anchor="middle" style="fill:#142e49">应用 / 输出</text>
+<path class="wire" d="M632 371 H784" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<text class="label" x="708" y="357" text-anchor="middle" style="fill:#142e49">板目标</text>
+<path class="wire" d="M632 598 H784" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<text class="label" x="708" y="584" text-anchor="middle" style="fill:#142e49">候选</text>
+<g class="block"><rect x="1540" y="105" width="520" height="145" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1800" y="153" text-anchor="middle" style="fill:#6047a8">zephyr_module.cmake → zephyr_module.py</text>
+<text class="" x="1800" y="185" text-anchor="middle" style="fill:#142e49">--extra-modules 追加到工作区项目之后</text>
+<text class="" x="1800" y="217" text-anchor="middle" style="fill:#142e49">parse_modules() 选出待检查的根</text>
+</g>
+<path class="wire" d="M1324 177 H1540" fill="none" stroke="#7650b0" stroke-width="3" stroke-dasharray="10 6" marker-end="url(#a1)"/>
+<text class="label" x="1432" y="161" text-anchor="middle" style="fill:#142e49">启动发现</text>
+<g class="block"><rect x="1540" y="314" width="520" height="114" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1800" y="363" text-anchor="middle" style="fill:#995200">mps2/an386</text>
+<text class="" x="1800" y="395" text-anchor="middle" style="fill:#142e49">板定义、SoC 与内核目标</text>
+</g>
+<path class="wire" d="M1324 371 H1540" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1540" y="506" width="580" height="185" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1830" y="558" text-anchor="middle" style="fill:#007364">process_module(R)</text>
+<text class="" x="1830" y="590" text-anchor="middle" style="fill:#142e49">R = …/components/app_greeting</text>
+<text class="" x="1830" y="622" text-anchor="middle" style="fill:#142e49">探测 R/zephyr/module.yml 与兼容入口</text>
+<text class="" x="1830" y="654" text-anchor="middle" style="fill:#142e49">name = app_greeting    ·    build.cmake = .</text>
+</g>
+<path class="wire" d="M1387 598 H1540" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<text class="label" x="1463" y="583" text-anchor="middle" style="fill:#142e49">问候库根</text>
+<path class="wire" d="M1387 540 H1486 V387 Q1505 371 1486 355 V226 H1540" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2370" y="105" width="590" height="145" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2665" y="153" text-anchor="middle" style="fill:#995200">清单项目根</text>
+<text class="" x="2665" y="185" text-anchor="middle" style="fill:#142e49">提供 CMSIS Core 头文件</text>
+<text class="" x="2665" y="217" text-anchor="middle" style="fill:#142e49">与 AN386 的平台文件一起提供编译输入</text>
+</g>
+<path class="wire" d="M2060 177 H2370" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<text class="label" x="2245" y="162" text-anchor="middle" style="fill:#142e49">基础候选</text>
+<path class="wire" d="M2060 228 H2150 V355 Q2169 371 2150 387 V476 H2100 V506" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2370" y="314" width="590" height="114" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2665" y="363" text-anchor="middle" style="fill:#6047a8">硬件目标与工具链</text>
+<text class="" x="2665" y="395" text-anchor="middle" style="fill:#142e49">平台选择保持不变</text>
+</g>
+<path class="wire" d="M2060 371 H2370" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2370" y="506" width="590" height="185" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2665" y="558" text-anchor="middle" style="fill:#6047a8">zephyr_modules.txt → add_subdirectory()</text>
+<text class="" x="2665" y="590" text-anchor="middle" style="fill:#142e49">模块根和 CMake 入口指向同一目录</text>
+<text class="" x="2665" y="622" text-anchor="middle" style="fill:#142e49">模块脚本登记 src/greeting.c 和 include/</text>
+<text class="" x="2665" y="654" text-anchor="middle" style="fill:#142e49">应用脚本只登记 src/main.c</text>
+</g>
+<path class="wire" d="M2120 600 H2370" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<text class="label" x="2245" y="585" text-anchor="middle" style="fill:#142e49">模块入口</text>
+<g class="block"><rect x="3130" y="105" width="526" height="586" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="3393" y="342" text-anchor="middle" style="fill:#6047a8">CMake 生成规则</text>
+<text class="" x="3393" y="374" text-anchor="middle" style="fill:#142e49">-DCMAKE_EXPORT_COMPILE_COMMANDS</text>
+<text class="" x="3393" y="406" text-anchor="middle" style="fill:#142e49">值为 ON</text>
+<text class="" x="3393" y="438" text-anchor="middle" style="fill:#142e49">build.ninja</text>
+<text class="" x="3393" y="470" text-anchor="middle" style="fill:#142e49">Ninja 编译与链接</text>
+</g>
+<path class="wire" d="M2960 177 H3130" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<path class="wire" d="M2960 371 H3130" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<path class="wire" d="M2960 598 H3130" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="3760" y="105" width="500" height="225" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="4010" y="177" text-anchor="middle" style="fill:#296637">compile_commands.json</text>
+<text class="" x="4010" y="209" text-anchor="middle" style="fill:#142e49">可查 main.c 与 greeting.c</text>
+<text class="" x="4010" y="241" text-anchor="middle" style="fill:#142e49">-I 指向问候库的 include/</text>
+<text class="" x="4010" y="273" text-anchor="middle" style="fill:#142e49">反查实际选中的源文件路径</text>
+</g>
+<g class="block"><rect x="3760" y="457" width="500" height="234" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="4010" y="534" text-anchor="middle" style="fill:#296637">zephyr/zephyr.elf</text>
+<text class="" x="4010" y="566" text-anchor="middle" style="fill:#142e49">zephyr/zephyr.map</text>
+<text class="" x="4010" y="598" text-anchor="middle" style="fill:#142e49">查 app_greeting_message</text>
+<text class="" x="4010" y="630" text-anchor="middle" style="fill:#142e49">可在 QEMU 中运行本次 ELF</text>
+</g>
+<path class="wire" d="M3656 207 H3760" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<path class="wire" d="M3656 573 H3760" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<text class="bold" x="34" y="782" text-anchor="start" style="fill:#142e49">本次输出位置    build/learning-tools/module-west       ·       实线传递参数或文件，虚线表示启动调用。</text>
+</svg>

@@ -1,0 +1,7 @@
+# UCRT64，Zephyr 源码根。独立目录只运行配置，预期失败。
+source .venv/Scripts/activate
+export ZEPHYR_BASE="$(cygpath -am .)"
+west build -b mps2/an386 ../module-lab/applications/component_hello \
+  -d build/learning-tools/module-parent --cmake-only -- \
+  "-DEXTRA_ZEPHYR_MODULES=$(cygpath -am ../module-lab/components)" \
+  -DCMAKE_EXPORT_COMPILE_COMMANDS=ON

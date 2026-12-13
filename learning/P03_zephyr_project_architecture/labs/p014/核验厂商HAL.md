@@ -4,7 +4,7 @@
 
 # 在当前工作区取得 HC32 HAL 并确认实际版本
 
-从 [GitHub 申请与提交记录](../../P004_HC32与外部源码模块接入.md#hal-origin)得到两个输入。仓库是 [zephyrproject-rtos/hal_xhsc](https://github.com/zephyrproject-rtos/hal_xhsc)，配套移植的 HAL 提交为 `a84e04900616f68097d80cda2e89eaa8af3afadd`。这串 ID 属于 HAL 仓库。只准备 AN386 或做[新模块实验](厂商模块接入实验.md)时无需下载它。
+从 [GitHub 申请与提交记录](../../P005_HC32与外部源码模块接入.md#hal-origin)得到两个输入。仓库是 [zephyrproject-rtos/hal_xhsc](https://github.com/zephyrproject-rtos/hal_xhsc)，配套移植的 HAL 提交为 `a84e04900616f68097d80cda2e89eaa8af3afadd`。这串 ID 属于 HAL 仓库。只准备 AN386 或做[新模块实验](厂商模块接入实验.md)时无需下载它。
 
 本页各块在同一个 Windows UCRT64 终端执行。先进入实验用的 Zephyr 源码根，按 [P02 的环境准备](../../../P02_zephyr_make_project/labs/p008/UCRT64首次构建.md)激活项目 venv。已经使用独立归档、没有 west 工作区的读者可直接去第二节。
 
@@ -28,7 +28,7 @@ printf '%s\n' "$active" | grep '^hal_xhsc ' || printf '%s\n' '活动项目中未
 )
 ```
 
-[复制查询命令](../../commands/current/P004_HC32与外部源码模块接入/001-bash.txt)。若任一 `west list` 失败，先处理工作区或导入错误。若项目改过名，按 `west list --all -f '{name} {url}'` 的仓库 URL 反查实际名称。接下来只走符合当前状态的一条路线。
+[复制查询命令](../../commands/current/P005_HC32与外部源码模块接入/001-bash.txt)。若任一 `west list` 失败，先处理工作区或导入错误。若项目改过名，按 `west list --all -f '{name} {url}'` 的仓库 URL 反查实际名称。接下来只走符合当前状态的一条路线。
 
 **两次都找到。** 用 `west list hal_xhsc -f '{url} {revision} {abspath}'` 检查 URL 和版本。若清单固定在本章的 SHA，而且工作区内还没有这份源码，在同一终端运行下面一块。已有检出时跳过更新，直接核对实际 HEAD。
 
@@ -69,7 +69,7 @@ test "$(git -C ../hal_xhsc rev-parse HEAD)" = "$rev"
 
 ![Git 只向新目录检出固定 HAL 修订，再核对版本和器件文件](../../assets/p004-fetch-hal.svg)
 
-[复制首次下载命令](../../commands/current/P004_HC32与外部源码模块接入/002-bash.txt)。没有 Git 时，打开[固定提交的源码树](https://github.com/zephyrproject-rtos/hal_xhsc/tree/a84e04900616f68097d80cda2e89eaa8af3afadd)，选择 **Code → Download ZIP**，或使用[同一提交的 ZIP](https://github.com/zephyrproject-rtos/hal_xhsc/archive/a84e04900616f68097d80cda2e89eaa8af3afadd.zip)。解压后可保留长目录名。选择直接包含 `zephyr` 与 `hc32_ddl` 的目录。保留下载 URL、完整提交号与归档摘要，解压目录名不能单独证明版本。
+[复制首次下载命令](../../commands/current/P005_HC32与外部源码模块接入/002-bash.txt)。没有 Git 时，打开[固定提交的源码树](https://github.com/zephyrproject-rtos/hal_xhsc/tree/a84e04900616f68097d80cda2e89eaa8af3afadd)，选择 **Code → Download ZIP**，或使用[同一提交的 ZIP](https://github.com/zephyrproject-rtos/hal_xhsc/archive/a84e04900616f68097d80cda2e89eaa8af3afadd.zip)。解压后可保留长目录名。选择直接包含 `zephyr` 与 `hc32_ddl` 的目录。保留下载 URL、完整提交号与归档摘要，解压目录名不能单独证明版本。
 
 <a id="section-4-3-1"></a>
 
@@ -93,7 +93,7 @@ test "$(git -C ../hal_xhsc rev-parse HEAD)" = "$rev"
 )
 ```
 
-[复制条件下载命令](../../commands/current/P004_HC32与外部源码模块接入/005-bash.txt)。
+[复制条件下载命令](../../commands/current/P005_HC32与外部源码模块接入/005-bash.txt)。
 
 ## 选定唯一的模块根，核对所需文件和版本
 
@@ -119,7 +119,7 @@ else
 fi
 ```
 
-[复制文件检查命令](../../commands/current/P004_HC32与外部源码模块接入/003-bash.txt)。确认输出包含 `name: hal_xhsc` 和 `cmake: .`。同一窗口继续检查版本。
+[复制文件检查命令](../../commands/current/P005_HC32与外部源码模块接入/003-bash.txt)。确认输出包含 `name: hal_xhsc` 和 `cmake: .`。同一窗口继续检查版本。
 
 ```bash
 # Windows UCRT64，已执行文件检查。Git 副本同时核对来源、提交和本地改动。
@@ -138,6 +138,6 @@ fi
 )
 ```
 
-[复制版本检查命令](../../commands/current/P004_HC32与外部源码模块接入/004-bash.txt)。若 HEAD 不符或 `git status --short` 有输出，先确认差异。不要在已有工作副本上直接改写历史或覆盖文件。没有来源记录的归档只能确认文件布局，不能声称已验证提交。
+[复制版本检查命令](../../commands/current/P005_HC32与外部源码模块接入/004-bash.txt)。若 HEAD 不符或 `git status --short` 有输出，先确认差异。不要在已有工作副本上直接改写历史或覆盖文件。没有来源记录的归档只能确认文件布局，不能声称已验证提交。
 
-[返回 4.4 辨认设备头、启动代码与 DDL](../../P004_HC32与外部源码模块接入.md#section-4-4) · [比较模块发现记录](检查模块发现.md)
+[返回 4.4 辨认设备头、启动代码与 DDL](../../P005_HC32与外部源码模块接入.md#section-4-4) · [比较模块发现记录](检查模块发现.md)

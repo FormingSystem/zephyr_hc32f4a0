@@ -1,0 +1,19 @@
+# P005 5.6.1：复制教材适配为工作副本，不覆盖现有目录
+# 起点为当前终端 ZEPHYR_BASE 指向的 Zephyr 源码根。
+# Windows UCRT64，先核对教材中 hc32_port 的完整路径。
+(
+set -eu
+cd "$ZEPHYR_BASE"
+read -r -p "教材中的 hc32_port 目录（不带引号）> " port_source
+test -n "$port_source"
+HC32_PORT_SOURCE="$(cygpath -au "$port_source")"
+HC32_PORT_WORK='build/learning-tools/p003/hc32_port'
+test -f "$HC32_PORT_SOURCE/zephyr/module.yml"
+if test -e "$HC32_PORT_WORK"; then
+  printf '%s\n' 'hc32_port已存在；先核对现有内容，不覆盖。' >&2
+  exit 1
+fi
+mkdir -p build/learning-tools/p003
+cp -R "$HC32_PORT_SOURCE" "$HC32_PORT_WORK"
+test -f "$HC32_PORT_WORK/boards/uyup/uyup_rpi_a/board.yml"
+)
