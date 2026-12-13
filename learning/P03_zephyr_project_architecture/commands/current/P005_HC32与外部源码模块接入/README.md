@@ -4,7 +4,7 @@
 
 | 操作 | 终端 | 所属讲解 | 内容 |
 | --- | --- | --- | --- |
-| 固定快照 | bash | [5.2.2 核对上游版本](../../../P005_HC32与外部源码模块接入.md#hal-origin) | [完整命令](upstream-manifest.txt) |
+| 固定快照 | bash | [5.2.2 核对上游版本](../../../labs/核对厂商仓库与上游清单.md#hal-origin) | [完整命令](upstream-manifest.txt) |
 | 001 | bash | [5.3_获取并核验持续使用的 HAL 源码](../../../labs/p014/核验厂商HAL.md#section-4-3) | [完整命令](001-bash.txt) |
 | 清单内获取 | bash | [仅有清单项、尚未检出](../../../labs/p014/核验厂商HAL.md#section-4-3) | [完整命令](complete/west-update-hal.txt) |
 | 002 | bash | [5.3_获取并核验持续使用的 HAL 源码](../../../labs/p014/核验厂商HAL.md#section-4-3) | [完整命令](002-bash.txt) |
@@ -14,7 +14,7 @@
 | 006 | bash | [5.5.5_先验证默认发现，再按目标检查额外模块](../../../labs/p014/检查模块发现.md#section-4-5-5) | [完整命令](006-bash.txt) |
 | 007 | bash | [5.5.5_先验证默认发现，再按目标检查额外模块](../../../labs/p014/检查模块发现.md#section-4-5-5) | [完整命令](007-bash.txt) |
 | 新模块 | bash | [厂商库与外置规则](../../../labs/p014/厂商模块接入实验.md#vendor-configure) | [完整命令](vendor-probe.txt) |
-| 008 | bash | [5.6.1_复制适配模块并接入硬件搜索根](../../../P005_HC32与外部源码模块接入.md#section-4-6-1) | [完整命令](008-bash.txt) |
+| 008 | bash | [5.6.1_复制适配模块并接入硬件搜索根](../../../labs/核对HC32适配驱动与厂商源码.md#section-4-6-1) | [完整命令](008-bash.txt) |
 | 009 | bash | [5.6.3_为这块板选择 hello_world 并配置构建](../../../labs/p014/构建HC32问候程序.md#section-4-6-4) | [完整命令](009-bash.txt) |
 | 010 | bash | [5.6.3_为这块板选择 hello_world 并配置构建](../../../labs/p014/构建HC32问候程序.md#section-4-6-4) | [完整命令](010-bash.txt) |
 | 011 | bash | [5.6.3_为这块板选择 hello_world 并配置构建](../../../labs/p014/构建HC32问候程序.md#section-4-6-4) | [完整命令](011-bash.txt) |

@@ -6,11 +6,11 @@ elif test -f ../hal_xhsc-zephyr/zephyr/module.yml; then
   HAL_XHSC_DIR="$ZEPHYR_BASE/../hal_xhsc-zephyr"
 else
   HAL_XHSC_DIR=
-  printf '%s\n' '没有找到现有 HAL：返回 P014 外部 HAL 路线确认真实位置。'
+  printf '%s\n' '没有找到现有 HAL：返回 第 5 章的外部 HAL 路线确认真实位置。'
 fi
 if test -n "$HAL_XHSC_DIR"; then
   printf '本次 HAL 根：%s\n' "$HAL_XHSC_DIR"
   cat "$HAL_XHSC_DIR/zephyr/module.yml"
   test -f "$HAL_XHSC_DIR/hc32_ddl/hc32f4a0/soc/hc32f4a0.h" &&
-    printf '%s\n' 'HC32F4A0 设备头存在；继续核对 P014 的固定修订。'
+    printf '%s\n' 'HC32F4A0 设备头存在；继续核对第 5 章的固定修订。'
 fi

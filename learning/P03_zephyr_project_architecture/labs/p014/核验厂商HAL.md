@@ -4,7 +4,7 @@
 
 # 在当前工作区取得 HC32 HAL 并确认实际版本
 
-从 [GitHub 申请与提交记录](../../P005_HC32与外部源码模块接入.md#hal-origin)得到两个输入。仓库是 [zephyrproject-rtos/hal_xhsc](https://github.com/zephyrproject-rtos/hal_xhsc)，配套移植的 HAL 提交为 `a84e04900616f68097d80cda2e89eaa8af3afadd`。这串 ID 属于 HAL 仓库。只准备 AN386 或做[新模块实验](厂商模块接入实验.md)时无需下载它。
+从 [GitHub 申请与提交记录](../../labs/核对厂商仓库与上游清单.md#hal-origin)得到两个输入。仓库是 [zephyrproject-rtos/hal_xhsc](https://github.com/zephyrproject-rtos/hal_xhsc)，配套移植的 HAL 提交为 `a84e04900616f68097d80cda2e89eaa8af3afadd`。这串 ID 属于 HAL 仓库。只准备 AN386 或做[新模块实验](厂商模块接入实验.md)时无需下载它。
 
 本页各块在同一个 Windows UCRT64 终端执行。先进入实验用的 Zephyr 源码根，按 [P02 的环境准备](../../../P02_zephyr_make_project/labs/p008/UCRT64首次构建.md)激活项目 venv。已经使用独立归档、没有 west 工作区的读者可直接去第二节。
 
