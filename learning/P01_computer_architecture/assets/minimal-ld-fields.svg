@@ -1,0 +1,133 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="3018" height="955" viewBox="0 0 3018 955" role="img" aria-labelledby="title desc">
+<title id="title">arm-none-eabi-gcc -T minimal.ld  ·  链接器怎样给复位代码安排地址</title>
+<desc id="desc">蓝色是脚本输入，青色是 GNU ld 的处理，紫色是生成的段或符号。右端的检查分别使用 ELF 头、段表和符号表。地址只针对这份脚本。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">arm-none-eabi-gcc -T minimal.ld  ·  链接器怎样给复位代码安排地址</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">蓝色是脚本输入，青色是 GNU ld 的处理，紫色是生成的段或符号。右端的检查分别使用 ELF 头、段表和符号表。地址只针对这份脚本。</text>
+<path d="M38 112 H2980" stroke="#bfd2dd" stroke-width="2"/>
+<text class="bold" x="317" y="158" text-anchor="middle" style="fill:#365674">01   本次输入</text>
+<g class="block"><rect x="34" y="454" width="578" height="210" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="323" y="503" text-anchor="middle" style="fill:#2261a2">arm-none-eabi-gcc</text>
+<text class="" x="323" y="535" text-anchor="middle" style="fill:#142e49">-mcpu=cortex-m7 -mthumb</text>
+<text class="" x="323" y="567" text-anchor="middle" style="fill:#142e49">-T minimal.ld startup.S main.c</text>
+<text class="" x="323" y="599" text-anchor="middle" style="fill:#142e49">-Wl,-Map=build/minimal.map</text>
+<text class="" x="323" y="631" text-anchor="middle" style="fill:#142e49">-o build/minimal.elf</text>
+</g>
+<path class="wire" d="M612 559 H649 M649 257 V861" fill="none" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M649 257 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="257" r="4.5" fill="#365674"/>
+<path class="wire" d="M649 408 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="408" r="4.5" fill="#365674"/>
+<path class="wire" d="M649 559 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="559" r="4.5" fill="#365674"/>
+<path class="wire" d="M649 710 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="710" r="4.5" fill="#365674"/>
+<path class="wire" d="M649 861 H686" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="649" cy="861" r="4.5" fill="#365674"/>
+<text class="bold" x="942" y="158" text-anchor="middle" style="fill:#365674">02   minimal.ld 对应语句</text>
+<g class="block"><rect x="686" y="195" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="265" text-anchor="middle" style="fill:#2261a2">ENTRY(Reset_Handler)</text>
+</g>
+<g class="block"><rect x="686" y="346" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="400" text-anchor="middle" style="fill:#2261a2">MEMORY 中的 FLASH (rx)</text>
+<text class="" x="942" y="432" text-anchor="middle" style="fill:#142e49">ORIGIN = 0x08000000，LENGTH = 2M</text>
+</g>
+<g class="block"><rect x="686" y="497" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="551" text-anchor="middle" style="fill:#2261a2">.data 段</text>
+<text class="" x="942" y="583" text-anchor="middle" style="fill:#142e49">&gt; RAM AT&gt; FLASH</text>
+</g>
+<g class="block"><rect x="686" y="648" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="702" text-anchor="middle" style="fill:#2261a2">.bss (NOLOAD) &gt; RAM</text>
+<text class="" x="942" y="734" text-anchor="middle" style="fill:#142e49">边界按 4 字节对齐</text>
+</g>
+<g class="block"><rect x="686" y="799" width="512" height="124" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="942" y="853" text-anchor="middle" style="fill:#2261a2">RAM 起点 0x20000000</text>
+<text class="" x="942" y="885" text-anchor="middle" style="fill:#142e49">LENGTH = 128K，栈预留 4K</text>
+</g>
+<text class="bold" x="1526" y="158" text-anchor="middle" style="fill:#365674">03   GNU ld 处理的对象</text>
+<path class="wire" d="M1198 257 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="195" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="249" text-anchor="middle" style="fill:#007364">从 startup.S 的目标文件</text>
+<text class="" x="1526" y="281" text-anchor="middle" style="fill:#142e49">解析 Reset_Handler</text>
+</g>
+<path class="wire" d="M1198 408 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="346" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="400" text-anchor="middle" style="fill:#007364">定义 Flash 区间</text>
+<text class="" x="1526" y="432" text-anchor="middle" style="fill:#142e49">从起点起有 2 MiB 空间</text>
+</g>
+<path class="wire" d="M1198 559 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="497" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="551" text-anchor="middle" style="fill:#007364">为同一段安排两种地址</text>
+<text class="" x="1526" y="583" text-anchor="middle" style="fill:#142e49">VMA 在 RAM，LMA 在 Flash</text>
+</g>
+<path class="wire" d="M1198 710 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="648" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="702" text-anchor="middle" style="fill:#007364">为零初始化对象保留空间</text>
+<text class="" x="1526" y="734" text-anchor="middle" style="fill:#142e49">镜像中无需加载等量零字节</text>
+</g>
+<path class="wire" d="M1198 861 H1270" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1270" y="799" width="512" height="124" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1526" y="853" text-anchor="middle" style="fill:#007364">区域起点加容量得顶端</text>
+<text class="" x="1526" y="885" text-anchor="middle" style="fill:#142e49">顶端减 4096 得栈下界</text>
+</g>
+<text class="bold" x="2110" y="158" text-anchor="middle" style="fill:#365674">04   确定的地址或符号</text>
+<path class="wire" d="M1782 257 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="195" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="249" text-anchor="middle" style="fill:#6047a8">设置 ELF 入口地址</text>
+<text class="" x="2110" y="281" text-anchor="middle" style="fill:#142e49">复位向量仍由向量表提供</text>
+</g>
+<path class="wire" d="M1782 408 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="346" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="400" text-anchor="middle" style="fill:#6047a8">KEEP 保留 .isr_vector</text>
+<text class="" x="2110" y="432" text-anchor="middle" style="fill:#142e49">向量表从 0x08000000 开始</text>
+</g>
+<path class="wire" d="M1782 559 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="497" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="551" text-anchor="middle" style="fill:#6047a8">__data_start 与 __data_end</text>
+<text class="" x="2110" y="583" text-anchor="middle" style="fill:#142e49">__data_load = LOADADDR(.data)</text>
+</g>
+<path class="wire" d="M1782 710 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="648" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="702" text-anchor="middle" style="fill:#6047a8">__bss_start 到 __bss_end</text>
+<text class="" x="2110" y="734" text-anchor="middle" style="fill:#142e49">启动代码按区间清零</text>
+</g>
+<path class="wire" d="M1782 861 H1854" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1854" y="799" width="512" height="124" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="2110" y="853" text-anchor="middle" style="fill:#6047a8">__stack_top = 0x20020000</text>
+<text class="" x="2110" y="885" text-anchor="middle" style="fill:#142e49">__stack_limit = 0x2001F000</text>
+</g>
+<text class="bold" x="2694" y="158" text-anchor="middle" style="fill:#365674">05   验证位置</text>
+<path class="wire" d="M2366 257 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="195" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2694" y="249" text-anchor="middle" style="fill:#296637">readelf -h 看 Entry point</text>
+<text class="" x="2694" y="281" text-anchor="middle" style="fill:#142e49">objdump -s -j .isr_vector 看表项</text>
+</g>
+<path class="wire" d="M2366 408 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="346" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2694" y="400" text-anchor="middle" style="fill:#296637">objdump -h 核对 .isr_vector</text>
+<text class="" x="2694" y="432" text-anchor="middle" style="fill:#142e49">查看 minimal.map 的区域与输入段</text>
+</g>
+<path class="wire" d="M2366 559 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="497" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2694" y="551" text-anchor="middle" style="fill:#296637">objdump -h 比较 VMA、LMA</text>
+<text class="" x="2694" y="583" text-anchor="middle" style="fill:#142e49">nm -n 查三个复制边界</text>
+</g>
+<path class="wire" d="M2366 710 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="648" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2694" y="702" text-anchor="middle" style="fill:#296637">nm -n 查区间</text>
+<text class="" x="2694" y="734" text-anchor="middle" style="fill:#142e49">objdump -h 查看 ALLOC 和 CONTENTS</text>
+</g>
+<path class="wire" d="M2366 861 H2438" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2438" y="799" width="512" height="124" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2694" y="853" text-anchor="middle" style="fill:#296637">nm -n 查两个符号</text>
+<text class="" x="2694" y="885" text-anchor="middle" style="fill:#142e49">ASSERT 检查 .bss 末端未越界</text>
+</g>
+</svg>
