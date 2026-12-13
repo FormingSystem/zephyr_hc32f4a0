@@ -18,7 +18,25 @@ domains: [zephyr, cmake, devicetree, kconfig]
 
 ![用板搜索根和完整目标定位练习板的 board.yml](assets/practice-board-discovery.svg)
 
-`BOARD_ROOT` 给出查找起点，`BOARD` 给出要匹配的名字。沿 `BOARD_ROOT` 的连线，脚本在 `new-board/boards/` 下搜索 `board.yml`。沿 `BOARD` 的连线，目标 `practice_mps2/an386` 要求声明同时包含下面的板名和芯片名。在已激活项目 Python 环境的 Zephyr 源码根，以 `build/learning-tools/p003/new-board/` 作为自己的板根。先只新建 `boards/others/practice_mps2/board.yml`，内容如下。
+`BOARD_ROOT` 给出查找起点，`BOARD` 给出要匹配的名字。沿 `BOARD_ROOT` 的连线，脚本在 `new-board/boards/` 下搜索 `board.yml`。沿 `BOARD` 的连线，目标 `practice_mps2/an386` 要求声明同时包含下面的板名和芯片名。在已激活项目 Python 环境的 Zephyr 源码根，以 `build/learning-tools/p003/new-board/` 作为自己的板根。
+
+<a id="board-fields"></a>
+
+### 6.1.1 board.yml 的哪一行决定板目标
+
+[板描述的字段约束](../../zephyr/scripts/schemas/board-schema.yaml)区分新增板和扩展板。新建一块板用顶层 `board:` 映射，同一个文件登记多块板用 `boards:` 列表。两种写法选其一。先试着从下一段 YAML 预测 `practice_mps2/an386` 中斜杠两边的来源。
+
+| 新板中的位置 | 类型和可选范围 | 在查询或构建中起什么作用 |
+| --- | --- | --- |
+| `name` | 必填字符串，本例 `practice_mps2` | 板的短名，供 `--board` 和构建目标使用 |
+| `full_name`、`vendor` | 前者必填显示字符串，后者为可选厂商标识字符串 | 展示全名和厂商信息。选择板时仍输入短名 |
+| `socs` | 新板必填对象列表，每项必填字符串 `name` | 引用已登记的 [SoC 名](P007_把新SoC接入已有架构.md#soc-fields)。查询脚本据此生成可用限定符 |
+| `socs[].variants` | 可选对象列表，每项要有 `name`，还能限定 `cpucluster`、嵌套 `variants` | 为同一硬件提供更细的目标选择。扩展已有板时另用 `extend: 原板名` 和顶层 `variants`，每项写 `name` 与 `qualifier`，沿用已有 `socs` |
+| `revision` | 可选映射。`format` 选 `letter`、`number`、`major.minor.patch` 或 `custom` | 前三种分别写单个大写字母、数字字符串或三段版本号，配 `default` 与 `revisions: [{name: "…"}]`。`exact` 是布尔量，默认 `false`。特殊规则用 `custom` 交给板的修订处理逻辑 |
+
+### 6.1.2 让查询脚本读这块板
+
+先只新建 `boards/others/practice_mps2/board.yml`，内容如下。
 
 ```yaml
 board:

@@ -67,7 +67,46 @@ build:
     dts_root: .
 ```
 
-### 三类文件分开交付时，应用怎样分别指出目录
+<a id="hc32-settings"></a>
+
+### 7.2.1 先从目录树反推 build.settings
+
+自己的板放在 `platform/boards/`，芯片放在 `silicon/soc/`，能不能保留这套目录？先找出**包含 `zephyr/` 的模块根 `R`**。打开 `R/zephyr/module.yml` 后，[process_settings()](../../zephyr/scripts/zephyr_module.py) 用 `R` 加上每个字段的值。当前终端、应用目录、`R/zephyr/` 和 west 工作区都不参与这一步的相对路径计算。
+
+下面两列可以互相替换。声明仍在同一个位置，驱动和构建入口保持原样。
+
+```text
+A  原布局                         B  分目录布局
+R/                               R/
+├── zephyr/module.yml            ├── zephyr/module.yml
+├── boards/uyup/…                ├── platform/boards/uyup/…
+├── soc/xhsc/…                   └── silicon/
+└── dts/                             ├── soc/xhsc/…
+    ├── arm/                         └── dts/
+    └── bindings/                        ├── arm/
+                                         └── bindings/
+```
+
+布局 B 的声明如下。`settings` 是映射，里面每一项都是**单个路径字符串**。键名采用 Zephyr 规定的小写拼法，目录名 `platform` 和 `silicon` 可以自己取。若只提供板，保留 `board_root` 即可。若还提供其他能力，查[七种根的完整对照](reference/从模块目录设计module.yml.md#settings)。
+
+```yaml
+name: hc32_port
+build:
+  cmake: .                # 构建脚本仍在 R/CMakeLists.txt
+  kconfig: Kconfig        # 配置定义仍在 R/Kconfig
+  settings:
+    board_root: platform  # 取 boards/ 的父目录
+    soc_root: silicon     # 取 soc/ 的父目录
+    dts_root: silicon     # 取 dts/ 的父目录
+```
+
+![两种布局下每个根的输入、拼接规则、生成记录和实际查找路径](assets/hc32-settings-layouts.svg)
+
+沿图下半部先看板这一行。Python 在构建目录的 `zephyr_settings.txt` 写入 `"BOARD_ROOT":"R/platform"`，实际文件中 `R` 会展开成完整路径。[zephyr_module.cmake](../../zephyr/cmake/modules/zephyr_module.cmake) 用 `list(APPEND ${key} ${value})` 追加到同名列表。板查询再进入 `R/platform/boards/`。填 `platform/boards` 就多拼了一层 `boards/`。填成 `boards_root` 则连这条记录都不会生成。两种错误应从不同位置查起。
+
+**自己改一次布局。** 完成[组装实验](labs/hc32-soc.md)后，在一份独立副本中按 B 移动整棵 `boards`、`soc`、`dts` 子树，改上面三行。沿用实验的配置命令，只把 `port` 换成副本的根、`-B` 换到新目录，保持同一个板目标。先在新目录的 `zephyr_settings.txt` 核对三个根，再从 `zephyr/.config` 查 `CONFIG_SOC="hc32f4a0pitb"`，从 `compile_commands.json` 查 `uart_hc32.c`。两次配置的路径不同，选中的芯片和驱动应相同。不要同时传入两份副本。
+
+### 7.2.2 三类文件分开交付时，应用怎样分别指出目录
 
 上面的模块声明适合整体交付。要是板由产品组维护，芯片和设备树由原厂分别交付，仍然可以把三类搜索根分开给 [root.cmake](../../zephyr/cmake/modules/root.cmake)。下表用同一个 `port` 表示已经算出的 `hc32_port` 绝对路径，拆开后各行换成各自的根。Bash 参数和应用脚本分别使用各自定义的变量。
 
@@ -88,6 +127,16 @@ build:
 ![同一板目标怎样经过硬件发现和 Kconfig 选择 Cortex-M4](assets/hc32-soc-identification.svg)
 
 沿 `soc.yml` 和 `board.yml` 向右，可以核对芯片和板如何按名字相认。沿板与 SoC 的 Kconfig 向右，可以核对内核符号的选择。两条路的输入分别写给 Python 查询脚本和 Kconfig，放错任意一侧，即使还能列出板名，也可能得不到预期的 CPU 配置。
+
+<a id="soc-fields"></a>
+
+### 7.3.1 soc.yml 登记什么，board.yml 又引用什么
+
+[芯片描述的字段约束](../../zephyr/scripts/schemas/soc-schema.yaml)把 `family`、`series`、`socs` 都定义为对象列表。按实际层级选择起点。只有单颗型号可以直接写 `socs: [{name: hc32f4a0pitb}]`。有系列时，放进 `series[].socs`。有族时，族可以直接带 `socs`，也可以像下面这样再分系列。
+
+每个新族、系列、型号和 CPU 簇都用必填字符串 `name` 标识。型号可加 `cpuclusters: [{name: cpu0}, {name: cpu1}]`。顶层 `socs` 的条目还可用 `extend: 既有型号` 给已登记的型号补充簇。顶层 `vendor` 和 `comment` 是可选字符串。下面先看名字如何配对，再看哪个文件把它变成内核配置。
+
+### 7.3.2 从登记的型号追到处理器选择
 
 1. **登记名字。** 在 [soc.yml](../board/labs/hc32_port/soc/xhsc/hc32f4a0/soc.yml) 中写芯片名称。只有一颗独立 SoC 时可用顶层 `socs` 列表。此模块已经建立族和系列，登记内容如下。
 
@@ -117,7 +166,7 @@ config SOC_HC32F4A0PITB
     select CPU_CORTEX_M4
 ```
 
-现在可以先作一个可检验的预测：完整构建配置通过后，`zephyr/.config` 应同时出现 `CONFIG_SOC="hc32f4a0pitb"` 和 `CONFIG_CPU_CORTEX_M4=y`。若手里只有刚才的查询输出，还没有这份文件，先保留这个预测。第 3.6 节会在构建目录里验证它。
+现在可以先作一个可检验的预测：完整构建配置通过后，`zephyr/.config` 应同时出现 `CONFIG_SOC="hc32f4a0pitb"` 和 `CONFIG_CPU_CORTEX_M4=y`。若手里只有刚才的查询输出，还没有这份文件，先保留这个预测。第 7.6 节会在构建目录里验证它。
 
 在上述四步之间传递的是两种不同的信息。查询芯片时，`hwm_v2.cmake` 运行 `scripts/list_hardware.py` 并生成各目录的 Kconfig 入口。求值完成后，构建系统再用 `CONFIG_SOC`、系列或族名定位 SoC 的构建规则，选入芯片的实现文件。因此仅能查到型号，还不能证明其代码已经参与编译。
 
@@ -183,7 +232,7 @@ usart1: serial@4001cc00 {
 
 ### 7.6.1 按构建阶段查验结果
 
-回到第 3.1 节时，手里只有 AN386 的查询结果。现在哪一步能多拿出一份证据？从芯片与板的查询结果开始，再打开同一次配置留下的两个文件，最后看驱动是否出现在编译清单、镜像是否成功链接。下表里的产物均相对于你所选的构建目录。
+回到第 7.1 节时，手里只有 AN386 的查询结果。现在哪一步能多拿出一份证据？从芯片与板的查询结果开始，再打开同一次配置留下的两个文件，最后看驱动是否出现在编译清单、镜像是否成功链接。下表里的产物均相对于你所选的构建目录。
 
 | 构建进行到哪一步 | 在哪里核对 | HC32 例子应看到什么 |
 | --- | --- | --- |
