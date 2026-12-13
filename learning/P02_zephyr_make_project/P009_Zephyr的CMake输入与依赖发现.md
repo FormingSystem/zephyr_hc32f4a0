@@ -98,17 +98,16 @@ P007 用两条命令为同一份 [hello_world 应用](../../zephyr/samples/hello
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    participant W as west build（Python）
+    participant W as west build<br/>（Python）
     participant C as CMake 进程
-    participant P as list_boards.py（Python）
-    W->>C: 启动配置，传入 -DBOARD=mps2/an386
-    Note over C: 直接运行 cmake 时从这里进入
-    C->>C: 执行 boards.cmake，拆出 mps2 和 an386
-    C->>P: execute_process 查询板名 mps2
-    P->>P: 打开 board.yml，读取板名和支持的 SoC
-    P-->>C: 返回板目录与可选目标
-    C->>C: 检查 mps2/an386 是否在列表中
+    participant P as list_boards.py<br/>（Python）
+    W->>C: ① 启动配置，传入<br/>-DBOARD=mps2/an386
+    Note over C: 直接运行 cmake 时<br/>从这里进入
+    C->>C: ② 执行 boards.cmake<br/>拆出 mps2 和 an386
+    C->>P: ③ execute_process<br/>查询板名 mps2
+    P->>P: ④ 打开 board.yml<br/>读取板名和支持的 SoC
+    P-->>C: ⑤ 返回板目录与可选目标
+    C->>C: ⑥ 检查 mps2/an386<br/>是否在列表中
 ```
 
 在 `boards.cmake` 中搜索 `parse_board_components`。它从缓存中的完整目标取出板名 `mps2` 和限定符 `an386`，配置阶段分别用 `BOARD` 和 `BOARD_QUALIFIERS` 保存这两项。

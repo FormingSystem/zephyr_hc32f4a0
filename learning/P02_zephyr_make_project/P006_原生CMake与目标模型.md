@@ -323,12 +323,12 @@ sequenceDiagram
     actor User as 用户
     participant CMake as CMake 进程
     participant FS as 文件系统
-    User->>CMake: cmake -S source -B out
-    CMake->>FS: 读取应用 CMakeLists.txt
+    User->>CMake: cmake -S source<br/>-B out
+    CMake->>FS: 读取应用的<br/>CMakeLists.txt
     Note right of CMake: 执行到<br/>find_package(Name CONFIG)
-    CMake->>FS: 按候选路径查找<br/>NameConfig.cmake 或 name-config.cmake
+    CMake->>FS: 按候选路径查找<br/>NameConfig.cmake<br/>或 name-config.cmake
     FS-->>CMake: 读取找到的包入口文件
-    Note right of CMake: 在当前进程中执行包脚本<br/>包可定义变量、函数、<br/>导入目标等规则
+    Note right of CMake: 在当前进程中<br/>执行包脚本<br/>包可定义变量、函数<br/>和导入目标等规则
     Note right of CMake: 返回应用入口<br/>继续执行后续命令
 ```
 
