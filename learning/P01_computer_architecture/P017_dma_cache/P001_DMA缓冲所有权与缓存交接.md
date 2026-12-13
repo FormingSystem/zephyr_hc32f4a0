@@ -24,13 +24,13 @@ flowchart LR
   CACHE -->|"clean：写回修改"| RAM["DMA可达的RAM<br/>发送缓冲区"]
  end
  RAM --> ORDER["按平台规则<br/>完成维护与同步"]
- ORDER --> START["配置并启动DMA"]
+ ORDER --> START["配置并启动<br/>DMA"]
  subgraph DMAOWN["阶段二<br/>DMA读取<br/>CPU不再修改"]
-  START --> READ["DMA从RAM读取像素"]
+  START --> READ["DMA 从 RAM<br/>读取像素"]
   READ --> DEVICE["交给显示接口"]
   DEVICE --> DONE["核对DMA完成<br/>及所需外设条件"]
  end
- DONE -->|"归还缓冲所有权"| FILL
+ DONE -->|"归还缓冲<br/>所有权"| FILL
  classDef control fill:#f3e8ff,stroke:#9333ea,color:#172b4d
  classDef storage fill:#fff7ed,stroke:#c2410c,color:#172b4d
  classDef default fill:#eff6ff,stroke:#2563eb,color:#172b4d
