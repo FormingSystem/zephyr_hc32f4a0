@@ -74,6 +74,16 @@ zephyr_library_sources_ifdef(CONFIG_UART_CMSDK_APB uart_cmsdk_apb.c)
 - **`ZEPHYR_BASE` 指向 Zephyr 源码根。** 打开这个目录，能看到 `boards/`、`cmake/` 和 `kernel/`。
 - **`Zephyr_DIR` 指向 CMake 包目录。** 从同一源码根往下走到 `share/zephyr-package/cmake/`，其中的 `ZephyrConfig.cmake` 就是包入口。
 
+**应用放到源码树外，哪一步会找不到文件？** `-S` 已经能打开应用时，再检查应用怎样找到包。以下写法从含 `VERSION` 的源码根开始，`src` 表示它的绝对路径，在 UCRT64 可用 `src="$(cygpath -am .)"` 得到。
+
+| 已知条件 | 在哪里交给工具 | 读取者与范围 |
+| --- | --- | --- |
+| 希望同一终端的应用共用源码 | Bash 中 `export ZEPHYR_BASE="$src"`，应用用 `find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})` | `$ENV{…}` 读取进程环境。`unset ZEPHYR_BASE` 只取消此后的环境提示 |
+| 希望一个构建目录明确选包 | 配置参数 `"-DZephyr_DIR=$src/share/zephyr-package/cmake"` | CMake 的包查找器直接定位入口。缓存仍有效时，单改环境提示可能看不出变化 |
+| 脚本已经算出包目录 | 在 `find_package` 前 `set(Zephyr_DIR "${pkg_dir}")`，`pkg_dir` 指向含包文件的目录 | 当前脚本读普通变量。适合源码和应用相对位置固定的产品 |
+
+两个路径各指向一处。`-DZEPHYR_BASE=…` 给的是 CMake 缓存，不能给 `$ENV{ZEPHYR_BASE}` 赋值。需要直接定位包时使用 `Zephyr_DIR`，并在新目录核对最终解析的源码。
+
 打开 [ZephyrConfig.cmake](../../zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake)，在 `include_boilerplate` 中可以直接看到二者如何关联：
 
 ```cmake
@@ -156,7 +166,7 @@ C 源码用的同名宏则由 Kconfig 写入生成的 `autoconf.h`。这解释�
 
 回到开头的 `soc.c`，在同一目录的 `compile_commands.json` 中搜索 `soc/arm/mps2/soc.c`。板和 SoC 的配置确定了子目录，子目录中的 `zephyr_sources(soc.c)` 才让编译器收到这份源文件。[板级选择源码（第 8 行）](../../zephyr/boards/arm/mps2/Kconfig.mps2) · [SoC 选入源码（第 3 行）](../../zephyr/soc/arm/mps2/CMakeLists.txt)
 
-官方板位于默认源码搜索范围内，通常不需要 `BOARD_ROOT`。当 [P03 P004](../P03_zephyr_project_architecture/P004_HC32与外部源码模块接入.md) 创建树外练习板时，`BOARD_ROOT` 才用于增加搜索根；它应指向**下面包含 boards 目录的上层目录**，而不是 `board.yml` 文件。模块的 `build.settings.board_root` 也能提供搜索根，这是前面先发现模块再找板的原因。
+官方板位于默认源码搜索范围内，通常不需要 `BOARD_ROOT`。当 [P03 P005](../P03_zephyr_project_architecture/P005_为已有SoC新增开发板.md) 创建树外练习板时，`BOARD_ROOT` 才用于增加搜索根；它应指向**下面包含 boards 目录的上层目录**，而不是 `board.yml` 文件。模块的 `build.settings.board_root` 也能提供搜索根，这是前面先发现模块再找板的原因。
 
 `SOC_ROOT`、`DTS_ROOT` 分别扩展 SoC 和设备树相关文件的查找范围，各有目录约定。新增驱动、板、SoC 是不同工作，不能只增加 BOARD_ROOT 就声称芯片已完成支持。依据：[BOARD 变量参考](https://docs.zephyrproject.org/latest/build/cmake-ref/variable/BOARD.html)（原件 `doc/build/cmake-ref/variable/BOARD.rst`，第 4 行附近）；[BOARD_ROOT 变量参考](https://docs.zephyrproject.org/latest/build/cmake-ref/variable/BOARD_ROOT.html)（原件 `doc/build/cmake-ref/variable/BOARD_ROOT.rst`，第 4 行附近）；[板选择的说明与实现（第 6 行）](../../zephyr/cmake/modules/boards.cmake)（原件 `cmake/modules/boards.cmake`，第 6 行附近）；[外部项目模块说明](https://docs.zephyrproject.org/latest/develop/modules.html)（原件 `doc/develop/modules.rst`，第 3 行附近）。
 
@@ -168,8 +178,14 @@ C 源码用的同名宏则由 Kconfig 写入生成的 `autoconf.h`。这解释�
 
 在 [cmake/modules/configuration_files.cmake](../../zephyr/cmake/modules/configuration_files.cmake) 中搜索 `if(NOT DEFINED CONF_FILE)`。默认分支用 `NAMES "prj.conf"` 查找应用配置，也会查找与 SoC 和板匹配的片段。需要改变应用输入时，有两种选择：
 
-- `CONF_FILE` 选择这次使用的应用配置文件。
-- `EXTRA_CONF_FILE` 在基础配置之外追加文件。
+假设已在应用配置目录准备好 `prj.conf` 和 `test.conf`。要验证一项临时改动，应保留自动找到的输入。若要验证精确指定的一组文件，则自己给全基础列表。
+
+| 试验目的 | 配置命令参数 | 应用 `find_package` 前的等效单一来源写法 |
+| --- | --- | --- |
+| 只用指定的应用基础片段 | `"-DCONF_FILE=prj.conf;test.conf"` | `set(CONF_FILE prj.conf test.conf)` |
+| 在原有选择后再读一份 | `-DEXTRA_CONF_FILE=test.conf` | `list(APPEND EXTRA_CONF_FILE test.conf)` |
+
+相对文件名从 `APPLICATION_CONFIG_DIR` 解读，通常是应用目录。前者改变应用片段的自动选择，板的默认配置仍参与求值。后者不会替换主文件。这里和下一节的参数都可直接交给 `cmake`，也可放在 `west build` 的 `--` 后。
 
 两者接受的是路径。文件中请求的功能还要与板的默认值和 Kconfig 依赖一起求值。有效结果写入 `zephyr/.config`，C 代码可用的宏写入 `zephyr/include/generated/zephyr/autoconf.h`。
 
@@ -181,7 +197,14 @@ C 源码用的同名宏则由 Kconfig 写入生成的 `autoconf.h`。这解释�
 
 ### 9.1.5 设备树输入怎样成为编译信息
 
-板的 `.dts` 和 SoC 的 `.dtsi` 描述硬件。应用的 overlay 可以覆盖相应节点属性。`DTC_OVERLAY_FILE` 指定应用 overlay 列表；`EXTRA_DTC_OVERLAY_FILE` 追加在基础 overlay 后处理的文件。不显式指定时有默认文件查找规则，不能把“追加”和“完全换掉选择”当成同一种动作。
+要把控制台从 UART0 换成 UART1，改软件开关能改变引脚接线吗？先从板的 `.dts` 和 SoC 的 `.dtsi` 建立设备树，再把应用的修改叠加上去。假设 `uart1.overlay` 已放在应用配置目录，可按下面两种意图交给 [configuration_files.cmake](../../zephyr/cmake/modules/configuration_files.cmake)。
+
+| 要保留什么 | 配置命令参数 | 应用 `find_package` 前的写法 |
+| --- | --- | --- |
+| 保留板描述，自选基础 overlay | `-DDTC_OVERLAY_FILE=uart1.overlay` | `set(DTC_OVERLAY_FILE uart1.overlay)` |
+| 还要保留自动选中的应用 overlay | `-DEXTRA_DTC_OVERLAY_FILE=uart1.overlay` | `list(APPEND EXTRA_DTC_OVERLAY_FILE uart1.overlay)` |
+
+两项都可以按应用顺序列多个文件，命令行用带引号的分号列表。[dts.cmake](../../zephyr/cmake/modules/dts.cmake) 先用基础列表，再用追加列表。同一属性被重新赋值时，后面的值生效。两节的 `EXTRA_` 文件列表使用 `MERGE REVERSE`，普通单镜像且无 snippets 时按应用当前值、环境、缓存的顺序合并，去重保留最后出现的位置。它与稍后模块根的合并顺序不同。
 
 沿 AN386 的控制台看这次配置。板文件 `mps2_an386.dts` 包含 `mps2_base.dtsi`。后者把控制台指向 `uart0`，在这个节点写入设备类型 `compatible = "arm,cmsdk-uart"` 和寄存器范围 `reg = <0x40004000 0x1000>`。地址来自这份板的硬件描述。另一份文件 `dts/bindings/serial/arm,cmsdk-uart.yaml` 声明此类 UART 的 `reg` 属性必须存在。这样的文件叫设备树绑定（binding），用来规定工具怎样解释和检查这一类节点。[MPS2 的 UART 节点](../../zephyr/boards/arm/mps2/mps2_base.dtsi) · [CMSDK UART 绑定](../../zephyr/dts/bindings/serial/arm,cmsdk-uart.yaml)
 
@@ -294,7 +317,7 @@ prefix="$ZEPHYR_SDK_INSTALL_DIR/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-"
 
 完整 GNU SDK 带 SDK 的 CMake 接入层和多个目标工具链；Minimal SDK 仍带 SDK 接入层，但需要另装目标组件。Minimal 补齐 ARM 组件后，两者都作为 SDK 被发现，**工程接口没有另起一套 Minimal 体系**。
 
-UCRT64 中的 `/g/zephyr_practice/arm-zephyr-eabi` 是本机独立 ARM 工具组件目录。单组件可以只有 bin、库和目标头文件，没有 SDK 的包配置。选择直接使用它时，走 Zephyr 源码已提供的 `cross-compile` 接口，给 `CROSS_COMPILE` 提供共同前缀；不是在该目录手建一个 SDK CMake 包。
+如果手里只有独立的 ARM 工具组件，先看解压目录里有没有 SDK 的包入口。单组件可以只有 bin、库和目标头文件，没有 SDK 的包配置。选择直接使用它时，走 Zephyr 源码已提供的 `cross-compile` 接口，给 `CROSS_COMPILE` 提供共同前缀；不是在该目录手建一个 SDK CMake 包。
 
 | 场景 | 读者需要表达什么 | 为什么 |
 | --- | --- | --- |
@@ -303,7 +326,19 @@ UCRT64 中的 `/g/zephyr_practice/arm-zephyr-eabi` 是本机独立 ARM 工具组
 | 独立 GNU 工具组件 | `cross-compile` 配合 `CROSS_COMPILE` | 告诉已有 GNU 规则如何定位程序 |
 | 维护尚无接入规则的新工具链 | 自定义类型与 `TOOLCHAIN_ROOT`，并实现所需规则 | 这是扩展构建系统，不是普通 SDK 安装 |
 
-`CROSS_COMPILE` 的值由程序目录加共同文件名前缀组成，包含末尾横线，例如 Windows CMake 接收到的 `G:/zephyr_practice/arm-zephyr-eabi/bin/arm-zephyr-eabi-`。它不是仅到 bin 的目录，也不是 gcc.exe 的完整文件名。目标库还须匹配，必要时根据该路线文档设置 `SYSROOT_DIR`；程序可运行并不等于目标库齐全。具体包准备见 [P004 工具链安装](P004_SDK准备与编译器选型.md)，完整构建见 [AN386 基准实验的独立工具链分支](../P03_zephyr_project_architecture/labs/p015/构建AN386基准.md#standalone-toolchain)。依据：[独立 GNU 接入说明](https://docs.zephyrproject.org/latest/develop/toolchains/other_x_compilers.html)（原件 `doc/develop/toolchains/other_x_compilers.rst`，第 3 行附近）；[树外工具链设计说明](https://docs.zephyrproject.org/latest/develop/toolchains/custom_cmake.html)（原件 `doc/develop/toolchains/custom_cmake.rst`，第 3 行附近）；[SDK 文档](https://docs.zephyrproject.org/latest/develop/toolchains/zephyr_sdk.html)（原件 `doc/develop/toolchains/zephyr_sdk.rst`，第 3 行附近）。
+#### 换一台机器编译，哪些选择值得写进工程
+
+同样是 AN386，在另一台机器上通常要改的是工具位置。保留应用通用性时，先让已注册 SDK 自动被发现。若需固定一套工具，把机器路径交给终端或新构建目录。下表的 `sdk` 与 `prefix` 分别表示已经确定的 SDK 绝对路径和交叉工具完整前缀。两列赋值方式按需任选。
+
+| 哪一步要改变 | 只给当前构建目录 | 在 Bash 里让随后启动的配置共用 |
+| --- | --- | --- |
+| [查找 SDK 包](../../zephyr/cmake/modules/FindZephyr-sdk.cmake) | `"-DZEPHYR_SDK_INSTALL_DIR=$sdk"` | `export ZEPHYR_SDK_INSTALL_DIR="$sdk"` |
+| 选择已有工具链接入规则 | `-DZEPHYR_TOOLCHAIN_VARIANT=cross-compile` | `export ZEPHYR_TOOLCHAIN_VARIANT=cross-compile` |
+| [让独立 GNU 规则找到工具](../../zephyr/cmake/toolchain/cross-compile/generic.cmake) | `"-DCROSS_COMPILE=$prefix"` | `export CROSS_COMPILE="$prefix"` |
+
+三个选择都不靠追加多个值来切换。后两行配套使用。产品确实需要固定接入方式时，可在应用的 `find_package` 前写 `set(ZEPHYR_TOOLCHAIN_VARIANT cross-compile)`，让使用者提供工具前缀。回到 SDK 时撤掉应用中的固定选择，用 `unset ZEPHYR_TOOLCHAIN_VARIANT CROSS_COMPILE ZEPHYR_SDK_INSTALL_DIR` 清除本终端的相应提示，并在新目录重新配置。
+
+`CROSS_COMPILE` 的值由程序目录加共同文件名前缀组成，包含末尾横线，例如工具根目录下的 `bin/arm-zephyr-eabi-`。它不是仅到 bin 的目录，也不是 gcc.exe 的完整文件名。目标库还须匹配，必要时根据该路线文档设置 `SYSROOT_DIR`；程序可运行并不等于目标库齐全。具体包准备见 [P004 工具链安装](P004_SDK准备与编译器选型.md)，完整构建见 [AN386 基准实验的独立工具链分支](../P03_zephyr_project_architecture/labs/p015/构建AN386基准.md#standalone-toolchain)。依据：[独立 GNU 接入说明](https://docs.zephyrproject.org/latest/develop/toolchains/other_x_compilers.html)（原件 `doc/develop/toolchains/other_x_compilers.rst`，第 3 行附近）；[树外工具链设计说明](https://docs.zephyrproject.org/latest/develop/toolchains/custom_cmake.html)（原件 `doc/develop/toolchains/custom_cmake.rst`，第 3 行附近）；[SDK 文档](https://docs.zephyrproject.org/latest/develop/toolchains/zephyr_sdk.html)（原件 `doc/develop/toolchains/zephyr_sdk.rst`，第 3 行附近）。
 
 `ZEPHYR_SDK_INSTALL_DIR` 也可以指向包含多套 SDK 的父目录，由包发现选择兼容版本。因此该输入是 SDK 搜索位置，不能仅凭写了它就认定只会选中某个版本。希望固定一套时，使用新构建目录并指向该套 SDK 的根，随后核对配置日志、`Zephyr-sdk_DIR` 和编译器路径；它不会清除已有包缓存。
 
@@ -330,7 +365,18 @@ west 清单告诉 west 去哪里、按哪个修订取得项目。下载到磁盘
 
 本例中，`west.yml` 的 `cmsis_6` 项目提供外部 CMSIS Core；`boards/arm/mps2`、`soc/arm/mps2`、`drivers/serial/uart_cmsdk_apb.c` 已在 Zephyr 主仓库里，不对应三个必须另外下载的 west 项目。将它们一起叫“包”会掩盖各自位置：查板看硬件目录，查可下载项目看 manifest，查实际使用看配置和编译规则。
 
-已在官方清单中的 CMSIS 先按 P005 交给 west 下载。清单之外的新增 HAL，可通过 `EXTRA_ZEPHYR_MODULES` 给**这次 CMake 配置**追加模块根。该变量接受以分号分隔的路径列表，指模块根，不是 module.yml 文件。`ZEPHYR_MODULES` 则可以显式取代默认基础候选列表，容易漏掉 CMSIS 等原依赖；单加一个 HAL 时通常使用追加接口。同名模块同时来自 west 和追加列表时，追加列表中的模块优先。依据：[外部项目模块说明](https://docs.zephyrproject.org/latest/develop/modules.html)（原件 `doc/develop/modules.rst`，第 3 行附近）；[模块输入与发现脚本调用（第 34 行）](../../zephyr/cmake/modules/zephyr_module.cmake)（原件 `cmake/modules/zephyr_module.cmake`，第 34 行附近）；[候选项目解析实现（第 627 行）](../../zephyr/scripts/zephyr_module.py)（原件 `scripts/zephyr_module.py`，第 627 行附近）。
+#### 已有 CMSIS，再加一个 HAL 会不会把它挤掉
+
+看发现脚本收到哪一批目录。假设 `cmsis` 和 `hal` 分别存放两个有效模块根的绝对路径。清单能提供 CMSIS 时，只把新 HAL 放到追加列表。若自己接管了基础列表，则需要自己保证 CMSIS 在里面。
+
+| 候选来源 | 配置时的一个参数 | 应用在 `find_package` 前的写法 |
+| --- | --- | --- |
+| 清单给 CMSIS，应用另加 HAL | `"-DEXTRA_ZEPHYR_MODULES=$hal"` | `list(APPEND EXTRA_ZEPHYR_MODULES "${hal}")` |
+| 调用者列出全部依赖 | `"-DZEPHYR_MODULES=$cmsis;$hal"` | `set(ZEPHYR_MODULES "${cmsis}" "${hal}")` |
+
+这里的 Bash 变量与 CMake 变量要分别在各自脚本中赋值。两种输入也可以配合使用。普通单镜像且无 snippets 时，[zephyr_get()](../../zephyr/cmake/modules/extensions.cmake) 对基础列表按缓存、环境、当前值择一，对追加列表按同一顺序合并去重。后处理的同名模块优先。脚本读取缓存时，同名 `-D` 的后一次赋值已覆盖前一次。用 [P03 的问候组件](../P03_zephyr_project_architecture/P003_自定义源码模块与配置开关.md#section-3-1-2) 可以实测两种列表怎样组合。
+
+依据：[外部项目模块说明](https://docs.zephyrproject.org/latest/develop/modules.html)（原件 `doc/develop/modules.rst`，第 3 行附近）；[模块输入与发现脚本调用（第 34 行）](../../zephyr/cmake/modules/zephyr_module.cmake)（原件 `cmake/modules/zephyr_module.cmake`，第 34 行附近）；[候选项目解析实现（第 627 行）](../../zephyr/scripts/zephyr_module.py)（原件 `scripts/zephyr_module.py`，第 627 行附近）。
 
 <a id="section-9-3-2"></a>
 

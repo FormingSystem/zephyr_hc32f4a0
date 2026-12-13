@@ -24,6 +24,18 @@ domains: [zephyr, cmake, tools]
 
 本例启用了编译数据库导出。在同一目录修改 `prj.conf` 后，可从 Ninja 的重新生成命令追到新的 `.config`。只改已经入选的 `main.c` 时，先看该目标的编译与链接命令。
 
+### 上次加的参数，这次没写，为什么还在
+
+假设为了检查编译命令，上次传了 `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`。这次只运行 `cmake --build`，构建后端沿用原规则。即使重新配置，CMake 也会先载入这个目录的缓存。先决定想改变哪一层，再选操作。
+
+| 想得到的结果 | 在相同的 `-B` 目录重新配置时怎么做 | 仍要检查什么 |
+| --- | --- | --- |
+| 明确关闭这项功能 | `-DCMAKE_EXPORT_COMPILE_COMMANDS=OFF` | 应用是否用普通变量另给了值 |
+| 交回默认规则决定 | `-UCMAKE_EXPORT_COMPILE_COMMANDS` | 环境或脚本能重新建立缓存项，旧 JSON 也可能还在 |
+| 让另一份构建保留原选择 | 给第二份构建换 `-B`，用 west 则换 `-d` | 旧目录原封不动，新目录仍会读环境与工程脚本 |
+
+用 west 时，前两行的参数放在 `--` 后。`-D名称=` 会留下一个已定义的空值，`-U名称` 才删除匹配的缓存项。例如 Zephyr 判断 `NOT DEFINED CONF_FILE` 后才自动找主配置文件，想恢复自动选择，应移除显式设置。查看缓存时，`cmake -N -LAH` 只列出公开条目，必要时在 `CMakeCache.txt` 查 `INTERNAL` 项。[本章配套的设置与恢复实验](reference/CMake缓存的设置与恢复实验.md)
+
 沿图中的硬件描述打开 `zephyr/zephyr.dts`，搜索 `zephyr,console = &uart0;`，再找 `uart0: uart@40004000`。<span style="color:var(--typora-code-color-18794e, #18794e)">这两处把本次控制台连到了一个具体硬件地址</span>。
 
 再看软件配置，在 `zephyr/.config` 可读到 `CONFIG_UART_CMSDK_APB=y`。P009 里的串口库规则读这个开关，把驱动加入编译任务。

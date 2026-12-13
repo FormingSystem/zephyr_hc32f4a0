@@ -342,7 +342,19 @@ sequenceDiagram
 
 ## 6.5 变量、缓存与目标属性各管什么
 
-`set(name value)` 通常建立当前作用域的普通变量。`-Dname=value` 向所选构建目录的缓存传值，下一次配置可能继续读取它；`set(... CACHE ...)` 和 `option(...)` 也可以声明缓存项。目标属性属于指定目标，影响该目标的构建或使用要求。三个对象需要各自的读取者，不能把“传了 -D”理解为对所有编译器自动添加同名宏。
+<a id="trace-scope"></a>
+
+### 同一个程序，怎样只给调试版打开跟踪
+
+假设 `my_app` 和它链接的库都读 `#if DEMO_TRACE`。想用同一份源码保留两个版本，还要让库维持原样。先把问题分开。哪个构建目录要打开跟踪？配置时由 CMake 记住选择。哪些源文件应当收到宏？生成编译命令时由目标决定。这里有两次传值，分别发生在配置阶段和编译阶段。
+
+| 要把选择留在哪里 | 写法 | 谁读取，能保持多久 |
+| --- | --- | --- |
+| 当前脚本计算中 | `set(trace_default OFF)` | `${trace_default}` 读普通变量。当前目录后续代码和之后进入的子目录可见，重新配置时重新执行 |
+| 用户选择的构建目录 | 脚本用 `option(DEMO_TRACE "Trace" OFF)` 给布尔默认值，配置命令用 `-DDEMO_TRACE:BOOL=ON` | `if(DEMO_TRACE)` 读取选择。已有缓存通常沿用，传 `OFF` 可关闭，传 `-UDEMO_TRACE` 后重新按默认值配置 |
+| 只给应用的编译命令 | `target_compile_definitions(my_app PRIVATE DEMO_TRACE=1)` | 编译应用各源文件时预处理器看到 `1`。已链接的库有自己的编译命令 |
+
+若在 `option` 后又写 `set(DEMO_TRACE OFF)`，普通变量会遮住同名缓存值。排查时分别打印 `${DEMO_TRACE}` 和 `$CACHE{DEMO_TRACE}`，就能解释为什么缓存显示 ON，脚本却没走进 `if`。函数里的普通赋值留在函数作用域，`set(... PARENT_SCOPE)` 向上一层传值。`macro()` 不建立这样的变量作用域。
 
 以下是可以加到第二阶段练习 CMakeLists.txt **创建 my_app 之后**的内容；`DEMO_TRACE` 是本练习定义的缓存选项，不是 CMake 或 Zephyr 内建功能：
 
@@ -363,6 +375,21 @@ cmake -N -LAH build/learning-tools/cmake-native/out
 ```
 
 `-N` 只读取现有缓存，不重新配置；列表中应看到 `DEMO_TRACE:BOOL=ON`。这里没有修改 `main.c`，因此程序输出仍相同；要核对宏是否交给编译器，可在需要重编译时用 `cmake --build ... --verbose` 观察实际命令。`-DDEMO_TRACE` 由 CMake 读取，编译命令里的 `-DDEMO_TRACE=1` 则由 C 编译器读取，中间的 `if` 和目标接口把二者连接起来。
+
+### 加第二个源文件时，为什么不能像开关一样重新赋值
+
+布尔开关一次取一个值，源文件则可以有多个。假设准备把 `main.c` 和新建的 `trace.c` 一起交给已有目标，先看下面这段可在目标创建前执行的列表实验。它只打印文件名，不要求创建文件。
+
+```cmake
+# 在练习应用的 CMakeLists.txt 中，放在 project() 后。
+set(sources main.c)
+list(APPEND sources trace.c)
+message(STATUS "sources=${sources}")
+```
+
+输出是 `sources=main.c;trace.c`。换成 `set(sources trace.c)` 就只剩后者。要一次写全可以用 `set(sources main.c trace.c)`。等两个文件都存在后，`target_sources(my_app PRIVATE ${sources})` 才把列表交给目标。单独改变量不会回头修改之前已经执行过的命令。
+
+命令行若由脚本读取自定义列表 `DEMO_SOURCES`，Bash 和 PowerShell 都可把 `"-DDEMO_SOURCES:STRING=main.c;trace.c"` 作为一个参数交给配置命令。同名 `-D` 重复赋值后一次生效，CMake 命令行没有通用的 `-D变量+=值` 追加语法。`list(APPEND …)` 修改当前作用域的普通变量，即使起始值来自缓存，也不会自动写回缓存。[列表操作](https://cmake.org/cmake/help/latest/command/list.html) · [命令行缓存参数](https://cmake.org/cmake/help/latest/manual/cmake.1.html)
 
 取消本练习选项时，重新配置同一目录并传 `-DDEMO_TRACE:BOOL=OFF`。本节只建立保存范围概念；缓存优先级、`-U`、clean、fresh、pristine 和预设组合统一在 [P010](P010_CMake缓存与构建排错.md)展开。依据：[option](https://cmake.org/cmake/help/latest/command/option.html)、[set CACHE](https://cmake.org/cmake/help/latest/command/set.html#set-cache-entry)、[目标宏定义](https://cmake.org/cmake/help/latest/command/target_compile_definitions.html)。
 
