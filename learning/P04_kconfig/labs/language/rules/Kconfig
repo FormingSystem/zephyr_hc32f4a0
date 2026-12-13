@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+config BUS
+    bool "Bus"
+
+config FORCE
+    bool "Force helper"
+    select HELPER if READY
+
+config SUGGEST
+    bool "Suggest helper"
+    imply HELPER if READY
+
+config READY
+    bool "Board ready"
+    default y
+
+config HELPER
+    bool "Helper"
+    depends on BUS

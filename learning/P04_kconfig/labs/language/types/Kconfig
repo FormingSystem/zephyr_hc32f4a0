@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+config FAST
+    bool "Fast sampling"
+
+config PERIOD
+    int
+    prompt "Period (s)"
+    range 1 5 if FAST
+    range 10 60
+    default 3 if FAST
+    default 15
+
+config MASK
+    hex "Enabled channels"
+    range 0x0 0xff
+    default 0x0f
+
+config DEVICE
+    string "Device label"
+    default "desk"
+
+config ALERT
+    def_bool y if (FAST && PERIOD <= 3) || DEVICE = "door"

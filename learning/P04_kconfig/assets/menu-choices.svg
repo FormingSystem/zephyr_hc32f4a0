@@ -1,0 +1,95 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="2670" height="834" viewBox="0 0 2670 834" role="img" aria-labelledby="title desc">
+<title id="title">菜单可见、符号可用、选择组激活  ·  三个不同的问题</title>
+<desc id="desc">python probe.py ../zephyr-main menus/Kconfig menus/uart.conf    ·    EXPERT=n，LOGGER=y，用户仅给 UART=y。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">菜单可见、符号可用、选择组激活  ·  三个不同的问题</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">python probe.py ../zephyr-main menus/Kconfig menus/uart.conf    ·    EXPERT=n，LOGGER=y，用户仅给 UART=y。</text>
+<path d="M38 112 H2632" stroke="#bfd2dd" stroke-width="2"/>
+<g class="block"><rect x="40" y="264" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="311" text-anchor="middle" style="fill:#2261a2">EXPERT = n</text>
+<text class="" x="257" y="343" text-anchor="middle" style="fill:#142e49">没有显式请求</text>
+</g>
+<path class="wire" d="M475 319 H517 M517 184 V454" fill="none" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M517 184 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="184" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 319 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="319" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 454 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="454" r="4.5" fill="#365674"/>
+<g class="block"><rect x="560" y="129" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="777" y="176" text-anchor="middle" style="fill:#6047a8">menu &quot;Telemetry&quot;</text>
+<text class="" x="777" y="208" text-anchor="middle" style="fill:#142e49">visible if EXPERT</text>
+</g>
+<path class="wire" d="M995 184 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="129" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="176" text-anchor="middle" style="fill:#007364">UI_ONLY 的提示消失</text>
+<text class="" x="1297" y="208" text-anchor="middle" style="fill:#142e49">default y 仍可用</text>
+</g>
+<path class="wire" d="M1515 184 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="129" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="1817" y="176" text-anchor="middle" style="fill:#296637">UI_ONLY</text>
+<text class="" x="1817" y="208" text-anchor="middle" style="fill:#142e49">visible=n · effective=y</text>
+</g>
+<g class="block"><rect x="560" y="264" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="777" y="311" text-anchor="middle" style="fill:#6047a8">NEED_EXPERT</text>
+<text class="" x="777" y="343" text-anchor="middle" style="fill:#142e49">depends on EXPERT</text>
+</g>
+<path class="wire" d="M995 319 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="264" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="311" text-anchor="middle" style="fill:#007364">直接依赖不成立</text>
+<text class="" x="1297" y="343" text-anchor="middle" style="fill:#142e49">默认 y 也受限</text>
+</g>
+<path class="wire" d="M1515 319 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="264" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="1817" y="311" text-anchor="middle" style="fill:#296637">NEED_EXPERT</text>
+<text class="" x="1817" y="343" text-anchor="middle" style="fill:#142e49">visible=n · effective=n</text>
+</g>
+<g class="block"><rect x="560" y="399" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="777" y="446" text-anchor="middle" style="fill:#6047a8">UART</text>
+<text class="" x="777" y="478" text-anchor="middle" style="fill:#142e49">depends on EXPERT</text>
+</g>
+<path class="wire" d="M995 454 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="399" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="446" text-anchor="middle" style="fill:#007364">CONFIG_UART=y</text>
+<text class="" x="1297" y="478" text-anchor="middle" style="fill:#142e49">请求未被接受</text>
+</g>
+<path class="wire" d="M1515 454 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="415" width="435" height="78" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1817" y="462" text-anchor="middle" style="fill:#995200">UART 不具备被选择的条件</text>
+</g>
+<g class="block"><rect x="40" y="557" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="604" text-anchor="middle" style="fill:#2261a2">LOGGER = y</text>
+<text class="" x="257" y="636" text-anchor="middle" style="fill:#142e49">menuconfig LOGGER</text>
+</g>
+<path class="wire" d="M475 612 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="557" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="777" y="604" text-anchor="middle" style="fill:#6047a8">if LOGGER</text>
+<text class="" x="777" y="636" text-anchor="middle" style="fill:#142e49">choice SINK</text>
+</g>
+<path class="wire" d="M995 612 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="557" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="604" text-anchor="middle" style="fill:#007364">default MEMORY</text>
+<text class="" x="1297" y="636" text-anchor="middle" style="fill:#142e49">候选 MEMORY 可见</text>
+</g>
+<path class="wire" d="M1515 612 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="573" width="435" height="78" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1817" y="620" text-anchor="middle" style="fill:#995200">选择组处于激活状态</text>
+</g>
+<path class="wire" d="M2035 454 H2077" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M2035 612 H2077" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M2077 454 V612" stroke="#365674" stroke-width="3"/><circle cx="2077" cy="533" r="4.5" fill="#365674"/>
+<path class="wire" d="M2077 533 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="478" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="525" text-anchor="middle" style="fill:#296637">choice SINK 选中 MEMORY</text>
+<text class="" x="2337" y="557" text-anchor="middle" style="fill:#142e49">MEMORY=y · UART=n</text>
+</g>
+<text class="bold" x="40" y="766" text-anchor="start" style="fill:#365674">改用 menus/expert.conf 时，UART 变为可用并被选中。改用 menus/off.conf 时，LOGGER=n，整个选择组停用。</text>
+</svg>

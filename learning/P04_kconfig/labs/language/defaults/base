@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+config BUS
+    bool "Bus"
+
+config SENSOR
+    bool "Sensor"
+    depends on BUS
+    default n

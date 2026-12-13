@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: Apache-2.0
+mainmenu "Logger"
+config EXPERT
+    bool "Expert controls"
+
+menu "Telemetry"
+    visible if EXPERT
+
+config UI_ONLY
+    bool "Shown in expert mode"
+    default y
+
+config NEED_EXPERT
+    bool "Requires expert mode"
+    depends on EXPERT
+    default y
+
+comment "The expert panel is open"
+
+endmenu
+
+menuconfig LOGGER
+    bool "Logger"
+    default y
+
+if LOGGER
+
+choice SINK
+    prompt "Output channel"
+    default MEMORY
+
+config MEMORY
+    bool "Memory"
+
+config UART
+    bool "UART"
+    depends on EXPERT
+
+endchoice
+
+endif

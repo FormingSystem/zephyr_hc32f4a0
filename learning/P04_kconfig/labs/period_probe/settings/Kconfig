@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+menu "Reader settings"
+
+CONSOLE_KEY := zephyr,console
+
+config READER_HAS_CONSOLE
+    def_bool $(dt_chosen_enabled,$(CONSOLE_KEY))
+
+config READER_PERIOD
+    int "Sample period (seconds)"
+    range 1 60
+    default 10
+    help
+      Choose the interval printed by the example.
+
+endmenu

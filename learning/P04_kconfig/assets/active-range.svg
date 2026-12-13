@@ -1,0 +1,93 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="2660" height="778" viewBox="0 0 2660 778" role="img" aria-labelledby="title desc">
+<title id="title">PERIOD 的有效范围由谁选择  ·  同一个符号的三条路径</title>
+<desc id="desc">在 language 目录执行 python probe.py ../zephyr-main types/Kconfig，后面分别追加左侧文件。条件按定义顺序判断，使用第一个生效的范围。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">PERIOD 的有效范围由谁选择  ·  同一个符号的三条路径</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">在 language 目录执行 python probe.py ../zephyr-main types/Kconfig，后面分别追加左侧文件。条件按定义顺序判断，使用第一个生效的范围。</text>
+<path d="M38 112 H2622" stroke="#bfd2dd" stroke-width="2"/>
+<text class="bold" x="257" y="158" text-anchor="middle" style="fill:#365674">01   本次请求</text>
+<text class="bold" x="777" y="158" text-anchor="middle" style="fill:#365674">02   FAST 的有效值</text>
+<text class="bold" x="1297" y="158" text-anchor="middle" style="fill:#365674">03   先选范围</text>
+<text class="bold" x="1817" y="158" text-anchor="middle" style="fill:#365674">04   处理输入</text>
+<text class="bold" x="2337" y="158" text-anchor="middle" style="fill:#365674">05   输出与原因</text>
+<g class="block"><rect x="40" y="213" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="260" text-anchor="middle" style="fill:#2261a2">不追加片段</text>
+<text class="" x="257" y="292" text-anchor="middle" style="fill:#142e49">没有 PERIOD 请求</text>
+</g>
+<path class="wire" d="M475 268 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="213" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="260" text-anchor="middle" style="fill:#007364">未设置</text>
+<text class="" x="777" y="292" text-anchor="middle" style="fill:#142e49">FAST=n</text>
+</g>
+<path class="wire" d="M995 268 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="213" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1297" y="260" text-anchor="middle" style="fill:#6047a8">第一条条件不成立</text>
+<text class="" x="1297" y="292" text-anchor="middle" style="fill:#142e49">取 range 10 60</text>
+</g>
+<path class="wire" d="M1515 268 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="213" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1817" y="260" text-anchor="middle" style="fill:#007364">没有用户值</text>
+<text class="" x="1817" y="292" text-anchor="middle" style="fill:#142e49">使用 default 15</text>
+</g>
+<path class="wire" d="M2035 268 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="213" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="260" text-anchor="middle" style="fill:#296637">PERIOD=15</text>
+<text class="" x="2337" y="292" text-anchor="middle" style="fill:#142e49">ALERT=n</text>
+</g>
+<g class="block"><rect x="40" y="415" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="462" text-anchor="middle" style="fill:#2261a2">types/fast.conf</text>
+<text class="" x="257" y="494" text-anchor="middle" style="fill:#142e49">CONFIG_PERIOD=2</text>
+</g>
+<path class="wire" d="M475 470 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="415" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="462" text-anchor="middle" style="fill:#007364">CONFIG_FAST=y</text>
+<text class="" x="777" y="494" text-anchor="middle" style="fill:#142e49">FAST=y</text>
+</g>
+<path class="wire" d="M995 470 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="415" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1297" y="462" text-anchor="middle" style="fill:#6047a8">首先命中</text>
+<text class="" x="1297" y="494" text-anchor="middle" style="fill:#142e49">range 1 5 if FAST</text>
+</g>
+<path class="wire" d="M1515 470 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="415" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1817" y="462" text-anchor="middle" style="fill:#007364">2 在区间内</text>
+<text class="" x="1817" y="494" text-anchor="middle" style="fill:#142e49">接受用户选择</text>
+</g>
+<path class="wire" d="M2035 470 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="415" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="462" text-anchor="middle" style="fill:#296637">PERIOD=2</text>
+<text class="" x="2337" y="494" text-anchor="middle" style="fill:#142e49">ALERT=y</text>
+</g>
+<g class="block"><rect x="40" y="617" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="664" text-anchor="middle" style="fill:#2261a2">types/invalid.conf</text>
+<text class="" x="257" y="696" text-anchor="middle" style="fill:#142e49">CONFIG_PERIOD=50</text>
+</g>
+<path class="wire" d="M475 672 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="617" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="664" text-anchor="middle" style="fill:#007364">CONFIG_FAST=y</text>
+<text class="" x="777" y="696" text-anchor="middle" style="fill:#142e49">FAST=y</text>
+</g>
+<path class="wire" d="M995 672 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="617" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1297" y="664" text-anchor="middle" style="fill:#6047a8">仍为 range 1 5</text>
+<text class="" x="1297" y="696" text-anchor="middle" style="fill:#142e49">后面的 10 到 60 不参与</text>
+</g>
+<path class="wire" d="M1515 672 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="617" width="435" height="110" rx="12" fill="#fff0ee" stroke="#b53730" stroke-width="2.4"/>
+<text class="bold" x="1817" y="664" text-anchor="middle" style="fill:#b53730">50 越界，警告并放弃请求</text>
+<text class="" x="1817" y="696" text-anchor="middle" style="fill:#142e49">回到 default 3 if FAST</text>
+</g>
+<path class="wire" d="M2035 672 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="617" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="664" text-anchor="middle" style="fill:#296637">PERIOD=3</text>
+<text class="" x="2337" y="696" text-anchor="middle" style="fill:#142e49">requested 仍为 50</text>
+</g>
+</svg>

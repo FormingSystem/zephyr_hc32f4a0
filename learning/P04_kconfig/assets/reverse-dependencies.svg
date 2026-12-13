@@ -1,0 +1,113 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="2680" height="855" viewBox="0 0 2680 855" role="img" aria-labelledby="title desc">
+<title id="title">同一依赖条件下，select 和 imply 分别做了什么</title>
+<desc id="desc">python probe.py ../zephyr-main rules/Kconfig 后分别给出左侧片段。READY 默认 y，HELPER 直接依赖 BUS。红框表示实际出现了依赖告警。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">同一依赖条件下，select 和 imply 分别做了什么</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">python probe.py ../zephyr-main rules/Kconfig 后分别给出左侧片段。READY 默认 y，HELPER 直接依赖 BUS。红框表示实际出现了依赖告警。</text>
+<path d="M38 112 H2642" stroke="#bfd2dd" stroke-width="2"/>
+<text class="bold" x="257" y="158" text-anchor="middle" style="fill:#365674">01   请求</text>
+<text class="bold" x="777" y="158" text-anchor="middle" style="fill:#365674">02   发起者</text>
+<text class="bold" x="1297" y="158" text-anchor="middle" style="fill:#365674">03   反向关系</text>
+<text class="bold" x="1817" y="158" text-anchor="middle" style="fill:#365674">04   与直接依赖一起求值</text>
+<text class="bold" x="2337" y="158" text-anchor="middle" style="fill:#365674">05   HELPER 的有效值</text>
+<g class="block"><rect x="40" y="221" width="435" height="78" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="268" text-anchor="middle" style="fill:#2261a2">rules/weak.conf</text>
+</g>
+<path class="wire" d="M475 260 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="205" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="252" text-anchor="middle" style="fill:#007364">SUGGEST=y</text>
+<text class="" x="777" y="284" text-anchor="middle" style="fill:#142e49">READY=y</text>
+</g>
+<path class="wire" d="M995 260 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="205" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1297" y="252" text-anchor="middle" style="fill:#6047a8">imply HELPER if READY</text>
+<text class="" x="1297" y="284" text-anchor="middle" style="fill:#142e49">弱建议为 y</text>
+</g>
+<path class="wire" d="M1515 260 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="205" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1817" y="252" text-anchor="middle" style="fill:#995200">BUS=n</text>
+<text class="" x="1817" y="284" text-anchor="middle" style="fill:#142e49">直接依赖不成立</text>
+</g>
+<path class="wire" d="M2035 260 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="205" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="252" text-anchor="middle" style="fill:#296637">n · hidden</text>
+<text class="" x="2337" y="284" text-anchor="middle" style="fill:#142e49">建议不能越过直接依赖</text>
+</g>
+<g class="block"><rect x="40" y="382" width="435" height="78" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="429" text-anchor="middle" style="fill:#2261a2">rules/strong.conf</text>
+</g>
+<path class="wire" d="M475 421 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="366" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="413" text-anchor="middle" style="fill:#007364">FORCE=y</text>
+<text class="" x="777" y="445" text-anchor="middle" style="fill:#142e49">READY=y</text>
+</g>
+<path class="wire" d="M995 421 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="366" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1297" y="413" text-anchor="middle" style="fill:#6047a8">select HELPER if READY</text>
+<text class="" x="1297" y="445" text-anchor="middle" style="fill:#142e49">强制下限为 y</text>
+</g>
+<path class="wire" d="M1515 421 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="366" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1817" y="413" text-anchor="middle" style="fill:#995200">BUS=n</text>
+<text class="" x="1817" y="445" text-anchor="middle" style="fill:#142e49">下限和直接依赖冲突</text>
+</g>
+<path class="wire" d="M2035 421 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="366" width="435" height="110" rx="12" fill="#fff0ee" stroke="#b53730" stroke-width="2.4"/>
+<text class="bold" x="2337" y="413" text-anchor="middle" style="fill:#b53730">y · hidden</text>
+<text class="" x="2337" y="445" text-anchor="middle" style="fill:#142e49">Kconfiglib 警告</text>
+</g>
+<g class="block"><rect x="40" y="527" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="574" text-anchor="middle" style="fill:#2261a2">rules/bus.conf rules/weak.conf</text>
+<text class="" x="257" y="606" text-anchor="middle" style="fill:#142e49">rules/deny.conf</text>
+</g>
+<path class="wire" d="M475 582 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="527" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="574" text-anchor="middle" style="fill:#007364">SUGGEST=y</text>
+<text class="" x="777" y="606" text-anchor="middle" style="fill:#142e49">HELPER 请求 n</text>
+</g>
+<path class="wire" d="M995 582 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="543" width="435" height="78" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1297" y="590" text-anchor="middle" style="fill:#6047a8">imply 仍为 y</text>
+</g>
+<path class="wire" d="M1515 582 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="527" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1817" y="574" text-anchor="middle" style="fill:#995200">BUS=y</text>
+<text class="" x="1817" y="606" text-anchor="middle" style="fill:#142e49">允许用户选择 n</text>
+</g>
+<path class="wire" d="M2035 582 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="527" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="574" text-anchor="middle" style="fill:#296637">n · visible</text>
+<text class="" x="2337" y="606" text-anchor="middle" style="fill:#142e49">显式拒绝有效</text>
+</g>
+<g class="block"><rect x="40" y="688" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="735" text-anchor="middle" style="fill:#2261a2">rules/bus.conf rules/strong.conf</text>
+<text class="" x="257" y="767" text-anchor="middle" style="fill:#142e49">rules/deny.conf</text>
+</g>
+<path class="wire" d="M475 743 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="688" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="735" text-anchor="middle" style="fill:#007364">FORCE=y</text>
+<text class="" x="777" y="767" text-anchor="middle" style="fill:#142e49">HELPER 请求 n</text>
+</g>
+<path class="wire" d="M995 743 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="704" width="435" height="78" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1297" y="751" text-anchor="middle" style="fill:#6047a8">select 仍为 y</text>
+</g>
+<path class="wire" d="M1515 743 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="688" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1817" y="735" text-anchor="middle" style="fill:#995200">BUS=y</text>
+<text class="" x="1817" y="767" text-anchor="middle" style="fill:#142e49">用户值不能低于下限</text>
+</g>
+<path class="wire" d="M2035 743 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="688" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="735" text-anchor="middle" style="fill:#296637">y · visible</text>
+<text class="" x="2337" y="767" text-anchor="middle" style="fill:#142e49">可选集合只有 y</text>
+</g>
+</svg>

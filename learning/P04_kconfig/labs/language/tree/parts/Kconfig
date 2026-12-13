@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+config LOGGER
+    bool "Enable logger"
+    default y
+    help
+      Print the source selected for this build.
+
+rsource "limits/Kconfig"

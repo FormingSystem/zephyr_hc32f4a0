@@ -1,0 +1,106 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="2670" height="833" viewBox="0 0 2670 833" role="img" aria-labelledby="title desc">
+<title id="title">Kconfig 文件怎样展开  ·  定义树的路径和预处理变量</title>
+<desc id="desc">python probe.py ../zephyr-main tree/Kconfig    ·    当前工作目录为 language，未额外设置 srctree。先看文件路径，再看变量在不同时间取到的值。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">Kconfig 文件怎样展开  ·  定义树的路径和预处理变量</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">python probe.py ../zephyr-main tree/Kconfig    ·    当前工作目录为 language，未额外设置 srctree。先看文件路径，再看变量在不同时间取到的值。</text>
+<path d="M38 112 H2632" stroke="#bfd2dd" stroke-width="2"/>
+<g class="block"><rect x="40" y="295" width="435" height="142" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="342" text-anchor="middle" style="fill:#2261a2">tree/Kconfig</text>
+<text class="" x="257" y="374" text-anchor="middle" style="fill:#142e49">mainmenu &quot;Logger&quot;</text>
+<text class="" x="257" y="406" text-anchor="middle" style="fill:#142e49">从上到下解析语句</text>
+</g>
+<path class="wire" d="M475 366 H517 M517 210 V522" fill="none" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M517 210 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="210" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 366 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="366" r="4.5" fill="#365674"/>
+<path class="wire" d="M517 522 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="517" cy="522" r="4.5" fill="#365674"/>
+<g class="block"><rect x="560" y="171" width="435" height="78" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="777" y="218" text-anchor="middle" style="fill:#2261a2">rsource &quot;parts/Kconfig&quot;</text>
+</g>
+<path class="wire" d="M995 210 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="155" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="202" text-anchor="middle" style="fill:#007364">基准为 tree/</text>
+<text class="" x="1297" y="234" text-anchor="middle" style="fill:#142e49">打开 tree/parts/Kconfig</text>
+</g>
+<path class="wire" d="M1515 210 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="155" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="1817" y="202" text-anchor="middle" style="fill:#2261a2">rsource &quot;limits/Kconfig&quot;</text>
+<text class="" x="1817" y="234" text-anchor="middle" style="fill:#142e49">基准切到 tree/parts/</text>
+</g>
+<path class="wire" d="M2035 210 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="155" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="202" text-anchor="middle" style="fill:#296637">tree/parts/limits/Kconfig</text>
+<text class="" x="2337" y="234" text-anchor="middle" style="fill:#142e49">SLOTS 默认值 4</text>
+</g>
+<g class="block"><rect x="560" y="327" width="435" height="78" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="777" y="374" text-anchor="middle" style="fill:#2261a2">orsource &quot;local/Kconfig&quot;</text>
+</g>
+<path class="wire" d="M995 366 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="311" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="358" text-anchor="middle" style="fill:#007364">相对于 tree/ 查找</text>
+<text class="" x="1297" y="390" text-anchor="middle" style="fill:#142e49">文件可选</text>
+</g>
+<path class="wire" d="M1515 366 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="327" width="435" height="78" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1817" y="374" text-anchor="middle" style="fill:#995200">本例没有匹配文件</text>
+</g>
+<path class="wire" d="M2035 366 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="327" width="435" height="78" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="374" text-anchor="middle" style="fill:#296637">跳过并读下一行</text>
+</g>
+<g class="block"><rect x="560" y="483" width="435" height="78" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="777" y="530" text-anchor="middle" style="fill:#2261a2">source &quot;tree/backends/*/Kconfig&quot;</text>
+</g>
+<path class="wire" d="M995 522 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="467" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="514" text-anchor="middle" style="fill:#007364">从源码起点匹配</text>
+<text class="" x="1297" y="546" text-anchor="middle" style="fill:#142e49">按排序结果依次读取</text>
+</g>
+<path class="wire" d="M1515 522 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="467" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1817" y="514" text-anchor="middle" style="fill:#995200">10-uart/Kconfig</text>
+<text class="" x="1817" y="546" text-anchor="middle" style="fill:#142e49">20-memory/Kconfig</text>
+</g>
+<path class="wire" d="M2035 522 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="467" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="514" text-anchor="middle" style="fill:#296637">UART_BACKEND=y</text>
+<text class="" x="2337" y="546" text-anchor="middle" style="fill:#142e49">MEMORY_BACKEND=y</text>
+</g>
+<path d="M40 616 H2630" stroke="#aac3d4" stroke-width="2"/>
+<text class="bold" x="40" y="662" text-anchor="start" style="fill:#335a77">同一入口文件的变量实验    ·    变量在解析时展开，符号值在定义树建立后求得</text>
+<g class="block"><rect x="40" y="691" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="738" text-anchor="middle" style="fill:#2261a2">BASE = field</text>
+<text class="" x="257" y="770" text-anchor="middle" style="fill:#142e49">LATE = $(BASE)</text>
+</g>
+<path class="wire" d="M475 746 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="691" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="777" y="738" text-anchor="middle" style="fill:#2261a2">EARLY := $(BASE)</text>
+<text class="" x="777" y="770" text-anchor="middle" style="fill:#142e49">此刻就保存 field</text>
+</g>
+<path class="wire" d="M995 746 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="691" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1297" y="738" text-anchor="middle" style="fill:#007364">BASE = bench</text>
+<text class="" x="1297" y="770" text-anchor="middle" style="fill:#142e49">引用 LATE 才展开为 bench</text>
+</g>
+<path class="wire" d="M1515 746 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="691" width="435" height="110" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
+<text class="bold" x="1817" y="738" text-anchor="middle" style="fill:#6047a8">$(pair,$(EARLY),$(LATE))</text>
+<text class="" x="1817" y="770" text-anchor="middle" style="fill:#142e49">WORDS += second</text>
+</g>
+<path class="wire" d="M2035 746 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2120" y="691" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2337" y="738" text-anchor="middle" style="fill:#296637">PROFILE 字符串</text>
+<text class="" x="2337" y="770" text-anchor="middle" style="fill:#142e49">field/bench: first second</text>
+</g>
+</svg>

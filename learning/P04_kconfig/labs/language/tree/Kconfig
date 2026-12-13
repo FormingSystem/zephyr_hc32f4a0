@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+mainmenu "Logger"
+
+BASE = field
+LATE = $(BASE)
+EARLY := $(BASE)
+BASE = bench
+WORDS = first
+WORDS += second
+pair = $(1)/$(2)
+
+config PROFILE
+    def_string "$(pair,$(EARLY),$(LATE)): $(WORDS)"
+
+rsource "parts/Kconfig"
+orsource "local/Kconfig"
+source "tree/backends/*/Kconfig"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+config SLOTS
+    int "Sampling slots"
+    range 1 8
+    default 4

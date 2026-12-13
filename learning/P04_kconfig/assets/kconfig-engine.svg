@@ -1,0 +1,126 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="3100" height="961" viewBox="0 0 3100 961" role="img" aria-labelledby="title desc">
+<title id="title">一次配置中，定义、请求和设备树如何汇合</title>
+<desc id="desc">蓝框是可修改的输入，青框是读取或计算，黄色是中间文件，紫色标出使用者。Z 是源码根，A 是应用，B 是新构建目录。以下采用 period_probe。</desc>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#365674"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7650b0"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#ae3c32"/></marker>
+<marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b16606"/></marker>
+</defs>
+ <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142e49;font-size:21px}.bold{font-size:23px;font-weight:700}.label{font-weight:600;font-size:19px}.head{font-size:25px;font-weight:700}</style>
+ <rect width="100%" height="100%" fill="#fff"/>
+<text class="head" x="38" y="47" text-anchor="start" style="fill:#142e49">一次配置中，定义、请求和设备树如何汇合</text>
+<text class="" x="38" y="88" text-anchor="start" style="fill:#142e49">蓝框是可修改的输入，青框是读取或计算，黄色是中间文件，紫色标出使用者。Z 是源码根，A 是应用，B 是新构建目录。以下采用 period_probe。</text>
+<path d="M38 112 H3062" stroke="#bfd2dd" stroke-width="2"/>
+<text class="bold" x="257" y="158" text-anchor="middle" style="fill:#365674">01   选定输入</text>
+<text class="bold" x="777" y="158" text-anchor="middle" style="fill:#365674">02   展开路径</text>
+<text class="bold" x="1297" y="158" text-anchor="middle" style="fill:#365674">03   定义与取值</text>
+<text class="bold" x="1817" y="158" text-anchor="middle" style="fill:#365674">04   同一棵符号树</text>
+<text class="bold" x="2337" y="158" text-anchor="middle" style="fill:#365674">05   生成物</text>
+<text class="bold" x="2857" y="158" text-anchor="middle" style="fill:#365674">06   后续使用</text>
+<g class="block"><rect x="40" y="209" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="256" text-anchor="middle" style="fill:#2261a2">A/Kconfig</text>
+<text class="" x="257" y="288" text-anchor="middle" style="fill:#142e49">未显式传 KCONFIG_ROOT</text>
+</g>
+<path class="wire" d="M475 264 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="209" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="256" text-anchor="middle" style="fill:#007364">Z/cmake/modules/kconfig.cmake</text>
+<text class="" x="777" y="288" text-anchor="middle" style="fill:#142e49">选中应用入口</text>
+</g>
+<path class="wire" d="M995 264 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="209" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1297" y="256" text-anchor="middle" style="fill:#995200">source &quot;Kconfig.zephyr&quot;</text>
+<text class="" x="1297" y="288" text-anchor="middle" style="fill:#142e49">rsource &quot;settings/Kconfig&quot;</text>
+</g>
+<g class="block"><rect x="40" y="387" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="434" text-anchor="middle" style="fill:#2261a2">BOARD=mps2/an386</text>
+<text class="" x="257" y="466" text-anchor="middle" style="fill:#142e49">板和设备树输入</text>
+</g>
+<path class="wire" d="M475 442 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="387" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="434" text-anchor="middle" style="fill:#007364">设备树处理阶段</text>
+<text class="" x="777" y="466" text-anchor="middle" style="fill:#142e49">生成 edt.pickle</text>
+</g>
+<path class="wire" d="M995 442 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="387" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1297" y="434" text-anchor="middle" style="fill:#995200">dt_chosen_enabled</text>
+<text class="" x="1297" y="466" text-anchor="middle" style="fill:#142e49">读取 zephyr,console 状态</text>
+</g>
+<g class="block"><rect x="40" y="565" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="612" text-anchor="middle" style="fill:#2261a2">板的 *_defconfig 和 A/prj.conf</text>
+<text class="" x="257" y="644" text-anchor="middle" style="fill:#142e49">CONFIG_READER_PERIOD=15</text>
+</g>
+<path class="wire" d="M475 620 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="565" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="612" text-anchor="middle" style="fill:#007364">configuration_files.cmake</text>
+<text class="" x="777" y="644" text-anchor="middle" style="fill:#142e49">选择应用主片段</text>
+</g>
+<path class="wire" d="M995 620 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="565" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1297" y="612" text-anchor="middle" style="fill:#995200">kconfig.cmake</text>
+<text class="" x="1297" y="644" text-anchor="middle" style="fill:#142e49">构造 merge_config_files</text>
+</g>
+<g class="block"><rect x="40" y="743" width="435" height="110" rx="12" fill="#e9f3ff" stroke="#2261a2" stroke-width="2.4"/>
+<text class="bold" x="257" y="790" text-anchor="middle" style="fill:#2261a2">-DEXTRA_CONF_FILE=slow.conf</text>
+<text class="" x="257" y="822" text-anchor="middle" style="fill:#142e49">CONFIG_READER_PERIOD=45</text>
+</g>
+<path class="wire" d="M475 798 H560" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="560" y="743" width="435" height="110" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="777" y="790" text-anchor="middle" style="fill:#007364">解析相对配置路径</text>
+<text class="" x="777" y="822" text-anchor="middle" style="fill:#142e49">保留已有主片段</text>
+</g>
+<path class="wire" d="M995 798 H1080" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1080" y="743" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="1297" y="790" text-anchor="middle" style="fill:#995200">追加 slow.conf</text>
+<text class="" x="1297" y="822" text-anchor="middle" style="fill:#142e49">READER_PERIOD 最后请求 45</text>
+</g>
+<path class="wire" d="M1515 264 H1557" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M1515 442 H1557" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M1515 620 H1557" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M1515 798 H1557" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M1557 264 V798" stroke="#365674" stroke-width="3"/><circle cx="1557" cy="531" r="4.5" fill="#365674"/>
+<path class="wire" d="M1557 531 H1600" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="1600" y="428" width="435" height="206" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
+<text class="bold" x="1817" y="475" text-anchor="middle" style="fill:#007364">scripts/kconfig/kconfig.py</text>
+<text class="" x="1817" y="507" text-anchor="middle" style="fill:#142e49">Kconfiglib 先建树再合入请求</text>
+<text class="" x="1817" y="539" text-anchor="middle" style="fill:#142e49">检查提示、依赖与范围</text>
+<text class="" x="1817" y="571" text-anchor="middle" style="fill:#142e49">READER_PERIOD = 45</text>
+<text class="" x="1817" y="603" text-anchor="middle" style="fill:#142e49">READER_HAS_CONSOLE = y</text>
+</g>
+<path class="wire" d="M2035 531 H2077 M2077 300 V762" fill="none" stroke="#365674" stroke-width="3"/>
+<path class="wire" d="M2077 300 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="2077" cy="300" r="4.5" fill="#365674"/>
+<path class="wire" d="M2077 531 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="2077" cy="531" r="4.5" fill="#365674"/>
+<path class="wire" d="M2077 762 H2120" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<circle cx="2077" cy="762" r="4.5" fill="#365674"/>
+<g class="block"><rect x="2120" y="245" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2337" y="292" text-anchor="middle" style="fill:#995200">B/zephyr/.config</text>
+<text class="" x="2337" y="324" text-anchor="middle" style="fill:#142e49">CONFIG_READER_PERIOD=45</text>
+</g>
+<path class="wire" d="M2555 300 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="245" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2857" y="292" text-anchor="middle" style="fill:#296637">import_kconfig</text>
+<text class="" x="2857" y="324" text-anchor="middle" style="fill:#142e49">CMake 输出 period = 45</text>
+</g>
+<g class="block"><rect x="2120" y="476" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2337" y="523" text-anchor="middle" style="fill:#995200">B/zephyr/include/generated/</text>
+<text class="" x="2337" y="555" text-anchor="middle" style="fill:#142e49">zephyr/autoconf.h</text>
+</g>
+<path class="wire" d="M2555 531 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="476" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2857" y="523" text-anchor="middle" style="fill:#296637">编译器处理 main.c</text>
+<text class="" x="2857" y="555" text-anchor="middle" style="fill:#142e49">QEMU 打印 period=45 console=1</text>
+</g>
+<g class="block"><rect x="2120" y="707" width="435" height="110" rx="12" fill="#fff5dd" stroke="#995200" stroke-width="2.4"/>
+<text class="bold" x="2337" y="754" text-anchor="middle" style="fill:#995200">B/zephyr/.config-trace.pickle</text>
+<text class="" x="2337" y="786" text-anchor="middle" style="fill:#142e49">赋值来源与行号</text>
+</g>
+<path class="wire" d="M2555 762 H2640" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
+<g class="block"><rect x="2640" y="707" width="435" height="110" rx="12" fill="#e6f4e5" stroke="#296637" stroke-width="2.4"/>
+<text class="bold" x="2857" y="754" text-anchor="middle" style="fill:#296637">traceconfig 目标</text>
+<text class="" x="2857" y="786" text-anchor="middle" style="fill:#142e49">kconfig-trace.md 指向 slow.conf</text>
+</g>
+<text class="bold" x="38" y="922" text-anchor="start" style="fill:#9b4622">若输入校验失败，先读配置阶段的警告。若旧配置可复用，取值入口会改为已有的 B/zephyr/.config，具体条件见第 8 章。</text>
+</svg>

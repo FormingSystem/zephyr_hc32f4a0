@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: Apache-2.0
+config MEMORY_BACKEND
+    def_bool y if LOGGER
