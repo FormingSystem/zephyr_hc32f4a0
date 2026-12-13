@@ -59,4 +59,4 @@ H743 工程的 `Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h743xx.h` 给这�
 
 ---
 
-[← 漏检和读改写冲突推演](../P009_gpio_polling/P003_漏检和读改写冲突推演.md) · [本专题目录](大纲.md) · [定时器捕获PWM与串行通信 →](P002_定时器捕获PWM与串行通信.md)
+[← 中断插入与寄存器读改写](../P009_gpio_polling/P004_中断插入与寄存器读改写.md) · [本专题目录](大纲.md) · [定时器捕获PWM与串行通信 →](P002_定时器捕获PWM与串行通信.md)
