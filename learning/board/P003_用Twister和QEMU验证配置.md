@@ -11,7 +11,7 @@ domains: [embedded, tools]
 
 构建生成了 ELF，只说明工具成功把这组输入变成程序。它有没有走到预期分支、输出是否正确，还需要运行后判断。上一章也提醒过：运行软件与验证真实 PCB 是两件事。
 
-本章使用 CMake 模块章节已经讲过的 scale 应用，把“开启输出 42、关闭输出 disabled”变成可重复执行的检查。先读过 CMake P002 中的模块、应用源码和配置即可，不要求已经使用测试工具；本章从场景文件开始介绍它。
+本章使用 [P03 按配置编译模块](../P03_zephyr_project_architecture/labs/cmake/按配置编译模块.md)中的 scale 应用，把“开启输出 42、关闭输出 disabled”变成可重复执行的检查。先读过 这个实验中的模块、应用源码和配置即可，不要求已经使用测试工具；本章从场景文件开始介绍它。
 
 本章路线如下；每节入口会用相同编号标出当前位置，可以随时回来接上操作。
 
@@ -110,14 +110,14 @@ mkdir build/learning-tools/twister-textbook
 
 ```bash
 # 当前位置：实验源码根目录；使用 UCRT64 Bash。
-cp -R learning/cmake/labs/zephyr_app build/learning-tools/twister-textbook/zephyr_app
+cp -R learning/P03_zephyr_project_architecture/labs/cmake/zephyr_app build/learning-tools/twister-textbook/zephyr_app
 ```
 
 -R 连同子目录复制材料。复制后可以在编辑器中检查目标目录；此步仍只是准备源文件，没有配置、编译或运行它们。
 
 ```bash
 # 当前位置：实验源码根目录；使用 UCRT64 Bash。
-cp -R learning/cmake/labs/zephyr_module build/learning-tools/twister-textbook/zephyr_module
+cp -R learning/P03_zephyr_project_architecture/labs/cmake/zephyr_module build/learning-tools/twister-textbook/zephyr_module
 ```
 
 -R 连同子目录复制材料。复制后可以在编辑器中检查目标目录；此步仍只是准备源文件，没有配置、编译或运行它们。
@@ -342,7 +342,7 @@ Twister 从 -T 指向的应用读取场景，在 -p 指定的平台构建并启�
 
 ```bash
 # 当前位置：实验源码根目录；使用 UCRT64 Bash。
-cp learning/cmake/labs/zephyr_module/src/scale.c build/learning-tools/twister-textbook/zephyr_module/src/scale.c
+cp learning/P03_zephyr_project_architecture/labs/cmake/zephyr_module/src/scale.c build/learning-tools/twister-textbook/zephyr_module/src/scale.c
 ```
 
 把左侧原件复制到右侧练习位置。cp 不会编译或应用配置，成功时通常没有输出；后面的工具只有显式读取这个副本时才会受它影响。

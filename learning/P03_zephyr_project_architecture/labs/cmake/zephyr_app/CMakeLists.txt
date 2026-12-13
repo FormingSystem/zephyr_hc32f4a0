@@ -5,7 +5,7 @@ cmake_minimum_required(VERSION 3.28.0)
 set(ZEPHYR_BASE "$ENV{ZEPHYR_BASE}")
 set(ZEPHYR_MODULES "$ENV{ZEPHYR_MODULES}")
 if(NOT EXISTS "${ZEPHYR_BASE}/VERSION" OR NOT EXISTS "${ZEPHYR_MODULES}/zephyr/module.yml")
-  message(FATAL_ERROR "Follow P00: set ZEPHYR_BASE and ZEPHYR_MODULES")
+  message(FATAL_ERROR "Follow P000: set ZEPHYR_BASE and ZEPHYR_MODULES")
 endif()
 # 当前实验模块与应用相邻；它不是另一个 Zephyr 源码根。
 list(APPEND EXTRA_ZEPHYR_MODULES "${CMAKE_CURRENT_LIST_DIR}/../zephyr_module")

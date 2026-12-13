@@ -71,7 +71,7 @@ domains: [documentation]
 | --- | --- | --- |
 | 不同项目需要不同 Python 包版本 | [venv 大纲](python/venv/大纲.md) | 两个环境同时运行不同版本，第三个环境可重建 |
 | 多个代码仓库必须使用配套版本 | [P05 正文](P05_west_workspace/大纲.md) | 自建多仓库清单并写一个可运行的新命令 |
-| 新增 C 文件或可复用模块怎样参与编译 | [P03 正文](P03_zephyr_project_architecture/大纲.md) · [更多练习](cmake/大纲.md) | 定位漏实现链接错误，验证模块开关 |
+| 新增 C 文件或可复用模块怎样参与编译 | [P03 正文](P03_zephyr_project_architecture/大纲.md) · [主机程序与静态库](P03_zephyr_project_architecture/labs/cmake/主机程序与静态库.md) · [按配置编译模块](P03_zephyr_project_architecture/labs/cmake/按配置编译模块.md) | 定位漏实现链接错误，验证模块开关 |
 | VS Code 怎样构建、打断点和单步 | [编辑器与调试大纲](vscode/大纲.md) | 用 GDB 观察变量变化，理解实板调试链路 |
 | 用 Zephyr View 应当打开哪个目录 | [Zephyr View 工程识别](../doc/zephyr-view.md) | 看到三个下游应用，选中 HC32 板并核对其 DTS |
 | 已有实验环境怎样接入 Zephyr IDE 插件 | [Zephyr IDE 手把手教程](zephyr_vscode/README.md) | 复用 SDK/venv、添加应用与 Build、构建并配置源码浏览 |
@@ -99,7 +99,6 @@ learning/
   P05_west_workspace/   工作区、清单、导入、版本固定与命令扩展
   download_zephyr/      下载方案参考草稿，版本与命令待进一步核验
   python/venv/          教程、大纲、labs 实验源码
-  cmake/               源文件、普通库与 Zephyr 模块实验
   vscode/              主机调试工作区与 GDB 命令文件
   zephyr_vscode/       IDE for Zephyr 接入已有工程的图解教程、配置参考与命令附件
   board/               Kconfig、设备树、Twister/QEMU 教程与配置片段

@@ -32,7 +32,7 @@
         "command": "cmake",
         "args": [
           "-S",
-          "${workspaceFolder}/learning/cmake/labs/host",
+          "${workspaceFolder}/learning/P03_zephyr_project_architecture/labs/cmake/host",
           "-B",
           "${workspaceFolder}/build/learning-tools/cmake-host",
           "-G",

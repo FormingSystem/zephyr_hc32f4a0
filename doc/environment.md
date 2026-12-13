@@ -226,7 +226,7 @@ Linux 使用其本机路径和 `.venv/bin`，不能复用 Windows 虚拟环境�
 
 project_env.py 总是定位当前克隆的 .venv，SDK 优先读 .local 配置，再读 ZEPHYR_SDK_INSTALL_DIR。它设置 ZEPHYR_BASE、ZEPHYR_MODULES、ZEPHYR_TOOLCHAIN_VARIANT，清除会串入其他工程的 PYTHONPATH 和额外模块环境变量。Windows 下补充已安装的用户/系统 PATH，并优先使用 Git for Windows，避免 MSYS Git 路径输出与 Windows Python 混用。
 
-[bringup 的 CMakeLists.txt](../apps/bringup/CMakeLists.txt) 通过 find_package(Zephyr) 加载选定的 Zephyr 包；脚本把当前下游仓和两个模块的路径明确交给 CMake。模块发现过程可对照 [CMake P02](../learning/cmake/P002_接入Zephyr模块.md)。
+[bringup 的 CMakeLists.txt](../apps/bringup/CMakeLists.txt) 通过 find_package(Zephyr) 加载选定的 Zephyr 包；脚本把当前下游仓和两个模块的路径明确交给 CMake。模块发现过程可对照 [P03 模块发现](../learning/P03_zephyr_project_architecture/P003_自定义源码模块与配置开关.md)。
 
 ## 迁移、重建和故障
 
