@@ -31,7 +31,7 @@ domains: [zephyr, west, cmake]
 
 本章的 Windows 操作沿用 Ninja；Linux 读者已经可以在 [P007 Make 实验](P007_选择应用与硬件目标并构建.md#linux-make-build)得到 Make 构建目录。`west build` 对新目录默认使用 Ninja，这个默认值可以覆盖：Linux 首次配置时将 `-G "Unix Makefiles"` 放到命令的 `--` 后面，并选用独立输出目录。`west config build.generator "Unix Makefiles"` 则保存后续新构建的生成器偏好；共享 Windows/Linux 工作区时不宜不加区分地设置它。已有目录继续使用自己的缓存，不能通过修改默认值原地转换生成器。
 
-无论选择哪种后端，`west build -d 构建目录 -t menuconfig` 都是在请求该目录的配置菜单目标，并不是运行名为 `west menuconfig` 的内置命令。直接 CMake 路线和菜单保存规则见 [P007 配置实验](P007_选择应用与硬件目标并构建.md#menuconfig-and-kbuild)。依据：[west 构建配置](https://docs.zephyrproject.org/latest/develop/west/build-flash-debug.html)，本地 `doc/develop/west/build-flash-debug.rst`；默认值与命令分派见 `scripts/west_commands/zcmake.py`、`build.py`。
+无论选择哪种后端，`west build -d 构建目录 -t menuconfig` 都是在请求该目录的配置菜单目标，并不是运行名为 `west menuconfig` 的内置命令。直接 CMake 路线和菜单保存规则见 [P007 配置实验](labs/p008/用menuconfig查找配置依赖.md#menuconfig-and-kbuild)。依据：[west 构建配置](https://docs.zephyrproject.org/latest/develop/west/build-flash-debug.html)，本地 `doc/develop/west/build-flash-debug.rst`；默认值与命令分派见 `scripts/west_commands/zcmake.py`、`build.py`。
 
 ## 8.1 先把 west 程序与 Zephyr 分开
 

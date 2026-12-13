@@ -140,7 +140,7 @@ set(${var} $ENV{${var}} CACHE INTERNAL "Cached environment variable ${var}")
 
 1. 在这次构建的 `compile_commands.json` 找到该源文件，检查 `-I` 列表里有没有以 `CMSIS/Core/Include` 结尾的目录。编译器会在这个目录下拼出 `core_cm4.h`。
 2. 在磁盘上打开拼出的路径。文件缺失时回到模块获取步骤；文件存在却缺少 `-I` 时，继续查谁应当添加目录。
-3. 在同一输出目录的 `zephyr_modules.txt` 查 `cmsis_6`。若没有记录，回查传入的模块根；已有记录，则打开 Zephyr 的 `modules/cmsis_6/CMakeLists.txt`，检查它在 `if(CONFIG_CPU_CORTEX_M)` 下加入的头文件目录。[P009 的 CMSIS 接入实例](P009_Zephyr的CMake输入与依赖发现.md#section-9-3-2)
+3. 在同一输出目录的 `zephyr_modules.txt` 查 `cmsis_6`。若没有记录，回查传入的模块根；已有记录，则打开 Zephyr 的 `modules/cmsis_6/CMakeLists.txt`，检查它在 `if(CONFIG_CPU_CORTEX_M)` 下加入的头文件目录。[P009 的 CMSIS 接入实例](reference/从CMSIS头文件反查模块入口.md#section-9-3-2)
 
 | 最先出现问题的位置 | 可以据此检查的工程输入 |
 | --- | --- |

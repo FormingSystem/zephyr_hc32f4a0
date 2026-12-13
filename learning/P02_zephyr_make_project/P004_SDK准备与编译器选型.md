@@ -299,7 +299,7 @@ SDK 已经定位后，还要根据板目标决定用其中哪套编译器。下�
 
 ### 4.4.1 SDK 根与芯片配置分别决定什么
 
-打开安装目录的 `gnu/arm-zephyr-eabi/bin`，并排找 `arm-zephyr-eabi-gcc.exe` 和 `arm-zephyr-eabi-objdump.exe`。前者把 C 函数编成目标文件，后者能把其中的机器指令显示出来。两次操作用的是不同程序，路径和程序名的前半段却完全相同。例如终端执行 `arm-zephyr-eabi-gcc -c probe.c -o probe.o` 时写出目标文件，再执行 `arm-zephyr-eabi-objdump -d probe.o` 时就能读回其中的指令。把两条命令并排看，`arm-zephyr-eabi-` 一样，末尾的名字才决定由哪个程序工作。独立工具链的 `CROSS_COMPILE` 保存目录和这段共同前缀，后续规则分别补上 `gcc`、`objdump` 等名字。[亲手编译一个函数并反汇编](P009_Zephyr的CMake输入与依赖发现.md#section-9-2-2)
+打开安装目录的 `gnu/arm-zephyr-eabi/bin`，并排找 `arm-zephyr-eabi-gcc.exe` 和 `arm-zephyr-eabi-objdump.exe`。前者把 C 函数编成目标文件，后者能把其中的机器指令显示出来。两次操作用的是不同程序，路径和程序名的前半段却完全相同。例如终端执行 `arm-zephyr-eabi-gcc -c probe.c -o probe.o` 时写出目标文件，再执行 `arm-zephyr-eabi-objdump -d probe.o` 时就能读回其中的指令。把两条命令并排看，`arm-zephyr-eabi-` 一样，末尾的名字才决定由哪个程序工作。独立工具链的 `CROSS_COMPILE` 保存目录和这段共同前缀，后续规则分别补上 `gcc`、`objdump` 等名字。[亲手编译一个函数并反汇编](reference/从目标文件核对交叉工具链.md#section-9-2-2)
 
 SDK 根决定使用哪一套发行包；板与 SoC 的配置给出目标架构、CPU、FPU 与 ABI。对于本系列 32 位 ARM 目标，SDK 的 `cmake/zephyr/gnu/target.cmake` 把 `ARCH=arm` 对应到 `arm-zephyr-eabi`，据此组成 `SDK根/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-` 前缀。Zephyr 的 GCC 规则再选择程序、生成 CPU/FPU 参数。
 

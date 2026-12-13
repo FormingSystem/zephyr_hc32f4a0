@@ -12,6 +12,6 @@
 
 | 操作 | 说明 |
 | --- | --- |
-| [编译并反汇编一个函数（PowerShell）](complete/compile-probe-powershell.txt) | 在[实验小节](../../../P009_Zephyr的CMake输入与依赖发现.md#section-9-2-2)保存 probe.c 后执行。 |
+| [编译并反汇编一个函数（PowerShell）](complete/compile-probe-powershell.txt) | 在[实验小节](../../../reference/从目标文件核对交叉工具链.md#section-9-2-2)保存 probe.c 后执行。 |
 | [编译并反汇编一个函数（UCRT64）](complete/compile-probe-ucrt64.txt) | GCC 生成 probe.o，再由 objdump 读取同一个对象。 |
 | [trace-selected-sources.txt](complete/trace-selected-sources.txt) | Windows UCRT64；P007 的 first-ucrt-zip 已配置成功；只读生成结果。 |

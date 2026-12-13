@@ -16,12 +16,12 @@
 | 009 | bash | [7.5_Windows UCRT64 明确工具和路径边界](../../../labs/p008/UCRT64首次构建.md#85_windows-ucrt64-明确工具和路径边界) | [完整命令](009-bash.txt) |
 | 010 | bash | [7.5_Windows UCRT64 明确工具和路径边界](../../../labs/p008/UCRT64首次构建.md#85_windows-ucrt64-明确工具和路径边界) | [完整命令](010-bash.txt) |
 | 011 | bash | [7.5_Windows UCRT64 明确工具和路径边界](../../../labs/p008/UCRT64首次构建.md#85_windows-ucrt64-明确工具和路径边界) | [完整命令](011-bash.txt) |
-| linux 输出格式 | bash | [7.6.2 固件名称与输出格式](../../../P007_选择应用与硬件目标并构建.md#controller-output) | [完整命令](controller-linux.txt) |
-| powershell 输出格式 | powershell | [7.6.2 固件名称与输出格式](../../../P007_选择应用与硬件目标并构建.md#controller-output) | [完整命令](controller-powershell.txt) |
-| ucrt 输出格式 | bash | [7.6.2 固件名称与输出格式](../../../P007_选择应用与硬件目标并构建.md#controller-output) | [完整命令](controller-ucrt.txt) |
-| Linux 菜单 | bash | [7.6.3_配置菜单与 Linux 内核对照](../../../P007_选择应用与硬件目标并构建.md#menuconfig-and-kbuild) | [完整命令](menu-linux-bash.txt) |
-| PowerShell 菜单 | powershell | [7.6.3_配置菜单与 Linux 内核对照](../../../P007_选择应用与硬件目标并构建.md#menuconfig-and-kbuild) | [完整命令](menu-powershell.txt) |
-| UCRT64 菜单 | bash | [7.6.3_配置菜单与 Linux 内核对照](../../../P007_选择应用与硬件目标并构建.md#menuconfig-and-kbuild) | [完整命令](menu-ucrt-bash.txt) |
+| linux 输出格式 | bash | [固件名称与输出格式](../../../labs/p008/改变固件名称与输出格式.md#controller-output) | [完整命令](controller-linux.txt) |
+| powershell 输出格式 | powershell | [固件名称与输出格式](../../../labs/p008/改变固件名称与输出格式.md#controller-output) | [完整命令](controller-powershell.txt) |
+| ucrt 输出格式 | bash | [固件名称与输出格式](../../../labs/p008/改变固件名称与输出格式.md#controller-output) | [完整命令](controller-ucrt.txt) |
+| Linux 菜单 | bash | [用菜单查配置依赖](../../../labs/p008/用menuconfig查找配置依赖.md#menuconfig-and-kbuild) | [完整命令](menu-linux-bash.txt) |
+| PowerShell 菜单 | powershell | [用菜单查配置依赖](../../../labs/p008/用menuconfig查找配置依赖.md#menuconfig-and-kbuild) | [完整命令](menu-powershell.txt) |
+| UCRT64 菜单 | bash | [用菜单查配置依赖](../../../labs/p008/用menuconfig查找配置依赖.md#menuconfig-and-kbuild) | [完整命令](menu-ucrt-bash.txt) |
 | 012 | bash | [7.8.4_从现有材料直接运行 sysbuild](../../../labs/p008/多镜像构建.md#section-7-8-4) | [完整命令](012-bash.txt) |
 | 013 | powershell | [7.8.4_从现有材料直接运行 sysbuild](../../../labs/p008/多镜像构建.md#section-7-8-4) | [完整命令](013-powershell.txt) |
 | 014 | bash | [7.8.4_从现有材料直接运行 sysbuild](../../../labs/p008/多镜像构建.md#section-7-8-4) | [完整命令](014-bash.txt) |

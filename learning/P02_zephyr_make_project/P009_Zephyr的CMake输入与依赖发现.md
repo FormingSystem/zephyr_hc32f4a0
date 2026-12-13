@@ -10,7 +10,7 @@ domains: [zephyr, cmake, tools]
 
 # 第 9 章　Zephyr 的 CMake 输入与依赖发现
 
-为什么 AN386 的编译清单里既有应用的 `main.c`，又有 CMSDK UART 驱动，却没有 HC32 的 DDL？上一章解释了 west 怎样发起构建。[P03 P008](../P03_zephyr_project_architecture/P008_从配置产物追到驱动实例.md) 演示过怎样从构建目录找到 UART 驱动。现在倒过来看构建规则，查清哪一行代码把这个驱动选进固件。
+同一份 `hello_world` 应用没有直接列出串口驱动，为什么选择 AN386 后，编译清单里会出现 `uart_cmsdk_apb.c`？上一章已经追到 west 启动 CMake 的位置。这一章从应用入口开始，沿选板、配置和设备树三条路径找到决定选源的条件。
 
 先选定**一个 AN386 单镜像的构建目录**，全文对着同一份结果查。
 
@@ -239,182 +239,22 @@ MPS2 另外也有 [Arm Keil 独立 BSP Pack](https://www.keil.arm.com/packs/v2m-
 
 <a id="toolchain-contract"></a>
 
-
 <a id="section-9-2"></a>
 
-## 9.2 工具链扩展怎样连接编译器与目标芯片
+## 9.2 从编译命令辨认工具链输入
 
-AN386 的 `zephyr/.config` 中已经可以看到 `CONFIG_CPU_CORTEX_M4=y`。打开同一构建目录的 `compile_commands.json`，找到应用的 `src/main.c`。在这条命令里，开头的 `arm-zephyr-eabi-gcc` 来自 SDK，而中间的 `-mcpu=cortex-m4` 对应选板后确定的内核。下面依次追踪这两个选择：先看 Zephyr 去哪里找一组编译工具，再看板和 SoC 的配置怎样成为这组工具的参数。
+选定上一步查到的驱动编译命令。开头是要执行的编译器，后面是传给它的参数。即使两个人把 SDK 放在不同目录，同一块板仍然要求兼容的 CPU 指令集。把程序路径和 `-mcpu` 各抄一项，就能分别回查工具位置和板目标。
 
-<a id="section-9-2-1"></a>
-
-### 9.2.1 Zephyr 源码包与 SDK 包
-
-`find_package(Zephyr)` 找的是**源码构建规则**；这些规则需要工具时，通过 `FindHostTools.cmake` 请求 `find_package(Zephyr-sdk ...)`。后者才寻找 **SDK 工具包**。两个包各有入口，也各有当前用户的包记录。
-
-SDK 安装根的 `cmake/Zephyr-sdkConfig.cmake` 说明 SDK 在哪里，并在没有其他选择时提供默认工具链类型。Windows 的 `setup.cmd /c` 把 SDK 包位置写入当前用户的 CMake 包注册表，供之后不同工程的包搜索使用；它不把 SDK 复制到应用中，也不改应用 CMakeLists。该记录跨终端保留，Python venv 的启停不会删除它。
-
-没有显式选择其他工具链，且有效包记录可访问时，普通主线让 Zephyr 查找兼容 SDK 即可。**不要求再重复填写默认类型 `zephyr` 和 SDK 根。** 如果已有环境或缓存设置，默认分支可能被覆盖，10.1 再解释怎样定位。依据：[SDK 输入与默认查找分支（第 44 行）](../../zephyr/cmake/modules/FindZephyr-sdk.cmake)（原件 `cmake/modules/FindZephyr-sdk.cmake`，第 44 行附近）；[SDK 文档](https://docs.zephyrproject.org/latest/develop/toolchains/zephyr_sdk.html)（原件 `doc/develop/toolchains/zephyr_sdk.rst`，第 3 行附近）；[SDK 1.0.1 的默认类型实现（安装包内）](https://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v1.0.1)（原件 `cmake/Zephyr-sdkConfig.cmake`，第 15 行附近）。
-
-<a id="section-9-2-2"></a>
-
-### 9.2.2 交叉编译器前缀与目标文件
-
-使用 P004 的 GNU Arm 工具链可以直接把一个 C 函数编成目标文件。在已按 [P007 首次构建](P007_选择应用与硬件目标并构建.md) 准备的 UCRT64 终端中创建示例目录。
-
-```bash
-# UCRT64；从 Zephyr 源码根建立本实验的输出目录。
-cd "$ZEPHYR_BASE"
-mkdir -p build/learning-tools/p011/probe
-```
-
-将下面的函数保存在该目录的 `probe.c` 中。
-
-```c
-unsigned increment(unsigned value)
-{
-    return value + 1;
-}
-```
-
-用同一套工具编译并读回目标指令。[复制实验命令](commands/current/P009_Zephyr的CMake输入与依赖发现/complete/compile-probe-ucrt64.txt)
-
-```bash
-# UCRT64；进入刚保存 probe.c 的目录，使用已选 SDK 的 GNU 工具。
-cd "$ZEPHYR_BASE/build/learning-tools/p011/probe"
-prefix="$ZEPHYR_SDK_INSTALL_DIR/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-"
-"${prefix}gcc" -mcpu=cortex-m4 -mthumb -Os -c probe.c -o probe.o
-"${prefix}objdump" -d probe.o
-```
-
-`gcc -c` 驱动编译和汇编，在 `probe.o` 中留下目标机器码；`objdump -d` 读这个文件，在 `<increment>` 下可以看到本例的 `adds r0, #1` 和 `bx lr`，分别把参数加一、返回调用者。链接尚未发生，所以这里能检查函数，却还没有能启动的固件。继续构建时，链接器要按内存布局安置各目标文件，生成 ELF；若还要交付裸二进制，可让 `objcopy` 从 ELF 提取镜像。[读取 AN386 固件的段表，比较加载地址与运行地址](P011_从固件镜像到启动与运行验证.md#an386-elf-sections)
-
-再看两条实际命令：目录和 `arm-zephyr-eabi-` 相同，末尾的 `gcc`、`objdump` 决定动作。这是这套 GNU 工具的命名约定，手工调用时就已经成立。Zephyr 的 `cross-compile` 接口把重复部分保存为 `CROSS_COMPILE`，按任务查找不同的程序。如果给它填完整的 `gcc.exe`，按此前缀再接 `objdump` 就得不到磁盘上的程序名。前缀选定一套工具，`-mcpu=cortex-m4 -mthumb` 则告诉这套工具要为哪种内核和指令集生成代码。[独立 GNU 工具链接入规则](../../zephyr/cmake/toolchain/cross-compile/generic.cmake) · [二进制工具的查找规则](../../zephyr/cmake/bintools/gnu/target.cmake)
-
-`ZEPHYR_TOOLCHAIN_VARIANT` 就是该类型输入。`zephyr` 路线使用 SDK 的接入规则；`cross-compile` 路线接受独立 GNU 工具的共同前缀。其他类型须遵循各自文档，不能只替换名字继续套用 SDK 参数。
-
-`FindHostTools.cmake` 加载 `cmake/toolchain/<类型>/generic.cmake`，先准备通用处理所需工具，例如设备树预处理器。`FindTargetTools.cmake` 再加载 `target.cmake`，建立目标编译、链接和库相关设置。目标 CPU 配置并不会由“工具链名字包含 arm”完整推出。
-
-![公共前缀怎样选出编译和反汇编程序](assets/p011-diagram-03.svg)
-
-手工编译时，前缀、程序名和目标选项各有用途。Zephyr 在 `generic.cmake` 阶段准备通用工具，在 `target.cmake` 阶段组织目标编译与链接；两处可以沿用同一个工具前缀。
-
-注意 HostTools 中的 generic 不是要求先用 Windows 的本机 GCC 编一份固件。此阶段需要的是运行在主机上的工具及通用能力，可以使用交叉编译器做预处理。依据：[树外工具链设计说明](https://docs.zephyrproject.org/latest/develop/toolchains/custom_cmake.html)（原件 `doc/develop/toolchains/custom_cmake.rst`，第 3 行附近）；[SDK 请求与通用工具规则（第 51 行）](../../zephyr/cmake/modules/FindHostTools.cmake)（原件 `cmake/modules/FindHostTools.cmake`，第 51 行附近）；[目标工具链规则（第 30 行）](../../zephyr/cmake/modules/FindTargetTools.cmake)（原件 `cmake/modules/FindTargetTools.cmake`，第 30 行附近）。
-
-<a id="section-9-2-3"></a>
-
-### 9.2.3 BOARD 与 SDK 怎样共同决定 ARM 编译
-
-以 Cortex-M 目标为例，板与 SoC 的配置确定 ARM 架构和具体 CPU/FPU 需求。SDK 1.0.1 的 GNU `target.cmake` 把 ARM 32 位架构映射到 `arm-zephyr-eabi`，据 SDK 根拼出 `gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-` 前缀；Zephyr 的 `cmake/compiler/gcc/target_arm.cmake` 再根据配置确定 `-mcpu`、指令集和适用的浮点选项。
-
-所以同一 ARM 工具链可以服务多个 Cortex-M 芯片。给 HC32F4A0 增加板与 SoC 支持时，主要补硬件和驱动适配；不能因为换了厂商就凭空新增 `hc32` 工具链类型。反过来，选择 arm 工具链也不会替读者创建 HC32 的寄存器描述、启动、时钟和驱动。
-
-这条链中，BOARD 是读者输入；ARCH 与 CPU/FPU 配置是硬件选择产生的信息；编译器完整路径和参数是工具规则的结果。[P03 P005](../P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) 最后通过 `compile_commands.json` 核对它们，而不是只看终端的 `gcc --version`。依据：[SDK 1.0.1 的 ARM 映射（安装包内）](https://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v1.0.1)（原件 `cmake/zephyr/gnu/target.cmake`，第 5 行附近）；[ARM CPU 参数实现（第 5 行）](../../zephyr/cmake/compiler/gcc/target_arm.cmake)（原件 `cmake/compiler/gcc/target_arm.cmake`，第 5 行附近）。
-
-<a id="section-9-2-4"></a>
-
-### 9.2.4 完整 SDK、Minimal 与独立工具链共用哪些接口
-
-完整 GNU SDK 带 SDK 的 CMake 接入层和多个目标工具链；Minimal SDK 仍带 SDK 接入层，但需要另装目标组件。Minimal 补齐 ARM 组件后，两者都作为 SDK 被发现，**工程接口没有另起一套 Minimal 体系**。
-
-如果手里只有独立的 ARM 工具组件，先看解压目录里有没有 SDK 的包入口。单组件可以只有 bin、库和目标头文件，没有 SDK 的包配置。选择直接使用它时，走 Zephyr 源码已提供的 `cross-compile` 接口，给 `CROSS_COMPILE` 提供共同前缀；不是在该目录手建一个 SDK CMake 包。
-
-| 场景 | 读者需要表达什么 | 为什么 |
-| --- | --- | --- |
-| 已注册的完整 SDK 或补齐后的 Minimal | 默认可省略类型与 SDK 根 | 包发现给出工具位置及默认规则 |
-| 多套 SDK 中选择一套 | 在新的构建目录中给 `ZEPHYR_SDK_INSTALL_DIR` 指定目标 SDK 根 | 核对实际 `Zephyr-sdk_DIR` 和编译器，避免旧包缓存继续生效 |
-| 独立 GNU 工具组件 | `cross-compile` 配合 `CROSS_COMPILE` | 告诉已有 GNU 规则如何定位程序 |
-| 维护尚无接入规则的新工具链 | 自定义类型与 `TOOLCHAIN_ROOT`，并实现所需规则 | 这是扩展构建系统，不是普通 SDK 安装 |
-
-#### 换一台机器编译，哪些选择值得写进工程
-
-同样是 AN386，在另一台机器上通常要改的是工具位置。保留应用通用性时，先让已注册 SDK 自动被发现。若需固定一套工具，把机器路径交给终端或新构建目录。下表的 `sdk` 与 `prefix` 分别表示已经确定的 SDK 绝对路径和交叉工具完整前缀。两列赋值方式按需任选。
-
-| 哪一步要改变 | 只给当前构建目录 | 在 Bash 里让随后启动的配置共用 |
-| --- | --- | --- |
-| [查找 SDK 包](../../zephyr/cmake/modules/FindZephyr-sdk.cmake) | `"-DZEPHYR_SDK_INSTALL_DIR=$sdk"` | `export ZEPHYR_SDK_INSTALL_DIR="$sdk"` |
-| 选择已有工具链接入规则 | `-DZEPHYR_TOOLCHAIN_VARIANT=cross-compile` | `export ZEPHYR_TOOLCHAIN_VARIANT=cross-compile` |
-| [让独立 GNU 规则找到工具](../../zephyr/cmake/toolchain/cross-compile/generic.cmake) | `"-DCROSS_COMPILE=$prefix"` | `export CROSS_COMPILE="$prefix"` |
-
-三个选择都不靠追加多个值来切换。后两行配套使用。产品确实需要固定接入方式时，可在应用的 `find_package` 前写 `set(ZEPHYR_TOOLCHAIN_VARIANT cross-compile)`，让使用者提供工具前缀。回到 SDK 时撤掉应用中的固定选择，用 `unset ZEPHYR_TOOLCHAIN_VARIANT CROSS_COMPILE ZEPHYR_SDK_INSTALL_DIR` 清除本终端的相应提示，并在新目录重新配置。
-
-`CROSS_COMPILE` 的值由程序目录加共同文件名前缀组成，包含末尾横线，例如工具根目录下的 `bin/arm-zephyr-eabi-`。它不是仅到 bin 的目录，也不是 gcc.exe 的完整文件名。目标库还须匹配，必要时根据该路线文档设置 `SYSROOT_DIR`；程序可运行并不等于目标库齐全。具体包准备见 [P004 工具链安装](P004_SDK准备与编译器选型.md)，完整构建见 [AN386 基准实验的独立工具链分支](../P03_zephyr_project_architecture/labs/p015/构建AN386基准.md#standalone-toolchain)。依据：[独立 GNU 接入说明](https://docs.zephyrproject.org/latest/develop/toolchains/other_x_compilers.html)（原件 `doc/develop/toolchains/other_x_compilers.rst`，第 3 行附近）；[树外工具链设计说明](https://docs.zephyrproject.org/latest/develop/toolchains/custom_cmake.html)（原件 `doc/develop/toolchains/custom_cmake.rst`，第 3 行附近）；[SDK 文档](https://docs.zephyrproject.org/latest/develop/toolchains/zephyr_sdk.html)（原件 `doc/develop/toolchains/zephyr_sdk.rst`，第 3 行附近）。
-
-`ZEPHYR_SDK_INSTALL_DIR` 也可以指向包含多套 SDK 的父目录，由包发现选择兼容版本。因此该输入是 SDK 搜索位置，不能仅凭写了它就认定只会选中某个版本。希望固定一套时，使用新构建目录并指向该套 SDK 的根，随后核对配置日志、`Zephyr-sdk_DIR` 和编译器路径；它不会清除已有包缓存。
-
-`TOOLCHAIN_ROOT` 指 Zephyr 工具链接入规则所在根，默认使用 Zephyr 源码；它不等于 SDK 安装根。树外规则按官方约定提供 `cmake/toolchain/<类型>/generic.cmake` 和 `target.cmake`，并满足其依赖的 compiler/linker/bintools 规则。SDK 工具、树外规则与源码模块三类目录不能互换。
+需要核对独立工具链时，按[从目标文件核对交叉工具链](reference/从目标文件核对交叉工具链.md)生成并读回一个对象。这个实验不需要更换应用或开发板。
 
 <a id="module-contract"></a>
-
-
 <a id="section-9-3"></a>
 
-## 9.3 外部源码模块怎样进入 CMake 构建模型
+## 9.3 从包含路径辨认外部依赖
 
-最后把外部源码纳入同一条链：清单或显式路径先给出候选目录，模块描述再接入 Kconfig 与 CMake，配置决定哪些文件真正被编译。
+再看同一条编译命令的 `-I` 参数。如果它指向 CMSIS 的 `Core/Include`，先对照构建目录中的 `zephyr_modules.txt` 确认源码根，再读该模块的接入脚本，找出它在什么条件下把目录交给目标。此处只反查已有依赖。
 
-<a id="section-9-3-1"></a>
-
-### 9.3.1 外部模块的构建入口
-
-west 清单告诉 west 去哪里、按哪个修订取得项目。下载到磁盘只完成了“文件存在”。CMake 还需要知道候选项目有哪些、哪些具有 Zephyr 接口，以及每个项目的 CMake/Kconfig 入口在哪里。这才是模块发现阶段的工作。
-
-默认情况下，`zephyr_module.cmake` 调用 `scripts/zephyr_module.py`，由脚本通过 west API 得到工作区候选项目。脚本识别项目的 `zephyr/module.yml`，或兼容的约定入口；不是递归扫描整块磁盘。目录不在候选列表里，单凭其内部有 module.yml，不会使它自动参与当前工程。
-
-怎样判断“该去哪里取包”？先从目标对应的 SoC/驱动确认确实引用了外部材料，再在活动工作区执行 `west list` 查项目名称、路径和修订；清单列出的项目才有现成 `west update <项目名>` 入口。若上游清单没有该项目，须阅读该外部库自己的接入说明，选择追加本地模块或维护自己的 manifest。`west list` 列出的是当前清单项目，不是 Zephyr 支持的全部板清单，也不会按 BOARD 自动求出全部必需库。
-
-本例中，`west.yml` 的 `cmsis_6` 项目提供外部 CMSIS Core；`boards/arm/mps2`、`soc/arm/mps2`、`drivers/serial/uart_cmsdk_apb.c` 已在 Zephyr 主仓库里，不对应三个必须另外下载的 west 项目。将它们一起叫“包”会掩盖各自位置：查板看硬件目录，查可下载项目看 manifest，查实际使用看配置和编译规则。
-
-#### 已有 CMSIS，再加一个 HAL 会不会把它挤掉
-
-看发现脚本收到哪一批目录。假设 `cmsis` 和 `hal` 分别存放两个有效模块根的绝对路径。清单能提供 CMSIS 时，只把新 HAL 放到追加列表。若自己接管了基础列表，则需要自己保证 CMSIS 在里面。
-
-| 候选来源 | 配置时的一个参数 | 应用在 `find_package` 前的写法 |
-| --- | --- | --- |
-| 清单给 CMSIS，应用另加 HAL | `"-DEXTRA_ZEPHYR_MODULES=$hal"` | `list(APPEND EXTRA_ZEPHYR_MODULES "${hal}")` |
-| 调用者列出全部依赖 | `"-DZEPHYR_MODULES=$cmsis;$hal"` | `set(ZEPHYR_MODULES "${cmsis}" "${hal}")` |
-
-这里的 Bash 变量与 CMake 变量要分别在各自脚本中赋值。两种输入也可以配合使用。普通单镜像且无 snippets 时，[zephyr_get()](../../zephyr/cmake/modules/extensions.cmake) 对基础列表按缓存、环境、当前值择一，对追加列表按同一顺序合并去重。后处理的同名模块优先。脚本读取缓存时，同名 `-D` 的后一次赋值已覆盖前一次。用 [P03 的问候组件](../P03_zephyr_project_architecture/P003_自定义源码模块与配置开关.md#section-3-1-2) 可以实测两种列表怎样组合。
-
-依据：[外部项目模块说明](https://docs.zephyrproject.org/latest/develop/modules.html)（原件 `doc/develop/modules.rst`，第 3 行附近）；[模块输入与发现脚本调用（第 34 行）](../../zephyr/cmake/modules/zephyr_module.cmake)（原件 `cmake/modules/zephyr_module.cmake`，第 34 行附近）；[候选项目解析实现（第 627 行）](../../zephyr/scripts/zephyr_module.py)（原件 `scripts/zephyr_module.py`，第 627 行附近）。
-
-<a id="section-9-3-2"></a>
-
-### 9.3.2 CMSIS 模块与 Zephyr 的接入规则
-
-本系列 west 下载的 `../modules/hal/cmsis_6/zephyr/module.yml` 是**官方外部下载文件**，当前内容如下，仅供阅读：
-
-```yaml
-# 只读：工作区 modules/hal/cmsis_6/zephyr/module.yml。
-name: cmsis_6
-build:
-  cmake-ext: true
-  kconfig-ext: true
-```
-
-**对应工作区 `modules/hal/cmsis_6/zephyr/module.yml`：** 第 2 行 `name: cmsis_6` 给出模块身份；第 4—5 行 `cmake-ext: true` 和 `kconfig-ext: true` 表示 CMake、Kconfig 接入文件放在模块外部。对于本源码，接入脚本位于**官方原有** `zephyr-main/modules/cmsis_6/CMakeLists.txt` 和同目录 Kconfig。CMSIS 的头文件留在工作区下载目录，接入代码留在 Zephyr 源码里，两边由规则关联起来。这种布局让上游库文件和 Zephyr 的构建适配可以分别维护。
-
-`modules/modules.cmake` 为这些外置接入目录设置相应 CMake/Kconfig 位置。模块发现记录和后续调用最终把 CMSIS 库根交给接入脚本；其中按 `CONFIG_CPU_CORTEX_M` 条件加入 `${ZEPHYR_CURRENT_MODULE_DIR}/CMSIS/Core/Include`。因此没有必要把下载的 CMSIS 整包复制进应用，或把两处同名 modules 目录混为一谈。当前 `soc/arm/mps2/soc.h:10` 先包含 Zephyr 适配头，`modules/cmsis_6/cmsis_core_m_defaults.h:132` 的 Cortex-M4 分支再包含外部 `core_cm4.h`；这条头文件链解释了 CMSIS_6 为什么仍是本目标的外部依赖。
-
-另外一种模块会在 module.yml 写 `build.cmake: zephyr` 和 `build.kconfig: zephyr/Kconfig`，含义是入口位于模块自身；这些路径相对模块根。后面的 [P03 P003](../P03_zephyr_project_architecture/P003_自定义源码模块与配置开关.md) 用普通组件演示模块内入口，[P03 P005](../P03_zephyr_project_architecture/P005_HC32与外部源码模块接入.md) 再对照厂商 HAL 的完整目录，不能把一个项目的内部布局猜成所有模块的固定布局。依据：[外部项目模块说明](https://docs.zephyrproject.org/latest/develop/modules.html)（原件 `doc/develop/modules.rst`，第 3 行附近）；[外置模块接入文件选择（第 5 行）](../../zephyr/modules/modules.cmake)（原件 `modules/modules.cmake`，第 5 行附近）；[CMSIS 头文件接入实现（第 4 行）](../../zephyr/modules/cmsis_6/CMakeLists.txt)（原件 `modules/cmsis_6/CMakeLists.txt`，第 4 行附近）。
-
-<a id="section-9-3-3"></a>
-
-### 9.3.3 模块目录变量的来源
-
-模块目录可以位于 Zephyr 源码树以外。配置时，发现脚本把识别出的模块名、根目录和构建入口写入本次输出目录的 `zephyr_modules.txt`。CMake 读取记录，进入相应入口时用 `ZEPHYR_CURRENT_MODULE_DIR` 表示当前模块所在的位置。因此同一份接入代码既能使用 west 取得的模块，也能使用显式指定的本地归档。[模块记录的读取实现](../../zephyr/cmake/modules/zephyr_module.cmake)
-
-<a id="section-9-3-4"></a>
-
-### 9.3.4 头文件目录与驱动源文件
-
-AN386 使用 Cortex-M4。Zephyr 的 `modules/cmsis_6/CMakeLists.txt` 在 Cortex-M 配置下，将当前模块根的 `CMSIS/Core/Include` 添加到头文件搜索目录，编译 Cortex-M 代码时便能找到 `core_cm4.h`。CMSDK 串口驱动则由 `drivers/serial/CMakeLists.txt` 依据 `CONFIG_UART_CMSDK_APB` 选入。这两种输入在编译器命令中的位置不同：前者给出到哪里查找头文件，后者指定本次编译的 C 文件。[CMSIS 接入规则](../../zephyr/modules/cmsis_6/CMakeLists.txt) · [UART 驱动选源规则](../../zephyr/drivers/serial/CMakeLists.txt)
-
-<a id="section-9-3-5"></a>
-
-### 9.3.5 核对 AN386 的编译清单
-
-打开本次输出目录的 `zephyr_modules.txt`，应能找到 `cmsis_6` 和它在本机的根目录。再打开同目录的 `compile_commands.json`，搜索 `uart_cmsdk_apb.c`：该条目的 `file` 是驱动源文件，编译命令中的 `-mcpu=cortex-m4` 来自板目标确定的内核，头文件搜索参数中则能找到 `CMSIS/Core/Include`。编译清单在生成构建规则时写出，链接成功后才会出现本次固件。[逐项核对模块记录、配置和编译命令](reference/AN386模块与编译清单实验.md)
+[从 CMSIS 头文件反查模块入口](reference/从CMSIS头文件反查模块入口.md)给出逐项核对方法。若问题是怎样引入自己维护的库，继续读[模块发现与接入](../P03_zephyr_project_architecture/P003_自定义源码模块与配置开关.md)。若问题是为何重配仍沿用旧值，沿本章使用的构建目录进入下一章。
 
 <a id="input-lifetime"></a>
 
