@@ -28,7 +28,7 @@ YAML 用缩进表达层级。下文 `build.cmake` 表示先进入 `build:`，再
 
 | 位置 | 表达方式和缺省行为 | 谁使用这个值 |
 | --- | --- | --- |
-| `name` | 可选字符串，省略取 `R` 的末级目录名 | `parse_modules` 用它去重和匹配依赖。`my-radio` 生成变量时会变成 `MY_RADIO`，避免和 `my_radio` 共用变量名 |
+| `name` | 可选字符串，省略取 `R` 的末级目录名 | `parse_modules` 用它去重和匹配依赖。`my-radio` 生成变量时会变成 `MY_RADIO`，避免和 `my_radio` 共用变量名。转成 `CURRENT` 的名称会与构建系统的当前模块变量冲突，配置时报错 |
 | `build` | 可选映射。省略时沿用常规入口探测 | 下面各项都缩进到这一层，具体入口各自独立 |
 | `build.cmake` | 字符串目录，常用 `.`、`port`。省略探测 `zephyr/CMakeLists.txt` | `process_cmake` 检查目录中的 `CMakeLists.txt`。显式指定却找不到会报错，默认位置缺失则记录空入口 |
 | `build.kconfig` | 字符串文件名，如 `Kconfig` 或 `port/Kconfig.radio`。省略探测 `zephyr/Kconfig` | `process_kconfig` 为配置系统生成引入语句。显式文件必须存在，缺少默认文件时仍可登记模块身份 |
@@ -38,7 +38,55 @@ YAML 用缩进表达层级。下文 `build.cmake` 表示先进入 `build:`，再
 | `build.sysbuild-cmake-ext`、`build.sysbuild-kconfig-ext` | 各为布尔量，默认 `false` | 对应的 sysbuild 入口改用外置规则 |
 | `build.settings` | 可选映射。一个搜索根也不提供时整段省略 | `process_settings` 只输出认识的根，供后面的查找步骤追加 |
 
-**试着只删去 `cmake: port` 这一行。** 同时删除空的 `build:` 行，保留 `name: radio`。若 `R/zephyr/` 里只有声明，模块仍可被识别，但 `zephyr_modules.txt` 第三列为空。重新指定 `cmake: port` 后第三列应变成 `R/port`。如果改成 `cmake: port/CMakeLists.txt`，脚本会把文件名当目录再补一次文件名。
+<a id="probe-module"></a>
+
+### 1.1 不编译就能验证哪些字段
+
+想知道自己的一行 YAML 到底有没有被读取，可以先单独运行发现脚本。它会给出模块和搜索根记录，不会执行库的 `CMakeLists.txt`。这里用一个只含声明和空规则文件的 `radio` 目录，把构建入口与硬件搜索根分开观察。
+
+```bash
+# UCRT64，已准备 Zephyr Python 依赖，从含 VERSION 的 Zephyr 源码根运行。
+# 只在新目录写样例。若同名实验已存在，请另选一个未用过的目录名。
+source .venv/Scripts/activate
+mkdir -p build/learning-tools
+trial=build/learning-tools/module-metadata
+mkdir "$trial" && (
+  cd "$trial" || exit 1
+  mkdir -p radio/zephyr radio/port
+  touch radio/port/CMakeLists.txt
+  cat > radio/zephyr/module.yml <<'YAML'
+name: radio
+build:
+  cmake: port
+  settings:
+    board_root: hw
+YAML
+)
+```
+
+确认上一步成功，打开 `$trial/radio/zephyr/module.yml` 检查缩进。以下命令可以重复执行。每次只改一项，保持其他行原样。
+
+```bash
+# UCRT64，仍在 Zephyr 源码根，trial 沿用上段的实验目录。
+# --modules 只给一个候选根。成功后再读两份输出，避免把之前的结果当成本次结果。
+python scripts/zephyr_module.py --zephyr-base "$(cygpath -am .)" \
+  --modules "$(cygpath -am "$trial/radio")" \
+  --cmake-out "$trial/zephyr_modules.txt" \
+  --settings-out "$trial/zephyr_settings.txt" && \
+  cat "$trial/zephyr_modules.txt" "$trial/zephyr_settings.txt"
+```
+
+以 `R` 代指 `radio` 的完整路径。模块记录是 `"radio":"R":"R/port"`，搜索根记录是 `"BOARD_ROOT":"R/hw"`。即使没有建立 `hw/boards/`，仍会写出第二条记录。原因是 `process_settings()` 在此处只拼路径，具体哪块板可用还要由找板程序判断。
+
+接下来每次只替换 `cmake: port` 一行，运行同一条 Python 命令。最后恢复原行。
+
+| 换成哪一行 | 此时能观察到什么 | 哪段实现决定结果 |
+| --- | --- | --- |
+| `cmake: [port]` | 报错中有 `$.build.cmake`，要求字符串 | `process_module()` 用字段定义校验类型。列表即使只有一项也不符合要求 |
+| `cmake: port/CMakeLists.txt` | 报指定目录中缺少 `CMakeLists.txt` | `process_cmake()` 调用 `validate_setting()`，把给定值当目录，再接一次文件名 |
+| `cmkae: port`，刻意把字母写反 | 脚本成功，但第三列为 `""` | 教材版本允许未知键。读取 `meta["build"]` 时没有取到 `cmake`，默认的 `R/zephyr/CMakeLists.txt` 也不存在 |
+
+所以要交付源码库，除了检查脚本退出状态，还要检查第三列指向的目录。若有明确的模块记录却没有编译规则，可回到 [P003 的变量对照](../P003_自定义源码模块与配置开关.md#module-implementation)查 CMake 最终得到的值。
 
 <a id="settings"></a>
 
@@ -64,7 +112,7 @@ build:
 | `arch_root` | `ARCH_ROOT` | `R/hw/arch/` 下的新架构实现。沿用上游 Arm 时无需再登记 |
 | `snippet_root` | `SNIPPET_ROOT` | `R/hw/snippets/` 下可选的构建片段 |
 | `module_ext_root` | `MODULE_EXT_ROOT` | `R/hw/modules/modules.cmake` 登记的外部模块接入规则 |
-| `sca_root` | `SCA_ROOT` | `R/hw/sca/<工具名>/` 下的静态分析工具集成 |
+| `sca_root` | `SCA_ROOT` | [FindScaTools.cmake](../../../zephyr/cmake/modules/FindScaTools.cmake) 查找 `R/hw/cmake/sca/<工具名>/sca.cmake` |
 
 **反向核对。** 看见 `R/company/boards/厂商/板名/board.yml`，把 `boards/` 连同后面部分去掉，再把开头 `R/` 去掉，剩下 `company`。看见 `R/boards/…` 就填 `.`。只移动板时只改板根。[两份可对照的布局](../P010_把新SoC接入已有架构.md#hc32-settings)展示板、芯片和设备树各自的落点。
 

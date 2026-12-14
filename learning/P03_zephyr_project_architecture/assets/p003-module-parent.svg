@@ -44,8 +44,8 @@
 <text class="label" x="708" y="584" text-anchor="middle" style="fill:#142e49">候选</text>
 <g class="block"><rect x="1540" y="105" width="520" height="145" rx="12" fill="#f0edff" stroke="#6047a8" stroke-width="2.4"/>
 <text class="bold" x="1800" y="153" text-anchor="middle" style="fill:#6047a8">zephyr_module.cmake → zephyr_module.py</text>
-<text class="" x="1800" y="185" text-anchor="middle" style="fill:#142e49">--extra-modules 追加到工作区项目之后</text>
-<text class="" x="1800" y="217" text-anchor="middle" style="fill:#142e49">parse_modules() 选出待检查的根</text>
+<text class="" x="1800" y="185" text-anchor="middle" style="fill:#142e49">west_projects() 取得活动项目路径</text>
+<text class="" x="1800" y="217" text-anchor="middle" style="fill:#142e49">parse_modules() 再接 --extra-modules</text>
 </g>
 <path class="wire" d="M1324 177 H1540" fill="none" stroke="#7650b0" stroke-width="3" stroke-dasharray="10 6" marker-end="url(#a1)"/>
 <text class="label" x="1432" y="161" text-anchor="middle" style="fill:#142e49">启动发现</text>
@@ -57,7 +57,7 @@
 <g class="block"><rect x="1540" y="506" width="580" height="185" rx="12" fill="#def5f1" stroke="#007364" stroke-width="2.4"/>
 <text class="bold" x="1830" y="558" text-anchor="middle" style="fill:#007364">process_module(R)</text>
 <text class="" x="1830" y="590" text-anchor="middle" style="fill:#142e49">R = …/components</text>
-<text class="" x="1830" y="622" text-anchor="middle" style="fill:#142e49">探测 R/zephyr/module.yml 与兼容入口</text>
+<text class="" x="1830" y="622" text-anchor="middle" style="fill:#142e49">本层无 module.yml、module.yaml 或双文件</text>
 <text class="" x="1830" y="654" text-anchor="middle" style="fill:#142e49">本层无入口，不遍历子目录</text>
 </g>
 <path class="wire" d="M1387 598 H1540" fill="none" stroke="#365674" stroke-width="3" marker-end="url(#a0)"/>
