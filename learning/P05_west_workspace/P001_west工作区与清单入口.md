@@ -42,7 +42,7 @@ domains: [west, git]
 
 把 [prepare.py](labs/prepare.py) 和 [show_manifest.py](labs/show_manifest.py) 保存到同一空目录，两个脚本与生成的 west-lab 平级。前者用 Git 创建五个有标签的本地源仓库和两份独立的产品清单，使用当前目录生成 `file:///…` 地址。脚本只准备输入，初始化、解析和检出由你接下来运行的 west 命令完成。也可以先打开脚本，查看 `seed` 怎样把文件提交并打上 `v1` 标签。
 
-```text
+```shell
 # PowerShell、UCRT64 或 Linux，在保存 prepare.py 的空目录执行
 python prepare.py
 ```
@@ -55,23 +55,27 @@ west-lab/
 │   ├── catalog/west.yml     提供另外一份项目清单
 │   ├── codec/               允许导入
 │   └── bench/               排除在允许名单外
-├── basic/product/west.yml   第 2、3 章
+├── basic/product/west.yml   第 1、2、3、5 章
 └── combined/product/        第 4 章
     ├── west.yml
     └── pins.yml
 ```
 
-下文命令在上述三种终端通用。`python` 若对应其他环境，请改用安装 west 的解释器。准备只做一次，已有 `west-lab` 时脚本会停止。若更换存放位置，请在新的空目录重新准备，保证清单中写入的源地址仍有效。
+本章终端命令在上述三种终端通用。`python` 若对应其他环境，请改用安装 west 的解释器。准备只做一次，已有 `west-lab` 时脚本会停止。若更换存放位置，请在新的空目录重新准备，保证清单中写入的源地址仍有效。
 
 ## 1.4 初始化工作区，核对当前清单
 
 `west init` 把一个目录登记为工作区。若已经有清单仓库，`-l` 后传现成目录。若从远端开始，`west init -m <清单仓库地址> --mr <分支或标签> <新工作区>` 先获取清单仓库。使用不同文件名时可以加 `--mf` 指定。这里采用本地方式。现在从保存 `prepare.py` 的目录执行。
 
-```text
+```shell
+# PowerShell、UCRT64 Bash 或 Linux，从保存 prepare.py 的目录进入实验区
 cd west-lab/basic
-# 已有 product/west.yml，就地登记清单仓库
+# 仅当此处还没有 .west/config 时执行，已有工作区直接做下方查询
 west init -l product
-# 下列查询只读取刚生成的工作区配置
+```
+
+```shell
+# 终端在 basic/。先查工作区和配置，再让 west 加载当前清单
 west topdir
 west config manifest.path
 west config manifest.file
@@ -131,6 +135,41 @@ print(type(p).__name__, p.name, p.path)
 | `projects` 列表 | `_load_projects()` 逐项建立普通 `Project` | `m.projects[1:]` 还可包含导入项目。`m.get_projects(["bus"])[0]` 按标识查找 |
 
 复查顺序是先看 [manifest-schema.yml](https://github.com/zephyrproject-rtos/west/blob/v1.5.0/src/west/manifest-schema.yml) 允许哪些键，再在 [manifest.py](https://github.com/zephyrproject-rtos/west/blob/v1.5.0/src/west/manifest.py) 搜表中的方法名。带下划线的方法用于读这一版源码，自己开发优先使用公开的 `Manifest` 与 `Project` 接口。终端执行 `python -c "import west.manifest as w; print(w.__file__)"` 就能定位当前版本。
+
+### 1.5.2 同一个仓库怎样改用另一份清单
+
+假设要临时验证一份只包含调试工具的产品组合，保留 `product/west.yml`。在它旁边新建 `product/debug.yaml`。这里沿用本地来源，把下面的 `url-base` 一整行替换成 `product/west.yml` 中同名的那一行，保留缩进。创建文件后先不要切换。
+
+```yaml
+manifest:
+  remotes:
+    - name: local
+      url-base: "S"  # 用 product/west.yml 中的 url-base 原行替换
+  projects:
+    - name: trace
+      remote: local
+      revision: v1
+      path: debug/trace
+```
+
+用下面的命令对照默认入口和明确选定的入口。本次只解析，不运行 `west update`。
+
+```shell
+# PowerShell、UCRT64 Bash 或 Linux，位于 basic/。先确认入口仍是 west.yml
+west config manifest.file
+python ../../show_manifest.py --summary
+# 文件名从 manifest.path 指定的 product 仓库根计算
+west config --local manifest.file debug.yaml
+west manifest --path
+python ../../show_manifest.py trace
+# 实验结束必须恢复第 2 章使用的入口。即使 debug.yaml 写错也先执行这一行
+west config --local manifest.file west.yml
+west manifest --path
+```
+
+第一次查询仍能看到 `bus`。切换后 `m.relative_path` 指向 `product/debug.yaml`，`m.repo_path` 仍为 `product`，`trace` 的 `p.path` 变成 `debug/trace`。路径分隔符随系统显示。仅把另一份 YAML 放在旁边不会触发合并，选中的文件也不会自动继承 `west.yml` 的默认值。要把两份文件放进同一次解析，见[第 4 章的导入实验](P004_清单导入与版本固定.md)。
+
+`west config --local` 将 `manifest.file` 写进工作区的 `.west/config`，关闭终端后仍生效。已经有入口文件的仓库也可以在首次初始化时选用 `west init -l --mf debug.yaml product`。两种情况都只需要登记一次工作区。
 
 对照阅读 [安装west](https://docs.zephyrproject.org/latest/develop/west/install.html)、[工作区](https://docs.zephyrproject.org/latest/develop/west/workspaces.html)、[west的PythonAPI](https://docs.zephyrproject.org/latest/develop/west/west-apis.html)。
 

@@ -14,6 +14,9 @@ P001 至 P007 用 prepare.py 生成仓库，用 show_manifest.py 对照 YAML、M
 
 | 材料 | 用途 |
 | --- | --- |
+| [prepare.py](prepare.py) | 为前七章准备两套独立的产品清单及本地 Git 源 |
+| [show_manifest.py](show_manifest.py) | 对照原始清单与项目成员。第 4 章用 `--imports top`、`--imports self`、`--imports all` 三次查询分开核对导入范围 |
+| [test_manifest_layers.py](test_manifest_layers.py) | 从源码根执行 `python learning/P05_west_workspace/labs/test_manifest_layers.py`，在临时工作区核对完整导入与路径过滤 |
 | seed_workspace.py | 准备本地源仓库及版本，不执行 west |
 | init_workspace.py | 处理学习资料位于外层工作区中的初始化条件，内部调用真正的 west init |
 | templates/west-basic.yml | P009 正文的两个项目清单，不带分组和扩展 |
