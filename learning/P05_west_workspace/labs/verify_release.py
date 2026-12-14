@@ -1,43 +1,51 @@
 # SPDX-License-Identifier: Apache-2.0
-"""检查 P05 的固定教学组合；只读，不替读者同步或恢复。"""
-from pathlib import Path  # 读取文件，并比较当前目录与工作区根目录。
-import subprocess  # 运行已有的 west、Git 和应用程序。
-import sys  # 用 sys.executable 继续使用当前 Python。
+"""P013 辅助程序，核对工作区当前的发布组合。"""
+
+from pathlib import Path
+import subprocess
+import sys
+
+from west.manifest import Manifest
 
 
-def output(*args):
-    # 收集命令及参数，执行后取回文字；命令失败时异常会中止检查。
-    return subprocess.check_output(args, text=True).strip()
+# 从当前目录定位 .west/config，按 manifest.path 和 manifest.file 读取清单。
+manifest = Manifest.from_file()
+if Path(manifest.topdir).resolve() != Path.cwd().resolve():
+    raise SystemExit("Run from the experiment workspace")
 
+# 项目名对应约定的工作区相对路径和标签。第 0 项是清单仓库。
+expected = {
+    "app": ("app", "v1.0"),
+    "arithmetic": ("libs/arithmetic", "v2.0"),
+    "checklist": ("tools/checklist", "v2.0"),
+}
+active = {p.name: p for p in manifest.projects[1:] if manifest.is_active(p)}
+if set(active) != set(expected):
+    missing = sorted(expected.keys() - active.keys())
+    extra = sorted(active.keys() - expected.keys())
+    raise SystemExit(f"Active projects differ: missing={missing}, extra={extra}")
 
+# 先核对声明，再查询本地仓库。不要让一次自动同步覆盖故障现场。
+for name, (path, tag) in expected.items():
+    project = active[name]
+    if (project.path, project.revision) != (path, tag):
+        raise SystemExit(f"Unexpected declaration: {name} {project.path} {project.revision}")
+    if not project.is_cloned():
+        raise SystemExit(f"Missing checkout: {name} at {path}")
+    try:
+        head = project.sha("HEAD")
+        baseline = project.sha("manifest-rev")
+        wanted = project.sha(f"refs/tags/{tag}")
+    except subprocess.CalledProcessError as error:
+        raise SystemExit(f"Cannot resolve revision: {name} {error.cmd[-1]}") from error
+    if not head == baseline == wanted:
+        raise SystemExit(f"Version mismatch: {name} HEAD={head} manifest-rev={baseline} {tag}={wanted}")
 
-# 先确认站对地方，后面的 app、libs、tools 都从这里查找。
-workspace = Path(output("west", "topdir")).resolve()
-assert workspace == Path.cwd().resolve(), "Run from the experiment workspace"
-
-# 本次实验明确接受的组合；键是项目名，值是清单中的版本文字。
-expected = {"app": "v1.0", "arithmetic": "v2.0", "checklist": "v2.0"}
-# 每行用 | 分隔名称、路径和版本，splitlines() 再把输出拆成多行。
-rows = output("west", "list", "-f", "{name}|{path}|{revision}").splitlines()
-seen = set()  # 用集合记下已检查的项目，最后发现遗漏。
-for row in rows:
-    name, path, revision = row.split("|")  # 按顺序取出这一行的三个字段。
-    # 顶层清单仓库不在本例的三个依赖中，跳过它。
-    if name == "manifest":
-        continue
-    assert name in expected, f"Unexpected active project: {name}"
-    assert revision == expected[name], f"Unexpected declared version: {name}"
-    # 分别问 Git：现在在哪、上次同步基线在哪、声明的标签指向哪。
-    head = output("git", "-C", path, "rev-parse", "HEAD")
-    baseline = output("git", "-C", path, "rev-parse", "manifest-rev")
-    wanted = output("git", "-C", path, "rev-parse", revision + "^{commit}")
-    assert head == baseline == wanted, f"Version mismatch: {name}"
-    seen.add(name)  # 本项目所有版本检查通过后，才记为已检查。
-
-# 逐个检查没有发现多余项目，还要反向确认预期的项目一个没少。
-assert seen == set(expected), "Missing active project"
-# 版本一致后，实际运行应用，并读取第二版检查表中的新增内容。
-assert output(sys.executable, "app/main.py") == "2 + 3 = 5", "Unexpected application output"
+# 使用当前解释器执行业务程序，再检查第二版检查表的内容。
+output = subprocess.check_output([sys.executable, "-B", "app/main.py"], text=True)
+if output.strip() != "2 + 3 = 5":
+    raise SystemExit(f"Unexpected application output: {output!r}")
 checklist = Path("tools/checklist/README.md").read_text(encoding="utf-8")
-assert "Recreate dependencies in a fresh workspace." in checklist, "Missing release check"
+if "Recreate dependencies in a fresh workspace." not in checklist:
+    raise SystemExit("Missing release check")
 print("PASS: active projects, declared versions, Git commits, application and checklist")

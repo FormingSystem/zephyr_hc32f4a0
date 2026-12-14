@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: Copyright The zephyr_hc32f4a0 Contributors
 # SPDX-License-Identifier: Apache-2.0
-"""P04：由团队定义 userdata 的含义，显式调用 Git 做只读仓库检查。"""
+"""P012 由团队定义 userdata 的含义，显式调用 Git 做只读仓库检查。"""
 
 from pathlib import PurePosixPath
 

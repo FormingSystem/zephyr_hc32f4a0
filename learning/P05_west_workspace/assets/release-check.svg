@@ -1,0 +1,191 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="3920" height="1210" viewBox="0 0 3920 1210" role="img" aria-labelledby="title desc">
+<title id="title">python verify_release.py     /     为什么加法仍然正确，发布检查却失败？</title>
+<desc id="desc">在 textbook-01/workspace 执行。按编号从左向右读，先检查活动集合，再依次检查 app、arithmetic 和 checklist。红线表示在该处退出，后面的步骤不执行。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#122f49;font-size:21px} .bold{font-size:23px;font-weight:700} .title{font-size:28px;font-weight:700}</style>
+<defs>
+<marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#335474"/></marker>
+<marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b13b37"/></marker>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#6c48a6"/></marker>
+</defs><rect width="3920" height="1210" fill="#fff"/>
+<text x="38" y="48" class="title" text-anchor="start" style="fill:#173451">python verify_release.py     /     为什么加法仍然正确，发布检查却失败？</text>
+<text x="38" y="90" class="" text-anchor="start" style="fill:#173451">在 textbook-01/workspace 执行。按编号从左向右读，先检查活动集合，再依次检查 app、arithmetic 和 checklist。红线表示在该处退出，后面的步骤不执行。</text>
+<path d="M38 117 H3882" stroke="#aac1d4" stroke-width="2"/>
+<text x="280" y="166" class="bold" text-anchor="middle" style="fill:#385a77">01   命令和工作目录</text>
+<text x="840" y="166" class="bold" text-anchor="middle" style="fill:#385a77">02   定位与解析</text>
+<text x="1400" y="166" class="bold" text-anchor="middle" style="fill:#385a77">03   筛选实际项目</text>
+<text x="1960" y="166" class="bold" text-anchor="middle" style="fill:#385a77">04   对照团队要求</text>
+<text x="2520" y="166" class="bold" text-anchor="middle" style="fill:#385a77">05   读取本地 Git</text>
+<text x="3080" y="166" class="bold" text-anchor="middle" style="fill:#385a77">06   比较提交</text>
+<text x="3640" y="166" class="bold" text-anchor="middle" style="fill:#385a77">07   验证业务结果</text>
+<g class="block"><rect x="40" y="397" width="480" height="176" rx="12" fill="#f2edfd" stroke="#5e4098" stroke-width="2.5"/>
+<text x="280" y="442.0" class="bold" text-anchor="middle" style="fill:#5e4098">python verify_release.py</text>
+<text x="280" y="476.0" class="" text-anchor="middle" style="fill:#122f49">第 9 章的 Python 环境</text>
+<text x="280" y="510.0" class="" text-anchor="middle" style="fill:#122f49">cwd = textbook-01/workspace</text>
+<text x="280" y="544.0" class="" text-anchor="middle" style="fill:#122f49">脚本导入 west.manifest</text>
+</g>
+<path class="wire" d="M520 485 H560 M560 300 V485" stroke="#335474" stroke-width="3" fill="none"/>
+<path class="wire" d="M560 300 H600" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<path class="wire" d="M560 485 H600" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<g class="block"><rect x="600" y="229" width="480" height="142" rx="12" fill="#e6f2ff" stroke="#174e8a" stroke-width="2.5"/>
+<text x="840" y="274.0" class="bold" text-anchor="middle" style="fill:#174e8a">.west/config</text>
+<text x="840" y="308.0" class="" text-anchor="middle" style="fill:#122f49">manifest.path = manifest</text>
+<text x="840" y="342.0" class="" text-anchor="middle" style="fill:#122f49">manifest.file = west.yml（默认）</text>
+</g>
+<g class="block"><rect x="600" y="397" width="480" height="176" rx="12" fill="#e0f5ee" stroke="#006c60" stroke-width="2.5"/>
+<text x="840" y="442.0" class="bold" text-anchor="middle" style="fill:#006c60">Manifest.from_file()</text>
+<text x="840" y="476.0" class="" text-anchor="middle" style="fill:#122f49">从当前目录向上找到工作区</text>
+<text x="840" y="510.0" class="" text-anchor="middle" style="fill:#122f49">读取 manifest/west.yml</text>
+<text x="840" y="544.0" class="" text-anchor="middle" style="fill:#122f49">构造 Manifest 和各个 Project</text>
+</g>
+<g class="block"><rect x="600" y="634" width="480" height="142" rx="12" fill="#e0f5ee" stroke="#006c60" stroke-width="2.5"/>
+<text x="840" y="679.0" class="bold" text-anchor="middle" style="fill:#006c60">Path(manifest.topdir).resolve()</text>
+<text x="840" y="713.0" class="" text-anchor="middle" style="fill:#122f49">与 Path.cwd().resolve() 比较</text>
+<text x="840" y="747.0" class="" text-anchor="middle" style="fill:#122f49">相等才允许使用后面的相对路径</text>
+</g>
+<path class="wire" d="M840 371 V396" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<path class="wire" d="M840 573 V634" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<g class="block"><rect x="1160" y="229" width="480" height="142" rx="12" fill="#e6f2ff" stroke="#174e8a" stroke-width="2.5"/>
+<text x="1400" y="274.0" class="bold" text-anchor="middle" style="fill:#174e8a">manifest/west.yml</text>
+<text x="1400" y="308.0" class="" text-anchor="middle" style="fill:#122f49">guide 的 groups 为 [docs]</text>
+<text x="1400" y="342.0" class="" text-anchor="middle" style="fill:#122f49">group-filter 为 [-docs]</text>
+</g>
+<g class="block"><rect x="1160" y="397" width="480" height="176" rx="12" fill="#e0f5ee" stroke="#006c60" stroke-width="2.5"/>
+<text x="1400" y="442.0" class="bold" text-anchor="middle" style="fill:#006c60">manifest.projects[1:]</text>
+<text x="1400" y="476.0" class="" text-anchor="middle" style="fill:#122f49">跳过第 0 项清单仓库</text>
+<text x="1400" y="510.0" class="" text-anchor="middle" style="fill:#122f49">用 manifest.is_active(p) 过滤</text>
+<text x="1400" y="544.0" class="" text-anchor="middle" style="fill:#122f49">按 p.name 建立 active 字典</text>
+</g>
+<g class="block"><rect x="1160" y="634" width="480" height="142" rx="12" fill="#ffefeb" stroke="#ab3425" stroke-width="2.5"/>
+<text x="1400" y="679.0" class="bold" text-anchor="middle" style="fill:#ab3425">Run from the experiment workspace</text>
+<text x="1400" y="713.0" class="" text-anchor="middle" style="fill:#122f49">工作区根与当前目录不同</text>
+<text x="1400" y="747.0" class="" text-anchor="middle" style="fill:#122f49">回到根目录再运行</text>
+</g>
+<path class="wire" d="M1080 705 H1160" stroke="#b13b37" stroke-width="3" fill="none" marker-end="url(#a1)"/>
+<path class="wire" d="M1080 485 H1160" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<path class="wire" d="M1400 371 V396" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<g class="block"><rect x="1720" y="189" width="480" height="176" rx="12" fill="#f2edfd" stroke="#5e4098" stroke-width="2.5"/>
+<text x="1960" y="234.0" class="bold" text-anchor="middle" style="fill:#5e4098">expected 由团队独立给出</text>
+<text x="1960" y="268.0" class="" text-anchor="middle" style="fill:#122f49">app → app，v1.0</text>
+<text x="1960" y="302.0" class="" text-anchor="middle" style="fill:#122f49">arithmetic → libs/arithmetic，v2.0</text>
+<text x="1960" y="336.0" class="" text-anchor="middle" style="fill:#122f49">checklist → tools/checklist，v2.0</text>
+</g>
+<path class="wire" d="M1960 365 V396" stroke="#6c48a6" stroke-width="3" fill="none" marker-end="url(#a2)"/>
+<g class="block"><rect x="1720" y="397" width="480" height="176" rx="12" fill="#e0f5ee" stroke="#006c60" stroke-width="2.5"/>
+<text x="1960" y="442.0" class="bold" text-anchor="middle" style="fill:#006c60">先比较键集合，再逐个对照</text>
+<text x="1960" y="476.0" class="" text-anchor="middle" style="fill:#122f49">active 中有三项，guide 已被排除</text>
+<text x="1960" y="510.0" class="" text-anchor="middle" style="fill:#122f49">比较 Project.path 和 Project.revision</text>
+<text x="1960" y="544.0" class="" text-anchor="middle" style="fill:#122f49">调用 Project.is_cloned()</text>
+</g>
+<path class="wire" d="M1640 485 H1720" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<g class="block"><rect x="1720" y="617" width="480" height="176" rx="12" fill="#ffefeb" stroke="#ab3425" stroke-width="2.5"/>
+<text x="1960" y="662.0" class="bold" text-anchor="middle" style="fill:#ab3425">按第一个失败条件退出</text>
+<text x="1960" y="696.0" class="" text-anchor="middle" style="fill:#122f49">Active projects differ → 查组规则</text>
+<text x="1960" y="730.0" class="" text-anchor="middle" style="fill:#122f49">Unexpected declaration → 查路径或标签</text>
+<text x="1960" y="764.0" class="" text-anchor="middle" style="fill:#122f49">Missing checkout → 查仓库是否已取得</text>
+</g>
+<path class="wire" d="M1960 573 V617" stroke="#b13b37" stroke-width="3" fill="none" marker-end="url(#a1)"/>
+<path class="wire" d="M2200 485 H2240 M2240 300 V705" stroke="#335474" stroke-width="3" fill="none"/>
+<path class="wire" d="M2240 300 H2280" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<path class="wire" d="M2240 485 H2280" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<path class="wire" d="M2240 705 H2280" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<circle cx="2240" cy="485" r="5" fill="#335474"/>
+<g class="block"><rect x="2280" y="229" width="480" height="142" rx="12" fill="#e6f2ff" stroke="#174e8a" stroke-width="2.5"/>
+<text x="2520" y="274.0" class="bold" text-anchor="middle" style="fill:#174e8a">Project.sha(&quot;HEAD&quot;)</text>
+<text x="2520" y="308.0" class="" text-anchor="middle" style="fill:#122f49">当前实际检出的提交</text>
+<text x="2520" y="342.0" class="" text-anchor="middle" style="fill:#122f49">手动切换版本时会改变</text>
+</g>
+<g class="block"><rect x="2280" y="414" width="480" height="142" rx="12" fill="#e6f2ff" stroke="#174e8a" stroke-width="2.5"/>
+<text x="2520" y="459.0" class="bold" text-anchor="middle" style="fill:#174e8a">Project.sha(&quot;manifest-rev&quot;)</text>
+<text x="2520" y="493.0" class="" text-anchor="middle" style="fill:#122f49">west 上次同步写下的基线</text>
+<text x="2520" y="527.0" class="" text-anchor="middle" style="fill:#122f49">手动切换 HEAD 时保持不变</text>
+</g>
+<g class="block"><rect x="2280" y="634" width="480" height="142" rx="12" fill="#e6f2ff" stroke="#174e8a" stroke-width="2.5"/>
+<text x="2520" y="679.0" class="bold" text-anchor="middle" style="fill:#174e8a">Project.sha(&quot;refs/tags/v2.0&quot;)</text>
+<text x="2520" y="713.0" class="" text-anchor="middle" style="fill:#122f49">这里展开 arithmetic 的目标标签</text>
+<text x="2520" y="747.0" class="" text-anchor="middle" style="fill:#122f49">app 用 v1.0，checklist 用 v2.0</text>
+</g>
+<path class="wire" d="M2760 300 H2800 V705 H2760 M2800 485 H2760" stroke="#335474" stroke-width="3" fill="none"/>
+<path class="wire" d="M2800 485 H2840" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<circle cx="2800" cy="485" r="5" fill="#335474"/>
+<g class="block"><rect x="2840" y="397" width="480" height="176" rx="12" fill="#e0f5ee" stroke="#006c60" stroke-width="2.5"/>
+<text x="3080" y="442.0" class="bold" text-anchor="middle" style="fill:#006c60">head == baseline == wanted</text>
+<text x="3080" y="476.0" class="" text-anchor="middle" style="fill:#122f49">在每个 Project 的目录里</text>
+<text x="3080" y="510.0" class="" text-anchor="middle" style="fill:#122f49">用 git rev-parse 和 ^{commit} 解引用</text>
+<text x="3080" y="544.0" class="" text-anchor="middle" style="fill:#122f49">三个项目逐一通过后继续</text>
+</g>
+<g class="block"><rect x="2840" y="634" width="480" height="142" rx="12" fill="#ffefeb" stroke="#ab3425" stroke-width="2.5"/>
+<text x="3080" y="679.0" class="bold" text-anchor="middle" style="fill:#ab3425">Version mismatch: arithmetic</text>
+<text x="3080" y="713.0" class="" text-anchor="middle" style="fill:#122f49">HEAD 指向 v1.0，另两项指向 v2.0</text>
+<text x="3080" y="747.0" class="" text-anchor="middle" style="fill:#122f49">输出三个提交标识，保留现场</text>
+</g>
+<path class="wire" d="M3080 573 V634" stroke="#b13b37" stroke-width="3" fill="none" marker-end="url(#a1)"/>
+<g class="block"><rect x="2840" y="229" width="480" height="142" rx="12" fill="#ffefeb" stroke="#ab3425" stroke-width="2.5"/>
+<text x="3080" y="274.0" class="bold" text-anchor="middle" style="fill:#ab3425">Cannot resolve revision</text>
+<text x="3080" y="308.0" class="" text-anchor="middle" style="fill:#122f49">缺少 Git 引用时报告项目和查询参数</text>
+<text x="3080" y="342.0" class="" text-anchor="middle" style="fill:#122f49">先核对该仓库的基线和本地标签</text>
+</g>
+<path class="wire" d="M3080 397 V371" stroke="#b13b37" stroke-width="3" fill="none" marker-end="url(#a1)"/>
+<g class="block"><rect x="3400" y="397" width="480" height="176" rx="12" fill="#e0f5ee" stroke="#006c60" stroke-width="2.5"/>
+<text x="3640" y="442.0" class="bold" text-anchor="middle" style="fill:#006c60">依次核对程序与文件</text>
+<text x="3640" y="476.0" class="" text-anchor="middle" style="fill:#122f49">运行 python -B app/main.py</text>
+<text x="3640" y="510.0" class="" text-anchor="middle" style="fill:#122f49">应输出 2 + 3 = 5</text>
+<text x="3640" y="544.0" class="" text-anchor="middle" style="fill:#122f49">tools/checklist/README.md 含新增句子</text>
+</g>
+<path class="wire" d="M3320 485 H3400" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<g class="block"><rect x="3400" y="229" width="480" height="142" rx="12" fill="#e7f5e8" stroke="#276335" stroke-width="2.5"/>
+<text x="3640" y="274.0" class="bold" text-anchor="middle" style="fill:#276335">PASS   /   退出码 0</text>
+<text x="3640" y="308.0" class="" text-anchor="middle" style="fill:#122f49">三个项目的声明与提交都符合要求</text>
+<text x="3640" y="342.0" class="" text-anchor="middle" style="fill:#122f49">应用输出和检查表内容也正确</text>
+</g>
+<path class="wire" d="M3640 397 V371" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<g class="block"><rect x="3400" y="634" width="480" height="142" rx="12" fill="#ffefeb" stroke="#ab3425" stroke-width="2.5"/>
+<text x="3640" y="679.0" class="bold" text-anchor="middle" style="fill:#ab3425">业务检查失败</text>
+<text x="3640" y="713.0" class="" text-anchor="middle" style="fill:#122f49">Unexpected application output</text>
+<text x="3640" y="747.0" class="" text-anchor="middle" style="fill:#122f49">或 Missing release check</text>
+</g>
+<path class="wire" d="M3640 573 V634" stroke="#b13b37" stroke-width="3" fill="none" marker-end="url(#a1)"/>
+<path d="M38 833 H3882" stroke="#aac1d4" stroke-width="2"/>
+<text x="40" y="888" class="title" text-anchor="start" style="fill:#173451">13.6.1   对照实验    /    只切换 arithmetic 的 HEAD，观察失败，然后显式恢复同步</text>
+<g class="block"><rect x="40" y="969" width="480" height="142" rx="12" fill="#f2edfd" stroke="#5e4098" stroke-width="2.5"/>
+<text x="280" y="1014.0" class="bold" text-anchor="middle" style="fill:#5e4098">git -C libs/arithmetic</text>
+<text x="280" y="1048.0" class="" text-anchor="middle" style="fill:#122f49">switch --detach v1.0</text>
+<text x="280" y="1082.0" class="" text-anchor="middle" style="fill:#122f49">清单保持 v2.0</text>
+</g>
+<path class="wire" d="M520 1040 H600" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<g class="block"><rect x="600" y="969" width="480" height="142" rx="12" fill="#e6f2ff" stroke="#174e8a" stroke-width="2.5"/>
+<text x="840" y="1014.0" class="bold" text-anchor="middle" style="fill:#174e8a">python app/main.py</text>
+<text x="840" y="1048.0" class="" text-anchor="middle" style="fill:#122f49">第一版仍提供 add</text>
+<text x="840" y="1082.0" class="" text-anchor="middle" style="fill:#122f49">输出 2 + 3 = 5</text>
+</g>
+<path class="wire" d="M1080 1040 H1160" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<g class="block"><rect x="1160" y="969" width="480" height="142" rx="12" fill="#f2edfd" stroke="#5e4098" stroke-width="2.5"/>
+<text x="1400" y="1014.0" class="bold" text-anchor="middle" style="fill:#5e4098">python verify_release.py</text>
+<text x="1400" y="1048.0" class="" text-anchor="middle" style="fill:#122f49">活动集合、路径与声明都符合要求</text>
+<text x="1400" y="1082.0" class="" text-anchor="middle" style="fill:#122f49">继续查询 libs/arithmetic</text>
+</g>
+<path class="wire" d="M1640 1040 H1720" stroke="#b13b37" stroke-width="3" fill="none" marker-end="url(#a1)"/>
+<g class="block"><rect x="1720" y="969" width="480" height="142" rx="12" fill="#ffefeb" stroke="#ab3425" stroke-width="2.5"/>
+<text x="1960" y="1014.0" class="bold" text-anchor="middle" style="fill:#ab3425">Version mismatch: arithmetic</text>
+<text x="1960" y="1048.0" class="" text-anchor="middle" style="fill:#122f49">HEAD ≠ manifest-rev</text>
+<text x="1960" y="1082.0" class="" text-anchor="middle" style="fill:#122f49">echo $? 得到非零值</text>
+</g>
+<path class="wire" d="M2200 1040 H2280" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<g class="block"><rect x="2280" y="969" width="480" height="142" rx="12" fill="#f2edfd" stroke="#5e4098" stroke-width="2.5"/>
+<text x="2520" y="1014.0" class="bold" text-anchor="middle" style="fill:#5e4098">west update arithmetic</text>
+<text x="2520" y="1048.0" class="" text-anchor="middle" style="fill:#122f49">按清单要求检出 v2.0</text>
+<text x="2520" y="1082.0" class="" text-anchor="middle" style="fill:#122f49">基线与实际检出重新一致</text>
+</g>
+<path class="wire" d="M2760 1040 H2840" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<g class="block"><rect x="2840" y="969" width="480" height="142" rx="12" fill="#e0f5ee" stroke="#006c60" stroke-width="2.5"/>
+<text x="3080" y="1014.0" class="bold" text-anchor="middle" style="fill:#006c60">python verify_release.py</text>
+<text x="3080" y="1048.0" class="" text-anchor="middle" style="fill:#122f49">重新检查全部三个项目</text>
+<text x="3080" y="1082.0" class="" text-anchor="middle" style="fill:#122f49">再运行应用，检查 README.md</text>
+</g>
+<path class="wire" d="M3320 1040 H3400" stroke="#335474" stroke-width="3" fill="none" marker-end="url(#a0)"/>
+<g class="block"><rect x="3400" y="969" width="480" height="142" rx="12" fill="#e7f5e8" stroke="#276335" stroke-width="2.5"/>
+<text x="3640" y="1014.0" class="bold" text-anchor="middle" style="fill:#276335">PASS   /   退出码 0</text>
+<text x="3640" y="1048.0" class="" text-anchor="middle" style="fill:#122f49">检查脚本只读取当前状态</text>
+<text x="3640" y="1082.0" class="" text-anchor="middle" style="fill:#122f49">改变检出的是 west update</text>
+</g>
+</svg>

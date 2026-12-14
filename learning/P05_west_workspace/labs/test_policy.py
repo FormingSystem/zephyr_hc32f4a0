@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: Copyright The zephyr_hc32f4a0 Contributors
 # SPDX-License-Identifier: Apache-2.0
-"""维护者回归：新建隔离实验，验证 P02～P05 的解析、Git 与策略边界。"""
+"""维护者回归：新建隔离实验，验证 第 10 至 13 章 的解析、Git 与策略边界。"""
 
 import copy
 import os
@@ -203,6 +203,60 @@ class PolicyTest(unittest.TestCase):
         self.assertIn("def add", self.west("grep", "--", "def add"))
         # west grep 消化底层的未匹配退出码 1；整体成功不代表有匹配。
         self.assertEqual(self.west("grep", "--", "no-such-token-781a6c"), "")
+
+    def test_13_release(self):
+        """按 P013 发布两个标签，验证声明、实际检出和文件内容三类错误。"""
+        source = self.workspace.parent / "remotes/checklist"
+        self.command("git", "init", "-b", "main", source)
+        readme = source / "README.md"
+        readme.write_text("# Checklist\n", encoding="utf-8")
+
+        def publish(tag):
+            self.command("git", "add", "README.md", cwd=source)
+            self.command("git", "-c", "user.name=Learning Lab", "-c", "user.email=learning@example.invalid",
+                         "-c", "commit.gpgsign=false", "commit", "-m", tag, cwd=source)
+            self.command("git", "-c", "tag.gpgsign=false", "tag", tag, cwd=source)
+
+        def verify(expected=0, optimize=False):
+            flags = ["-O"] if optimize else []
+            return self.command(sys.executable, *flags, LABS / "verify_release.py", expected=expected)
+
+        self.assertIn("missing=['checklist']", verify(expected=1))
+        publish("v1.0")
+        entry = {"name": "checklist", "path": "tools/checklist", "url": "../../../remotes/checklist",
+                 "revision": "v1.0", "groups": ["checks"]}
+        self.document["manifest"]["projects"].append(entry)
+        self.save()
+        self.west("update", "checklist")
+        with readme.open("a", encoding="utf-8") as stream:
+            stream.write("- Recreate dependencies in a fresh workspace.\n")
+        publish("v2.0")
+        self.west("update", "checklist")
+        self.assertIn("Unexpected declaration: checklist", verify(expected=1))
+        self.assertEqual("v1.0", self.command("git", "-C", "tools/checklist", "describe", "--tags",
+                                             "--exact-match", "HEAD"))
+        entry["revision"] = "v2.0"
+        entry["path"] = "tools/wrong-checkout"
+        self.save()
+        self.assertIn("Unexpected declaration: checklist tools/wrong-checkout", verify(expected=1))
+        entry["path"] = "tools/checklist"
+        self.save()
+        self.west("update", "checklist")
+        self.assertIn("PASS:", verify())
+        self.command("git", "-C", "libs/arithmetic", "switch", "--detach", "v1.0")
+        try:
+            for optimize in (False, True):
+                self.assertIn("Version mismatch: arithmetic", verify(expected=1, optimize=optimize))
+        finally:
+            self.west("update", "arithmetic")
+        local = self.workspace / "tools/checklist/README.md"
+        original = local.read_bytes()
+        try:
+            local.write_text("# Checklist\n", encoding="utf-8")
+            self.assertIn("Missing release check", verify(expected=1, optimize=True))
+        finally:
+            local.write_bytes(original)
+        self.assertIn("PASS:", verify(optimize=True))
 
 
 if __name__ == "__main__":
