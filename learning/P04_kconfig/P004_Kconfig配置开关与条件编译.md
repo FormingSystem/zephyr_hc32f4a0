@@ -85,7 +85,10 @@ build:
   kconfig: Kconfig
 ```
 
-**第三步，核对声明指向的两个入口。** `name: app_greeting` 给模块命名。`cmake: .` 让 CMake 后续执行 `<根>/CMakeLists.txt`，`kconfig: Kconfig` 让 Kconfig 载入 `<根>/Kconfig`。两个路径都从 `app_greeting/` 算起。首次配置后，在 `zephyr_modules.txt` 查模块名、根路径和 CMake 入口目录，在 `Kconfig/Kconfig.modules` 查指向这个根下 `Kconfig` 的那一行。两项都存在，再检查 `.config` 和编译清单。
+**第三步，核对声明指向的两个入口。**
+
+*  `name: app_greeting` 给模块命名。
+* `cmake: .` 让 CMake 后续执行 `<根>/CMakeLists.txt`，`kconfig: Kconfig` 让 Kconfig 载入 `<根>/Kconfig`。两个路径都从 `app_greeting/` 算起。首次配置后，在 `zephyr_modules.txt` 查模块名、根路径和 CMake 入口目录，在 `Kconfig/Kconfig.modules` 查指向这个根下 `Kconfig` 的那一行。两项都存在，再检查 `.config` 和编译清单。
 
 新建模块根 `Kconfig`，定义带提示文字的可见布尔项：
 
@@ -98,7 +101,12 @@ config APP_GREETING
       Build the reusable greeting function for this application.
 ```
 
-**对应模块根 `Kconfig` 第 2—4 行：** `config APP_GREETING` 定义符号，`bool` 声明它是开关，`default n` 让它默认关闭。应用的 `prj.conf` 则用带前缀的 `CONFIG_APP_GREETING=y` 为该符号赋值。这里先定义它，后面应用才能合法赋值；仅在 prj.conf 写一个从未定义的 CONFIG 名称不会创建功能。默认值 n 表示模块即使被发现，也不默认把业务组件编进所有应用。
+**对应模块根 `Kconfig` 第 2—4 行：**
+
+* `config APP_GREETING` 定义符号，
+* `bool` 声明它是开关，`default n` 让它默认关闭。
+
+应用的 `prj.conf` 则用带前缀的 `CONFIG_APP_GREETING=y` 为该符号赋值。这里先定义它，后面应用才能合法赋值；仅在 prj.conf 写一个从未定义的 CONFIG 名称不会创建功能。默认值 n 表示模块即使被发现，也不默认把业务组件编进所有应用。
 
 <a id="section-4-2-2"></a>
 
@@ -115,7 +123,15 @@ if(CONFIG_APP_GREETING)
 endif()
 ```
 
-**对应模块根 `CMakeLists.txt` 第 2—6 行：** `if(CONFIG_APP_GREETING)` 读取 Kconfig 合并结果；开启时，第 3 行 `zephyr_library()` 建库，第 4 行 `zephyr_library_sources(src/greeting.c)` 加入实现，第 5 行 `zephyr_include_directories(include)` 提供头文件目录；关闭时整个 `if` 块不执行。模块仍然可以出现在 `zephyr_modules.txt`，但 `greeting.c` 不会因此自动编译。
+**对应模块根 `CMakeLists.txt` 第 2—6 行：**
+
+* `if(CONFIG_APP_GREETING)` 读取 Kconfig 合并结果；
+
+* 开启时，第 3 行 `zephyr_library()` 建库，
+* 第 4 行 `zephyr_library_sources(src/greeting.c)` 加入实现，
+* 第 5 行 `zephyr_include_directories(include)` 提供头文件目录；
+* 关闭时整个 `if` 块不执行。
+* 模块仍然可以出现在 `zephyr_modules.txt`，但 `greeting.c` 不会因此自动编译。
 
 `zephyr_library` 等是 Zephyr 提供的 CMake 扩展，不是需要下载的 shell 程序。普通 CMake target/使用要求机制在 [P02 P006 原生 CMake](../P02_zephyr_make_project/P006_原生CMake与目标模型.md) 进一步展开。[模块 Build integration](https://docs.zephyrproject.org/latest/develop/modules.html#build-system-integration)；本地 `doc/develop/modules.rst` 与 `cmake/modules/extensions.cmake`。
 
@@ -139,7 +155,11 @@ project(component_hello)
 target_sources(app PRIVATE src/main.c)
 ```
 
-**对应应用 `CMakeLists.txt`：** 第 4 行 `find_package(Zephyr …)` 加载 Zephyr，第 5 行 `project(component_hello)` 给应用命名，第 7 行 `target_sources(app PRIVATE src/main.c)` 把业务源码加入 Zephyr 已建立的 `app` 目标。应用没有直接 `add_subdirectory` 进入组件目录；本章通过模块机制接入组件，使路径由具体构建输入控制。
+**对应应用 `CMakeLists.txt`：**
+
+* 第 4 行 `find_package(Zephyr …)` 加载 Zephyr，
+* 第 5 行 `project(component_hello)` 给应用命名，
+* 第 7 行 `target_sources(app PRIVATE src/main.c)` 把业务源码加入 Zephyr 已建立的 `app` 目标。应用没有直接 `add_subdirectory` 进入组件目录；本章通过模块机制接入组件，使路径由具体构建输入控制。
 
 应用根新建 `prj.conf`：
 
